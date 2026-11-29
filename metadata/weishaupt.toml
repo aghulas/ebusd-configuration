@@ -2199,8 +2199,10 @@ evidence = ["room-units-control-variation"]
 write = { source = "ff", risk = "regulation", proof = "change-observed", open = ["meaning"] }
 
 # Holiday dates of the three room units (batch D, 2026-11-19): day and month written from ff.
-# The third register of each date was written and read back too (0 and 24), but what it holds
-# is not established: open = ["meaning"].
+# The third register of each date was written and read back too (0 and 24). It holds the year on
+# two digits, 0 = no period (read 26 and 27 for a period over two years, and shown as the year
+# by the vendor service tool, 2026-11-29: on-site-displays-2026-11-29, section 8); until then
+# its meaning was not established and the write conditions carried open = ["meaning"].
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
 message = "HolidayStartDay"
@@ -2224,9 +2226,9 @@ circuits = ["fs1", "fs2", "fs3"]
 message = "HolidayStartThird"
 kind = "setting"
 menu = "settings"
-label = { en = "Holiday start, third register", fr = "Début des vacances, troisième registre" }
+label = { en = "Holiday start year", fr = "Année de début des vacances" }
 evidence = ["holiday-dates", "on-site-displays-2026-11-29"]
-write = { source = "ff", risk = "regulation", proof = "change-observed", open = ["meaning"] }
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
@@ -2251,9 +2253,9 @@ circuits = ["fs1", "fs2", "fs3"]
 message = "HolidayEndThird"
 kind = "setting"
 menu = "settings"
-label = { en = "Holiday end, third register", fr = "Fin des vacances, troisième registre" }
+label = { en = "Holiday end year", fr = "Année de fin des vacances" }
 evidence = ["holiday-dates", "on-site-displays-2026-11-29"]
-write = { source = "ff", risk = "regulation", proof = "change-observed", open = ["meaning"] }
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 # The five programs of room unit 1 are read and written: in each, one slot captured changed
 # and read back (proof_slot), the other 20 by the owner's rule of 2026-11-18 (same codec and
