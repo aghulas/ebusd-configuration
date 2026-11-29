@@ -1429,7 +1429,7 @@ kind = "live"
 menu = "info"
 label = { en = "Heat demand to the cascade manager", fr = "Demande de chaleur au manager de cascade" }
 fields = "powerdemand_fs"
-evidence = ["heat-demand"]
+evidence = ["heat-demand", "on-site-displays-2026-11-29", "service-tool-pass-2026-11-29"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]

@@ -196,7 +196,7 @@ heat demand of the cascade manager to the second boiler: demande de chaleur du m
 heat demand of the room unit, sent to master 0xf1 (the cascade manager where one is fitted): demande de chaleur de la commande à distance, envoyée au maître 0xf1 (le manager de cascade s'il y en a un)
 requested flow temperature: température de départ demandée
 modulation demand: demande de modulation
-"request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; 0xbb (heat requested) or 0x55 (standby) from a room unit": "état de la demande : puissance demandée (0x66, 0xee) ou non (0x55, 0x00) par le manager de cascade ; 0xbb (chaleur demandée) ou 0x55 (veille) d'une commande à distance"
+"request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "état de la demande : puissance demandée (0x66, 0xee) ou non (0x55, 0x00) par le manager de cascade ; chauffage libéré (0xbb) ou non (0x55) pour une commande à distance"
 "second byte, meaning not established": "deuxième octet, signification non établie"
 "fifth and sixth byte, meaning not established": "cinquième et sixième octets, signification non établie"
 "ninth byte, meaning not established": "neuvième octet, signification non établie"

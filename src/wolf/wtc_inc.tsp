@@ -1405,9 +1405,13 @@ model PowerDemand {
   // From the cascade manager, over ten days of telegrams (2026-11-09 to 2026-11-19): 0x66 to
   // the first boiler and 0xee to the second exactly while the modulation demand is above 0,
   // 0x55 and 0x00 while it is 0. From the room units: 0xbb while the unit asks for heat, setback
-  // included, and 0x55 while its circuits are in standby (seen within 15 s of the H1 input of the
-  // heating module closing, with the function of H1 set to standby). A code, not a set of flags.
-  /** request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; 0xbb (heat requested) or 0x55 (standby) from a room unit */
+  // included, and 0x55 within 15 s of the H1 input of the heating module closing, with the
+  // function of H1 set to standby (the room setpoint then drops to the frost setpoint). The
+  // vendor service tool, window "System heat control", shows 85 as "Release HC" unchecked and
+  // 187 as checked, "Release DHW" checked in both: the byte carries the releases of heating
+  // and hot water, not a standby as such. Which bit is which is not separated (no circuit seen
+  // with the hot-water release off). A code, not a set of flags.
+  /** request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit */
   Status: UCH;
 
   /** second byte, meaning not established */
