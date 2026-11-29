@@ -2466,7 +2466,7 @@ kind = "state"
 menu = "status"
 label = { en = "Boiler status", fr = "État de la chaudière" }
 fields = "status"
-evidence = ["broadcast-kastatus"]
+evidence = ["broadcast-kastatus", "on-site-displays-2026-11-29"]
 
 [[entry]]
 circuits = ["broadcast"]

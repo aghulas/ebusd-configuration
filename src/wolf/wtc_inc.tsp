@@ -1465,6 +1465,12 @@ model Status {
   Ukn3_5: BI4;
   @values(_onoff) Fan: BI5;
   @values(_onoff) CircPump: BI6;
+
+  // The last status bit is the hot-water load: on 2026-11-29 it went from off to on in the second
+  // the one-time load ("Push ECS") was started on the cascade manager's display, with the set
+  // temperature of this broadcast rising from 44 to 66 and, three seconds later, the hot-water
+  // setpoint of the manager's heat demand (PowerDemand) to the boilers from 8.0 to 50.0. Whether
+  // the bit is the pump itself or the load request that starts it is not separated.
   @values(_onoff) DHWPump: BI7;
 
   /** burner load */
