@@ -1938,7 +1938,7 @@ message = "SwitchOnRuntime"
 kind = "setting"
 menu = "control"
 label = { en = "Optimised switch-on lead time", fr = "Durée d'anticipation de l'optimisation au démarrage" }
-evidence = ["settings-writes", "room-units-reads"]
+evidence = ["settings-writes", "room-units-reads", "switchonruntime-quarter-hours", "service-tool-pass-2026-11-29"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
@@ -2065,7 +2065,7 @@ message = "SwitchOnRuntime"
 kind = "setting"
 menu = "control"
 label = { en = "Optimised switch-on lead time", fr = "Durée d'anticipation de l'optimisation au démarrage" }
-evidence = ["settings-writes", "room-units-reads"]
+evidence = ["settings-writes", "room-units-reads", "switchonruntime-quarter-hours", "service-tool-pass-2026-11-29"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
@@ -2166,7 +2166,7 @@ message = "SwitchOnRuntime"
 kind = "setting"
 menu = "control"
 label = { en = "Optimised switch-on lead time", fr = "Durée d'anticipation de l'optimisation au démarrage" }
-evidence = ["settings-writes", "room-units-reads"]
+evidence = ["settings-writes", "room-units-reads", "switchonruntime-quarter-hours", "service-tool-pass-2026-11-29"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]

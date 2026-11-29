@@ -23,7 +23,7 @@ room temperature setpoint of the frost protection: consigne de température ambi
 outside temperature below which the frost protection starts: température extérieure limite de la protection hors-gel
 outside temperature of the summer / winter changeover: température extérieure de commutation été/hiver
 steepness of the heating curve: pente de la courbe de chauffe
-lead time of the optimised switch-on: durée d'anticipation de l'optimisation au démarrage
+"lead time of the optimised switch-on, in minutes (steps of 15)": "durée d'anticipation de l'optimisation au démarrage, en minutes (par pas de 15)"
 operating mode: mode de fonctionnement
 flow temperature of the heating circuit: température de départ du circuit de chauffage
 flow setpoint of the heating circuit: consigne de température départ du circuit de chauffage

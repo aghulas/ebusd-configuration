@@ -314,12 +314,19 @@ namespace fs2 {
     third: UIN;
   }
 
-  /** lead time of the optimised switch-on */
+  // The register counts quarter hours: raw 3 is 45 min on the vendor service tool and on the
+  // room-unit display (setting 503), whose range is 00:15 to 04:00, raw 1 to 16. The field is
+  // scaled to minutes (factor 15), so ebusd reads and writes minutes while the register keeps its
+  // raw value. The range keeps 0, as published, although the display starts at 15 min. Until
+  // 1.6.0 the field carried the raw value as minutes, with the range 0 to 10.
+  /** lead time of the optimised switch-on, in minutes (steps of 15) */
   @wcrc(0x10, 0x01)
   @inherit(crcr, crcw)
   model SwitchOnRuntime {
     @minValue(0)
-    @maxValue(10)
+    @maxValue(240)
+    @step(15)
+    @factor(15)
     value: minutes;
   }
 
