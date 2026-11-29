@@ -3540,29 +3540,202 @@ scheme = "wcm-fs-2"
 source = "room unit and module manual 83277504, p. 36 and p. 52, installer menu System info of the room unit"
 evidence = "vendor-codes"
 
-[[vendor_open]]
-circuits = ["fs1", "fs2", "fs3"]
-messages = ["HeatingCircuitType", "DHWLoadingPriority", "GradientCurve", "SummerWinterChangeOverTemp", "SupplyMaxTemp", "SupplyMinTemp", "BoilerMCBoostTemp"]
-reason = "circuit-pair"
-note = "two numbers in the form and the manual, one per heating circuit (83277504 p. 36-38); which one a unit for circuits 1 and 2 shows is not checked at its display"
+# Display pass (2026-11-29): the numbers read in the title line of the screens of the two room
+# units, of the system manager and of a boiler, each compared with the bus value where the
+# screen shows one (evidence vendor-codes, "Codes of the display pass"). A room unit numbers
+# its own circuit P421-P430 and the second circuit of a unit for two circuits P461-P470. Only
+# numbers seen on a screen are given; the others stay open below.
+
+[[vendor_code]]
+circuits = ["fs1"]
+message = "GradientCurve"
+code = "P117"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 117 Pente of circuit 1; room unit and module manual 83277504, p. 32, menu Réglage#1"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs2", "em2"]
+message = "GradientCurve"
+code = "P124"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 124 Pente of circuit 2; the manual 83277504 (3/2012-10, p. 32, menu Réglage#2) prints P123 for it"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs1"]
+message = "SummerWinterChangeOverTemp"
+code = "P119"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 119 Commut. Été/hiver of circuit 1; room unit and module manual 83277504, p. 32, menu Réglage#1"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs2", "em2"]
+message = "SummerWinterChangeOverTemp"
+code = "P125"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 125 Commut. Été/hiver of circuit 2; the manual 83277504 (3/2012-10, p. 32, menu Réglage#2) prints P124 for it"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs1"]
+message = "HeatingCircuitType"
+code = "P313"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 313 Ty chauf #1; room unit and module manual 83277504, p. 36, menu Mise en service"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs2"]
+message = "HeatingCircuitType"
+code = "P314"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 314 Ty chauf #2; room unit and module manual 83277504, p. 36, menu Mise en service"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs2"]
+message = "ControlVariation"
+code = "P316"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 316 Ty régul #2; room unit and module manual 83277504, p. 36, menu Mise en service"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs1"]
+message = "SupplyMinTemp"
+code = "P421"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 421 min départ of Réglage #1; room unit and module manual 83277504, p. 37"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs3", "em3"]
+message = "SupplyMinTemp"
+code = "P421"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuit 3, screen 421 min départ; room unit and module manual 83277504, p. 37"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs3", "em3"]
+message = "SupplyMaxTemp"
+code = "P422"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuit 3, screen 422 Max départ; room unit and module manual 83277504, p. 37"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs3"]
+message = "DHWLoadingPriority"
+code = "P423"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuit 3, screen 423 Service ECS; room unit and module manual 83277504, p. 37"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs3", "em3"]
+message = "BoilerMCBoostTemp"
+code = "P424"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuit 3, screen 424 Elév. Circ mélan, 2.0 K as the difference of the two flow values on the bus; room unit and module manual 83277504, p. 37"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs2", "em2"]
+message = "BoilerMCBoostTemp"
+code = "P464"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 464 Elév. Circ mélan of Réglage #2, 2.0 K as the difference of the two flow values on the bus; room unit and module manual 83277504, p. 38"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["em3"]
+message = "MixerParameter"
+code = "P425"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuit 3, screen 425 Param mélang.; room unit and module manual 83277504, p. 37"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["em2"]
+message = "MixerParameter"
+code = "P465"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 465 Param mélang. of Réglage #2; room unit and module manual 83277504, p. 38"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs1"]
+message = "SupplyHCSetTemp"
+code = "P526"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 526 Cons. circ.chauff#1, line Temp. Consigne, same value as the bus; room unit and module manual 83277504, p. 39"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs2"]
+message = "SupplyHCSetTemp"
+code = "P527"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 527 Cons. circ.chauff#2, line Temp. Consigne, same value as the bus (17.0 against a requested flow temperature of 19.0); room unit and module manual 83277504, p. 39"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["ka"]
+message = "HeatDemandTemp"
+code = "P337"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, screen 337 Temp Cons syst, 46.0 against 45.9 on the bus; room unit and module manual 83277504, p. 36, menu Info système"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["ka"]
+message = "ConfigStatus"
+code = "513"
+scheme = "wcm-ka-3"
+source = "system manager display, screen 513 Conf WCM-KA, read 2026-11-29 with the value 76 on the bus before and after; system manager manual 83258404, p. 70"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["bc1", "bc2"]
+message = "FanOperation"
+field = "fanspeedactual"
+code = "i23"
+scheme = "wtc-gb"
+source = "boiler display, info value i 23, read 2026-11-29 on one boiler: six times the actual speed of the bus at the same minute, twice; boiler manual 83251704, p. 46, menu Info"
+evidence = "vendor-codes"
 
 [[vendor_open]]
-circuits = ["em2", "em3"]
-messages = ["BoilerMCBoostTemp", "MixerParameter", "GradientCurve", "SummerWinterChangeOverTemp", "SupplyMaxTemp", "SupplyMinTemp"]
-reason = "circuit-pair"
-note = "two numbers in the form and the manual, one per heating circuit (83277504 p. 37-38); which one applies is not checked at the room unit display"
+circuits = ["fs1"]
+messages = ["DHWLoadingPriority", "SupplyMaxTemp", "BoilerMCBoostTemp"]
+reason = "display"
+note = "P423, P422 and P424 by the rule of the display pass (own circuit P421-P430); these screens were not opened on the unit for circuits 1 and 2"
 
 [[vendor_open]]
 circuits = ["fs2"]
-messages = ["ControlVariation"]
-reason = "circuit-pair"
-note = "P315 or P316 (83277504 p. 36): fs2 is the second circuit of a unit for circuits 1 and 2"
+messages = ["DHWLoadingPriority", "SupplyMaxTemp", "SupplyMinTemp"]
+reason = "display"
+note = "P463, P462 and P461 by the rule of the display pass (second circuit P461-P470, seen: 464, 465, 470); these three screens were not opened"
 
 [[vendor_open]]
-circuits = ["ka"]
-messages = ["ConfigStatus"]
+circuits = ["em2"]
+messages = ["SupplyMaxTemp", "SupplyMinTemp"]
 reason = "display"
-note = "candidate 513 (Conf WCM-KA, 83258404 p. 70), a view of the cascade configuration; the read value 76 is not compared with that view"
+note = "P462 and P461 by the rule of the display pass; the screens were not opened on the unit for circuits 1 and 2"
+
+[[vendor_open]]
+circuits = ["fs3"]
+messages = ["HeatingCircuitType", "GradientCurve", "SummerWinterChangeOverTemp", "SupplyHCSetTemp"]
+reason = "display"
+note = "P313, P117, P119 and P526 expected for the own circuit of a unit; these screens were not opened on the unit for circuit 3"
+
+[[vendor_open]]
+circuits = ["em3"]
+messages = ["GradientCurve", "SummerWinterChangeOverTemp"]
+reason = "display"
+note = "P117 and P119 expected; the user level was not opened on the unit for circuit 3"
 
 [[vendor_open]]
 circuits = ["ka"]
@@ -3571,34 +3744,16 @@ reason = "mismatch"
 note = "571 (Variante ECS, 83258404 p. 94) is the hydraulic position of the hot-water tank, another register in the service tool's form; the direct-circuit menus have no hot-water priority"
 
 [[vendor_open]]
-circuits = ["bc1", "bc2"]
-messages = ["FanOperation"]
-reason = "display"
-note = "i23 (fan speed, 1/min x 10, 83251704 p. 46): which of the set and actual speeds it shows, and on which scale, is not compared at the display"
-
-[[vendor_open]]
-circuits = ["fs1", "fs2", "fs3"]
-messages = ["SupplyHCSetTemp"]
-reason = "circuit-pair"
-note = "P526 or P527 (Temp. Consigne of circuit 1 or 2, 83277504 p. 39), one per heating circuit of the unit"
-
-[[vendor_open]]
 circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
 messages = ["OperatingMode"]
 reason = "display"
-note = "candidate P111 (Mode Fct Chauf, 83277504 p. 32; Fct Chauffage#2 shows 111 too, p. 98): the tie of register 274 to that setting rests on the value 11; not compared at the display"
-
-[[vendor_open]]
-circuits = ["fs1", "fs2", "fs3"]
-messages = ["HeatDemandTemp"]
-reason = "display"
-note = "P337 (Temp Cons syst, 83277504 p. 36) or the system setpoint of P526 / P527 (p. 39); not compared at the display"
+note = "candidate P111 (Mode Fct Chauf, 83277504 p. 32; Fct Chauffage#2 shows 111 too, p. 98): the tie of register 274 to that setting rests on the value 11. Display pass 2026-11-29: the operating mode screen has no number in its title line, and the register was not read"
 
 [[vendor_open]]
 circuits = ["em2", "em3"]
 messages = ["SupplyHCSetTemp", "SupplyHCTemp"]
 reason = "display"
-note = "P526 / P527 and P523 (Départ#X, 83277504 p. 39 and p. 99) are listed without a description; not compared at the room unit display"
+note = "P526 / P527 Temp. Consigne agrees with the room unit's SupplyHCSetTemp, the module's copy was not compared; P523 Départ#2 read 26.3 between two bus reads of em2 (26.7, 26.2), not at the same instant; not read for circuit 3"
 
 # --- Code lists (fault codes, from 1.6.0) ------------------------------------------------------
 # The fault codes a field carries: raw value -> the codes the manual prints for it and a label.
