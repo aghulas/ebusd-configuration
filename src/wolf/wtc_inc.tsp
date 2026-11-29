@@ -419,6 +419,9 @@ model Counters {
   /** burner operating hours */
   BurnerHours: hours;
 
+  // The boiler display's info value i42 shows this count divided by 1024 (183 for 187743 on one
+  // boiler, 136 for 139472 on the other, 2026-11-29), where the manual says thousands; the
+  // count itself is the bus value.
   /** burner starts */
   BurnerStarts: U3N;
 }
@@ -1428,6 +1431,10 @@ model PowerDemand {
   Ukn5: HEX;
 
   // Equal to the setpoint the boiler automat holds in RAM 0x6e. Not available from a room unit.
+  // From the cascade manager to a boiler this is what the boiler display shows as info value i13
+  // (62 and 58 on the display, 62.0 and 58.0 here, on a boiler firing in cascade, 2026-11-29), so
+  // i13 needs no message of its own. A boiler without demand shows 8 (its low setpoint) there
+  // while this field reads 0.0: the display equals the field only while the boiler is driven.
   /** modulation demand */
   Modulation: percent1;
 

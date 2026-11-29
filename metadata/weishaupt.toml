@@ -2988,7 +2988,7 @@ message = "Counters"
 field = "burnerstarts"
 code = "i42"
 scheme = "wtc-gb"
-source = "boiler manual 83251704, p. 47, menu Info; service tool form, memory read (I42)"
+source = "boiler manual 83251704, p. 47, menu Info; service tool form, memory read (I42); the display shows the count divided by 1024"
 evidence = "vendor-codes"
 
 [[vendor_code]]
