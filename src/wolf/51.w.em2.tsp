@@ -31,7 +31,7 @@ namespace em2 {
   /** state of the mixer-circuit pump */
   model MixerPump is Wolf.MixerPump;
 
-  /** state of the H1 digital input */
+  /** state of the H1 digital input: on while its contact is closed */
   model H1Status is Wolf.H1Status;
 
   /** operating mode */

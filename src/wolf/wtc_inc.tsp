@@ -200,7 +200,10 @@ model UnitLegionellaSetpoint is CrcRead<temp10>;
 @ext(0x70, 0x52, 0x00)
 model MixerPump is CrcRead<onoff16>;
 
-/** state of the H1 digital input of the heating module */
+// Read 1 while the contact on the input was closed and 0 while it was open. With the function
+// of H1 set to standby (parameter 401), the closed contact put the circuits of the room unit
+// in standby at the frost protection setpoint.
+/** state of the H1 digital input of the heating module: on while its contact is closed */
 @ext(0x32, 0x29, 0x0a)
 model H1Status is CrcRead<onoff16>;
 
@@ -1399,9 +1402,10 @@ scalar temp16 extends D2C;
 model PowerDemand {
   // From the cascade manager, over ten days of telegrams (2026-11-09 to 2026-11-19): 0x66 to
   // the first boiler and 0xee to the second exactly while the modulation demand is above 0,
-  // 0x55 and 0x00 while it is 0. From the room units: 0xbb, and 0x55 mostly at night with a low
-  // requested flow temperature. A code, not a set of flags.
-  /** request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; 0xbb or 0x55 from a room unit */
+  // 0x55 and 0x00 while it is 0. From the room units: 0xbb while the unit asks for heat, setback
+  // included, and 0x55 while its circuits are in standby (seen within 15 s of the H1 input of the
+  // heating module closing, with the function of H1 set to standby). A code, not a set of flags.
+  /** request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; 0xbb (heat requested) or 0x55 (standby) from a room unit */
   Status: UCH;
 
   /** second byte, meaning not established */

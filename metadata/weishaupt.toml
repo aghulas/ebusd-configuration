@@ -1831,7 +1831,7 @@ message = "H1Status"
 kind = "state"
 menu = "info"
 label = { en = "H1 input", fr = "Entrée H1" }
-evidence = ["register-survey-findings", "service-tool-ui-exploration"]
+evidence = ["register-survey-findings", "service-tool-ui-exploration", "on-site-displays-2026-11-29"]
 
 [[entry]]
 circuits = ["em2", "em3"]
