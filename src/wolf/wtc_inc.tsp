@@ -605,7 +605,10 @@ model Operation {
 /**
  * Fan of the boiler automat, read in one memory read of the XRAM byte 0xde and the RAM bytes
  * 0x77 and 0x7e. The fan runs only while the burner is in ignition or operation; all three read
- * zero when the burner is idle.
+ * zero when the burner is idle. The actual speed is in revolutions per second: the boiler
+ * display shows six times its value as info value i23, which the manual gives in 1/min x 10
+ * (23 on the bus, 138 on the display, 1380 1/min). The set speed reads within a few units of
+ * it while the burner runs.
  */
 @inherit(memr)
 @ext(0x56, 0x03, 0xde, 0x01, 0x77, 0x01, 0x7e)
@@ -613,7 +616,7 @@ model FanOperation {
   /** set fan speed */
   FanSpeedSet: UCH;
 
-  /** actual fan speed */
+  /** actual fan speed in 1/s (info value i23 shows six times this value) */
   FanSpeedActual: UCH;
 
   /** fan PWM drive */

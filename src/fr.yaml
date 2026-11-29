@@ -50,9 +50,9 @@ ionisation signal: signal d'ionisation
 set speed of the PWM pump: consigne de vitesse du circulateur PWM
 burner load, ionisation signal and pump speed: puissance du brûleur, signal d'ionisation et vitesse du circulateur
 set fan speed: vitesse de consigne du ventilateur
-actual fan speed: vitesse réelle du ventilateur
+actual fan speed in 1/s (info value i23 shows six times this value): vitesse réelle du ventilateur en 1/s (la valeur d'information i23 affiche six fois cette valeur)
 fan PWM drive: commande PWM du ventilateur
-fan set speed, actual speed and PWM drive: vitesse de consigne, vitesse réelle et commande PWM du ventilateur
+"fan set speed, actual speed in 1/s (info value i23) and PWM drive": "vitesse de consigne, vitesse réelle en 1/s (valeur d'information i23) et commande PWM du ventilateur"
 maximum flow temperature (parameter P31): température de départ maximale (paramètre P31)
 minimum flow temperature (parameter P30): température de départ minimale (paramètre P30)
 special level in heating operation (parameter P18): niveau spécial en mode chauffage (paramètre P18)

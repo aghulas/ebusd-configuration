@@ -87,7 +87,7 @@ namespace bc1 {
   /** burner load, ionisation signal and pump speed */
   model Operation is Wolf.Operation;
 
-  /** fan set speed, actual speed and PWM drive */
+  /** fan set speed, actual speed in 1/s (info value i23) and PWM drive */
   model FanOperation is Wolf.FanOperation;
 
   // --- Heating-specialist parameters (P12 to P70), EEPROM 0x1b to 0x51, read only ---
