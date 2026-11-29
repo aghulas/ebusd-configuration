@@ -649,6 +649,10 @@ model InstallerParameters1 {
   /** minimum flow temperature (parameter P30) */
   SupplyMinTemp: temp0;
 
+  // The first of these five bytes, EEPROM 0x1d, holds parameter P32 in its low nibble, in K
+  // (0x44 reads 4; changed to 5 on a boiler display and back, 0x45 and 0x44, 2026-11-29); the
+  // high nibble (4 here) did not move and is not identified. Not exposed: a nibble would split
+  // an ignored field of a published message.
   @maxLength(5)
   ign1: IGN;
 
@@ -706,6 +710,10 @@ model InstallerParameters2 {
 @inherit(memr)
 @ext(0xf7, 0xb2, 0x33)
 model InstallerParameters3 {
+  // The first of these two bytes, EEPROM 0x33, holds parameter P49 in its low nibble, in steps of
+  // 2 s (0x62 reads 2, shown as 4; the display steps by 2 and 0x63 shows 6, 2026-11-29); the high
+  // nibble (6 here) did not move and is not identified. Not exposed: a nibble in steps of 2 s
+  // does not fit a plain bit field, and it would split an ignored field of a published message.
   @maxLength(2)
   ign1: IGN;
 
@@ -716,6 +724,8 @@ model InstallerParameters3 {
   @maxLength(2)
   ign2: IGN;
 
+  // EEPROM 0x38, the whole byte: changed from 1 to 2 on a boiler display and back, 0x01 and 0x02
+  // followed, 2026-11-29.
   /** pump run-on time after heating operation (parameter P41) */
   @unit("min")
   PumpRunOnHeating: UCH;
@@ -762,6 +772,10 @@ model InstallerParameters5 {
   /** address of the boiler in the cascade (parameter P12): 1 for boiler A, 2 for boiler B */
   BoilerAddress: UCH;
 
+  // The fifth of these seven bytes (the seventh data byte of the answer) is a checksum over the
+  // parameters of the boiler: it changed with each of three one-step changes (P41, P49, P32) and
+  // returned to its value with each restore, 2026-11-29. A parameter written without updating it
+  // would not match it.
   @maxLength(7)
   ign2: IGN;
 }

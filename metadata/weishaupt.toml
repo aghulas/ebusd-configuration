@@ -633,7 +633,7 @@ menu = "specialist"
 label = { en = "Flow limits, special level, service, ignition", fr = "Limites de départ, niveau spécial, entretien, allumage" }
 fields = "installerparameters1"
 poll = "on_demand"
-evidence = ["bc-installer-parameters"]
+evidence = ["bc-installer-parameters", "on-site-displays-2026-11-29"]
 
 [[entry]]
 circuits = ["bc1", "bc2"]
@@ -653,7 +653,7 @@ menu = "specialist"
 label = { en = "Flow to return difference, run-on, hot-water excess", fr = "Écart départ-retour, post-fonctionnement, surélévation ECS" }
 fields = "installerparameters3"
 poll = "on_demand"
-evidence = ["bc-installer-parameters"]
+evidence = ["bc-installer-parameters", "on-site-displays-2026-11-29"]
 
 [[entry]]
 circuits = ["bc1", "bc2"]
@@ -673,7 +673,7 @@ menu = "specialist"
 label = { en = "Boiler address", fr = "Adresse chaudière" }
 fields = "installerparameters5"
 poll = "on_demand"
-evidence = ["bc-installer-parameters"]
+evidence = ["bc-installer-parameters", "on-site-displays-2026-11-29"]
 
 [[entry]]
 circuits = ["bc1", "bc2"]
