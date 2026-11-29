@@ -2225,7 +2225,7 @@ message = "HolidayStartThird"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday start, third register", fr = "Début des vacances, troisième registre" }
-evidence = ["holiday-dates"]
+evidence = ["holiday-dates", "on-site-displays-2026-11-29"]
 write = { source = "ff", risk = "regulation", proof = "change-observed", open = ["meaning"] }
 
 [[entry]]
@@ -2252,7 +2252,7 @@ message = "HolidayEndThird"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday end, third register", fr = "Fin des vacances, troisième registre" }
-evidence = ["holiday-dates"]
+evidence = ["holiday-dates", "on-site-displays-2026-11-29"]
 write = { source = "ff", risk = "regulation", proof = "change-observed", open = ["meaning"] }
 
 # The five programs of room unit 1 are read and written: in each, one slot captured changed

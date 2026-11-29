@@ -116,13 +116,13 @@ temperature level during a holiday period: niveau de température pendant les va
 operating mode of a heating circuit: mode de fonctionnement d'un circuit de chauffage
 day of the month on which the holiday period starts: jour du mois du début des vacances
 month in which the holiday period starts: mois du début des vacances
-"third register of the start date of the holiday period, meaning not established": "troisième registre de la date de début des vacances, signification non établie"
+"year of the start date of the holiday period, two digits; 0 = no period": "année de la date de début des vacances, sur deux chiffres ; 0 = pas de période"
 "holiday start date, three registers read in one telegram, distributed to day/month/third": "date de début des vacances, trois registres lus en une seule trame, répartis vers day/month/third"
 "holiday end date, three registers read in one telegram, distributed to day/month/third": "date de fin des vacances, trois registres lus en une seule trame, répartis vers day/month/third"
 "outside, flow and hot-water information temperatures, read in one telegram, distributed to their messages": "températures extérieure, de départ et d'eau chaude des valeurs d'information, lues en une seule trame, réparties vers leurs messages"
 day of the month on which the holiday period ends: jour du mois de la fin des vacances
 month in which the holiday period ends: mois de la fin des vacances
-"third register of the end date of the holiday period, meaning not established": "troisième registre de la date de fin des vacances, signification non établie"
+"year of the end date of the holiday period, two digits; 0 = no period": "année de la date de fin des vacances, sur deux chiffres ; 0 = pas de période"
 date and time set for the whole installation: date et heure de toute l'installation
 time: heure
 date: date

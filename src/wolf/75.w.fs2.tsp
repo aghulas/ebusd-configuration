@@ -251,7 +251,9 @@ namespace fs2 {
     value: UIN;
   }
 
-  /** third register of the start date of the holiday period, meaning not established */
+  // The year on two digits (26 for 2026), as the unit's display and the vendor service tool show it;
+  // 0 = no period. Read 26 and 27 for a period from 24 December to 1 January.
+  /** year of the start date of the holiday period, two digits; 0 = no period */
   @wcrc(0x1d, 0x01)
   @inherit(crcr, crcw)
   model HolidayStartThird {
@@ -290,7 +292,8 @@ namespace fs2 {
     value: UIN;
   }
 
-  /** third register of the end date of the holiday period, meaning not established */
+  // The year on two digits, as for the start date; 0 = no period.
+  /** year of the end date of the holiday period, two digits; 0 = no period */
   @wcrc(0x20, 0x01)
   @inherit(crcr, crcw)
   model HolidayEndThird {
