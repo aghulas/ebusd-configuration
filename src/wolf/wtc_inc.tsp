@@ -237,7 +237,9 @@ model HeatingCircuitType is CrcRead<circuitType>;
 // for the operating mode of a room unit or a heating module (83272304 p. 46); its tie to this
 // register rests on the value 11, shown on the bus to select heating program 1 (see evidence).
 // A module reports the mode it would apply without a room unit; with one fitted, it follows
-// the room unit.
+// the room unit. The value is the mode selected on the unit, not the state the circuit is in: 11
+// was read in setback and in standby by the H1 input alike (four reads on three devices, the
+// vendor service tool numbering the register 111, "Type of operation").
 /** operating mode */
 @ext(0x09, 0x12, 0x01)
 model OperatingMode is CrcRead<operatingMode>;

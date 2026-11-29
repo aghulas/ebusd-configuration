@@ -1611,14 +1611,15 @@ label = { en = "Heating circuit type", fr = "Type de circuit de chauffage" }
 evidence = ["survey-reads"]
 
 # Program selector 12 01 (register 274): read only; value list from the vendor's gateway manual,
-# its tie to this register shown for the value 11 only (evidence/operating-mode.md).
+# its tie to this register shown for the value 11 only (evidence/operating-mode.md). The value is
+# the mode selected on the unit, not the state of the circuit: 11 in setback and in standby by H1.
 [[entry]]
 circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
 message = "OperatingMode"
 kind = "setting"
 menu = "settings"
 label = { en = "Operating mode", fr = "Mode de fonctionnement" }
-evidence = ["operating-mode", "modules-programs"]
+evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29"]
 
 # Second group of survey reads (approved 2026-11-19): room units and heating modules.
 [[entry]]
