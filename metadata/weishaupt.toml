@@ -1815,6 +1815,47 @@ menu = "settings"
 label = { en = "Summer time end, month", fr = "Fin heure d'été, mois" }
 evidence = ["survey-reads"]
 
+# Clock of the room unit, registers 290 to 294, read only (raw probe of 2026-12-01).
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "SystemDay"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, day of the month", fr = "Horloge, jour du mois" }
+evidence = ["raw-probe-2026-12-01"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "SystemMonth"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, month", fr = "Horloge, mois" }
+evidence = ["raw-probe-2026-12-01"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "SystemYear"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, year", fr = "Horloge, année" }
+evidence = ["raw-probe-2026-12-01"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "SystemHour"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, hour", fr = "Horloge, heure" }
+evidence = ["raw-probe-2026-12-01"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "SystemMinute"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, minute", fr = "Horloge, minute" }
+evidence = ["raw-probe-2026-12-01"]
+
 [[entry]]
 circuits = ["em2", "em3"]
 message = "MixerPump"

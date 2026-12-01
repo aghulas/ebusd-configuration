@@ -94,6 +94,23 @@ namespace fs1 {
   /** month of the end of summer time */
   model SummerTimeEndMonth is Wolf.UnitSummerTimeEndMonth;
 
+  // Clock of the room unit, read only.
+
+  /** clock of the room unit, day of the month */
+  model SystemDay is Wolf.UnitSystemDay;
+
+  /** clock of the room unit, month */
+  model SystemMonth is Wolf.UnitSystemMonth;
+
+  /** clock of the room unit, year on two digits */
+  model SystemYear is Wolf.UnitSystemYear;
+
+  /** clock of the room unit, hour */
+  model SystemHour is Wolf.UnitSystemHour;
+
+  /** clock of the room unit, minute */
+  model SystemMinute is Wolf.UnitSystemMinute;
+
   // Fault log, read side: the entry selector is written by the vendor tool's History tab.
 
   /** selected fault-log entry (0 = most recent) */

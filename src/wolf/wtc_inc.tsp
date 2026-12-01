@@ -192,6 +192,32 @@ model UnitSummerTimeEndDay is CrcRead<UIN>;
 @ext(0x15, 0xe1, 0xfd)
 model UnitSummerTimeEndMonth is CrcRead<month>;
 
+// Clock of the room unit, read only: registers 290 to 294 hold a running date and time (the
+// minute followed the clock of the reading host over two passes on three units). Same registers
+// and check bytes as the clock of the system manager (50.w.em1). The year is on two digits (26
+// for 2026). The neighbouring registers 288, 289, 295 and 296 are not established on the room
+// unit and are left out.
+
+/** clock of the room unit, day of the month */
+@ext(0x85, 0x22, 0x01)
+model UnitSystemDay is CrcRead<UIN>;
+
+/** clock of the room unit, month */
+@ext(0xd9, 0x23, 0x01)
+model UnitSystemMonth is CrcRead<month>;
+
+/** clock of the room unit, year on two digits */
+@ext(0x11, 0x24, 0x01)
+model UnitSystemYear is CrcRead<UIN>;
+
+/** clock of the room unit, hour */
+@ext(0x4d, 0x25, 0x01)
+model UnitSystemHour is CrcRead<UIN>;
+
+/** clock of the room unit, minute */
+@ext(0xa9, 0x26, 0x01)
+model UnitSystemMinute is CrcRead<UIN>;
+
 /** hot water setpoint of the legionella protection, as the room unit stores it (parameter 606) */
 @ext(0x3d, 0x87, 0x05)
 model UnitLegionellaSetpoint is CrcRead<temp10>;
