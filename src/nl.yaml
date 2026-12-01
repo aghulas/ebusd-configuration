@@ -80,7 +80,8 @@ factor 1/P of the power controller of the cascade: 1/P-factor van de vermogenreg
 factor I of the power controller of the cascade: I-factor van de vermogenregelaar van de cascade
 upper limit of the optimal operating range of the cascade: bovenste modulatiegrens van de cascade
 lower limit of the optimal operating range of the cascade: onderste modulatiegrens van de cascade
-"control variation of the heating circuit (parameter 315): 0 constant flow temperature, 1 outside temperature, 2 outside and room temperature, 3 room temperature": "regelvariante van de stookkring (parameter 315): 0 constante vertrektemperatuur, 1 weersafhankelijk, 2 weersafhankelijk en ruimtegestuurd, 3 ruimtegestuurd"
+control variation of the heating circuit (parameter 315): regelvariante van de stookkring (parameter 315)
+control variation of a heating circuit: regelvariante van een stookkring
 de-couple sensor B22 (hydraulic separator or plate exchanger, secondary side): voeler B22 (evenwichtsflesvoeler of voeler platenwarmtewisselaar secundair)
 minimum temperature at the de-couple sensor: minimale vertrektemperatuur aan voeler B22
 domestic hot water temperature: warmwatertemperatuur

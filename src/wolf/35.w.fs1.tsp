@@ -234,13 +234,12 @@ namespace fs1 {
   // 2026-12-01 on the unit of circuit 3 and read back: its entry "weather/room compensated"
   // wrote 2, "room compensated" wrote 3. With either, the room being above its setpoint, the
   // unit withdrew its heat demand. The tool lists the four entries in the order of the values.
-  // The field stays a number, so that clients reading or writing 0 to 3 keep working.
 
-  /** control variation of the heating circuit (parameter 315): 0 constant flow temperature, 1 outside temperature, 2 outside and room temperature, 3 room temperature */
+  /** control variation of the heating circuit (parameter 315) */
   @wcrc(0x41, 0x01)
   @inherit(crcr, crcw)
   model ControlVariation {
-    value: UIN;
+    value: controlVariation;
   }
 
   // Holiday period: start and end date, three registers each, read and written from 0xff. Day

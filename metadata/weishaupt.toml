@@ -110,6 +110,11 @@ Parallel = { en = "Parallel", fr = "Parallèle" }
 # temperature level of a holiday period
 Antifreeze = { en = "Antifreeze", fr = "Hors-gel" }
 Setback = { en = "Setback", fr = "Réduit" }
+# control variation of a heating circuit (room unit manual 83277504, p. 36, and its display)
+ConstantFlow = { en = "Constant flow temperature", fr = "Départ constant" }
+Outside = { en = "Outside temperature", fr = "Extérieur" }
+OutsideAndRoom = { en = "Outside and room temperature", fr = "Extérieur et ambiance" }
+Room = { en = "Room temperature", fr = "Ambiance" }
 # boiler of a cascade sequence
 A = { en = "Boiler A", fr = "Chaudière A" }
 B = { en = "Boiler B", fr = "Chaudière B" }
@@ -2786,9 +2791,8 @@ evidence = ["choice-date-program-writes"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 # Control variation (batch B, 2026-11-19): 1 in service, 0 written and read back. 2 and 3 set
-# with the vendor service tool and read back on 2026-12-01, which names the four values (the
-# comment of the CSV gives them); until then the write conditions carried open = ["meaning"].
-# The field stays a number 0 to 3, so it has no value labels here.
+# with the vendor service tool and read back on 2026-12-01, which names the four values; until
+# then the write conditions carried open = ["meaning"].
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
 message = "ControlVariation"

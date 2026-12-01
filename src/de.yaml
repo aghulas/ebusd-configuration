@@ -3944,7 +3944,8 @@ factor 1/P of the power controller of the cascade: 1/P-Faktor des Leistungsregle
 factor I of the power controller of the cascade: I-Faktor des Leistungsreglers der Kaskade
 upper limit of the optimal operating range of the cascade: obere Modulationsgrenze der Kaskade
 lower limit of the optimal operating range of the cascade: untere Modulationsgrenze der Kaskade
-"control variation of the heating circuit (parameter 315): 0 constant flow temperature, 1 outside temperature, 2 outside and room temperature, 3 room temperature": "Regelvariante des Heizkreises (Parameter 315): 0 konstante Vorlauftemperatur, 1 außentemperaturgeführt, 2 außentemperatur- und raumgeführt, 3 raumgeführt"
+control variation of the heating circuit (parameter 315): Regelvariante des Heizkreises (Parameter 315)
+control variation of a heating circuit: Regelvariante eines Heizkreises
 de-couple sensor B22 (hydraulic separator or plate exchanger, secondary side): Fühler B22 (Weichenfühler oder Plattenwärmetauscher sekundär)
 minimum temperature at the de-couple sensor: minimale Vorlauftemperatur am Fühler B22
 domestic hot water temperature: Warmwassertemperatur

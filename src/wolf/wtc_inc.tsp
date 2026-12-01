@@ -1398,6 +1398,19 @@ enum _holidayLevel {
 @values(_holidayLevel)
 scalar holidayLevel extends UIN;
 
+// Order of the values as the vendor service tool lists them; the manual of the room unit lists
+// "room" before "outside and room".
+enum _controlVariation {
+  ConstantFlow: 0,
+  Outside: 1,
+  OutsideAndRoom: 2,
+  Room: 3,
+}
+
+/** control variation of a heating circuit */
+@values(_controlVariation)
+scalar controlVariation extends UIN;
+
 // Phases 0 to 8 as the WTC-GB manual (83251704 p. 44) and the vendor's gateway (83272304 p. 45)
 // list them; the gateway gives fault codes from 11 in the same value (see evidence).
 enum _operatingPhase {
