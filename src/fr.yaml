@@ -78,6 +78,8 @@ pump run-on time after hot-water operation (parameter P42): durée de post-fonct
 operating phase: phase de fonctionnement
 burner operating phase: phase de fonctionnement du brûleur
 status of the first boiler: état de la première chaudière
+"follows the power request of the cascade manager, not the burner: on from the request to its end, also with the burner off (the name is historical)": "suit la demande de puissance du manager de cascade, pas le brûleur : actif de la demande à sa fin, même brûleur arrêté (le nom est historique)"
+"follows the power request of the cascade manager, not the fan: on before the burner starts, off in post-purge (the name is historical)": "suit la demande de puissance du manager de cascade, pas le ventilateur : actif avant le démarrage du brûleur, inactif en post-ventilation (le nom est historique)"
 status of the second boiler: état de la seconde chaudière
 burner operating hours: heures de fonctionnement du brûleur
 burner starts: démarrages brûleur

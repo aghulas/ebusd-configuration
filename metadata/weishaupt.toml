@@ -724,7 +724,7 @@ menu = "boilers"
 label = { en = "Boiler {n} status", fr = "État de la chaudière {n}" }
 fields = "status"
 compose = true
-evidence = ["bc1-boiler-status"]
+evidence = ["bc1-boiler-status", "boiler-status-demand-bits"]
 
 [[entry]]
 circuits = ["ka"]
@@ -2509,7 +2509,7 @@ kind = "state"
 menu = "status"
 label = { en = "Boiler status", fr = "État de la chaudière" }
 fields = "status"
-evidence = ["broadcast-kastatus", "on-site-displays-2026-11-29"]
+evidence = ["broadcast-kastatus", "on-site-displays-2026-11-29", "boiler-status-demand-bits"]
 
 [[entry]]
 circuits = ["broadcast"]
