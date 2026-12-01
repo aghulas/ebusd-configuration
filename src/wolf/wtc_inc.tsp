@@ -798,10 +798,12 @@ model InstallerParameters5 {
   /** address of the boiler in the cascade (parameter P12): 1 for boiler A, 2 for boiler B */
   BoilerAddress: UCH;
 
-  // The fifth of these seven bytes (the seventh data byte of the answer) is a checksum over the
-  // parameters of the boiler: it changed with each of three one-step changes (P41, P49, P32) and
-  // returned to its value with each restore, 2026-11-29. A parameter written without updating it
-  // would not match it.
+  // The fifth of these seven bytes (the seventh data byte of the answer, EEPROM 0x51) is the
+  // check byte of the block 0x1b to 0x50: it changed with each of three one-step changes (P41,
+  // P49, P32) and returned to its value with each restore, 2026-11-29, and it is recomputed
+  // from the 54 bytes in every recorded read of the block (start at 0; per byte, shift left by
+  // one bit, XOR 0x21 on overflow, XOR the byte; stored value = 0xff minus the result). A
+  // parameter written without updating it would not match it.
   @maxLength(7)
   ign2: IGN;
 }

@@ -74,7 +74,7 @@ pump run-on time after hot-water operation (parameter P42): durée de post-fonct
 "heating-specialist parameters: flue gas switch-off temperature, boiler and pump rating limits in heating operation": "paramètres du niveau chauffagiste : température de coupure des fumées, limites de puissance de la chaudière et du circulateur en mode chauffage"
 "heating-specialist parameters: flow to return difference, pump run-on after heating, hot-water excess": "paramètres du niveau chauffagiste : écart départ-retour, post-fonctionnement du circulateur après chauffage, surélévation ECS"
 "heating-specialist parameters: boiler and pump rating and pump run-on in hot-water operation": "paramètres du niveau chauffagiste : puissance de la chaudière et du circulateur et post-fonctionnement du circulateur en mode ECS"
-"heating-specialist parameters: address of the boiler in the cascade": "paramètres du niveau chauffagiste : adresse de la chaudière dans la cascade"
+"heating-specialist parameters: address of the boiler in the cascade; the byte at EEPROM 0x51 (seventh data byte, not decoded) is the check byte of the block 0x1b to 0x50": "paramètres du niveau chauffagiste : adresse de la chaudière dans la cascade ; l'octet en EEPROM 0x51 (septième octet de données, non décodé) est l'octet de contrôle du bloc 0x1b à 0x50"
 operating phase: phase de fonctionnement
 burner operating phase: phase de fonctionnement du brûleur
 status of the first boiler: état de la première chaudière

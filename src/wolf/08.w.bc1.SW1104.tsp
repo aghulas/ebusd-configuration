@@ -104,7 +104,7 @@ namespace bc1 {
   /** heating-specialist parameters: boiler and pump rating and pump run-on in hot-water operation */
   model InstallerParameters4 is Wolf.InstallerParameters4;
 
-  /** heating-specialist parameters: address of the boiler in the cascade */
+  /** heating-specialist parameters: address of the boiler in the cascade; the byte at EEPROM 0x51 (seventh data byte, not decoded) is the check byte of the block 0x1b to 0x50 */
   model InstallerParameters5 is Wolf.InstallerParameters5;
 
   // --- Fault counters, EEPROM 0x0196 to 0x01d7 ---

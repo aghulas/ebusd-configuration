@@ -673,7 +673,7 @@ menu = "specialist"
 label = { en = "Boiler address", fr = "Adresse chaudière" }
 fields = "installerparameters5"
 poll = "on_demand"
-evidence = ["bc-installer-parameters", "on-site-displays-2026-11-29"]
+evidence = ["bc-installer-parameters", "on-site-displays-2026-11-29", "bc-parameter-block-check-byte"]
 
 [[entry]]
 circuits = ["bc1", "bc2"]
