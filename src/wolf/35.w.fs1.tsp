@@ -318,9 +318,11 @@ namespace fs1 {
   // The register counts quarter hours: raw 3 is 45 min on the vendor service tool and on the
   // room-unit display (setting 503), whose range is 00:15 to 04:00, raw 1 to 16. The field is
   // scaled to minutes (factor 15), so ebusd reads and writes minutes while the register keeps its
-  // raw value. The range keeps 0, as published, although the display starts at 15 min. Until
-  // 1.6.0 the field carried the raw value as minutes, with the range 0 to 10.
-  /** lead time of the optimised switch-on, in minutes (steps of 15) */
+  // raw value. Raw 0 switches the start optimisation off: the room-unit manual (83277504, p. 80,
+  // P503) gives the settings as off or 00:15 to 04:00, the unit takes and returns 0, and the
+  // operator of the test installation states that 0 is that off setting. Until 1.6.0 the field
+  // carried the raw value as minutes, with the range 0 to 10.
+  /** lead time of the optimised switch-on, in minutes (steps of 15); 0 = off */
   @wcrc(0x10, 0x01)
   @inherit(crcr, crcw)
   model SwitchOnRuntime {
