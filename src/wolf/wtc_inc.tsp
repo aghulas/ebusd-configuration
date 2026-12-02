@@ -630,6 +630,7 @@ model Operation {
   Load: percent0;
 
   /** ionisation signal */
+  @unit("µA")
   Ionisation: ionisation;
 
   /** set speed of the PWM pump */
@@ -648,9 +649,11 @@ model Operation {
 @ext(0x56, 0x03, 0xde, 0x01, 0x77, 0x01, 0x7e)
 model FanOperation {
   /** set fan speed */
+  @unit("1/s")
   FanSpeedSet: UCH;
 
   /** actual fan speed in 1/s (info value i23 shows six times this value) */
+  @unit("1/s")
   FanSpeedActual: UCH;
 
   /** fan PWM drive */

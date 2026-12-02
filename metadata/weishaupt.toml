@@ -593,7 +593,7 @@ menu = "process"
 label = { en = "Burner operation", fr = "Fonctionnement du brûleur" }
 fields = "operation"
 poll = "cyclic"
-evidence = ["bc-live-values"]
+evidence = ["bc-live-values", "bc-live-value-units"]
 
 [[entry]]
 circuits = ["bc1", "bc2"]
@@ -603,7 +603,7 @@ menu = "process"
 label = { en = "Fan", fr = "Ventilateur" }
 fields = "fanoperation"
 poll = "cyclic"
-evidence = ["boiler-firing-values", "on-site-displays-2026-11-29"]
+evidence = ["boiler-firing-values", "on-site-displays-2026-11-29", "bc-live-value-units"]
 
 [[entry]]
 circuits = ["bc1", "bc2"]
