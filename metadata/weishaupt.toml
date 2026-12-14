@@ -147,6 +147,14 @@ type = "boiler"
 circuits = ["bc2"]
 label = { en = "Boiler 2", fr = "Chaudière 2" }
 
+# Label of the first WTC-OB file, accepted by the owner of the project on 2026-12-14. Its own
+# type: an interface names an entity by device type and message, and the oil automat gives the
+# same message names other info values than the gas automat (SupplyTemp is i30 here, i35 there).
+[devices.oil-boiler]
+type = "oil_boiler"
+circuits = ["ob"]
+label = { en = "Oil boiler WTC-OB", fr = "Chaudière fioul WTC-OB" }
+
 [devices.manager]
 type = "manager"
 circuits = ["ka", "em1"]
@@ -216,6 +224,16 @@ source = "service tool, tab 'Statistic'"
 [menus.boiler.faults]
 label = { en = "Fault history", fr = "Mémoire de défauts" }
 source = "boiler manual 83251704, p. 45 and 88-89; service tool, tab 'Error history'"
+
+# The oil boiler WTC-OB: the labels of the boiler menus, the pages of its own manual.
+[menus.oil_boiler.info]
+label = { en = "Info", fr = "Info" }
+source = "oil boiler manual 83314005, Info menu, pp. 45-46"
+
+[menus.oil_boiler.info_sensors]
+parent = "info"
+label = { en = "Sensors", fr = "Sondes" }
+source = "oil boiler manual 83314005, Info menu, values i30 to i37, pp. 45-46"
 
 [menus.manager.process]
 label = { en = "Process values", fr = "Valeurs instantanées" }
@@ -712,6 +730,25 @@ fields = "faulthistory"
 compose = true
 poll = "on_demand"
 evidence = ["bc-fault-history"]
+
+# --- oil boiler automat WTC-OB (08, hardware 5103), third-party reads ------------------------
+# Labels accepted by the owner of the project on 2026-12-14 (codes from manual 83314005, p. 45).
+
+[[entry]]
+circuits = ["ob"]
+message = "SupplyTemp"
+kind = "live"
+menu = "info_sensors"
+label = { en = "Flow temperature (i30)", fr = "Température de départ (i30)" }
+evidence = ["wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ReturnTemp"
+kind = "live"
+menu = "info_sensors"
+label = { en = "Return temperature (i36)", fr = "Température retour (i36)" }
+evidence = ["wtc-ob-third-party-reads"]
 
 # --- system manager (15) ---------------------------------------------------------------------
 

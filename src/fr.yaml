@@ -511,3 +511,8 @@ fault history slot 6: mémoire de défauts, emplacement 6
 "state of the mixer-circuit pump": "état de la pompe du circuit mélangé"
 "state of the H1 digital input: on while its contact is closed": "état de l'entrée numérique H1 : on lorsque son contact est fermé"
 "circulation return temperature setpoint": "consigne de température de retour de la circulation ECS"
+
+# oil boiler WTC-OB (08.w.ob.HW5103): same wording as the i35 / i37 entries of the WTC-GB,
+# accepted by the owner on 2026-12-14
+flow temperature (info value i30): température de départ (valeur d'information i30)
+return temperature (info value i36): température retour (valeur d'information i36)

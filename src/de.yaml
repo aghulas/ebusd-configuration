@@ -4125,6 +4125,10 @@ day of the start of summer time (parameter 593): Tag des Beginns der Sommerzeit 
 month of the end of summer time (parameter 594): Monat des Endes der Sommerzeit (Parameter 594)
 month of the start of summer time (parameter 593): Monat des Beginns der Sommerzeit (Parameter 593)
 
+# oil boiler WTC-OB (08.w.ob.HW5103): no German WTC-OB manual at hand, all provisional; proposed 2026-12-14, pending the owner's acceptance
+flow temperature (info value i30): Vorlauftemperatur (Anlagenwert i30)
+return temperature (info value i36): Rücklauftemperatur (Anlagenwert i36)
+
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
 "heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
