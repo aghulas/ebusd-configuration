@@ -85,6 +85,17 @@ PostPurge = { en = "Post purge", fr = "Post-ventilation" }
 # bus read showed it. The wording of the label was accepted by the owner on 2026-11-20
 # (evidence/terms.md).
 ForcedVenting = { en = "Forced venting", fr = "Ventilation forcée" }
+# operating phase of the oil automat WTC-OB (08.w.ob): the manual's terms (83314005 p. 45), with
+# BurnerOff, StandbyCheckFan, PostPurge and ForcedVenting shared with the list above. Cutoff (12)
+# is not in the manual: seen during a W12 cutoff of one boiler (evidence/wtc-ob-third-party-reads.md).
+# Proposed, not yet accepted by the owner.
+OilPreheating = { en = "Oil preheating", fr = "Préchauffage fioul", provisional = true }
+PrepurgePreignition = { en = "Prepurge / pre-ignition", fr = "Préventilation / Préallumage", provisional = true }
+SafetyTime = { en = "Safety time", fr = "Temps de sécurité", provisional = true }
+PostIgnition = { en = "Post-ignition", fr = "Post-allumage", provisional = true }
+FlameStabilisation = { en = "Flame stabilisation", fr = "Stabilisation de flamme", provisional = true }
+ControlRelease = { en = "Control release", fr = "Libération du régulateur", provisional = true }
+Cutoff = { en = "Cutoff", fr = "Coupure", provisional = true }
 # entry of a fault history
 fault = { en = "Fault", fr = "Défaut" }
 warning = { en = "Warning", fr = "Alarme" }

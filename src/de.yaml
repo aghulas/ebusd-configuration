@@ -4194,7 +4194,7 @@ number of flame losses, by the firmware symbol: Anzahl der Flammenausfälle, nac
 number of warnings W12: Anzahl der Warnungen W12
 oil consumption (info values i46 and i47): Ölverbrauch (Anlagenwerte i46 und i47)
 oil solenoid valves (info value i21): Öl-Magnetventile (Anlagenwert i21)
-operating phase (info value i10), as a number: Betriebsphase (Anlagenwert i10), als Zahl
+operating phase (info value i10): Betriebsphase (Anlagenwert i10)
 "operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours": "Betriebsstatistik, EEPROM 0x33e bis 0x349: Fehlzündungen, Flammenausfälle, Wartungszähler, Ölverbrauch, Brennerstunden"
 "operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons": "Betriebsstatistik, EEPROM 0x34a bis 0x351: Brennerstarts, Stunden unter Netzspannung, Netz-Einschaltungen"
 outside sensor correction (parameter P20): Korrektur des Außenfühlers (Parameter P20)

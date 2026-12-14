@@ -17,6 +17,24 @@ enum _oilFaultKind {
   fault: 1,
 }
 
+// Phases of info value i10 of the oil automat: 1 to 9 as the WTC-OB manual lists them (83314005
+// p. 45). 0 is sent idle and 12 during a cutoff for warning W12, both seen in the status broadcast
+// of the tested boiler only (12 once, followed by 9). Where the manual's term is the one of the
+// WTC-GB list (_operatingPhase), the name is the same.
+enum _oilOperatingPhase {
+  BurnerOff: 0x00,
+  StandbyCheckFan: 0x01,
+  OilPreheating: 0x02,
+  PrepurgePreignition: 0x03,
+  SafetyTime: 0x04,
+  PostIgnition: 0x05,
+  FlameStabilisation: 0x06,
+  ControlRelease: 0x07,
+  PostPurge: 0x08,
+  ForcedVenting: 0x09,
+  Cutoff: 0x0c,
+}
+
 /** temperature, signed */
 @unit("°C")
 scalar oilTemp extends SCH;
@@ -34,9 +52,8 @@ model OilFaultHistoryEntry {
   @values(_oilFaultKind)
   Kind: BI7;
 
-  // The phase numbers of the oil automat are not checked against the WTC-GB names of
-  // _operatingPhase: kept as a number.
-  /** operating phase (info value i10), as a number */
+  /** operating phase (info value i10) */
+  @values(_oilOperatingPhase)
   OperatingPhase: UCH;
 
   /** burner load (info value i11) */
@@ -94,7 +111,11 @@ model OilFaultHistoryValues {
 // ebusd load this file for that hardware only: the WTC-GB automats (hardware 0501) keep
 // 08.w.bc1.SW1104, and an automat with another hardware keeps what it got before. The status
 // this boiler broadcasts (50 0A to 0xfe) matches KaStatus of the broadcast file by its ID and
-// decodes with it, but its field names describe the WTC-GB under a system manager. Evidence:
+// decodes with it, but its field names describe the WTC-GB under a system manager. On this boiler
+// byte 1 is the phase of _oilOperatingPhase (KaStatus gives the gas names, 12 as a number), byte
+// 2 bits 08 / 10 / 20 the flame and oil valves 1 / 2, bit 80 set during a W12 cutoff, byte 3 bit
+// 02 the heating release from input H1, 40 / 80 the diverter valve on heating / hot water, and
+// the last byte the flow setpoint; KaStatus is left as it is. Evidence:
 // wtc-ob-third-party-reads, oil-series-vendor-table for where the vendor tool reads each
 // parameter, and wtc-ob-history-statistics for the statistics and the fault history.
 namespace ob {
