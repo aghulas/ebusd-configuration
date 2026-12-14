@@ -60,7 +60,7 @@ maximum rating in heating operation (parameter P37): maximaal vermogen verwarmin
 minimum pump rating in heating operation (parameter P44): minimaal vermogen van de pomp met toerentalregeling in verwarmingsmodus (parameter P44)
 maximum pump rating in heating operation (parameter P45): maximaal vermogen van de pomp met toerentalregeling in verwarmingsmodus (parameter P45)
 flow to return temperature difference of the pump control (parameter P48): verschiltemperatuurregeling van de pomp, vertrek-/teruglooptemperatuur (parameter P48)
-pump run-on time after heating operation (parameter P41): pompnalooptijd verwarmingsmodus (parameter P41)
+pump run-on time after heating operation (parameter P41): pompnalooptijd verwarming (parameter P41)
 flow temperature excess while the hot water is loaded (parameter P50): temperatuurverhoging vertrek bij warmwaterlading (parameter P50)
 maximum rating in hot-water operation (parameter P38): maximaal vermogen warm water (parameter P38)
 pump rating in hot-water operation (parameter P46): vermogen van de pomp met toerentalregeling in warmwatermodus (parameter P46)
@@ -189,7 +189,7 @@ burner rating of stage 2 (parameter P37): brandervermogen trap 2 (parameter P37)
 "burner short-cycle lock (parameter P34): 0 where the panel shows ---": "uitstel van de branderstart (parameter P34): 0 waar het display --- toont"
 burner stage mode (parameter P38): werkingsmodus van de brandertrappen (parameter P38)
 circulation pump run-on time (parameter P54): nalooptijd circulatiepomp (parameter P54)
-configuration, the device type (parameter P10): configuratie, het toesteltype (parameter P10)
+configuration, the device type (parameter P10): toestelconfiguratie (parameter P10)
 control difference at the hydraulic separator (parameter P47): optimalisatie regeling evenwichtsfles (parameter P47)
 eBUS supply option, 0 or 1 (parameter P71): eBus-voeding, 0 of 1 (parameter P71)
 "fan speed of stage 1 (parameter P78): 2700 + 20 x this value, in 1/min": "ventilatortoerental trap 1 (parameter P78): 2700 + 20 x deze waarde, in 1/min"
@@ -211,10 +211,10 @@ heating-specialist parameters P20 to P23, P30 to P32, P34, P38, P41, P46 and P49
 heating-specialist parameters P42 to P45, P47, P48, P50 to P54 and P70, EEPROM 0x5e to 0x69: parameters van het vakmanmenu P42 tot P45, P47, P48, P50 tot P54 en P70, EEPROM 0x5e tot 0x69
 hot-water pump after the hydraulic separator, 0 or 1 (parameter P19): WW-laadpomp na de hydraulische evenwichtsfles, 0 of 1 (parameter P19)
 hot-water pump rating (parameter P45): pompvermogen warm water (parameter P45)
-"hot-water reduction in setback (parameter P53): the panel shows it negative, 15 is -15 K": "verlaging warm water in verlaagde werking (parameter P53): het display toont ze negatief, 15 is -15 K"
-"hot-water switching difference (parameter P51): the panel shows it negative, 5 is -5 K": "schakeldifferentieel warm water (parameter P51): het display toont het negatief, 5 is -5 K"
+"hot-water reduction in setback (parameter P53): the panel shows it negative, 15 is -15 K": "verlaging warm water in verlaagde werking (parameter P53): het display toont de waarde negatief, 15 is -15 K"
+"hot-water switching difference (parameter P51): the panel shows it negative, 5 is -5 K": "schakeldifferentieel warm water (parameter P51): het display toont de waarde negatief, 5 is -5 K"
 ignition point threshold (parameter P63): hysterese ontsteking (parameter P63)
-inertia of the pump control (parameter P49): traagheid van de pompregeling (parameter P49)
+inertia of the pump control (parameter P49): traagheid verschiltemperatuurregeling (parameter P49)
 maximum hot-water load time (parameter P52): maximale warmwaterlaadtijd (parameter P52)
 minimum system pressure for a warning (parameter P39): minimale installatiedruk voor een waarschuwingsmelding (parameter P39)
 mode of the variable-speed pump (parameter P46): werking van de pomp met toerentalregeling (parameter P46)
@@ -222,7 +222,7 @@ outside sensor correction (parameter P20): buitenvoeler-correctie (parameter P20
 post-purge time (parameter P62): tijd naventilatie (parameter P62)
 power: vermogen
 pressure: druk
-pump continuous run, 0 or 1 (parameter P40): continue werking van de pomp, 0 of 1 (parameter P40)
+"pump continuous run, 0 or 1 (parameter P40)": "pompwerkingsstand verwarming: 0 pompnalooptijd, 1 continue werking van de pomp (parameter P40)"
 steepness of the heating curve (parameter P22): steilheid van de stookcurve (parameter P22)
 system frost protection temperature (parameter P23): installatievorstbeveiliging (parameter P23)
 burner hours (info values i42 and i43): werkingsuren brander (installatiewaarden i42 en i43)
@@ -326,26 +326,26 @@ clock of the room unit, month: klok van de afstandsbedieningseenheid, maand
 clock of the room unit, year on two digits: klok van de afstandsbedieningseenheid, jaar in twee cijfers
 clock of the room unit, hour: klok van de afstandsbedieningseenheid, uur
 clock of the room unit, minute: klok van de afstandsbedieningseenheid, minuut
-manufacturer parameter A17 of the vendor tool, raw value, meaning not established: fabrikantparameter A17 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A23 of the vendor tool, raw value, meaning not established: fabrikantparameter A23 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A24 of the vendor tool, raw value, meaning not established: fabrikantparameter A24 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A25 of the vendor tool, raw value, meaning not established: fabrikantparameter A25 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A26 of the vendor tool, raw value, meaning not established: fabrikantparameter A26 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A27 of the vendor tool, raw value, meaning not established: fabrikantparameter A27 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A28 of the vendor tool, raw value, meaning not established: fabrikantparameter A28 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A32 of the vendor tool, raw value, meaning not established: fabrikantparameter A32 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A35 of the vendor tool, raw value, meaning not established: fabrikantparameter A35 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A36 of the vendor tool, raw value, meaning not established: fabrikantparameter A36 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A37 of the vendor tool, raw value, meaning not established: fabrikantparameter A37 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A38 of the vendor tool, raw value, meaning not established: fabrikantparameter A38 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A39 of the vendor tool, raw value, meaning not established: fabrikantparameter A39 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A41 of the vendor tool, raw value, meaning not established: fabrikantparameter A41 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A43 of the vendor tool, raw value, meaning not established: fabrikantparameter A43 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: tellers van fout F12 en waarschuwing W12, vertrektemperatuur boven haar grens, EEPROM 0x354 tot 0x357
+manufacturer parameter A17 of the vendor tool, raw value, meaning not established: fabrikantparameter A17 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A23 of the vendor tool, raw value, meaning not established: fabrikantparameter A23 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A24 of the vendor tool, raw value, meaning not established: fabrikantparameter A24 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A25 of the vendor tool, raw value, meaning not established: fabrikantparameter A25 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A26 of the vendor tool, raw value, meaning not established: fabrikantparameter A26 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A27 of the vendor tool, raw value, meaning not established: fabrikantparameter A27 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A28 of the vendor tool, raw value, meaning not established: fabrikantparameter A28 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A32 of the vendor tool, raw value, meaning not established: fabrikantparameter A32 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A35 of the vendor tool, raw value, meaning not established: fabrikantparameter A35 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A36 of the vendor tool, raw value, meaning not established: fabrikantparameter A36 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A37 of the vendor tool, raw value, meaning not established: fabrikantparameter A37 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A38 of the vendor tool, raw value, meaning not established: fabrikantparameter A38 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A39 of the vendor tool, raw value, meaning not established: fabrikantparameter A39 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A41 of the vendor tool, raw value, meaning not established: fabrikantparameter A41 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A43 of the vendor tool, raw value, meaning not established: fabrikantparameter A43 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: tellers van fout F12 en waarschuwing W12, vertrektemperatuur boven de grenswaarde, EEPROM 0x354 tot 0x357
 "fault history: number (1 to 16) of the most recent entry, EEPROM 0x2bc; the entries are numbered in memory order, so entry 1 is not the most recent": "foutgeheugen: nummer (1 tot 16) van de meest recente vermelding, EEPROM 0x2bc; de vermeldingen zijn genummerd in geheugenvolgorde, vermelding 1 is dus niet de meest recente"
 number of failed ignitions: aantal mislukte ontstekingen
-number of flame losses, by the firmware symbol: aantal vlamuitvallen, volgens het firmwaresymbool
-"operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours": "bedrijfsstatistiek, EEPROM 0x33e tot 0x349: mislukte ontstekingen, vlamuitvallen, onderhoudsteller, stookolieteller, branderuren"
+number of flame losses, by the firmware symbol: teller vlamuitval, volgens het firmwaresymbool
+"operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours": "bedrijfsstatistiek, EEPROM 0x33e tot 0x349: mislukte ontstekingen, vlamuitval, onderhoudsteller, stookolieteller, branderuren"
 "operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons": "bedrijfsstatistiek, EEPROM 0x34a tot 0x351: branderstarts, uren onder netspanning, inschakelingen van de netspanning"
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
