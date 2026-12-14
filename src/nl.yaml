@@ -1,0 +1,621 @@
+# Dutch translations of the comments, same format as de.yaml: English comment as key.
+# A comment without an entry stays in English. Names, value lists and units are not translated.
+#
+# Entries for the Weishaupt / Kromschroeder files of the wolf folder (NN.w.*.tsp, wtc_inc.tsp,
+# broadcast.tsp). The terms are those of the Dutch editions of the vendor's manuals, which use the
+# Belgian Dutch of the vendor ("vertrektemperatuur", "stookkring"); where no manual gives a term,
+# the translation is provisional (ordinary heating vocabulary, not read by a Dutch-speaking
+# reader). Sources and status of each term: evidence/terms.md of the workbench.
+
+# terms printed in the Dutch vendor manuals
+temperature: temperatuur
+temperature difference: temperatuurverschil
+outside temperature: buitentemperatuur
+outside temperature, weighted over time: gedempte buitentemperatuur
+outside temperature, -100.0 when the module has no outside sensor: buitentemperatuur, -100.0 als de module geen buitenvoeler heeft
+outside sensor B1: buitenvoeler B1
+room temperature: ruimtetemperatuur
+room-thermostat temperature, 0x8000 when no room thermostat is connected: temperatuur van de ruimtethermostaat, 0x8000 als er geen ruimtethermostaat aangesloten is
+normal room temperature setpoint: normale ruimtetemperatuur (gewenste waarde)
+setback room temperature setpoint: verlaagde ruimtetemperatuur (gewenste waarde)
+room temperature setpoint of the frost protection: ruimtevorsttemperatuur (gewenste waarde van de vorstbeveiliging)
+outside temperature below which the frost protection starts: "vorstgrens: buitentemperatuur waaronder de vorstbeveiliging start"
+outside temperature of the summer / winter changeover: buitentemperatuur van de zomer/winter-omschakeling
+steepness of the heating curve: steilheid van de stookcurve
+lead time of the optimised switch-on, in minutes (steps of 15); 0 = off: voorprogrammering van de aanschakeloptimalisatie, in minuten (per 15); 0 = uit
+operating mode: werkingsstand
+flow temperature of the heating circuit: vertrektemperatuur van de stookkring
+flow setpoint of the heating circuit: gewenste vertrektemperatuur van de stookkring
+actual flow temperature: actuele vertrektemperatuur
+maximum flow temperature: maximale vertrektemperatuur
+minimum flow temperature: minimale vertrektemperatuur
+heat demand of the heating circuit: warmtevraag van de stookkring
+boiler boost offset: ketel-mengkringverhoging
+"boiler boost offset: added to the flow setpoint for the demand to the heat source": "ketel-mengkringverhoging: wordt voor de vraag aan de warmtegenerator bij de gewenste vertrektemperatuur opgeteld"
+boiler temperature: keteltemperatuur
+boiler flow temperature: vertrektemperatuur van de ketel
+boiler flow setpoint: gewenste vertrektemperatuur van de ketel
+return temperature: teruglooptemperatuur
+flue gas temperature: rookgastemperatuur
+return, flue gas, flow and outside temperature: terugloop-, rookgas-, vertrek- en buitentemperatuur
+burner load: brandervermogen
+current burner load: actueel brandervermogen
+minimum burner load: minimaal brandervermogen
+maximum burner load: maximaal brandervermogen
+burner load of the first boiler: brandervermogen van de eerste condensatieketel
+burner load of the second boiler: brandervermogen van de tweede condensatieketel
+current burner modulation: actuele modulatiegraad van de brander
+ionisation signal: ionisatiesignaal
+set speed of the PWM pump: gewenst toerental van de PWM-pomp
+burner load, ionisation signal and pump speed: brandervermogen, ionisatiesignaal en pomptoerental
+actual fan speed in 1/s (info value i23 shows six times this value): actueel ventilatortoerental in 1/s (installatiewaarde i23 toont zesmaal deze waarde)
+maximum flow temperature (parameter P31): maximale vertrektemperatuur (parameter P31)
+minimum flow temperature (parameter P30): minimale vertrektemperatuur (parameter P30)
+special level in heating operation (parameter P18): speciaal niveau verwarming (parameter P18)
+service interval, in burner hours (parameter P70): onderhoudsinterval, in werkingsuren van de brander (parameter P70)
+ignition rating (parameter P35): ontstekingstoerental (parameter P35)
+flue gas temperature at which the burner is switched off (parameter P33): "uitschakeltemperatuur rookgasweg: rookgastemperatuur waarbij de brander uitgeschakeld wordt (parameter P33)"
+minimum boiler rating (parameter P36): minimaal vermogen van de ketel (parameter P36)
+maximum rating in heating operation (parameter P37): maximaal vermogen verwarming (parameter P37)
+minimum pump rating in heating operation (parameter P44): minimaal vermogen van de pomp met toerentalregeling in verwarmingsmodus (parameter P44)
+maximum pump rating in heating operation (parameter P45): maximaal vermogen van de pomp met toerentalregeling in verwarmingsmodus (parameter P45)
+flow to return temperature difference of the pump control (parameter P48): verschiltemperatuurregeling van de pomp, vertrek-/teruglooptemperatuur (parameter P48)
+pump run-on time after heating operation (parameter P41): pompnalooptijd verwarmingsmodus (parameter P41)
+flow temperature excess while the hot water is loaded (parameter P50): temperatuurverhoging vertrek bij warmwaterlading (parameter P50)
+maximum rating in hot-water operation (parameter P38): maximaal vermogen warm water (parameter P38)
+pump rating in hot-water operation (parameter P46): vermogen van de pomp met toerentalregeling in warmwatermodus (parameter P46)
+pump run-on time after hot-water operation (parameter P42): pompnalooptijd warm water (parameter P42)
+"address of the boiler in the cascade (parameter P12): 1 for boiler A, 2 for boiler B": "toesteladres van de ketel in de cascade (parameter P12): 1 voor ketel A, 2 voor ketel B"
+"heating-specialist parameters: flow temperature limits, special level, service interval, ignition rating": "parameters van het vakmanmenu: grenzen van de vertrektemperatuur, speciaal niveau, onderhoudsinterval, ontstekingstoerental"
+"heating-specialist parameters: flue gas switch-off temperature, boiler and pump rating limits in heating operation": "parameters van het vakmanmenu: uitschakeltemperatuur rookgasweg, vermogensgrenzen van ketel en pomp in verwarmingsmodus"
+"heating-specialist parameters: flow to return difference, pump run-on after heating, hot-water excess": "parameters van het vakmanmenu: verschil vertrek/terugloop, pompnalooptijd verwarming, temperatuurverhoging bij warmwaterlading"
+"heating-specialist parameters: boiler and pump rating and pump run-on in hot-water operation": "parameters van het vakmanmenu: vermogen van ketel en pomp en pompnalooptijd in warmwatermodus"
+operating phase: bedrijfsfase
+burner operating phase: bedrijfsfase van de brander
+burner operating hours: werkingsuren brander
+burner starts: branderstarts
+blocking time before a further boiler of the cascade is switched on: spertijd voordat een volgende condensatieketel van de cascade ingeschakeld wordt
+running time after which the boiler sequence of the cascade changes over: "wisseltijd: looptijd waarna de ketelvolgorde van de cascade wisselt"
+factor 1/P of the power controller of the cascade: 1/P-factor van de vermogenregelaar van de cascade
+factor I of the power controller of the cascade: I-factor van de vermogenregelaar van de cascade
+upper limit of the optimal operating range of the cascade: bovenste modulatiegrens van de cascade
+lower limit of the optimal operating range of the cascade: onderste modulatiegrens van de cascade
+"control variation of the heating circuit (parameter 315): 0 constant flow temperature, 1 outside temperature": "regelvariante van de stookkring (parameter 315): 0 constante vertrektemperatuur, 1 weersafhankelijk"
+de-couple sensor B22 (hydraulic separator or plate exchanger, secondary side): voeler B22 (evenwichtsflesvoeler of voeler platenwarmtewisselaar secundair)
+minimum temperature at the de-couple sensor: minimale vertrektemperatuur aan voeler B22
+domestic hot water temperature: warmwatertemperatuur
+domestic hot water sensor B3: warmwatervoeler B3
+domestic hot water setpoint: gewenste warmwatertemperatuur
+configured hot water setpoint: ingestelde gewenste warmwatertemperatuur
+priority of the hot water loading over the heating circuit: prioriteit van de warmwaterlading ten opzichte van de stookkring
+hot water loading with priority over the heating circuit, in parallel with it, or sliding: warmwaterlading met voorrang op de stookkring, parallel ermee of glijdend
+hot water switching differential, below the setpoint: warmwater-schakeldifferentieel, onder de gewenste waarde
+maximum hot water loading time: maximale warmwaterlaadtijd
+hot water setpoint of the legionella protection: gewenste antilegionellen-temperatuur
+running time of the circulation pump during legionella protection: looptijd van de circulatiepomp tijdens de legionellenbeschermingsfunctie
+fault (F) or warning (W): fout (F) of waarschuwing (W)
+day of the week: weekdag
+day of the week, or off: weekdag, of uit
+off or on: uit of aan
+day of the legionella protection: weekdag van de legionellenbeschermingsfunctie
+circulation pump during the legionella protection: circulatiepomp tijdens de legionellenbeschermingsfunctie
+temperature level during a holiday period: temperatuurniveau tijdens de vakantieperiode
+operating mode of a heating circuit: werkingsstand van een stookkring
+date and time set for the whole installation: datum en tijdstip, voor de hele installatie ingesteld
+time: tijdstip
+date: datum
+"W57/F57: communication between the automat and its operating unit faulty": "W57/F57: fout bij communicatie tussen ketelelektronica WCM-CPU en ketelschakelveld WCM-CUI"
+"F55: reset too often": "F55: installatie werd te vaak ontgrendeld"
+"F53: supply voltage or mains frequency out of tolerance": "F53: spanningstoevoer buiten tolerantie"
+"F52: burner data record error": "F52: fout brandergegevens"
+"F51: boiler data record error": "F51: fout gegevens condensatieketel"
+"F49: input H2 closed while set for a condensate lifting unit": "F49: ingang H2 gesloten, ingesteld op condensaatopvoerpomp"
+"W48/F48: run time of the flue gas damper exceeded": "W48/F48: maximale looptijd van de rookgasklep overschreden"
+"W47: gas pressure too low": "W47: gasdruk te laag"
+"F46: pressure on the flue gas side too high": "F46: rookgaszijdige druk te groot"
+"F45: air pressure switch does not switch": "F45: luchtdrukwachter schakelt niet"
+"F44: fan standstill check failed": "F44: probleem bij ventilatorstilstand"
+"F43: fan does not reach the requested speed": "F43: ventilatortoerental wordt niet bereikt"
+"F41: gas valve leaking": "F41: gasventiel ondicht"
+"W39: de-coupling sensor defective": "W39: evenwichtsflesvoeler defect"
+"F38: flue gas pressure switch does not release at the fan standstill check": "F38: rookgasdrukwachter daalt niet tijdens de stilstandscontrole van de ventilator"
+"F37: return sensor defective": "F37: terugloopvoeler defect"
+"F36: water pressure too low": "F36: installatiedruk te laag"
+"F35: flow sensor defective": "F35: vertrekvoeler defect"
+"W34: hot-water sensor defective": "W34: warmwatervoeler defect"
+"W33: outside sensor defective": "W33: buitenvoeler defect"
+"F32: air pressure switch not in its rest position": "F32: schakelcontact luchtdrukwachter niet in rusttoestand"
+"F31: flue gas sensor defective": "F31: rookgasvoeler defect"
+"F30: sensor of the safety temperature limiter defective": "F30: voeler van de veiligheidstemperatuurbegrenzer defect"
+"W24: input H2 closed while set as a lockout input": "W24: ingang H2 gesloten, ingesteld op branderverhinderingsfunctie"
+"F23: flame signal without a flame": "F23: vlamsimulatie"
+"W22: flame lost during operation": "W22: vlamuitval tijdens de werking"
+"W21/F21: no flame at burner start": "W21/F21: geen vlamvorming bij branderstart"
+"W18/F18: difference between limiter and flow temperature too large": "W18/F18: verschil eSTB en vertrektemperatuur te groot"
+"W16: flue gas temperature too high": "W16: rookgastemperatuur te hoog"
+"W15/F15: difference between flow and return temperature too large": "W15/F15: verschil vertrek- en teruglooptemperatuur te groot"
+"W14: temperature at the safety limiter rises too fast": "W14: temperatuur aan eSTB stijgt te snel"
+"W12: temperature at the safety limiter, flow or return sensor above 95 °C": "W12: temperatuur aan eSTB, vertrek- of terugloopvoeler boven 95 °C"
+"F11: temperature at the safety limiter above 105 °C": "F11: temperatuur aan eSTB boven 105 °C"
+switching differential of the calorifier: bufferschakeldifferentieel
+operating hours, burner hours and burner starts: werkingsuren, werkingsuren brander en branderstarts
+heat demand of the cascade manager to the first boiler: warmtevraag van de cascademanager aan de eerste condensatieketel
+heat demand of the cascade manager to the second boiler: warmtevraag van de cascademanager aan de tweede condensatieketel
+flow temperature (info value i35): vertrektemperatuur (installatiewaarde i35)
+return temperature (info value i37): teruglooptemperatuur (installatiewaarde i37)
+flue gas temperature (info value i31): rookgastemperatuur (installatiewaarde i31)
+outside temperature (info value i33): buitentemperatuur (installatiewaarde i33)
+domestic hot water temperature (info value i34): warmwatertemperatuur (installatiewaarde i34)
+hydraulic separator temperature (info value i39): evenwichtsflestemperatuur (installatiewaarde i39)
+WCM-CPU software version (info value i44): softwareversie WCM-CPU (installatiewaarde i44)
+WCM-CUI software version (info value i45): softwareversie WCM-CUI (installatiewaarde i45)
+"setback room temperature setpoint, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "verlaagde ruimtetemperatuur (gewenste waarde), alleen leesbaar: gezien als de gewenste waarde van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "ruimtevorsttemperatuur (gewenste waarde van de vorstbeveiliging), alleen leesbaar: gezien als de gewenste waarde van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+boiler of the cascade, by its letter: condensatieketel van de cascade, volgens zijn letter
+boiler sequence 1, first position: ketelvolgorde 1, eerste positie
+boiler sequence 1, second position: ketelvolgorde 1, tweede positie
+boiler sequence 2, first position: ketelvolgorde 2, eerste positie
+boiler sequence 2, second position: ketelvolgorde 2, tweede positie
+calorifier (buffer storage) excess, to make up for the losses of the pipes (parameter 561): temperatuurverhoging buffervat, ter compensatie van de leidingverliezen (parameter 561)
+day of the end of summer time (parameter 594): dag van het einde van de zomertijd (parameter 594)
+day of the start of summer time (parameter 593): dag van de start van de zomertijd (parameter 593)
+de-couple excess over the system setpoint (parameter 551): temperatuurverhoging evenwichtsfles boven de gewenste systeemtemperatuur (parameter 551)
+de-couple maximum temperature (parameter 553): maximale vertrektemperatuur aan voeler B22 (parameter 553)
+heating circuit type: stookkringtype
+heating circuit type, read only: stookkringtype, alleen leesbaar
+modulation differential added to the system setpoint for the modulation limit (parameter 538): "regeldifferentieel: opgeteld bij de gewenste systeemtemperatuur geeft het de modulatiegrens (parameter 538)"
+month of the end of summer time (parameter 594): maand van het einde van de zomertijd (parameter 594)
+month of the start of summer time (parameter 593): maand van de start van de zomertijd (parameter 593)
+outside temperature, mixed: buitentemperatuur gemengd
+primary sensor B24 of the plate exchanger; -100.0 when not fitted: voeler platenwarmtewisselaar primair B24; -100.0 als niet aangesloten
+reduced hot-water setpoint (parameter 573): verlaagde gewenste warmwatertemperatuur (parameter 573)
+start time of the legionella protection (parameter 581): "legionellen tijdstip: starttijdstip van de legionellenbeschermingsfunctie (parameter 581)"
+maximum hot-water temperature: maximale warmwatertemperatuur
+mixer parameter: mengkraanparameter
+reduced hot-water setpoint: verlaagde gewenste warmwatertemperatuur
+running time of the circulation pump during the legionella protection: looptijd van de circulatiepomp tijdens de legionellenbeschermingsfunctie
+day of the start of summer time: dag van de start van de zomertijd
+month of the start of summer time: maand van de start van de zomertijd
+day of the end of summer time: dag van het einde van de zomertijd
+month of the end of summer time: maand van het einde van de zomertijd
+state of the mixer-circuit pump: toestand van de mengkraan-stookkringpomp
+"state of the H1 digital input: on while its contact is closed": "toestand van de ingang H1: aan zolang zijn contact gesloten is"
+circulation return temperature setpoint: teruglooptemperatuur circulatie (gewenste waarde)
+flow temperature (info value i30): vertrektemperatuur (installatiewaarde i30)
+return temperature (info value i36): teruglooptemperatuur (installatiewaarde i36)
+building type, 0 or 1 (parameter P21): gebouwtype, 0 of 1 (parameter P21)
+burner rating of stage 1 (parameter P36): brandervermogen trap 1 (parameter P36)
+burner rating of stage 2 (parameter P37): brandervermogen trap 2 (parameter P37)
+"burner short-cycle lock (parameter P34): 0 where the panel shows ---": "uitstel van de branderstart (parameter P34): 0 waar het display --- toont"
+burner stage mode (parameter P38): werkingsmodus van de brandertrappen (parameter P38)
+circulation pump run-on time (parameter P54): nalooptijd circulatiepomp (parameter P54)
+configuration, the device type (parameter P10): configuratie, het toesteltype (parameter P10)
+control difference at the hydraulic separator (parameter P47): optimalisatie regeling evenwichtsfles (parameter P47)
+eBUS supply option, 0 or 1 (parameter P71): eBus-voeding, 0 of 1 (parameter P71)
+"fan speed of stage 1 (parameter P78): 2700 + 20 x this value, in 1/min": "ventilatortoerental trap 1 (parameter P78): 2700 + 20 x deze waarde, in 1/min"
+"fan speed of stage 2 (parameter P77): 3500 + 20 x this value, in 1/min": "ventilatortoerental trap 2 (parameter P77): 3500 + 20 x deze waarde, in 1/min"
+flow switching difference (parameter P32): schakeldifferentieel vertrektemperatuur (parameter P32)
+flue gas safety temperature (parameter P33): uitschakeltemperatuur rookgasweg (parameter P33)
+flue-gas damper option, 0 or 1 (parameter P11): rookgasklep, 0 of 1 (parameter P11)
+function of the input H1 (parameter P16): functie ingang H1 (parameter P16)
+function of the input H2 (parameter P17): functie ingang H2 (parameter P17)
+function of the multi-function output MFA1 (parameter P13): functie variabele uitgang MFA1 (parameter P13)
+function of the multi-function output MFA2 (parameter P14): functie variabele uitgang MFA2 (parameter P14)
+function of the output VA1 (parameter P15): functie variabele uitgang VA1 (parameter P15)
+heating pump rating with the burner off (parameter P44): pompvermogen bij brander uit (parameter P44)
+heating pump rating with the burner on, stage 1 (parameter P42): pompvermogen bij brander aan, trap 1 (parameter P42)
+heating pump rating with the burner on, stage 2 (parameter P43): pompvermogen bij brander aan, trap 2 (parameter P43)
+heating-specialist parameter P11, EEPROM 0x3a to 0x45: parameter van het vakmanmenu P11, EEPROM 0x3a tot 0x45
+heating-specialist parameters P10, P13 to P19, P40 and P71, EEPROM 0x46 to 0x51: parameters van het vakmanmenu P10, P13 tot P19, P40 en P71, EEPROM 0x46 tot 0x51
+heating-specialist parameters P20 to P23, P30 to P32, P34, P38, P41, P46 and P49, EEPROM 0x52 to 0x5d: parameters van het vakmanmenu P20 tot P23, P30 tot P32, P34, P38, P41, P46 en P49, EEPROM 0x52 tot 0x5d
+heating-specialist parameters P42 to P45, P47, P48, P50 to P54 and P70, EEPROM 0x5e to 0x69: parameters van het vakmanmenu P42 tot P45, P47, P48, P50 tot P54 en P70, EEPROM 0x5e tot 0x69
+hot-water pump after the hydraulic separator, 0 or 1 (parameter P19): WW-laadpomp na de hydraulische evenwichtsfles, 0 of 1 (parameter P19)
+hot-water pump rating (parameter P45): pompvermogen warm water (parameter P45)
+"hot-water reduction in setback (parameter P53): the panel shows it negative, 15 is -15 K": "verlaging warm water in verlaagde werking (parameter P53): het display toont ze negatief, 15 is -15 K"
+"hot-water switching difference (parameter P51): the panel shows it negative, 5 is -5 K": "schakeldifferentieel warm water (parameter P51): het display toont het negatief, 5 is -5 K"
+ignition point threshold (parameter P63): hysterese ontsteking (parameter P63)
+inertia of the pump control (parameter P49): traagheid van de pompregeling (parameter P49)
+maximum hot-water load time (parameter P52): maximale warmwaterlaadtijd (parameter P52)
+minimum system pressure for a warning (parameter P39): minimale installatiedruk voor een waarschuwingsmelding (parameter P39)
+mode of the variable-speed pump (parameter P46): werking van de pomp met toerentalregeling (parameter P46)
+outside sensor correction (parameter P20): buitenvoeler-correctie (parameter P20)
+post-purge time (parameter P62): tijd naventilatie (parameter P62)
+power: vermogen
+pressure: druk
+pump continuous run, 0 or 1 (parameter P40): continue werking van de pomp, 0 of 1 (parameter P40)
+steepness of the heating curve (parameter P22): steilheid van de stookcurve (parameter P22)
+system frost protection temperature (parameter P23): installatievorstbeveiliging (parameter P23)
+burner hours (info values i42 and i43): werkingsuren brander (installatiewaarden i42 en i43)
+burner load (info value i11): vermogen (installatiewaarde i11)
+burner run time before the fault (info value i14); not available from 255 s: branderlooptijd tot de storing (installatiewaarde i14); vanaf 255 s niet beschikbaar
+burner starts (info values i40 and i41): branderstarts (installatiewaarden i40 en i41)
+burner starts since the previous fault: branderstarts sinds de laatste fout
+combustion air temperature (info value i37): verbrandingsluchttemperatuur (installatiewaarde i37)
+combustion-chamber pressure (info value i16): vuurhaarddruk (installatiewaarde i16)
+"diverter valve (info value i20): 0 heating, otherwise hot water": "drie-weg-ventiel (installatiewaarde i20): 0 verwarming, anders warm water"
+hot-water temperature (info value i34): warmwatertemperatuur (installatiewaarde i34)
+number of faults F12: aantal fouten F12
+number of warnings W12: aantal waarschuwingen W12
+oil consumption (info values i46 and i47): stookolieteller (installatiewaarden i46 en i47)
+oil solenoid valves (info value i21): stookoliemagneetventielen (installatiewaarde i21)
+operating phase (info value i10), as a number: bedrijfsfase (installatiewaarde i10), als getal
+time since the last service (info value i45 shows it in tens of hours); not yet told apart from the burner hours: tijd sinds het laatste onderhoud (installatiewaarde i45 toont ze in tientallen uren); nog niet onderscheiden van de werkingsuren brander
+warning (W) or fault (F): waarschuwing (W) of fout (F)
+
+# provisional: at least one term of the comment has no Dutch vendor source at hand
+floor-drying temperature, 0x8000 when no floor-drying sensor is connected: dekvloertemperatuur, 0x8000 als er geen dekvloervoeler aangesloten is
+set fan speed: gewenst ventilatortoerental
+fan PWM drive: PWM-sturing van de ventilator
+fan set speed, actual speed in 1/s (info value i23) and PWM drive: gewenst ventilatortoerental, actueel toerental in 1/s (installatiewaarde i23) en PWM-sturing
+"heating-specialist parameters: address of the boiler in the cascade; the byte at EEPROM 0x51 (seventh data byte, not decoded) is the check byte of the block 0x1b to 0x50": "parameters van het vakmanmenu: toesteladres van de ketel in de cascade; de byte op EEPROM 0x51 (zevende databyte, niet gedecodeerd) is de controlebyte van het blok 0x1b tot 0x50"
+status of the first boiler: status van de eerste condensatieketel
+"follows the power request of the cascade manager, not the burner: on from the request to its end, also with the burner off (the name is historical)": "volgt de vermogensaanvraag van de cascademanager, niet de brander: aan van de aanvraag tot haar einde, ook bij uitgeschakelde brander (de naam is historisch)"
+"follows the power request of the cascade manager, not the fan: on before the burner starts, off in post-purge (the name is historical)": "volgt de vermogensaanvraag van de cascademanager, niet de ventilator: aan vóór de branderstart, uit tijdens de naventilatie (de naam is historisch)"
+status of the second boiler: status van de tweede condensatieketel
+burner hours since the last service (maintenance counter i46): werkingsuren brander sinds het laatste onderhoud (onderhoudsteller i46)
+fault minute: minuut van de fout
+fault hour: uur van de fout
+fault day of the month: dag van de maand van de fout
+fault month: maand van de fout
+fault year: jaar van de fout
+day of the month on which the holiday period starts: dag van de maand waarop de vakantieperiode begint
+month in which the holiday period starts: maand waarin de vakantieperiode begint
+year of the start date of the holiday period, two digits; 0 = no period: jaar van de begindatum van de vakantieperiode, twee cijfers; 0 = geen periode
+holiday start date, three registers read in one telegram, distributed to day/month/third: begindatum van de vakantie, drie registers in één telegram gelezen, verdeeld over day/month/third
+holiday end date, three registers read in one telegram, distributed to day/month/third: einddatum van de vakantie, drie registers in één telegram gelezen, verdeeld over day/month/third
+outside, flow and hot-water information temperatures, read in one telegram, distributed to their messages: buiten-, vertrek- en warmwatertemperatuur van de installatiewaarden, in één telegram gelezen, verdeeld over hun berichten
+day of the month on which the holiday period ends: dag van de maand waarop de vakantieperiode eindigt
+month in which the holiday period ends: maand waarin de vakantieperiode eindigt
+year of the end date of the holiday period, two digits; 0 = no period: jaar van de einddatum van de vakantieperiode, twee cijfers; 0 = geen periode
+day of the month: dag van de maand
+month: maand
+month of the year: maand van het jaar
+year: jaar
+hour: uur
+minute: minuut
+second: seconde
+hours: uren
+minutes: minuten
+seconds: seconden
+requested flow setpoint: gevraagde gewenste vertrektemperatuur
+flow temperature the heating circuit requests from the heat source: vertrektemperatuur die de stookkring bij de warmtegenerator aanvraagt
+maximum flow temperature limit: begrenzing van de maximale vertrektemperatuur
+room-controller / heating-module exchange: gegevensuitwisseling afstandsbedieningseenheid / uitbreidingsmodule
+status byte: statusbyte
+boiler status broadcast by the WTC: ketelstatus, door de WTC verzonden
+configuration status: configuratiestatus
+error status, 0 when no error is pending: foutcode, 0 als er geen fout aanwezig is
+firmware version, major part: softwareversie, hoofddeel
+firmware version, minor part: softwareversie, subdeel
+hours with mains on: uren onder netspanning
+fault number: foutnummer
+"fault history: address of the last byte written": "foutgeheugen: adres van de laatst geschreven byte"
+selected fault-log entry (0 = most recent): geselecteerde vermelding van de foutenhistoriek (0 = de meest recente)
+fault code of the selected entry: foutcode van de geselecteerde vermelding
+fault type of the selected entry: fouttype van de geselecteerde vermelding
+device that raised the selected entry: foutbron van de geselecteerde vermelding
+percent: procent
+heat demand of the room unit, sent to master 0xf1 (the cascade manager where one is fitted): warmtevraag van de afstandsbedieningseenheid, naar master 0xf1 gestuurd (de cascademanager, waar er een ingebouwd is)
+requested flow temperature: gevraagde vertrektemperatuur
+modulation demand: modulatievraag
+"request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "aanvraagstatus: vermogen aangevraagd (0x66, 0xee) of niet (0x55, 0x00) door de cascademanager; verwarming vrijgegeven (0xbb) of niet (0x55) door een afstandsbedieningseenheid"
+second byte, meaning not established: tweede byte, betekenis niet vastgesteld
+fifth and sixth byte, meaning not established: vijfde en zesde byte, betekenis niet vastgesteld
+ninth byte, meaning not established: negende byte, betekenis niet vastgesteld
+fault counters, numbers 57 to 51: foutentellers, nummers 57 tot 51
+fault counters, numbers 49 to 45: foutentellers, nummers 49 tot 45
+fault counters, numbers 44 to 38: foutentellers, nummers 44 tot 38
+fault counters, numbers 37 to 33: foutentellers, nummers 37 tot 33
+fault counters, numbers 32 to 23: foutentellers, nummers 32 tot 23
+fault counters, numbers 22 to 15: foutentellers, nummers 22 tot 15
+fault counters, numbers 14 to 11: foutentellers, nummers 14 tot 11
+"first answer byte: 0, or the number of bytes asked for when the data read 0": "eerste antwoordbyte: 0, of het aantal gevraagde bytes als de gegevens 0 lezen"
+hot water excess over its setpoint, as a temperature difference; which parameter it is is not established: warmwaterverhoging boven de gewenste waarde, als temperatuurverschil; welke parameter het is, is niet vastgesteld
+room setpoint in effect: actuele gewenste ruimtetemperatuur
+software version, major part: softwareversie, hoofddeel
+software version, minor part: softwareversie, subdeel
+"event counters: burner hours and ignitions of the day, switch-ons, resets, shut-offs": "gebeurtenistellers: branderuren en ontstekingen van de dag, inschakelingen, resets, uitschakelingen"
+burner hours of the current day, by the firmware symbol: branderuren van de lopende dag, volgens het firmwaresymbool
+ignitions of the current day, by the firmware symbol: ontstekingen van de lopende dag, volgens het firmwaresymbool
+number of mains switch-ons: aantal inschakelingen van de netspanning
+sixth to eighth byte, meaning not established: zesde tot achtste byte, betekenis niet vastgesteld
+number of resets: aantal resets
+number of shut-offs: aantal uitschakelingen
+clock of the room unit, day of the month: klok van de afstandsbedieningseenheid, dag van de maand
+clock of the room unit, month: klok van de afstandsbedieningseenheid, maand
+clock of the room unit, year on two digits: klok van de afstandsbedieningseenheid, jaar in twee cijfers
+clock of the room unit, hour: klok van de afstandsbedieningseenheid, uur
+clock of the room unit, minute: klok van de afstandsbedieningseenheid, minuut
+manufacturer parameter A17 of the vendor tool, raw value, meaning not established: fabrikantparameter A17 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A23 of the vendor tool, raw value, meaning not established: fabrikantparameter A23 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A24 of the vendor tool, raw value, meaning not established: fabrikantparameter A24 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A25 of the vendor tool, raw value, meaning not established: fabrikantparameter A25 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A26 of the vendor tool, raw value, meaning not established: fabrikantparameter A26 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A27 of the vendor tool, raw value, meaning not established: fabrikantparameter A27 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A28 of the vendor tool, raw value, meaning not established: fabrikantparameter A28 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A32 of the vendor tool, raw value, meaning not established: fabrikantparameter A32 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A35 of the vendor tool, raw value, meaning not established: fabrikantparameter A35 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A36 of the vendor tool, raw value, meaning not established: fabrikantparameter A36 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A37 of the vendor tool, raw value, meaning not established: fabrikantparameter A37 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A38 of the vendor tool, raw value, meaning not established: fabrikantparameter A38 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A39 of the vendor tool, raw value, meaning not established: fabrikantparameter A39 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A41 of the vendor tool, raw value, meaning not established: fabrikantparameter A41 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+manufacturer parameter A43 of the vendor tool, raw value, meaning not established: fabrikantparameter A43 van het servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: tellers van fout F12 en waarschuwing W12, vertrektemperatuur boven haar grens, EEPROM 0x354 tot 0x357
+"fault history: number (1 to 16) of the most recent entry, EEPROM 0x2bc": "foutgeheugen: nummer (1 tot 16) van de meest recente vermelding, EEPROM 0x2bc"
+number of failed ignitions: aantal mislukte ontstekingen
+number of flame losses, by the firmware symbol: aantal vlamuitvallen, volgens het firmwaresymbool
+"operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours": "bedrijfsstatistiek, EEPROM 0x33e tot 0x349: mislukte ontstekingen, vlamuitvallen, onderhoudsteller, stookolieteller, branderuren"
+"operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons": "bedrijfsstatistiek, EEPROM 0x34a tot 0x351: branderstarts, uren onder netspanning, inschakelingen van de netspanning"
+
+# patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
+"heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, maandag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, maandag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, maandag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, dinsdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, dinsdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, dinsdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, woensdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, woensdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, woensdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, donderdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, donderdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, donderdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, vrijdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, vrijdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, vrijdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, zaterdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, zaterdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, zaterdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, zondag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, zondag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 1, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, zondag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, maandag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, maandag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, maandag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, dinsdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, dinsdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, dinsdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, woensdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, woensdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, woensdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, donderdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, donderdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, donderdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, vrijdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, vrijdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, vrijdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, zaterdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, zaterdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, zaterdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, zondag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, zondag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 2, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 2, zondag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, maandag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, maandag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, maandag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, dinsdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, dinsdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, dinsdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, woensdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, woensdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, woensdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, donderdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, donderdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, donderdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, vrijdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, vrijdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, vrijdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, zaterdag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, zaterdag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, zaterdag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, zondag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, zondag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"heating program 3, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 3, zondag, verwarmingsfase 3, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+heating program 1, Monday slot 1: stookprogramma 1, maandag, verwarmingsfase 1
+heating program 1, Monday slot 2: stookprogramma 1, maandag, verwarmingsfase 2
+heating program 1, Monday slot 3: stookprogramma 1, maandag, verwarmingsfase 3
+heating program 1, Tuesday slot 1: stookprogramma 1, dinsdag, verwarmingsfase 1
+heating program 1, Tuesday slot 2: stookprogramma 1, dinsdag, verwarmingsfase 2
+heating program 1, Tuesday slot 3: stookprogramma 1, dinsdag, verwarmingsfase 3
+heating program 1, Wednesday slot 1: stookprogramma 1, woensdag, verwarmingsfase 1
+heating program 1, Wednesday slot 2: stookprogramma 1, woensdag, verwarmingsfase 2
+heating program 1, Wednesday slot 3: stookprogramma 1, woensdag, verwarmingsfase 3
+heating program 1, Thursday slot 1: stookprogramma 1, donderdag, verwarmingsfase 1
+heating program 1, Thursday slot 2: stookprogramma 1, donderdag, verwarmingsfase 2
+heating program 1, Thursday slot 3: stookprogramma 1, donderdag, verwarmingsfase 3
+heating program 1, Friday slot 1: stookprogramma 1, vrijdag, verwarmingsfase 1
+heating program 1, Friday slot 2: stookprogramma 1, vrijdag, verwarmingsfase 2
+heating program 1, Friday slot 3: stookprogramma 1, vrijdag, verwarmingsfase 3
+heating program 1, Saturday slot 1: stookprogramma 1, zaterdag, verwarmingsfase 1
+heating program 1, Saturday slot 2: stookprogramma 1, zaterdag, verwarmingsfase 2
+heating program 1, Saturday slot 3: stookprogramma 1, zaterdag, verwarmingsfase 3
+heating program 1, Sunday slot 1: stookprogramma 1, zondag, verwarmingsfase 1
+heating program 1, Sunday slot 2: stookprogramma 1, zondag, verwarmingsfase 2
+heating program 1, Sunday slot 3: stookprogramma 1, zondag, verwarmingsfase 3
+heating program 2, Monday slot 1: stookprogramma 2, maandag, verwarmingsfase 1
+heating program 2, Monday slot 2: stookprogramma 2, maandag, verwarmingsfase 2
+heating program 2, Monday slot 3: stookprogramma 2, maandag, verwarmingsfase 3
+heating program 2, Tuesday slot 1: stookprogramma 2, dinsdag, verwarmingsfase 1
+heating program 2, Tuesday slot 2: stookprogramma 2, dinsdag, verwarmingsfase 2
+heating program 2, Tuesday slot 3: stookprogramma 2, dinsdag, verwarmingsfase 3
+heating program 2, Wednesday slot 1: stookprogramma 2, woensdag, verwarmingsfase 1
+heating program 2, Wednesday slot 2: stookprogramma 2, woensdag, verwarmingsfase 2
+heating program 2, Wednesday slot 3: stookprogramma 2, woensdag, verwarmingsfase 3
+heating program 2, Thursday slot 1: stookprogramma 2, donderdag, verwarmingsfase 1
+heating program 2, Thursday slot 2: stookprogramma 2, donderdag, verwarmingsfase 2
+heating program 2, Thursday slot 3: stookprogramma 2, donderdag, verwarmingsfase 3
+heating program 2, Friday slot 1: stookprogramma 2, vrijdag, verwarmingsfase 1
+heating program 2, Friday slot 2: stookprogramma 2, vrijdag, verwarmingsfase 2
+heating program 2, Friday slot 3: stookprogramma 2, vrijdag, verwarmingsfase 3
+heating program 2, Saturday slot 1: stookprogramma 2, zaterdag, verwarmingsfase 1
+heating program 2, Saturday slot 2: stookprogramma 2, zaterdag, verwarmingsfase 2
+heating program 2, Saturday slot 3: stookprogramma 2, zaterdag, verwarmingsfase 3
+heating program 2, Sunday slot 1: stookprogramma 2, zondag, verwarmingsfase 1
+heating program 2, Sunday slot 2: stookprogramma 2, zondag, verwarmingsfase 2
+heating program 2, Sunday slot 3: stookprogramma 2, zondag, verwarmingsfase 3
+heating program 3, Monday slot 1: stookprogramma 3, maandag, verwarmingsfase 1
+heating program 3, Monday slot 2: stookprogramma 3, maandag, verwarmingsfase 2
+heating program 3, Monday slot 3: stookprogramma 3, maandag, verwarmingsfase 3
+heating program 3, Tuesday slot 1: stookprogramma 3, dinsdag, verwarmingsfase 1
+heating program 3, Tuesday slot 2: stookprogramma 3, dinsdag, verwarmingsfase 2
+heating program 3, Tuesday slot 3: stookprogramma 3, dinsdag, verwarmingsfase 3
+heating program 3, Wednesday slot 1: stookprogramma 3, woensdag, verwarmingsfase 1
+heating program 3, Wednesday slot 2: stookprogramma 3, woensdag, verwarmingsfase 2
+heating program 3, Wednesday slot 3: stookprogramma 3, woensdag, verwarmingsfase 3
+heating program 3, Thursday slot 1: stookprogramma 3, donderdag, verwarmingsfase 1
+heating program 3, Thursday slot 2: stookprogramma 3, donderdag, verwarmingsfase 2
+heating program 3, Thursday slot 3: stookprogramma 3, donderdag, verwarmingsfase 3
+heating program 3, Friday slot 1: stookprogramma 3, vrijdag, verwarmingsfase 1
+heating program 3, Friday slot 2: stookprogramma 3, vrijdag, verwarmingsfase 2
+heating program 3, Friday slot 3: stookprogramma 3, vrijdag, verwarmingsfase 3
+heating program 3, Saturday slot 1: stookprogramma 3, zaterdag, verwarmingsfase 1
+heating program 3, Saturday slot 2: stookprogramma 3, zaterdag, verwarmingsfase 2
+heating program 3, Saturday slot 3: stookprogramma 3, zaterdag, verwarmingsfase 3
+heating program 3, Sunday slot 1: stookprogramma 3, zondag, verwarmingsfase 1
+heating program 3, Sunday slot 2: stookprogramma 3, zondag, verwarmingsfase 2
+heating program 3, Sunday slot 3: stookprogramma 3, zondag, verwarmingsfase 3
+"hot-water program stored in the room unit, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"hot-water program stored in the room unit, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "WW-programma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+hot-water program stored in the room unit, Monday slot 1: WW-programma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 1
+hot-water program stored in the room unit, Monday slot 2: WW-programma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 2
+hot-water program stored in the room unit, Monday slot 3: WW-programma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 3
+hot-water program stored in the room unit, Tuesday slot 1: WW-programma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 1
+hot-water program stored in the room unit, Tuesday slot 2: WW-programma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 2
+hot-water program stored in the room unit, Tuesday slot 3: WW-programma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 3
+hot-water program stored in the room unit, Wednesday slot 1: WW-programma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 1
+hot-water program stored in the room unit, Wednesday slot 2: WW-programma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 2
+hot-water program stored in the room unit, Wednesday slot 3: WW-programma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 3
+hot-water program stored in the room unit, Thursday slot 1: WW-programma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 1
+hot-water program stored in the room unit, Thursday slot 2: WW-programma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 2
+hot-water program stored in the room unit, Thursday slot 3: WW-programma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 3
+hot-water program stored in the room unit, Friday slot 1: WW-programma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 1
+hot-water program stored in the room unit, Friday slot 2: WW-programma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 2
+hot-water program stored in the room unit, Friday slot 3: WW-programma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 3
+hot-water program stored in the room unit, Saturday slot 1: WW-programma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 1
+hot-water program stored in the room unit, Saturday slot 2: WW-programma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 2
+hot-water program stored in the room unit, Saturday slot 3: WW-programma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 3
+hot-water program stored in the room unit, Sunday slot 1: WW-programma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 1
+hot-water program stored in the room unit, Sunday slot 2: WW-programma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 2
+hot-water program stored in the room unit, Sunday slot 3: WW-programma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 3
+"circulation program stored in the room unit, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 1, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 2, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+"circulation program stored in the room unit, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 3, alleen leesbaar: gezien als het tijdvenster van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
+circulation program stored in the room unit, Monday slot 1: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 1
+circulation program stored in the room unit, Monday slot 2: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 2
+circulation program stored in the room unit, Monday slot 3: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, maandag, tijdvenster 3
+circulation program stored in the room unit, Tuesday slot 1: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 1
+circulation program stored in the room unit, Tuesday slot 2: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 2
+circulation program stored in the room unit, Tuesday slot 3: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, dinsdag, tijdvenster 3
+circulation program stored in the room unit, Wednesday slot 1: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 1
+circulation program stored in the room unit, Wednesday slot 2: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 2
+circulation program stored in the room unit, Wednesday slot 3: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, woensdag, tijdvenster 3
+circulation program stored in the room unit, Thursday slot 1: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 1
+circulation program stored in the room unit, Thursday slot 2: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 2
+circulation program stored in the room unit, Thursday slot 3: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, donderdag, tijdvenster 3
+circulation program stored in the room unit, Friday slot 1: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 1
+circulation program stored in the room unit, Friday slot 2: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 2
+circulation program stored in the room unit, Friday slot 3: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, vrijdag, tijdvenster 3
+circulation program stored in the room unit, Saturday slot 1: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 1
+circulation program stored in the room unit, Saturday slot 2: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 2
+circulation program stored in the room unit, Saturday slot 3: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zaterdag, tijdvenster 3
+circulation program stored in the room unit, Sunday slot 1: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 1
+circulation program stored in the room unit, Sunday slot 2: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 2
+circulation program stored in the room unit, Sunday slot 3: circulatieprogramma, opgeslagen in de afstandsbedieningseenheid, zondag, tijdvenster 3
+Monday slot 1: maandag, tijdvenster 1
+Monday slot 2: maandag, tijdvenster 2
+Monday slot 3: maandag, tijdvenster 3
+Tuesday slot 1: dinsdag, tijdvenster 1
+Tuesday slot 2: dinsdag, tijdvenster 2
+Tuesday slot 3: dinsdag, tijdvenster 3
+Wednesday slot 1: woensdag, tijdvenster 1
+Wednesday slot 2: woensdag, tijdvenster 2
+Wednesday slot 3: woensdag, tijdvenster 3
+Thursday slot 1: donderdag, tijdvenster 1
+Thursday slot 2: donderdag, tijdvenster 2
+Thursday slot 3: donderdag, tijdvenster 3
+Friday slot 1: vrijdag, tijdvenster 1
+Friday slot 2: vrijdag, tijdvenster 2
+Friday slot 3: vrijdag, tijdvenster 3
+Saturday slot 1: zaterdag, tijdvenster 1
+Saturday slot 2: zaterdag, tijdvenster 2
+Saturday slot 3: zaterdag, tijdvenster 3
+Sunday slot 1: zondag, tijdvenster 1
+Sunday slot 2: zondag, tijdvenster 2
+Sunday slot 3: zondag, tijdvenster 3
+fault history slot 1: foutgeheugen, plaats 1
+fault history slot 2: foutgeheugen, plaats 2
+fault history slot 3: foutgeheugen, plaats 3
+fault history slot 4: foutgeheugen, plaats 4
+fault history slot 5: foutgeheugen, plaats 5
+fault history slot 6: foutgeheugen, plaats 6
+"fault history entry 1: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 1: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 2: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 2: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 3: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 3: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 4: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 4: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 5: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 5: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 6: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 6: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 7: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 7: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 8: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 8: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 9: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 9: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 10: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 10: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 11: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 11: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 12: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 12: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 13: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 13: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 14: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 14: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 15: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 15: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 16: fault, operating phase, load and burner run time": "foutgeheugen, vermelding 16: fout, bedrijfsfase, vermogen en branderlooptijd"
+"fault history entry 1: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 1: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 2: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 2: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 3: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 3: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 4: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 4: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 5: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 5: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 6: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 6: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 7: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 7: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 8: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 8: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 9: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 9: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 10: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 10: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 11: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 11: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 12: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 12: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 13: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 13: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 14: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 14: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 15: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 15: druk, ventielen, temperaturen en branderstarts"
+"fault history entry 16: pressure, valves, temperatures and burner starts": "foutgeheugen, vermelding 16: druk, ventielen, temperaturen en branderstarts"
+# end of the patterned entries
