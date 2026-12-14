@@ -463,6 +463,38 @@ fault history slot 3: mémoire de défauts, emplacement 3
 fault history slot 4: mémoire de défauts, emplacement 4
 fault history slot 5: mémoire de défauts, emplacement 5
 fault history slot 6: mémoire de défauts, emplacement 6
+"fault history entry 1: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 1 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 2: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 2 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 3: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 3 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 4: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 4 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 5: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 5 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 6: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 6 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 7: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 7 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 8: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 8 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 9: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 9 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 10: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 10 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 11: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 11 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 12: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 12 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 13: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 13 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 14: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 14 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 15: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 15 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 16: fault, operating phase, load and burner run time": "mémoire de défauts, entrée 16 : défaut, phase de fonctionnement, puissance et durée de fonctionnement du brûleur"
+"fault history entry 1: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 1 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 2: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 2 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 3: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 3 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 4: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 4 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 5: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 5 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 6: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 6 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 7: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 7 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 8: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 8 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 9: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 9 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 10: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 10 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 11: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 11 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 12: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 12 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 13: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 13 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 14: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 14 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 15: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 15 : pression, vannes, températures et démarrages brûleur"
+"fault history entry 16: pressure, valves, temperatures and burner starts": "mémoire de défauts, entrée 16 : pression, vannes, températures et démarrages brûleur"
 # end of the patterned entries
 
 # later entries: terms and status in evidence/terms.md of the workbench
@@ -575,3 +607,27 @@ return temperature (info value i36): température retour (valeur d'information i
 "manufacturer parameter A39 of the vendor tool, raw value, meaning not established": "paramètre constructeur A39 de l'outil du constructeur, valeur brute, signification non établie"
 "manufacturer parameter A41 of the vendor tool, raw value, meaning not established": "paramètre constructeur A41 de l'outil du constructeur, valeur brute, signification non établie"
 "manufacturer parameter A43 of the vendor tool, raw value, meaning not established": "paramètre constructeur A43 de l'outil du constructeur, valeur brute, signification non établie"
+
+# oil boiler WTC-OB (08.w.ob.HW5103), statistics, fault counters and fault history: proposed 2026-12-14, accepted by the owner the same day
+burner hours (info values i42 and i43): heures de fonctionnement du brûleur (valeurs d'information i42 et i43)
+burner load (info value i11): puissance du brûleur (valeur d'information i11)
+burner run time before the fault (info value i14); not available from 255 s: durée de fonctionnement du brûleur avant le défaut (valeur d'information i14) ; non disponible à partir de 255 s
+burner starts (info values i40 and i41): démarrages brûleur (valeurs d'information i40 et i41)
+burner starts since the previous fault: démarrages brûleur depuis le défaut précédent
+combustion air temperature (info value i37): température de l'air comburant (valeur d'information i37)
+combustion-chamber pressure (info value i16): pression du foyer (valeur d'information i16)
+counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: compteurs du défaut F12 et de l'alarme W12, température de départ au-dessus de sa limite, EEPROM 0x354 à 0x357
+"diverter valve (info value i20): 0 heating, otherwise hot water": "vanne d'inversion (valeur d'information i20) : 0 chauffage, sinon ECS"
+"fault history: number (1 to 16) of the most recent entry, EEPROM 0x2bc": "mémoire de défauts : numéro (1 à 16) de l'entrée la plus récente, EEPROM 0x2bc"
+hot-water temperature (info value i34): température ECS (valeur d'information i34)
+number of failed ignitions: nombre d'allumages ratés
+number of faults F12: nombre de défauts F12
+number of flame losses, by the firmware symbol: nombre de pertes de flamme, selon le symbole du micrologiciel
+number of warnings W12: nombre d'alarmes W12
+oil consumption (info values i46 and i47): consommation de fioul (valeurs d'information i46 et i47)
+oil solenoid valves (info value i21): électrovannes fioul (valeur d'information i21)
+operating phase (info value i10), as a number: phase de fonctionnement (valeur d'information i10), en nombre
+"operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours": "statistiques de fonctionnement, EEPROM 0x33e à 0x349 : allumages ratés, pertes de flamme, compteur d'entretien, consommation de fioul, heures brûleur"
+"operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons": "statistiques de fonctionnement, EEPROM 0x34a à 0x351 : démarrages brûleur, heures sous tension, mises sous tension"
+time since the last service, raw (equal to info value i45): temps depuis le dernier entretien, brut (égal à la valeur d'information i45)
+warning (W) or fault (F): alarme (W) ou défaut (F)

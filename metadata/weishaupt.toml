@@ -239,6 +239,14 @@ source = "oil boiler manual 83314005, Info menu, values i30 to i37, pp. 45-46"
 label = { en = "Heating specialist parameters", fr = "Paramètres chauffagiste" }
 source = "oil boiler manual 83314005, parameter list, pp. 47-51"
 
+[menus.oil_boiler.statistics]
+label = { en = "Statistics", fr = "Statistiques" }
+source = "oil boiler manual 83314005, Info menu, values i40 to i47, pp. 45-46"
+
+[menus.oil_boiler.faults]
+label = { en = "Fault history", fr = "Mémoire de défauts" }
+source = "oil boiler manual 83314005, fault memory, p. 104"
+
 [menus.manager.process]
 label = { en = "Process values", fr = "Valeurs instantanées" }
 source = "service tool, tab 'Process values' of the system manager"
@@ -462,6 +470,51 @@ dhwloadtimemax = { label = { en = "Maximum hot-water load time (P52)", fr = "Dur
 dhwsetbackreduction = { label = { en = "Hot-water setback reduction (P53)", fr = "Abaissement ECS en réduit (P53)" } }
 circulationpumprunon = { label = { en = "Circulation pump run-on (P54)", fr = "Post-fonctionnement pompe de bouclage (P54)" } }
 serviceinterval = { label = { en = "Service interval (P70)", fr = "Intervalle d'entretien (P70)" } }
+
+# Oil boiler WTC-OB: statistics, fault counters and fault history; labels proposed 2026-12-14,
+# accepted by the owner the same day.
+[fields.ob_statistics1]
+include = "memory"
+failedignitions = { label = { en = "Failed ignitions", fr = "Allumages ratés" } }
+flamelosses = { label = { en = "Flame losses (by the symbol)", fr = "Pertes de flamme (selon le symbole)" } }
+servicecounter = { label = { en = "Since the last service, raw (i45)", fr = "Depuis le dernier entretien, brut (i45)" } }
+oilconsumption = { label = { en = "Oil consumption (i46, i47)", fr = "Consommation de fioul (i46, i47)" } }
+burnerhours = { label = { en = "Burner operating hours (i42, i43)", fr = "Heures de fonctionnement du brûleur (i42, i43)" } }
+
+[fields.ob_statistics2]
+include = "memory"
+burnerstarts = { label = { en = "Burner starts (i40, i41)", fr = "Démarrages brûleur (i40, i41)" } }
+operatinghours = { label = { en = "Hours with mains on", fr = "Heures sous tension" } }
+poweroncount = { label = { en = "Mains switch-ons", fr = "Mises sous tension" } }
+
+[fields.ob_faultcounters12]
+include = "memory"
+fault = { label = { en = "Fault F12 counter", fr = "Compteur du défaut F12" } }
+warning = { label = { en = "Warning W12 counter", fr = "Compteur de l'alarme W12" } }
+
+[fields.ob_pointer]
+include = "memory"
+value = { label = { en = "Most recent entry", fr = "Entrée la plus récente" } }
+
+[fields.ob_faulthistory]
+include = "memory"
+number = { label = { en = "Fault number", fr = "Numéro de défaut" } }
+kind = { label = { en = "Fault or warning", fr = "Défaut ou alarme" } }
+operatingphase = { label = { en = "Operating phase (i10)", fr = "Phase de fonctionnement (i10)" } }
+load = { label = { en = "Burner load (i11)", fr = "Puissance du brûleur (i11)" } }
+burnerruntime = { label = { en = "Burner run time before the fault (i14)", fr = "Durée de fonctionnement du brûleur avant le défaut (i14)" } }
+
+[fields.ob_faulthistoryvalues]
+include = "memory"
+combustionchamberpressure = { label = { en = "Combustion-chamber pressure (i16)", fr = "Pression du foyer (i16)" } }
+divertervalve = { label = { en = "Diverter valve (i20)", fr = "Vanne d'inversion (i20)" } }
+solenoidvalves = { label = { en = "Oil solenoid valves (i21)", fr = "Électrovannes fioul (i21)" } }
+supplytemp = { label = { en = "Flow temperature (i30)", fr = "Température de départ (i30)" } }
+fluegastemp = { label = { en = "Flue gas temperature (i31)", fr = "Température des fumées (i31)" } }
+outsidetemp = { label = { en = "Outside temperature (i33)", fr = "Température extérieure (i33)" } }
+dhwtemp = { label = { en = "Hot-water temperature (i34)", fr = "Température ECS (i34)" } }
+combustionairtemp = { label = { en = "Combustion air temperature (i37)", fr = "Température de l'air comburant (i37)" } }
+startssincelastfault = { label = { en = "Burner starts since the previous fault", fr = "Démarrages brûleur depuis le défaut précédent" } }
 
 [fields.faultcounters]
 include = "memory"
@@ -1052,6 +1105,81 @@ menu = "specialist"
 label = { en = "Manufacturer parameter A43", fr = "Paramètre constructeur A43" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+# Statistics, fault counters and fault history: labels proposed 2026-12-14, accepted by the
+# owner the same day.
+
+[[entry]]
+circuits = ["ob"]
+message = "OperatingStatistics1"
+kind = "counter"
+menu = "statistics"
+label = { en = "Ignitions, flame losses, service, oil, burner hours", fr = "Allumages, pertes de flamme, entretien, fioul, heures brûleur" }
+fields = "ob_statistics1"
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
+
+[[entry]]
+circuits = ["ob"]
+message = "OperatingStatistics2"
+kind = "counter"
+menu = "statistics"
+label = { en = "Burner starts, hours with mains on, switch-ons", fr = "Démarrages brûleur, heures sous tension, mises sous tension" }
+fields = "ob_statistics2"
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounters12"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of F12 and W12", fr = "Compteurs de F12 et W12" }
+fields = "ob_faultcounters12"
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultHistoryPointer"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, most recent entry", fr = "Mémoire de défauts, entrée la plus récente" }
+fields = "ob_pointer"
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
+
+# The pointer is the number of the most recent entry (1 to 16; slot = value, so base 0, step 1).
+# Each entry is read in two telegrams: FaultHistoryEntry<n>Values holds bytes 4 to 15 of entry n
+# and is part of it (part_of), not a member of the group of its own.
+[[entry]]
+circuits = ["ob"]
+pattern = "FaultHistoryEntry(?P<n>[1-9]|1[0-6])"
+count = 16
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry {n}", fr = "Mémoire de défauts, entrée {n}" }
+family = "fault_history"
+group_label = { en = "Fault history", fr = "Mémoire de défauts" }
+pointer = { message = "FaultHistoryPointer", field = "value", base = 0, step = 1 }
+fields = "ob_faulthistory"
+compose = true
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
+
+[[entry]]
+circuits = ["ob"]
+pattern = "FaultHistoryEntry(?P<n>[1-9]|1[0-6])Values"
+count = 16
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry {n}, values", fr = "Mémoire de défauts, entrée {n}, valeurs" }
+family = "fault_history"
+part_of = "FaultHistoryEntry{n}"
+fields = "ob_faulthistoryvalues"
+compose = true
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
 
 # --- system manager (15) ---------------------------------------------------------------------
 

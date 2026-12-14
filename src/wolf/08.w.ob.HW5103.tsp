@@ -8,14 +8,95 @@ using Ebus.Str;
 
 namespace Wolf;
 
+// --- Shared models of the oil automat WTC-OB, used by 08.w.ob.HW5103 only ---
+
+// On the oil automat bit 7 of a fault-history code is set for a fault and clear for a warning,
+// the opposite of the WTC-GB (_faultKind): a warning W12 read 0x0c on the tested boiler.
+enum _oilFaultKind {
+  warning: 0,
+  fault: 1,
+}
+
+/** temperature, signed */
+@unit("°C")
+scalar oilTemp extends SCH;
+
+/**
+ * Fault-history entry of the oil automat, bytes 0 to 3 of the 16: the fault and the state of
+ * the burner when it occurred.
+ */
+@inherit(memr)
+model OilFaultHistoryEntry {
+  /** fault number */
+  Number: BI0_7;
+
+  /** warning (W) or fault (F) */
+  @values(_oilFaultKind)
+  Kind: BI7;
+
+  // The phase numbers of the oil automat are not checked against the WTC-GB names of
+  // _operatingPhase: kept as a number.
+  /** operating phase (info value i10), as a number */
+  OperatingPhase: UCH;
+
+  /** burner load (info value i11) */
+  @unit("kW")
+  @divisor(2)
+  Load: UCH;
+
+  /** burner run time before the fault (info value i14); not available from 255 s */
+  @unit("s")
+  BurnerRunTime: UCH;
+}
+
+/**
+ * Fault-history entry of the oil automat, bytes 4 to 15 of the 16: pressure, valves and
+ * temperatures when the fault occurred. The last three bytes are reserve.
+ */
+@inherit(memr)
+model OilFaultHistoryValues {
+  /** combustion-chamber pressure (info value i16) */
+  @unit("mbar")
+  @divisor(10)
+  CombustionChamberPressure: UCH;
+
+  /** diverter valve (info value i20): 0 heating, otherwise hot water */
+  DiverterValve: UCH;
+
+  /** oil solenoid valves (info value i21) */
+  SolenoidValves: UCH;
+
+  /** flow temperature (info value i30) */
+  SupplyTemp: oilTemp;
+
+  /** flue gas temperature (info value i31) */
+  FlueGasTemp: oilTemp;
+
+  /** outside temperature (info value i33) */
+  OutsideTemp: oilTemp;
+
+  /** hot-water temperature (info value i34) */
+  DHWTemp: oilTemp;
+
+  /** combustion air temperature (info value i37) */
+  CombustionAirTemp: oilTemp;
+
+  /** burner starts since the previous fault */
+  StartsSinceLastFault: UCH;
+
+  @maxLength(3)
+  ign1: IGN;
+}
+
 // Register and memory reads addressed to an oil boiler automat WTC-OB (ZZ 0x08 from the file
 // name). Established on one WTC-OB 35-B that answers the scan with identification W, software
 // 0520 and hardware 5103, a single boiler without system manager. HW5103 in the file name makes
 // ebusd load this file for that hardware only: the WTC-GB automats (hardware 0501) keep
 // 08.w.bc1.SW1104, and an automat with another hardware keeps what it got before. The status
-// this boiler broadcasts (50 0A to 0xfe) matches KaStatus of the broadcast file by its ID; no
-// telegram of it was decoded with these definitions. Evidence: wtc-ob-third-party-reads, and
-// oil-series-vendor-table for where the vendor tool reads each parameter.
+// this boiler broadcasts (50 0A to 0xfe) matches KaStatus of the broadcast file by its ID and
+// decodes with it, but its field names describe the WTC-GB under a system manager. Evidence:
+// wtc-ob-third-party-reads, oil-series-vendor-table for where the vendor tool reads each
+// parameter, and wtc-ob-history-statistics for the statistics and the fault history.
 namespace ob {
   /** power */
   @unit("kW")
@@ -223,6 +304,202 @@ namespace ob {
     @factor(100)
     ServiceInterval: UCH;
   }
+
+  // --- Operating statistics, fault counters and fault history (50 00, EEPROM), read only ---
+  // Addresses of the vendor tool's oil table WH04370, confirmed on the tested 05.20 automat for
+  // the reads below: each counter with a panel value matched it, and history entry 5 matched
+  // the panel's fault memory byte for byte. Code 0x06 sets the high byte of the address.
+
+  /** operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours */
+  @inherit(memr)
+  @ext(0x52, 0x06, 0x03, 0xb2, 0x3e)
+  model OperatingStatistics1 {
+    /** number of failed ignitions */
+    FailedIgnitions: UIN;
+
+    // EEA_N_FLAUSFALL; info value i48 by its meaning, the one reading (0 against 0) does not
+    // tell it from the counter of warning W22.
+    /** number of flame losses, by the firmware symbol */
+    FlameLosses: UIN;
+
+    // EEA_H_WART_BON: read 340 where info value i45 showed 340 and the burner hours were 340;
+    // the "h x 10" of the manual for i45 would exceed the hours with mains on, so no unit.
+    /** time since the last service, raw (equal to info value i45) */
+    ServiceCounter: UIN;
+
+    /** oil consumption (info values i46 and i47) */
+    @unit("l")
+    OilConsumption: U3N;
+
+    /** burner hours (info values i42 and i43) */
+    @unit("h")
+    BurnerHours: U3N;
+  }
+
+  /** operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons */
+  @inherit(memr)
+  @ext(0xae, 0x06, 0x03, 0x72, 0x4a)
+  model OperatingStatistics2 {
+    /** burner starts (info values i40 and i41) */
+    BurnerStarts: U3N;
+
+    /** hours with mains on */
+    @unit("h")
+    OperatingHours: U3N;
+
+    /** number of mains switch-ons */
+    PowerOnCount: UIN;
+  }
+
+  // The oil automat keeps one counter per warning and one per fault of the same number; only
+  // those of number 12 were read. The others (EEPROM 0x352 to 0x3c9) are left out.
+  /** counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357 */
+  @inherit(memr)
+  @ext(0xc8, 0x06, 0x03, 0x32, 0x54)
+  model FaultCounters12 {
+    /** number of faults F12 */
+    Fault: UIN;
+
+    /** number of warnings W12 */
+    Warning: UIN;
+  }
+
+  // 16 entries of 16 bytes at EEPROM 0x1bc to 0x2bb, entry n at 0x1bc + 16 x (n - 1), each read
+  // in two parts (bytes 0 to 3 and 4 to 15, the split that was read for entry 5 across 0x200).
+  /** fault history: number (1 to 16) of the most recent entry, EEPROM 0x2bc */
+  @inherit(memr)
+  @ext(0x10, 0x06, 0x02, 0x02, 0xbc)
+  model FaultHistoryPointer {
+    value: UCH;
+  }
+
+  /** fault history entry 1: fault, operating phase, load and burner run time */
+  @ext(0x04, 0x06, 0x01, 0x32, 0xbc)
+  model FaultHistoryEntry1 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 1: pressure, valves, temperatures and burner starts */
+  @ext(0x88, 0x06, 0x01, 0xb2, 0xc0)
+  model FaultHistoryEntry1Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 2: fault, operating phase, load and burner run time */
+  @ext(0x74, 0x06, 0x01, 0x32, 0xcc)
+  model FaultHistoryEntry2 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 2: pressure, valves, temperatures and burner starts */
+  @ext(0x98, 0x06, 0x01, 0xb2, 0xd0)
+  model FaultHistoryEntry2Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 3: fault, operating phase, load and burner run time */
+  @ext(0x64, 0x06, 0x01, 0x32, 0xdc)
+  model FaultHistoryEntry3 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 3: pressure, valves, temperatures and burner starts */
+  @ext(0xa8, 0x06, 0x01, 0xb2, 0xe0)
+  model FaultHistoryEntry3Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 4: fault, operating phase, load and burner run time */
+  @ext(0x54, 0x06, 0x01, 0x32, 0xec)
+  model FaultHistoryEntry4 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 4: pressure, valves, temperatures and burner starts */
+  @ext(0xb8, 0x06, 0x01, 0xb2, 0xf0)
+  model FaultHistoryEntry4Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 5: fault, operating phase, load and burner run time */
+  @ext(0x44, 0x06, 0x01, 0x32, 0xfc)
+  model FaultHistoryEntry5 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 5: pressure, valves, temperatures and burner starts */
+  @ext(0xd0, 0x06, 0x02, 0xb2, 0x00)
+  model FaultHistoryEntry5Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 6: fault, operating phase, load and burner run time */
+  @ext(0x2c, 0x06, 0x02, 0x32, 0x0c)
+  model FaultHistoryEntry6 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 6: pressure, valves, temperatures and burner starts */
+  @ext(0xc0, 0x06, 0x02, 0xb2, 0x10)
+  model FaultHistoryEntry6Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 7: fault, operating phase, load and burner run time */
+  @ext(0x3c, 0x06, 0x02, 0x32, 0x1c)
+  model FaultHistoryEntry7 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 7: pressure, valves, temperatures and burner starts */
+  @ext(0xf0, 0x06, 0x02, 0xb2, 0x20)
+  model FaultHistoryEntry7Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 8: fault, operating phase, load and burner run time */
+  @ext(0x0c, 0x06, 0x02, 0x32, 0x2c)
+  model FaultHistoryEntry8 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 8: pressure, valves, temperatures and burner starts */
+  @ext(0xe0, 0x06, 0x02, 0xb2, 0x30)
+  model FaultHistoryEntry8Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 9: fault, operating phase, load and burner run time */
+  @ext(0x1c, 0x06, 0x02, 0x32, 0x3c)
+  model FaultHistoryEntry9 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 9: pressure, valves, temperatures and burner starts */
+  @ext(0x90, 0x06, 0x02, 0xb2, 0x40)
+  model FaultHistoryEntry9Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 10: fault, operating phase, load and burner run time */
+  @ext(0x6c, 0x06, 0x02, 0x32, 0x4c)
+  model FaultHistoryEntry10 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 10: pressure, valves, temperatures and burner starts */
+  @ext(0x80, 0x06, 0x02, 0xb2, 0x50)
+  model FaultHistoryEntry10Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 11: fault, operating phase, load and burner run time */
+  @ext(0x7c, 0x06, 0x02, 0x32, 0x5c)
+  model FaultHistoryEntry11 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 11: pressure, valves, temperatures and burner starts */
+  @ext(0xb0, 0x06, 0x02, 0xb2, 0x60)
+  model FaultHistoryEntry11Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 12: fault, operating phase, load and burner run time */
+  @ext(0x4c, 0x06, 0x02, 0x32, 0x6c)
+  model FaultHistoryEntry12 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 12: pressure, valves, temperatures and burner starts */
+  @ext(0xa0, 0x06, 0x02, 0xb2, 0x70)
+  model FaultHistoryEntry12Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 13: fault, operating phase, load and burner run time */
+  @ext(0x5c, 0x06, 0x02, 0x32, 0x7c)
+  model FaultHistoryEntry13 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 13: pressure, valves, temperatures and burner starts */
+  @ext(0x50, 0x06, 0x02, 0xb2, 0x80)
+  model FaultHistoryEntry13Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 14: fault, operating phase, load and burner run time */
+  @ext(0xac, 0x06, 0x02, 0x32, 0x8c)
+  model FaultHistoryEntry14 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 14: pressure, valves, temperatures and burner starts */
+  @ext(0x40, 0x06, 0x02, 0xb2, 0x90)
+  model FaultHistoryEntry14Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 15: fault, operating phase, load and burner run time */
+  @ext(0xbc, 0x06, 0x02, 0x32, 0x9c)
+  model FaultHistoryEntry15 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 15: pressure, valves, temperatures and burner starts */
+  @ext(0x70, 0x06, 0x02, 0xb2, 0xa0)
+  model FaultHistoryEntry15Values is Wolf.OilFaultHistoryValues;
+
+  /** fault history entry 16: fault, operating phase, load and burner run time */
+  @ext(0x8c, 0x06, 0x02, 0x32, 0xac)
+  model FaultHistoryEntry16 is Wolf.OilFaultHistoryEntry;
+
+  /** fault history entry 16: pressure, valves, temperatures and burner starts */
+  @ext(0x60, 0x06, 0x02, 0xb2, 0xb0)
+  model FaultHistoryEntry16Values is Wolf.OilFaultHistoryValues;
 
   // --- Manufacturer-level parameters (A group of the vendor tool's oil form), read only ---
   // Register numbers of the oil form; every one answered on the tested boiler. Their meaning and

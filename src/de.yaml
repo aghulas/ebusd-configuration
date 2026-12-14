@@ -4127,16 +4127,26 @@ month of the start of summer time (parameter 593): Monat des Beginns der Sommerz
 
 # oil boiler WTC-OB (08.w.ob.HW5103): no German WTC-OB manual at hand, all provisional; proposed 2026-12-14, pending the owner's acceptance
 building type, 0 or 1 (parameter P21): Gebäudeart, 0 oder 1 (Parameter P21)
+burner hours (info values i42 and i43): Brennerstunden (Anlagenwerte i42 und i43)
+burner load (info value i11): Brennerleistung (Anlagenwert i11)
 burner rating of stage 1 (parameter P36): Brennerleistung Stufe 1 (Parameter P36)
 burner rating of stage 2 (parameter P37): Brennerleistung Stufe 2 (Parameter P37)
+burner run time before the fault (info value i14); not available from 255 s: Brennerlaufzeit vor dem Fehler (Anlagenwert i14); ab 255 s nicht verfügbar
 "burner short-cycle lock (parameter P34): 0 where the panel shows ---": "Brenner-Taktsperre (Parameter P34): 0, wo die Anzeige --- zeigt"
 burner stage mode (parameter P38): Betriebsart der Brennerstufen (Parameter P38)
+burner starts (info values i40 and i41): Brennerstarts (Anlagenwerte i40 und i41)
+burner starts since the previous fault: Brennerstarts seit dem vorherigen Fehler
 circulation pump run-on time (parameter P54): Nachlaufzeit der Zirkulationspumpe (Parameter P54)
+combustion air temperature (info value i37): Verbrennungslufttemperatur (Anlagenwert i37)
+combustion-chamber pressure (info value i16): Feuerraumdruck (Anlagenwert i16)
 configuration, the device type (parameter P10): Konfiguration, der Gerätetyp (Parameter P10)
 control difference at the hydraulic separator (parameter P47): Regeldifferenz an der hydraulischen Weiche (Parameter P47)
+counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: Zähler des Fehlers F12 und der Warnung W12, Vorlauftemperatur über ihrer Grenze, EEPROM 0x354 bis 0x357
+"diverter valve (info value i20): 0 heating, otherwise hot water": "Umschaltventil (Anlagenwert i20): 0 Heizung, sonst Warmwasser"
 eBUS supply option, 0 or 1 (parameter P71): Option eBUS-Versorgung, 0 oder 1 (Parameter P71)
 "fan speed of stage 1 (parameter P78): 2700 + 20 x this value, in 1/min": "Gebläsedrehzahl Stufe 1 (Parameter P78): 2700 + 20 x dieser Wert, in 1/min"
 "fan speed of stage 2 (parameter P77): 3500 + 20 x this value, in 1/min": "Gebläsedrehzahl Stufe 2 (Parameter P77): 3500 + 20 x dieser Wert, in 1/min"
+"fault history: number (1 to 16) of the most recent entry, EEPROM 0x2bc": "Fehlerspeicher: Nummer (1 bis 16) des neuesten Eintrags, EEPROM 0x2bc"
 flow switching difference (parameter P32): Schaltdifferenz Vorlauf (Parameter P32)
 flow temperature (info value i30): Vorlauftemperatur (Anlagenwert i30)
 flue gas safety temperature (parameter P33): Sicherheitstemperatur Abgas (Parameter P33)
@@ -4157,6 +4167,7 @@ hot-water pump after the hydraulic separator, 0 or 1 (parameter P19): Warmwasser
 hot-water pump rating (parameter P45): Leistung der Warmwasserpumpe (Parameter P45)
 "hot-water reduction in setback (parameter P53): the panel shows it negative, 15 is -15 K": "Warmwasserabsenkung im Absenkbetrieb (Parameter P53): die Anzeige zeigt sie negativ, 15 ist -15 K"
 "hot-water switching difference (parameter P51): the panel shows it negative, 5 is -5 K": "Schaltdifferenz Warmwasser (Parameter P51): die Anzeige zeigt sie negativ, 5 ist -5 K"
+hot-water temperature (info value i34): Warmwassertemperatur (Anlagenwert i34)
 ignition point threshold (parameter P63): Schwelle des Zündpunkts (Parameter P63)
 inertia of the pump control (parameter P49): Trägheit der Pumpenregelung (Parameter P49)
 manufacturer parameter A17 of the vendor tool, raw value, meaning not established: Herstellerparameter A17 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
@@ -4177,6 +4188,15 @@ manufacturer parameter A43 of the vendor tool, raw value, meaning not establishe
 maximum hot-water load time (parameter P52): maximale Warmwasser-Ladezeit (Parameter P52)
 minimum system pressure for a warning (parameter P39): minimaler Anlagendruck für eine Warnung (Parameter P39)
 mode of the variable-speed pump (parameter P46): Betriebsart der drehzahlgeregelten Pumpe (Parameter P46)
+number of failed ignitions: Anzahl der Fehlzündungen
+number of faults F12: Anzahl der Fehler F12
+number of flame losses, by the firmware symbol: Anzahl der Flammenausfälle, nach dem Firmware-Symbol
+number of warnings W12: Anzahl der Warnungen W12
+oil consumption (info values i46 and i47): Ölverbrauch (Anlagenwerte i46 und i47)
+oil solenoid valves (info value i21): Öl-Magnetventile (Anlagenwert i21)
+operating phase (info value i10), as a number: Betriebsphase (Anlagenwert i10), als Zahl
+"operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours": "Betriebsstatistik, EEPROM 0x33e bis 0x349: Fehlzündungen, Flammenausfälle, Wartungszähler, Ölverbrauch, Brennerstunden"
+"operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons": "Betriebsstatistik, EEPROM 0x34a bis 0x351: Brennerstarts, Stunden unter Netzspannung, Netz-Einschaltungen"
 outside sensor correction (parameter P20): Korrektur des Außenfühlers (Parameter P20)
 post-purge time (parameter P62): Nachspülzeit (Parameter P62)
 power: Leistung
@@ -4184,6 +4204,8 @@ pump continuous run, 0 or 1 (parameter P40): Pumpendauerlauf, 0 oder 1 (Paramete
 return temperature (info value i36): Rücklauftemperatur (Anlagenwert i36)
 steepness of the heating curve (parameter P22): Steilheit der Heizkennlinie (Parameter P22)
 system frost protection temperature (parameter P23): Frostschutztemperatur der Anlage (Parameter P23)
+time since the last service, raw (equal to info value i45): Zeit seit der letzten Wartung, Rohwert (gleich Anlagenwert i45)
+warning (W) or fault (F): Warnung (W) oder Fehler (F)
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
@@ -4423,4 +4445,36 @@ fault history slot 3: Fehlerspeicher, Speicherplatz 3
 fault history slot 4: Fehlerspeicher, Speicherplatz 4
 fault history slot 5: Fehlerspeicher, Speicherplatz 5
 fault history slot 6: Fehlerspeicher, Speicherplatz 6
+"fault history entry 1: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 1: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 2: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 2: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 3: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 3: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 4: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 4: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 5: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 5: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 6: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 6: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 7: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 7: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 8: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 8: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 9: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 9: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 10: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 10: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 11: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 11: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 12: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 12: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 13: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 13: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 14: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 14: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 15: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 15: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 16: fault, operating phase, load and burner run time": "Fehlerspeicher, Eintrag 16: Fehler, Betriebsphase, Leistung und Brennerlaufzeit"
+"fault history entry 1: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 1: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 2: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 2: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 3: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 3: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 4: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 4: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 5: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 5: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 6: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 6: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 7: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 7: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 8: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 8: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 9: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 9: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 10: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 10: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 11: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 11: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 12: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 12: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 13: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 13: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 14: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 14: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 15: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 15: Druck, Ventile, Temperaturen und Brennerstarts"
+"fault history entry 16: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 16: Druck, Ventile, Temperaturen und Brennerstarts"
 # end of the patterned entries
