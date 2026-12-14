@@ -322,9 +322,11 @@ namespace ob {
     /** number of flame losses, by the firmware symbol */
     FlameLosses: UIN;
 
-    // EEA_H_WART_BON: read 340 where info value i45 showed 340 and the burner hours were 340;
-    // the "h x 10" of the manual for i45 would exceed the hours with mains on, so no unit.
-    /** time since the last service, raw (equal to info value i45) */
+    // EEA_H_WART_BON: read 340 with the burner hours at 340, where the panel showed i45 = 34
+    // (the manual gives i45 in h x 10). Not yet told apart from the burner hours: no service
+    // since the installation of the tested boiler, both read 340.
+    /** time since the last service (info value i45 shows it in tens of hours); not yet told apart from the burner hours */
+    @unit("h")
     ServiceCounter: UIN;
 
     /** oil consumption (info values i46 and i47) */

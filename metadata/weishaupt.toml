@@ -477,7 +477,7 @@ serviceinterval = { label = { en = "Service interval (P70)", fr = "Intervalle d'
 include = "memory"
 failedignitions = { label = { en = "Failed ignitions", fr = "Allumages ratés" } }
 flamelosses = { label = { en = "Flame losses (by the symbol)", fr = "Pertes de flamme (selon le symbole)" } }
-servicecounter = { label = { en = "Since the last service, raw (i45)", fr = "Depuis le dernier entretien, brut (i45)" } }
+servicecounter = { label = { en = "Since the last service (i45)", fr = "Depuis le dernier entretien (i45)" } }
 oilconsumption = { label = { en = "Oil consumption (i46, i47)", fr = "Consommation de fioul (i46, i47)" } }
 burnerhours = { label = { en = "Burner operating hours (i42, i43)", fr = "Heures de fonctionnement du brûleur (i42, i43)" } }
 

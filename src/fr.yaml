@@ -629,5 +629,5 @@ oil solenoid valves (info value i21): électrovannes fioul (valeur d'information
 operating phase (info value i10), as a number: phase de fonctionnement (valeur d'information i10), en nombre
 "operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours": "statistiques de fonctionnement, EEPROM 0x33e à 0x349 : allumages ratés, pertes de flamme, compteur d'entretien, consommation de fioul, heures brûleur"
 "operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons": "statistiques de fonctionnement, EEPROM 0x34a à 0x351 : démarrages brûleur, heures sous tension, mises sous tension"
-time since the last service, raw (equal to info value i45): temps depuis le dernier entretien, brut (égal à la valeur d'information i45)
+time since the last service (info value i45 shows it in tens of hours); not yet told apart from the burner hours: temps depuis le dernier entretien (la valeur d'information i45 l'affiche en dizaines d'heures) ; pas encore distingué des heures de fonctionnement du brûleur
 warning (W) or fault (F): alarme (W) ou défaut (F)
