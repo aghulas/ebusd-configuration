@@ -4126,8 +4126,64 @@ month of the end of summer time (parameter 594): Monat des Endes der Sommerzeit 
 month of the start of summer time (parameter 593): Monat des Beginns der Sommerzeit (Parameter 593)
 
 # oil boiler WTC-OB (08.w.ob.HW5103): no German WTC-OB manual at hand, all provisional; proposed 2026-12-14, pending the owner's acceptance
+building type, 0 or 1 (parameter P21): Gebäudeart, 0 oder 1 (Parameter P21)
+burner rating of stage 1 (parameter P36): Brennerleistung Stufe 1 (Parameter P36)
+burner rating of stage 2 (parameter P37): Brennerleistung Stufe 2 (Parameter P37)
+"burner short-cycle lock (parameter P34): 0 where the panel shows ---": "Brenner-Taktsperre (Parameter P34): 0, wo die Anzeige --- zeigt"
+burner stage mode (parameter P38): Betriebsart der Brennerstufen (Parameter P38)
+circulation pump run-on time (parameter P54): Nachlaufzeit der Zirkulationspumpe (Parameter P54)
+configuration, the device type (parameter P10): Konfiguration, der Gerätetyp (Parameter P10)
+control difference at the hydraulic separator (parameter P47): Regeldifferenz an der hydraulischen Weiche (Parameter P47)
+eBUS supply option, 0 or 1 (parameter P71): Option eBUS-Versorgung, 0 oder 1 (Parameter P71)
+"fan speed of stage 1 (parameter P78): 2700 + 20 x this value, in 1/min": "Gebläsedrehzahl Stufe 1 (Parameter P78): 2700 + 20 x dieser Wert, in 1/min"
+"fan speed of stage 2 (parameter P77): 3500 + 20 x this value, in 1/min": "Gebläsedrehzahl Stufe 2 (Parameter P77): 3500 + 20 x dieser Wert, in 1/min"
+flow switching difference (parameter P32): Schaltdifferenz Vorlauf (Parameter P32)
 flow temperature (info value i30): Vorlauftemperatur (Anlagenwert i30)
+flue gas safety temperature (parameter P33): Sicherheitstemperatur Abgas (Parameter P33)
+flue-gas damper option, 0 or 1 (parameter P11): Option Abgasklappe, 0 oder 1 (Parameter P11)
+function of the input H1 (parameter P16): Funktion des Eingangs H1 (Parameter P16)
+function of the input H2 (parameter P17): Funktion des Eingangs H2 (Parameter P17)
+function of the multi-function output MFA1 (parameter P13): Funktion des Multifunktionsausgangs MFA1 (Parameter P13)
+function of the multi-function output MFA2 (parameter P14): Funktion des Multifunktionsausgangs MFA2 (Parameter P14)
+function of the output VA1 (parameter P15): Funktion des Ausgangs VA1 (Parameter P15)
+heating pump rating with the burner off (parameter P44): Leistung der Heizungspumpe bei Brenner aus (Parameter P44)
+heating pump rating with the burner on, stage 1 (parameter P42): Leistung der Heizungspumpe bei Brenner ein, Stufe 1 (Parameter P42)
+heating pump rating with the burner on, stage 2 (parameter P43): Leistung der Heizungspumpe bei Brenner ein, Stufe 2 (Parameter P43)
+heating-specialist parameter P11, EEPROM 0x3a to 0x45: Parameter der Fachmann-Ebene P11, EEPROM 0x3a bis 0x45
+heating-specialist parameters P10, P13 to P19, P40 and P71, EEPROM 0x46 to 0x51: Parameter der Fachmann-Ebene P10, P13 bis P19, P40 und P71, EEPROM 0x46 bis 0x51
+heating-specialist parameters P20 to P23, P30 to P32, P34, P38, P41, P46 and P49, EEPROM 0x52 to 0x5d: Parameter der Fachmann-Ebene P20 bis P23, P30 bis P32, P34, P38, P41, P46 und P49, EEPROM 0x52 bis 0x5d
+heating-specialist parameters P42 to P45, P47, P48, P50 to P54 and P70, EEPROM 0x5e to 0x69: Parameter der Fachmann-Ebene P42 bis P45, P47, P48, P50 bis P54 und P70, EEPROM 0x5e bis 0x69
+hot-water pump after the hydraulic separator, 0 or 1 (parameter P19): Warmwasserpumpe nach der hydraulischen Weiche, 0 oder 1 (Parameter P19)
+hot-water pump rating (parameter P45): Leistung der Warmwasserpumpe (Parameter P45)
+"hot-water reduction in setback (parameter P53): the panel shows it negative, 15 is -15 K": "Warmwasserabsenkung im Absenkbetrieb (Parameter P53): die Anzeige zeigt sie negativ, 15 ist -15 K"
+"hot-water switching difference (parameter P51): the panel shows it negative, 5 is -5 K": "Schaltdifferenz Warmwasser (Parameter P51): die Anzeige zeigt sie negativ, 5 ist -5 K"
+ignition point threshold (parameter P63): Schwelle des Zündpunkts (Parameter P63)
+inertia of the pump control (parameter P49): Trägheit der Pumpenregelung (Parameter P49)
+manufacturer parameter A17 of the vendor tool, raw value, meaning not established: Herstellerparameter A17 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A23 of the vendor tool, raw value, meaning not established: Herstellerparameter A23 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A24 of the vendor tool, raw value, meaning not established: Herstellerparameter A24 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A25 of the vendor tool, raw value, meaning not established: Herstellerparameter A25 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A26 of the vendor tool, raw value, meaning not established: Herstellerparameter A26 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A27 of the vendor tool, raw value, meaning not established: Herstellerparameter A27 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A28 of the vendor tool, raw value, meaning not established: Herstellerparameter A28 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A32 of the vendor tool, raw value, meaning not established: Herstellerparameter A32 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A35 of the vendor tool, raw value, meaning not established: Herstellerparameter A35 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A36 of the vendor tool, raw value, meaning not established: Herstellerparameter A36 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A37 of the vendor tool, raw value, meaning not established: Herstellerparameter A37 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A38 of the vendor tool, raw value, meaning not established: Herstellerparameter A38 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A39 of the vendor tool, raw value, meaning not established: Herstellerparameter A39 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A41 of the vendor tool, raw value, meaning not established: Herstellerparameter A41 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+manufacturer parameter A43 of the vendor tool, raw value, meaning not established: Herstellerparameter A43 des Herstellerwerkzeugs, Rohwert, Bedeutung nicht festgestellt
+maximum hot-water load time (parameter P52): maximale Warmwasser-Ladezeit (Parameter P52)
+minimum system pressure for a warning (parameter P39): minimaler Anlagendruck für eine Warnung (Parameter P39)
+mode of the variable-speed pump (parameter P46): Betriebsart der drehzahlgeregelten Pumpe (Parameter P46)
+outside sensor correction (parameter P20): Korrektur des Außenfühlers (Parameter P20)
+post-purge time (parameter P62): Nachspülzeit (Parameter P62)
+power: Leistung
+pump continuous run, 0 or 1 (parameter P40): Pumpendauerlauf, 0 oder 1 (Parameter P40)
 return temperature (info value i36): Rücklauftemperatur (Anlagenwert i36)
+steepness of the heating curve (parameter P22): Steilheit der Heizkennlinie (Parameter P22)
+system frost protection temperature (parameter P23): Frostschutztemperatur der Anlage (Parameter P23)
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"

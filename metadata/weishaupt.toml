@@ -235,6 +235,10 @@ parent = "info"
 label = { en = "Sensors", fr = "Sondes" }
 source = "oil boiler manual 83314005, Info menu, values i30 to i37, pp. 45-46"
 
+[menus.oil_boiler.specialist]
+label = { en = "Heating specialist parameters", fr = "Paramètres chauffagiste" }
+source = "oil boiler manual 83314005, parameter list, pp. 47-51"
+
 [menus.manager.process]
 label = { en = "Process values", fr = "Valeurs instantanées" }
 source = "service tool, tab 'Process values' of the system manager"
@@ -410,6 +414,54 @@ pumprunondhw = { label = { en = "Pump run-on, hot water (P42)", fr = "Post-fonct
 [fields.installerparameters5]
 include = "memory"
 boileraddress = { label = { en = "Boiler address (P12)", fr = "Adresse chaudière (P12)" } }
+
+# Oil boiler WTC-OB (08.w.ob.HW5103): labels proposed 2026-12-14, accepted by the owner 2026-12-14.
+[fields.ob_installerparameters1]
+include = "memory"
+fluegasdamper = { label = { en = "Flue-gas damper (P11)", fr = "Clapet de fumées (P11)" } }
+
+[fields.ob_installerparameters2]
+include = "memory"
+pumpcontinuous = { label = { en = "Pump continuous run (P40)", fr = "Circulateur en marche continue (P40)" } }
+ebussupply = { label = { en = "eBUS supply (P71)", fr = "Alimentation eBUS (P71)" } }
+dhwpumpafterseparator = { label = { en = "Hot-water pump after the separator (P19)", fr = "Pompe ECS après la bouteille casse-pression (P19)" } }
+configuration = { label = { en = "Configuration (P10)", fr = "Configuration (P10)" } }
+functionmfa1 = { label = { en = "Function of MFA1 (P13)", fr = "Fonction de MFA1 (P13)" } }
+functionmfa2 = { label = { en = "Function of MFA2 (P14)", fr = "Fonction de MFA2 (P14)" } }
+functionva1 = { label = { en = "Function of VA1 (P15)", fr = "Fonction de VA1 (P15)" } }
+functionh1 = { label = { en = "Function of H1 (P16)", fr = "Fonction de H1 (P16)" } }
+functionh2 = { label = { en = "Function of H2 (P17)", fr = "Fonction de H2 (P17)" } }
+specialleveltemp = { label = { en = "Special level, heating (P18)", fr = "Niveau spécial, chauffage (P18)" } }
+
+[fields.ob_installerparameters3]
+include = "memory"
+outsidetempcorrection = { label = { en = "Outside sensor correction (P20)", fr = "Correction de la sonde extérieure (P20)" } }
+buildingtype = { label = { en = "Building type (P21)", fr = "Type de bâtiment (P21)" } }
+gradientcurve = { label = { en = "Heating curve steepness (P22)", fr = "Pente de la courbe de chauffe (P22)" } }
+frostprotectiontemp = { label = { en = "System frost protection (P23)", fr = "Protection hors-gel de l'installation (P23)" } }
+supplymintemp = { label = { en = "Minimum flow temperature (P30)", fr = "Température de départ minimale (P30)" } }
+supplymaxtemp = { label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)" } }
+supplyswitchdiff = { label = { en = "Flow switching difference (P32)", fr = "Différentiel de départ (P32)" } }
+pumpcontrolmode = { label = { en = "Variable-speed pump mode (P46)", fr = "Mode du circulateur modulant (P46)" } }
+pumpcontrolinertia = { label = { en = "Pump control inertia (P49)", fr = "Inertie de la régulation du circulateur (P49)" } }
+burnerblockingtime = { label = { en = "Burner short-cycle lock (P34)", fr = "Blocage anti-court-cycle du brûleur (P34)" } }
+burnerstagemode = { label = { en = "Burner stage mode (P38)", fr = "Mode des allures du brûleur (P38)" } }
+pumprunonheating = { label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)" } }
+
+[fields.ob_installerparameters4]
+include = "memory"
+pumploadstage1 = { label = { en = "Heating pump rating, stage 1 (P42)", fr = "Puissance circulateur chauffage, allure 1 (P42)" } }
+pumploadstage2 = { label = { en = "Heating pump rating, stage 2 (P43)", fr = "Puissance circulateur chauffage, allure 2 (P43)" } }
+separatorcontroldiff = { label = { en = "Separator control difference (P47)", fr = "Écart de régulation de la bouteille casse-pression (P47)" } }
+flowreturndifftemp = { label = { en = "Flow to return difference (P48)", fr = "Écart départ-retour (P48)" } }
+pumploaddhw = { label = { en = "Hot-water pump rating (P45)", fr = "Puissance circulateur ECS (P45)" } }
+pumploadburneroff = { label = { en = "Heating pump rating, burner off (P44)", fr = "Puissance circulateur chauffage, brûleur arrêté (P44)" } }
+dhwboosttemp = { label = { en = "Hot-water excess (P50)", fr = "Surélévation ECS (P50)" } }
+dhwswitchdiff = { label = { en = "Hot-water switching difference (P51)", fr = "Différentiel ECS (P51)" } }
+dhwloadtimemax = { label = { en = "Maximum hot-water load time (P52)", fr = "Durée maximale de charge ECS (P52)" } }
+dhwsetbackreduction = { label = { en = "Hot-water setback reduction (P53)", fr = "Abaissement ECS en réduit (P53)" } }
+circulationpumprunon = { label = { en = "Circulation pump run-on (P54)", fr = "Post-fonctionnement pompe de bouclage (P54)" } }
+serviceinterval = { label = { en = "Service interval (P70)", fr = "Intervalle d'entretien (P70)" } }
 
 [fields.faultcounters]
 include = "memory"
@@ -749,6 +801,257 @@ kind = "live"
 menu = "info_sensors"
 label = { en = "Return temperature (i36)", fr = "Température retour (i36)" }
 evidence = ["wtc-ob-third-party-reads"]
+
+# Parameters: labels proposed 2026-12-14, accepted by the owner 2026-12-14.
+
+[[entry]]
+circuits = ["ob"]
+message = "FlueGasSafetyTemp"
+kind = "setting"
+menu = "specialist"
+label = { en = "Flue gas safety temperature (P33)", fr = "Température de sécurité des fumées (P33)" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "BurnerLoadStage1"
+kind = "setting"
+menu = "specialist"
+label = { en = "Burner rating, stage 1 (P36)", fr = "Puissance brûleur, allure 1 (P36)" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "BurnerLoadStage2"
+kind = "setting"
+menu = "specialist"
+label = { en = "Burner rating, stage 2 (P37)", fr = "Puissance brûleur, allure 2 (P37)" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "SystemPressureMin"
+kind = "setting"
+menu = "specialist"
+label = { en = "Minimum system pressure (P39)", fr = "Pression minimale de l'installation (P39)" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "PostPurgeTime"
+kind = "setting"
+menu = "specialist"
+label = { en = "Post-purge time (P62)", fr = "Durée de post-ventilation (P62)" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "IgnitionThreshold"
+kind = "setting"
+menu = "specialist"
+label = { en = "Ignition point threshold (P63)", fr = "Seuil du point d'allumage (P63)" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FanSpeedStage2"
+kind = "setting"
+menu = "specialist"
+label = { en = "Fan speed, stage 2 (P77)", fr = "Vitesse du ventilateur, allure 2 (P77)" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FanSpeedStage1"
+kind = "setting"
+menu = "specialist"
+label = { en = "Fan speed, stage 1 (P78)", fr = "Vitesse du ventilateur, allure 1 (P78)" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "InstallerParameters1"
+kind = "setting"
+menu = "specialist"
+label = { en = "Flue-gas damper", fr = "Clapet de fumées" }
+fields = "ob_installerparameters1"
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "InstallerParameters2"
+kind = "setting"
+menu = "specialist"
+label = { en = "Configuration, inputs and outputs, special level", fr = "Configuration, entrées et sorties, niveau spécial" }
+fields = "ob_installerparameters2"
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "InstallerParameters3"
+kind = "setting"
+menu = "specialist"
+label = { en = "Heating curve, flow limits, burner and pump control", fr = "Courbe de chauffe, limites de départ, brûleur et circulateur" }
+fields = "ob_installerparameters3"
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "InstallerParameters4"
+kind = "setting"
+menu = "specialist"
+label = { en = "Pump ratings, hot water, service", fr = "Puissances circulateur, ECS, entretien" }
+fields = "ob_installerparameters4"
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+# Manufacturer parameters: labels proposed 2026-12-14, accepted by the owner 2026-12-14.
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA17"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A17", fr = "Paramètre constructeur A17" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA23"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A23", fr = "Paramètre constructeur A23" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA24"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A24", fr = "Paramètre constructeur A24" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA25"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A25", fr = "Paramètre constructeur A25" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA26"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A26", fr = "Paramètre constructeur A26" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA27"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A27", fr = "Paramètre constructeur A27" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA28"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A28", fr = "Paramètre constructeur A28" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA32"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A32", fr = "Paramètre constructeur A32" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA35"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A35", fr = "Paramètre constructeur A35" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA36"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A36", fr = "Paramètre constructeur A36" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA37"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A37", fr = "Paramètre constructeur A37" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA38"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A38", fr = "Paramètre constructeur A38" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA39"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A39", fr = "Paramètre constructeur A39" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA41"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A41", fr = "Paramètre constructeur A41" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ParameterA43"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer parameter A43", fr = "Paramètre constructeur A43" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 # --- system manager (15) ---------------------------------------------------------------------
 
