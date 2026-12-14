@@ -3870,3 +3870,497 @@ zone 2 label (second part): Bezeichnung Zone 2 Teil 2
 zone name: Name der Zone
 'ZustandOAWLogic: Output of "OAW_control" statemachine': 'ZustandOAWLogic: Output of "OAW_control" statemachine'
 ZweipunktAnalogSlct: Zweipunkt / Analogbetrieb
+
+# Weishaupt and Kromschröder entries (wolf/??.w.*.csv and the Weishaupt messages of broadcast.csv),
+# added by the Weishaupt fork: terms from the German vendor manuals, sources and provisional terms in
+# evidence/terms.md of the workbench
+# terms printed in the German vendor manuals
+temperature difference: Differenztemperatur
+outside temperature, weighted over time: gedämpfte Außentemperatur
+outside temperature, -100.0 when the module has no outside sensor: Außentemperatur, -100.0 wenn das Modul keinen Außenfühler hat
+outside sensor B1: Außenfühler B1
+room temperature: Raumtemperatur
+normal room temperature setpoint: Normal Raumtemperatur (Sollwert)
+setback room temperature setpoint: Absenk Raumtemperatur (Sollwert)
+room temperature setpoint of the frost protection: Raumfrosttemperatur (Sollwert des Frostschutzes)
+outside temperature below which the frost protection starts: "Frostgrenze: Außentemperatur, unter der der Frostschutz einsetzt"
+outside temperature of the summer / winter changeover: Außentemperatur der Sommer/Winter Umschaltung
+steepness of the heating curve: Steilheit der Heizkennlinie
+operating mode: Betriebsart
+flow temperature of the heating circuit: Vorlauftemperatur des Heizkreises
+flow setpoint of the heating circuit: Vorlaufsolltemperatur des Heizkreises
+actual flow temperature: aktuelle Vorlauftemperatur
+maximum flow temperature: maximale Vorlauftemperatur
+minimum flow temperature: minimale Vorlauftemperatur
+heat demand of the heating circuit: Wärmeanforderung des Heizkreises
+boiler boost offset: Kessel-Mischerkreisüberhöhung
+"boiler boost offset: added to the flow setpoint for the demand to the heat source": "Kessel-Mischerkreisüberhöhung: wird für die Anforderung an den Wärmeerzeuger zur Vorlaufsolltemperatur addiert"
+boiler temperature: Kesseltemperatur
+boiler flow temperature: Vorlauftemperatur des Kessels
+boiler flow setpoint: Vorlaufsollwert des Kessels
+return temperature: Rücklauftemperatur
+flue gas temperature: Abgastemperatur
+return, flue gas, flow and outside temperature: Rücklauf-, Abgas-, Vorlauf- und Außentemperatur
+burner load: Brennerleistung
+current burner load: aktuelle Brennerleistung
+minimum burner load: minimale Brennerleistung
+maximum burner load: maximale Brennerleistung
+burner load of the first boiler: Brennerleistung des ersten Brennwertgeräts
+burner load of the second boiler: Brennerleistung des zweiten Brennwertgeräts
+current burner modulation: aktueller Modulationsgrad des Brenners
+ionisation signal: Ionisationssignal
+set speed of the PWM pump: Solldrehzahl der PWM-Pumpe
+burner load, ionisation signal and pump speed: Brennerleistung, Ionisationssignal und Pumpendrehzahl
+maximum flow temperature (parameter P31): maximale Vorlauftemperatur (Parameter P31)
+minimum flow temperature (parameter P30): minimale Vorlauftemperatur (Parameter P30)
+special level in heating operation (parameter P18): Sonderniveau Heizbetrieb (Parameter P18)
+service interval, in burner hours (parameter P70): Wartungsintervall, in Brennerstunden (Parameter P70)
+ignition rating (parameter P35): Zünddrehzahl (Parameter P35)
+flue gas temperature at which the burner is switched off (parameter P33): "Abschalttemperatur Abgasweg: Abgastemperatur, bei der der Brenner abschaltet (Parameter P33)"
+minimum boiler rating (parameter P36): minimale Leistung des Kessels (Parameter P36)
+maximum rating in heating operation (parameter P37): maximale Leistung Heizbetrieb (Parameter P37)
+minimum pump rating in heating operation (parameter P44): minimale Leistung der drehzahlgeregelten Pumpe im Heizbetrieb (Parameter P44)
+maximum pump rating in heating operation (parameter P45): maximale Leistung der drehzahlgeregelten Pumpe im Heizbetrieb (Parameter P45)
+flow to return temperature difference of the pump control (parameter P48): Differenztemperaturregelung der Pumpe, Vorlauf-/Rücklauftemperatur (Parameter P48)
+pump run-on time after heating operation (parameter P41): Pumpennachlaufzeit Heizbetrieb (Parameter P41)
+flow temperature excess while the hot water is loaded (parameter P50): Vorlaufüberhöhung bei Warmwasserladung (Parameter P50)
+maximum rating in hot-water operation (parameter P38): maximale Leistung Warmwasserbetrieb (Parameter P38)
+pump rating in hot-water operation (parameter P46): Leistung der drehzahlgeregelten Pumpe im Warmwasserbetrieb (Parameter P46)
+pump run-on time after hot-water operation (parameter P42): Pumpennachlaufzeit Warmwasser (Parameter P42)
+"address of the boiler in the cascade (parameter P12): 1 for boiler A, 2 for boiler B": "Geräteadresse des Kessels in der Kaskade (Parameter P12): 1 für Kessel A, 2 für Kessel B"
+"heating-specialist parameters: flow temperature limits, special level, service interval, ignition rating": "Parameter der Fachmann-Ebene: Grenzen der Vorlauftemperatur, Sonderniveau, Wartungsintervall, Zünddrehzahl"
+"heating-specialist parameters: flue gas switch-off temperature, boiler and pump rating limits in heating operation": "Parameter der Fachmann-Ebene: Abschalttemperatur Abgasweg, Leistungsgrenzen von Kessel und Pumpe im Heizbetrieb"
+"heating-specialist parameters: flow to return difference, pump run-on after heating, hot-water excess": "Parameter der Fachmann-Ebene: Differenz Vorlauf/Rücklauf, Pumpennachlauf Heizbetrieb, Vorlaufüberhöhung bei Warmwasserladung"
+"heating-specialist parameters: boiler and pump rating and pump run-on in hot-water operation": "Parameter der Fachmann-Ebene: Leistung von Kessel und Pumpe und Pumpennachlauf im Warmwasserbetrieb"
+operating phase: Betriebsphase
+burner operating phase: Betriebsphase des Brenners
+status of the first boiler: Status des ersten Brennwertgeräts
+status of the second boiler: Status des zweiten Brennwertgeräts
+burner operating hours: Betriebsstunden Brenner
+burner starts: Brennerstarts
+blocking time before a further boiler of the cascade is switched on: Sperrzeit, bevor ein weiteres Brennwertgerät der Kaskade zugeschaltet wird
+running time after which the boiler sequence of the cascade changes over: "Folgewechselzeit: Laufzeit, nach der die Kesselfolge der Kaskade wechselt"
+factor 1/P of the power controller of the cascade: 1/P-Faktor des Leistungsreglers der Kaskade
+factor I of the power controller of the cascade: I-Faktor des Leistungsreglers der Kaskade
+upper limit of the optimal operating range of the cascade: obere Modulationsgrenze der Kaskade
+lower limit of the optimal operating range of the cascade: untere Modulationsgrenze der Kaskade
+"control variation of the heating circuit (parameter 315): 0 constant flow temperature, 1 outside temperature": "Regelvariante des Heizkreises (Parameter 315): 0 konstante Vorlauftemperatur, 1 außentemperaturgeführt"
+de-couple sensor B22 (hydraulic separator or plate exchanger, secondary side): Fühler B22 (Weichenfühler oder Plattenwärmetauscher sekundär)
+minimum temperature at the de-couple sensor: minimale Vorlauftemperatur am Fühler B22
+domestic hot water temperature: Warmwassertemperatur
+domestic hot water sensor B3: Warmwasserfühler B3
+domestic hot water setpoint: Warmwasser-Solltemperatur
+configured hot water setpoint: eingestellte Warmwasser-Solltemperatur
+priority of the hot water loading over the heating circuit: Priorität der Warmwasser-Ladung gegenüber dem Heizkreis
+hot water loading with priority over the heating circuit, in parallel with it, or sliding: Warmwasser-Ladung mit Vorrang vor dem Heizkreis, parallel dazu oder gleitend
+hot water switching differential, below the setpoint: Warmwasser-Schaltdifferenz, unterhalb des Sollwerts
+maximum hot water loading time: maximale Warmwasser-Ladezeit
+hot water setpoint of the legionella protection: Antilegionellen Solltemperatur
+running time of the circulation pump during legionella protection: Laufzeit der Zirkulationspumpe während der Legionellenschutzfunktion
+fault (F) or warning (W): Fehler (F) oder Warnung (W)
+day of the week: Wochentag
+day of the week, or off: Wochentag, oder aus
+off or on: aus oder ein
+day of the legionella protection: Wochentag der Legionellenschutzfunktion
+circulation pump during the legionella protection: Zirkulationspumpe während der Legionellenschutzfunktion
+temperature level during a holiday period: Temperaturniveau während des Urlaubszeitraums
+operating mode of a heating circuit: Betriebsart eines Heizkreises
+date and time set for the whole installation: Datum und Uhrzeit, für die ganze Anlage eingestellt
+"W57/F57: communication between the automat and its operating unit faulty": "W57/F57: Kommunikation Kesselelektronik WCM-CPU und Kesselschaltfeld WCM-CUI fehlerhaft"
+"F55: reset too often": "F55: Anlage wurde zu oft entriegelt"
+"F53: supply voltage or mains frequency out of tolerance": "F53: Spannungsversorgung außerhalb Toleranz"
+"F52: burner data record error": "F52: Datensatz-Fehler Brenner"
+"F51: boiler data record error": "F51: Datensatz-Fehler Brennwertkessel"
+"F49: input H2 closed while set for a condensate lifting unit": "F49: Eingang H2 geschlossen, eingestellt auf Kondensathebeeinrichtung"
+"W48/F48: run time of the flue gas damper exceeded": "W48/F48: maximale Laufzeit der Abgasklappe überschritten"
+"W47: gas pressure too low": "W47: Gasdruck zu gering"
+"F46: pressure on the flue gas side too high": "F46: abgasseitiger Druck zu groß"
+"F45: air pressure switch does not switch": "F45: Luftdruckwächter schaltet nicht"
+"F44: fan standstill check failed": "F44: Gebläsestillstand fehlerhaft"
+"F43: fan does not reach the requested speed": "F43: Gebläsedrehzahl wird nicht erreicht"
+"F41: gas valve leaking": "F41: Gasventil undicht"
+"F38: flue gas pressure switch does not release at the fan standstill check": "F38: Abgasdruckwächter schaltet während der Stillstandskontrolle Gebläse nicht"
+"F36: water pressure too low": "F36: Anlagendruck zu niedrig"
+"F32: air pressure switch not in its rest position": "F32: Schaltkontakt Luftdruckwächter nicht in Ruhestellung"
+"W24: input H2 closed while set as a lockout input": "W24: Eingang H2 geschlossen, eingestellt auf Brennersperr-Funktion"
+"F23: flame signal without a flame": "F23: Flammenvortäuschung"
+"W22: flame lost during operation": "W22: Flammenausfall im Betrieb"
+"W21/F21: no flame at burner start": "W21/F21: keine Flammenbildung beim Brennerstart"
+"W18/F18: difference between limiter and flow temperature too large": "W18/F18: Differenz eSTB und Vorlauftemperatur zu groß"
+"W16: flue gas temperature too high": "W16: Abgastemperatur zu hoch"
+"W15/F15: difference between flow and return temperature too large": "W15/F15: Differenz Vorlauf- und Rücklauftemperatur zu groß"
+"W14: temperature at the safety limiter rises too fast": "W14: Temperatur am eSTB steigt zu schnell an"
+"W12: temperature at the safety limiter, flow or return sensor above 95 °C": "W12: Temperatur am eSTB, Vorlauf- oder Rücklauffühler über 95 °C"
+"F11: temperature at the safety limiter above 105 °C": "F11: Temperatur am eSTB über 105 °C"
+flow temperature (info value i35): Vorlauftemperatur (Anlagenwert i35)
+return temperature (info value i37): Rücklauftemperatur (Anlagenwert i37)
+flue gas temperature (info value i31): Abgastemperatur (Anlagenwert i31)
+outside temperature (info value i33): Außentemperatur (Anlagenwert i33)
+domestic hot water temperature (info value i34): Warmwassertemperatur (Anlagenwert i34)
+hydraulic separator temperature (info value i39): Weichentemperatur (Anlagenwert i39)
+WCM-CPU software version (info value i44): Softwareversion WCM-CPU (Anlagenwert i44)
+WCM-CUI software version (info value i45): Softwareversion WCM-CUI (Anlagenwert i45)
+boiler sequence 1, first position: Kesselfolge 1, erste Stelle
+boiler sequence 1, second position: Kesselfolge 1, zweite Stelle
+boiler sequence 2, first position: Kesselfolge 2, erste Stelle
+boiler sequence 2, second position: Kesselfolge 2, zweite Stelle
+de-couple excess over the system setpoint (parameter 551): Weichenüberhöhung über die Solltemperatur System (Parameter 551)
+de-couple maximum temperature (parameter 553): maximale Vorlauftemperatur am Fühler B22 (Parameter 553)
+heating circuit type: Heizkreistyp
+modulation differential added to the system setpoint for the modulation limit (parameter 538): "Abregeldifferenz: zur Solltemperatur System addiert ergibt sie die Abregeltemperatur (Parameter 538)"
+outside temperature, mixed: Außentemperatur gemischt
+primary sensor B24 of the plate exchanger; -100.0 when not fitted: Fühler Plattenwärmetauscher primär B24; -100.0 wenn nicht angeschlossen
+reduced hot-water setpoint (parameter 573): Absenk Warmwasser-Solltemperatur (Parameter 573)
+reduced hot-water setpoint: Absenk Warmwasser-Solltemperatur
+start time of the legionella protection (parameter 581): Legionellen Zeitpunkt (Parameter 581)
+maximum hot-water temperature: maximale Warmwassertemperatur
+mixer parameter: Mischerparameter
+running time of the circulation pump during the legionella protection: Laufzeit der Zirkulationspumpe während der Legionellenschutzfunktion
+state of the mixer-circuit pump: Zustand der Mischer-Heizkreispumpe
+"state of the H1 digital input: on while its contact is closed": "Zustand des Eingangs H1: ein, solange sein Kontakt geschlossen ist"
+circulation return temperature setpoint: Rücklauftemperatur Zirkulation (Sollwert)
+calorifier (buffer storage) excess, to make up for the losses of the pipes (parameter 561): Pufferüberhöhung, zum Ausgleich der Leitungsverluste (Parameter 561)
+# provisional terms, no German vendor source at hand
+floor-drying temperature, 0x8000 when no floor-drying sensor is connected: Estrichtemperatur, 0x8000 wenn kein Estrichfühler angeschlossen ist
+room-thermostat temperature, 0x8000 when no room thermostat is connected: Temperatur des Raumthermostats, 0x8000 wenn kein Raumthermostat angeschlossen ist
+lead time of the optimised switch-on, in minutes (steps of 15); 0 = off: Vorverlegung der Einschaltoptimierung, in Minuten (in Schritten von 15); 0 = aus
+set fan speed: Gebläse-Solldrehzahl
+actual fan speed in 1/s (info value i23 shows six times this value): aktuelle Gebläsedrehzahl in 1/s (Anlagenwert i23 zeigt das Sechsfache dieses Werts)
+fan PWM drive: PWM-Ansteuerung des Gebläses
+fan set speed, actual speed in 1/s (info value i23) and PWM drive: Gebläse-Solldrehzahl, aktuelle Drehzahl in 1/s (Anlagenwert i23) und PWM-Ansteuerung
+"heating-specialist parameters: address of the boiler in the cascade; the byte at EEPROM 0x51 (seventh data byte, not decoded) is the check byte of the block 0x1b to 0x50": "Parameter der Fachmann-Ebene: Geräteadresse des Kessels in der Kaskade; das Byte an EEPROM 0x51 (siebtes Datenbyte, nicht dekodiert) ist das Prüfbyte des Blocks 0x1b bis 0x50"
+"follows the power request of the cascade manager, not the burner: on from the request to its end, also with the burner off (the name is historical)": "folgt der Leistungsanforderung des Kaskadenmanagers, nicht dem Brenner: ein von der Anforderung bis zu ihrem Ende, auch bei ausgeschaltetem Brenner (der Name ist historisch)"
+"follows the power request of the cascade manager, not the fan: on before the burner starts, off in post-purge (the name is historical)": "folgt der Leistungsanforderung des Kaskadenmanagers, nicht dem Gebläse: ein vor dem Brennerstart, aus in der Nachbelüftung (der Name ist historisch)"
+burner hours since the last service (maintenance counter i46): Brennerstunden seit der letzten Wartung (Wartungszähler i46)
+fault minute: Minute des Fehlers
+fault hour: Stunde des Fehlers
+fault day of the month: Tag des Monats des Fehlers
+fault month: Monat des Fehlers
+fault year: Jahr des Fehlers
+day of the month on which the holiday period starts: Tag des Monats, an dem der Urlaubszeitraum beginnt
+month in which the holiday period starts: Monat, in dem der Urlaubszeitraum beginnt
+year of the start date of the holiday period, two digits; 0 = no period: Jahr des Beginns des Urlaubszeitraums, zweistellig; 0 = kein Zeitraum
+holiday start date, three registers read in one telegram, distributed to day/month/third: Beginn des Urlaubszeitraums, drei Register in einem Telegramm gelesen, verteilt auf day/month/third
+holiday end date, three registers read in one telegram, distributed to day/month/third: Ende des Urlaubszeitraums, drei Register in einem Telegramm gelesen, verteilt auf day/month/third
+outside, flow and hot-water information temperatures, read in one telegram, distributed to their messages: Außen-, Vorlauf- und Warmwassertemperatur der Anlagenwerte, in einem Telegramm gelesen, verteilt auf ihre Nachrichten
+day of the month on which the holiday period ends: Tag des Monats, an dem der Urlaubszeitraum endet
+month in which the holiday period ends: Monat, in dem der Urlaubszeitraum endet
+year of the end date of the holiday period, two digits; 0 = no period: Jahr des Endes des Urlaubszeitraums, zweistellig; 0 = kein Zeitraum
+day of the month: Tag des Monats
+month: Monat
+month of the year: Monat des Jahres
+year: Jahr
+minute: Minute
+second: Sekunde
+"W39: de-coupling sensor defective": "W39: Weichenfühler defekt"
+"F37: return sensor defective": "F37: Rücklauffühler defekt"
+"F35: flow sensor defective": "F35: Vorlauffühler defekt"
+"W34: hot-water sensor defective": "W34: Warmwasserfühler defekt"
+"W33: outside sensor defective": "W33: Außenfühler defekt"
+"F31: flue gas sensor defective": "F31: Abgasfühler defekt"
+"F30: sensor of the safety temperature limiter defective": "F30: Fühler des Sicherheitstemperaturbegrenzers defekt"
+requested flow setpoint: angeforderter Vorlaufsollwert
+flow temperature the heating circuit requests from the heat source: Vorlauftemperatur, die der Heizkreis beim Wärmeerzeuger anfordert
+maximum flow temperature limit: Begrenzung der maximalen Vorlauftemperatur
+room-controller / heating-module exchange: Datenaustausch Fernbedienstation / Erweiterungsmodul
+switching differential of the calorifier: Schaltdifferenz des Puffers
+status byte: Statusbyte
+boiler status broadcast by the WTC: Kesselstatus, vom WTC gesendet
+configuration status: Konfigurationsstatus
+error status, 0 when no error is pending: Fehlercode, 0 wenn kein Fehler ansteht
+firmware version, major part: Softwareversion, Hauptteil
+firmware version, minor part: Softwareversion, Nebenteil
+hours with mains on: Stunden unter Netzspannung
+operating hours, burner hours and burner starts: Betriebsstunden, Brennerstunden und Brennerstarts
+fault number: Fehlernummer
+"fault history: address of the last byte written": "Fehlerspeicher: Adresse des zuletzt geschriebenen Bytes"
+selected fault-log entry (0 = most recent): ausgewählter Eintrag der Fehlerhistorie (0 = der jüngste)
+fault code of the selected entry: Fehlercode des ausgewählten Eintrags
+fault type of the selected entry: Fehlerart des ausgewählten Eintrags
+device that raised the selected entry: Fehlerquelle des ausgewählten Eintrags
+percent: Prozent
+heat demand of the cascade manager to the first boiler: Wärmeanforderung des Kaskadenmanagers an das erste Brennwertgerät
+heat demand of the cascade manager to the second boiler: Wärmeanforderung des Kaskadenmanagers an das zweite Brennwertgerät
+heat demand of the room unit, sent to master 0xf1 (the cascade manager where one is fitted): Wärmeanforderung der Fernbedienstation, an Master 0xf1 gesendet (den Kaskadenmanager, wo einer eingebaut ist)
+requested flow temperature: angeforderte Vorlauftemperatur
+modulation demand: Modulationsanforderung
+"request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "Anforderungsstatus: Leistung angefordert (0x66, 0xee) oder nicht (0x55, 0x00) vom Kaskadenmanager; Heizbetrieb freigegeben (0xbb) oder nicht (0x55) von einer Fernbedienstation"
+second byte, meaning not established: zweites Byte, Bedeutung nicht ermittelt
+fifth and sixth byte, meaning not established: fünftes und sechstes Byte, Bedeutung nicht ermittelt
+ninth byte, meaning not established: neuntes Byte, Bedeutung nicht ermittelt
+sixth to eighth byte, meaning not established: sechstes bis achtes Byte, Bedeutung nicht ermittelt
+fault counters, numbers 57 to 51: Fehlerzähler, Nummern 57 bis 51
+fault counters, numbers 49 to 45: Fehlerzähler, Nummern 49 bis 45
+fault counters, numbers 44 to 38: Fehlerzähler, Nummern 44 bis 38
+fault counters, numbers 37 to 33: Fehlerzähler, Nummern 37 bis 33
+fault counters, numbers 32 to 23: Fehlerzähler, Nummern 32 bis 23
+fault counters, numbers 22 to 15: Fehlerzähler, Nummern 22 bis 15
+fault counters, numbers 14 to 11: Fehlerzähler, Nummern 14 bis 11
+"first answer byte: 0, or the number of bytes asked for when the data read 0": "erstes Antwortbyte: 0, oder die Anzahl der angefragten Bytes, wenn die Daten 0 lesen"
+"setback room temperature setpoint, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "Absenk Raumtemperatur (Sollwert), nur lesbar: beobachtet als Sollwert der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "Raumfrosttemperatur (Sollwert des Frostschutzes), nur lesbar: beobachtet als Sollwert der Fernbedienstation 1, geschrieben über 35.w.fs1"
+hot water excess over its setpoint, as a temperature difference; which parameter it is is not established: Warmwasser-Überhöhung über den Sollwert, als Differenztemperatur; welcher Parameter es ist, ist nicht ermittelt
+boiler of the cascade, by its letter: Brennwertgerät der Kaskade, nach seinem Buchstaben
+heating circuit type, read only: Heizkreistyp, nur lesbar
+room setpoint in effect: aktuelle Raumsolltemperatur
+software version, major part: Softwareversion, Hauptteil
+software version, minor part: Softwareversion, Nebenteil
+"event counters: burner hours and ignitions of the day, switch-ons, resets, shut-offs": "Ereigniszähler: Brennerstunden und Zündungen des Tages, Einschaltungen, Resets, Abschaltungen"
+burner hours of the current day, by the firmware symbol: Brennerstunden des laufenden Tages, nach dem Symbol der Firmware
+ignitions of the current day, by the firmware symbol: Zündungen des laufenden Tages, nach dem Symbol der Firmware
+number of mains switch-ons: Anzahl der Netz-Einschaltungen
+number of resets: Anzahl der Resets
+number of shut-offs: Anzahl der Abschaltungen
+day of the start of summer time: Tag des Beginns der Sommerzeit
+month of the start of summer time: Monat des Beginns der Sommerzeit
+day of the end of summer time: Tag des Endes der Sommerzeit
+month of the end of summer time: Monat des Endes der Sommerzeit
+clock of the room unit, day of the month: Uhr der Fernbedienstation, Tag des Monats
+clock of the room unit, month: Uhr der Fernbedienstation, Monat
+clock of the room unit, year on two digits: Uhr der Fernbedienstation, Jahr zweistellig
+clock of the room unit, hour: Uhr der Fernbedienstation, Stunde
+clock of the room unit, minute: Uhr der Fernbedienstation, Minute
+day of the end of summer time (parameter 594): Tag des Endes der Sommerzeit (Parameter 594)
+day of the start of summer time (parameter 593): Tag des Beginns der Sommerzeit (Parameter 593)
+month of the end of summer time (parameter 594): Monat des Endes der Sommerzeit (Parameter 594)
+month of the start of summer time (parameter 593): Monat des Beginns der Sommerzeit (Parameter 593)
+
+# patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
+"heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Dienstag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Dienstag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Dienstag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Mittwoch, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Mittwoch, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Mittwoch, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Donnerstag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Donnerstag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Donnerstag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Freitag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Freitag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Freitag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Samstag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Samstag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Samstag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Sonntag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Sonntag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 1, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Sonntag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Montag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Montag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Dienstag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Dienstag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Dienstag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Mittwoch, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Mittwoch, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Mittwoch, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Donnerstag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Donnerstag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Donnerstag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Freitag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Freitag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Freitag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Samstag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Samstag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Samstag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Sonntag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Sonntag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 2, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 2, Sonntag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Montag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Montag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Dienstag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Dienstag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Dienstag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Mittwoch, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Mittwoch, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Mittwoch, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Donnerstag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Donnerstag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Donnerstag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Freitag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Freitag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Freitag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Samstag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Samstag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Samstag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Sonntag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Sonntag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"heating program 3, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 3, Sonntag, Heizphase 3, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
+heating program 1, Monday slot 1: Heizprogramm 1, Montag, Heizphase 1
+heating program 1, Monday slot 2: Heizprogramm 1, Montag, Heizphase 2
+heating program 1, Monday slot 3: Heizprogramm 1, Montag, Heizphase 3
+heating program 1, Tuesday slot 1: Heizprogramm 1, Dienstag, Heizphase 1
+heating program 1, Tuesday slot 2: Heizprogramm 1, Dienstag, Heizphase 2
+heating program 1, Tuesday slot 3: Heizprogramm 1, Dienstag, Heizphase 3
+heating program 1, Wednesday slot 1: Heizprogramm 1, Mittwoch, Heizphase 1
+heating program 1, Wednesday slot 2: Heizprogramm 1, Mittwoch, Heizphase 2
+heating program 1, Wednesday slot 3: Heizprogramm 1, Mittwoch, Heizphase 3
+heating program 1, Thursday slot 1: Heizprogramm 1, Donnerstag, Heizphase 1
+heating program 1, Thursday slot 2: Heizprogramm 1, Donnerstag, Heizphase 2
+heating program 1, Thursday slot 3: Heizprogramm 1, Donnerstag, Heizphase 3
+heating program 1, Friday slot 1: Heizprogramm 1, Freitag, Heizphase 1
+heating program 1, Friday slot 2: Heizprogramm 1, Freitag, Heizphase 2
+heating program 1, Friday slot 3: Heizprogramm 1, Freitag, Heizphase 3
+heating program 1, Saturday slot 1: Heizprogramm 1, Samstag, Heizphase 1
+heating program 1, Saturday slot 2: Heizprogramm 1, Samstag, Heizphase 2
+heating program 1, Saturday slot 3: Heizprogramm 1, Samstag, Heizphase 3
+heating program 1, Sunday slot 1: Heizprogramm 1, Sonntag, Heizphase 1
+heating program 1, Sunday slot 2: Heizprogramm 1, Sonntag, Heizphase 2
+heating program 1, Sunday slot 3: Heizprogramm 1, Sonntag, Heizphase 3
+heating program 2, Monday slot 1: Heizprogramm 2, Montag, Heizphase 1
+heating program 2, Monday slot 2: Heizprogramm 2, Montag, Heizphase 2
+heating program 2, Monday slot 3: Heizprogramm 2, Montag, Heizphase 3
+heating program 2, Tuesday slot 1: Heizprogramm 2, Dienstag, Heizphase 1
+heating program 2, Tuesday slot 2: Heizprogramm 2, Dienstag, Heizphase 2
+heating program 2, Tuesday slot 3: Heizprogramm 2, Dienstag, Heizphase 3
+heating program 2, Wednesday slot 1: Heizprogramm 2, Mittwoch, Heizphase 1
+heating program 2, Wednesday slot 2: Heizprogramm 2, Mittwoch, Heizphase 2
+heating program 2, Wednesday slot 3: Heizprogramm 2, Mittwoch, Heizphase 3
+heating program 2, Thursday slot 1: Heizprogramm 2, Donnerstag, Heizphase 1
+heating program 2, Thursday slot 2: Heizprogramm 2, Donnerstag, Heizphase 2
+heating program 2, Thursday slot 3: Heizprogramm 2, Donnerstag, Heizphase 3
+heating program 2, Friday slot 1: Heizprogramm 2, Freitag, Heizphase 1
+heating program 2, Friday slot 2: Heizprogramm 2, Freitag, Heizphase 2
+heating program 2, Friday slot 3: Heizprogramm 2, Freitag, Heizphase 3
+heating program 2, Saturday slot 1: Heizprogramm 2, Samstag, Heizphase 1
+heating program 2, Saturday slot 2: Heizprogramm 2, Samstag, Heizphase 2
+heating program 2, Saturday slot 3: Heizprogramm 2, Samstag, Heizphase 3
+heating program 2, Sunday slot 1: Heizprogramm 2, Sonntag, Heizphase 1
+heating program 2, Sunday slot 2: Heizprogramm 2, Sonntag, Heizphase 2
+heating program 2, Sunday slot 3: Heizprogramm 2, Sonntag, Heizphase 3
+heating program 3, Monday slot 1: Heizprogramm 3, Montag, Heizphase 1
+heating program 3, Monday slot 2: Heizprogramm 3, Montag, Heizphase 2
+heating program 3, Monday slot 3: Heizprogramm 3, Montag, Heizphase 3
+heating program 3, Tuesday slot 1: Heizprogramm 3, Dienstag, Heizphase 1
+heating program 3, Tuesday slot 2: Heizprogramm 3, Dienstag, Heizphase 2
+heating program 3, Tuesday slot 3: Heizprogramm 3, Dienstag, Heizphase 3
+heating program 3, Wednesday slot 1: Heizprogramm 3, Mittwoch, Heizphase 1
+heating program 3, Wednesday slot 2: Heizprogramm 3, Mittwoch, Heizphase 2
+heating program 3, Wednesday slot 3: Heizprogramm 3, Mittwoch, Heizphase 3
+heating program 3, Thursday slot 1: Heizprogramm 3, Donnerstag, Heizphase 1
+heating program 3, Thursday slot 2: Heizprogramm 3, Donnerstag, Heizphase 2
+heating program 3, Thursday slot 3: Heizprogramm 3, Donnerstag, Heizphase 3
+heating program 3, Friday slot 1: Heizprogramm 3, Freitag, Heizphase 1
+heating program 3, Friday slot 2: Heizprogramm 3, Freitag, Heizphase 2
+heating program 3, Friday slot 3: Heizprogramm 3, Freitag, Heizphase 3
+heating program 3, Saturday slot 1: Heizprogramm 3, Samstag, Heizphase 1
+heating program 3, Saturday slot 2: Heizprogramm 3, Samstag, Heizphase 2
+heating program 3, Saturday slot 3: Heizprogramm 3, Samstag, Heizphase 3
+heating program 3, Sunday slot 1: Heizprogramm 3, Sonntag, Heizphase 1
+heating program 3, Sunday slot 2: Heizprogramm 3, Sonntag, Heizphase 2
+heating program 3, Sunday slot 3: Heizprogramm 3, Sonntag, Heizphase 3
+"hot-water program stored in the room unit, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"hot-water program stored in the room unit, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Warmwasserprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+hot-water program stored in the room unit, Monday slot 1: Warmwasserprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 1
+hot-water program stored in the room unit, Monday slot 2: Warmwasserprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 2
+hot-water program stored in the room unit, Monday slot 3: Warmwasserprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 3
+hot-water program stored in the room unit, Tuesday slot 1: Warmwasserprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 1
+hot-water program stored in the room unit, Tuesday slot 2: Warmwasserprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 2
+hot-water program stored in the room unit, Tuesday slot 3: Warmwasserprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 3
+hot-water program stored in the room unit, Wednesday slot 1: Warmwasserprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 1
+hot-water program stored in the room unit, Wednesday slot 2: Warmwasserprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 2
+hot-water program stored in the room unit, Wednesday slot 3: Warmwasserprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 3
+hot-water program stored in the room unit, Thursday slot 1: Warmwasserprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 1
+hot-water program stored in the room unit, Thursday slot 2: Warmwasserprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 2
+hot-water program stored in the room unit, Thursday slot 3: Warmwasserprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 3
+hot-water program stored in the room unit, Friday slot 1: Warmwasserprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 1
+hot-water program stored in the room unit, Friday slot 2: Warmwasserprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 2
+hot-water program stored in the room unit, Friday slot 3: Warmwasserprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 3
+hot-water program stored in the room unit, Saturday slot 1: Warmwasserprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 1
+hot-water program stored in the room unit, Saturday slot 2: Warmwasserprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 2
+hot-water program stored in the room unit, Saturday slot 3: Warmwasserprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 3
+hot-water program stored in the room unit, Sunday slot 1: Warmwasserprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 1
+hot-water program stored in the room unit, Sunday slot 2: Warmwasserprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 2
+hot-water program stored in the room unit, Sunday slot 3: Warmwasserprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 3
+"circulation program stored in the room unit, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 1, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 2, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+"circulation program stored in the room unit, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Zirkulationsprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 3, nur lesbar: beobachtet als Zeitfenster der Fernbedienstation 1, geschrieben über 35.w.fs1"
+circulation program stored in the room unit, Monday slot 1: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 1
+circulation program stored in the room unit, Monday slot 2: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 2
+circulation program stored in the room unit, Monday slot 3: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Montag, Zeitfenster 3
+circulation program stored in the room unit, Tuesday slot 1: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 1
+circulation program stored in the room unit, Tuesday slot 2: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 2
+circulation program stored in the room unit, Tuesday slot 3: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Dienstag, Zeitfenster 3
+circulation program stored in the room unit, Wednesday slot 1: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 1
+circulation program stored in the room unit, Wednesday slot 2: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 2
+circulation program stored in the room unit, Wednesday slot 3: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Mittwoch, Zeitfenster 3
+circulation program stored in the room unit, Thursday slot 1: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 1
+circulation program stored in the room unit, Thursday slot 2: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 2
+circulation program stored in the room unit, Thursday slot 3: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Donnerstag, Zeitfenster 3
+circulation program stored in the room unit, Friday slot 1: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 1
+circulation program stored in the room unit, Friday slot 2: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 2
+circulation program stored in the room unit, Friday slot 3: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Freitag, Zeitfenster 3
+circulation program stored in the room unit, Saturday slot 1: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 1
+circulation program stored in the room unit, Saturday slot 2: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 2
+circulation program stored in the room unit, Saturday slot 3: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Samstag, Zeitfenster 3
+circulation program stored in the room unit, Sunday slot 1: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 1
+circulation program stored in the room unit, Sunday slot 2: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 2
+circulation program stored in the room unit, Sunday slot 3: Zirkulationsprogramm, in der Fernbedienstation gespeichert, Sonntag, Zeitfenster 3
+Monday slot 1: Montag, Zeitfenster 1
+Monday slot 2: Montag, Zeitfenster 2
+Monday slot 3: Montag, Zeitfenster 3
+Tuesday slot 1: Dienstag, Zeitfenster 1
+Tuesday slot 2: Dienstag, Zeitfenster 2
+Tuesday slot 3: Dienstag, Zeitfenster 3
+Wednesday slot 1: Mittwoch, Zeitfenster 1
+Wednesday slot 2: Mittwoch, Zeitfenster 2
+Wednesday slot 3: Mittwoch, Zeitfenster 3
+Thursday slot 1: Donnerstag, Zeitfenster 1
+Thursday slot 2: Donnerstag, Zeitfenster 2
+Thursday slot 3: Donnerstag, Zeitfenster 3
+Friday slot 1: Freitag, Zeitfenster 1
+Friday slot 2: Freitag, Zeitfenster 2
+Friday slot 3: Freitag, Zeitfenster 3
+Saturday slot 1: Samstag, Zeitfenster 1
+Saturday slot 2: Samstag, Zeitfenster 2
+Saturday slot 3: Samstag, Zeitfenster 3
+Sunday slot 1: Sonntag, Zeitfenster 1
+Sunday slot 2: Sonntag, Zeitfenster 2
+Sunday slot 3: Sonntag, Zeitfenster 3
+fault history slot 1: Fehlerspeicher, Speicherplatz 1
+fault history slot 2: Fehlerspeicher, Speicherplatz 2
+fault history slot 3: Fehlerspeicher, Speicherplatz 3
+fault history slot 4: Fehlerspeicher, Speicherplatz 4
+fault history slot 5: Fehlerspeicher, Speicherplatz 5
+fault history slot 6: Fehlerspeicher, Speicherplatz 6
+# end of the patterned entries
