@@ -389,138 +389,141 @@ namespace ob {
 
   // 16 entries of 16 bytes at EEPROM 0x1bc to 0x2bb, entry n at 0x1bc + 16 x (n - 1), each read
   // in two parts (bytes 0 to 3 and 4 to 15, the split that was read for entry 5 across 0x200).
-  /** fault history: number (1 to 16) of the most recent entry, EEPROM 0x2bc */
+  // The entries are numbered in memory order, not by age: FaultHistoryEntry1 is the first slot
+  // (0x1bc), not the panel's "fault 1". The most recent is the entry the pointer names (entry 5
+  // was the panel's fault 1 when the pointer read 5).
+  /** fault history: number (1 to 16) of the most recent entry, EEPROM 0x2bc; the entries are numbered in memory order, so entry 1 is not the most recent */
   @inherit(memr)
   @ext(0x10, 0x06, 0x02, 0x02, 0xbc)
   model FaultHistoryPointer {
     value: UCH;
   }
 
-  /** fault history entry 1: fault, operating phase, load and burner run time */
+  /** fault history entry 1, in memory order: fault, operating phase, load and burner run time */
   @ext(0x04, 0x06, 0x01, 0x32, 0xbc)
   model FaultHistoryEntry1 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 1: pressure, valves, temperatures and burner starts */
+  /** fault history entry 1, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0x88, 0x06, 0x01, 0xb2, 0xc0)
   model FaultHistoryEntry1Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 2: fault, operating phase, load and burner run time */
+  /** fault history entry 2, in memory order: fault, operating phase, load and burner run time */
   @ext(0x74, 0x06, 0x01, 0x32, 0xcc)
   model FaultHistoryEntry2 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 2: pressure, valves, temperatures and burner starts */
+  /** fault history entry 2, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0x98, 0x06, 0x01, 0xb2, 0xd0)
   model FaultHistoryEntry2Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 3: fault, operating phase, load and burner run time */
+  /** fault history entry 3, in memory order: fault, operating phase, load and burner run time */
   @ext(0x64, 0x06, 0x01, 0x32, 0xdc)
   model FaultHistoryEntry3 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 3: pressure, valves, temperatures and burner starts */
+  /** fault history entry 3, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0xa8, 0x06, 0x01, 0xb2, 0xe0)
   model FaultHistoryEntry3Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 4: fault, operating phase, load and burner run time */
+  /** fault history entry 4, in memory order: fault, operating phase, load and burner run time */
   @ext(0x54, 0x06, 0x01, 0x32, 0xec)
   model FaultHistoryEntry4 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 4: pressure, valves, temperatures and burner starts */
+  /** fault history entry 4, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0xb8, 0x06, 0x01, 0xb2, 0xf0)
   model FaultHistoryEntry4Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 5: fault, operating phase, load and burner run time */
+  /** fault history entry 5, in memory order: fault, operating phase, load and burner run time */
   @ext(0x44, 0x06, 0x01, 0x32, 0xfc)
   model FaultHistoryEntry5 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 5: pressure, valves, temperatures and burner starts */
+  /** fault history entry 5, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0xd0, 0x06, 0x02, 0xb2, 0x00)
   model FaultHistoryEntry5Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 6: fault, operating phase, load and burner run time */
+  /** fault history entry 6, in memory order: fault, operating phase, load and burner run time */
   @ext(0x2c, 0x06, 0x02, 0x32, 0x0c)
   model FaultHistoryEntry6 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 6: pressure, valves, temperatures and burner starts */
+  /** fault history entry 6, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0xc0, 0x06, 0x02, 0xb2, 0x10)
   model FaultHistoryEntry6Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 7: fault, operating phase, load and burner run time */
+  /** fault history entry 7, in memory order: fault, operating phase, load and burner run time */
   @ext(0x3c, 0x06, 0x02, 0x32, 0x1c)
   model FaultHistoryEntry7 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 7: pressure, valves, temperatures and burner starts */
+  /** fault history entry 7, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0xf0, 0x06, 0x02, 0xb2, 0x20)
   model FaultHistoryEntry7Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 8: fault, operating phase, load and burner run time */
+  /** fault history entry 8, in memory order: fault, operating phase, load and burner run time */
   @ext(0x0c, 0x06, 0x02, 0x32, 0x2c)
   model FaultHistoryEntry8 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 8: pressure, valves, temperatures and burner starts */
+  /** fault history entry 8, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0xe0, 0x06, 0x02, 0xb2, 0x30)
   model FaultHistoryEntry8Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 9: fault, operating phase, load and burner run time */
+  /** fault history entry 9, in memory order: fault, operating phase, load and burner run time */
   @ext(0x1c, 0x06, 0x02, 0x32, 0x3c)
   model FaultHistoryEntry9 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 9: pressure, valves, temperatures and burner starts */
+  /** fault history entry 9, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0x90, 0x06, 0x02, 0xb2, 0x40)
   model FaultHistoryEntry9Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 10: fault, operating phase, load and burner run time */
+  /** fault history entry 10, in memory order: fault, operating phase, load and burner run time */
   @ext(0x6c, 0x06, 0x02, 0x32, 0x4c)
   model FaultHistoryEntry10 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 10: pressure, valves, temperatures and burner starts */
+  /** fault history entry 10, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0x80, 0x06, 0x02, 0xb2, 0x50)
   model FaultHistoryEntry10Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 11: fault, operating phase, load and burner run time */
+  /** fault history entry 11, in memory order: fault, operating phase, load and burner run time */
   @ext(0x7c, 0x06, 0x02, 0x32, 0x5c)
   model FaultHistoryEntry11 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 11: pressure, valves, temperatures and burner starts */
+  /** fault history entry 11, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0xb0, 0x06, 0x02, 0xb2, 0x60)
   model FaultHistoryEntry11Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 12: fault, operating phase, load and burner run time */
+  /** fault history entry 12, in memory order: fault, operating phase, load and burner run time */
   @ext(0x4c, 0x06, 0x02, 0x32, 0x6c)
   model FaultHistoryEntry12 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 12: pressure, valves, temperatures and burner starts */
+  /** fault history entry 12, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0xa0, 0x06, 0x02, 0xb2, 0x70)
   model FaultHistoryEntry12Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 13: fault, operating phase, load and burner run time */
+  /** fault history entry 13, in memory order: fault, operating phase, load and burner run time */
   @ext(0x5c, 0x06, 0x02, 0x32, 0x7c)
   model FaultHistoryEntry13 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 13: pressure, valves, temperatures and burner starts */
+  /** fault history entry 13, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0x50, 0x06, 0x02, 0xb2, 0x80)
   model FaultHistoryEntry13Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 14: fault, operating phase, load and burner run time */
+  /** fault history entry 14, in memory order: fault, operating phase, load and burner run time */
   @ext(0xac, 0x06, 0x02, 0x32, 0x8c)
   model FaultHistoryEntry14 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 14: pressure, valves, temperatures and burner starts */
+  /** fault history entry 14, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0x40, 0x06, 0x02, 0xb2, 0x90)
   model FaultHistoryEntry14Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 15: fault, operating phase, load and burner run time */
+  /** fault history entry 15, in memory order: fault, operating phase, load and burner run time */
   @ext(0xbc, 0x06, 0x02, 0x32, 0x9c)
   model FaultHistoryEntry15 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 15: pressure, valves, temperatures and burner starts */
+  /** fault history entry 15, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0x70, 0x06, 0x02, 0xb2, 0xa0)
   model FaultHistoryEntry15Values is Wolf.OilFaultHistoryValues;
 
-  /** fault history entry 16: fault, operating phase, load and burner run time */
+  /** fault history entry 16, in memory order: fault, operating phase, load and burner run time */
   @ext(0x8c, 0x06, 0x02, 0x32, 0xac)
   model FaultHistoryEntry16 is Wolf.OilFaultHistoryEntry;
 
-  /** fault history entry 16: pressure, valves, temperatures and burner starts */
+  /** fault history entry 16, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0x60, 0x06, 0x02, 0xb2, 0xb0)
   model FaultHistoryEntry16Values is Wolf.OilFaultHistoryValues;
 
