@@ -158,7 +158,7 @@ namespace ob {
   /** domestic hot water temperature (info value i34) */
   model DHWTemp is Wolf.DHWTemp;
 
-  /** pump, 0 off and 1 on (register 466); which pump is not established */
+  /** pump, 0 off and 1 on (register 466): the boiler's only pump, on in heating and while hot water is loaded (through the diverter valve), off without demand */
   @ext(0x81, 0xd2, 0x01)
   model PumpStatus is CrcRead<UIN>;
 

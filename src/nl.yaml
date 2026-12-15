@@ -349,7 +349,7 @@ number of flame losses, by the firmware symbol: teller vlamuitval, volgens het f
 "operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons": "bedrijfsstatistiek, EEPROM 0x34a tot 0x351: branderstarts, uren onder netspanning, inschakelingen van de netspanning"
 outside temperature, weighted over time (info value i12): gedempte buitentemperatuur (installatiewaarde i12)
 flow setpoint (info value i13): gewenste vertrektemperatuur (installatiewaarde i13)
-"pump, 0 off and 1 on (register 466); which pump is not established": "pomp, 0 uit en 1 aan (register 466); welke pomp is niet vastgesteld"
+"pump, 0 off and 1 on (register 466): the boiler's only pump, on in heating and while hot water is loaded (through the diverter valve), off without demand": "pomp, 0 uit en 1 aan (register 466): enige pomp van de ketel, aan bij verwarming en tijdens de warmwaterlading (via het drie-weg-ventiel), uit zonder vraag"
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, maandag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"

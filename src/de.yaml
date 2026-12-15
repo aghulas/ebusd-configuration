@@ -4208,7 +4208,7 @@ time since the last service (info value i45 shows it in tens of hours); not yet 
 warning (W) or fault (F): Warnung (W) oder Fehler (F)
 outside temperature, weighted over time (info value i12): gedämpfte Außentemperatur (Anlagenwert i12)
 flow setpoint (info value i13): Vorlaufsolltemperatur (Anlagenwert i13)
-"pump, 0 off and 1 on (register 466); which pump is not established": "Pumpe, 0 aus und 1 ein (Register 466); welche Pumpe, ist nicht festgestellt"
+"pump, 0 off and 1 on (register 466): the boiler's only pump, on in heating and while hot water is loaded (through the diverter valve), off without demand": "Pumpe, 0 aus und 1 ein (Register 466): einzige Pumpe des Kessels, ein im Heizbetrieb und während der Warmwasser-Ladung (über das Umschaltventil), aus ohne Anforderung"
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
