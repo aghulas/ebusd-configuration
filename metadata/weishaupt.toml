@@ -866,6 +866,82 @@ menu = "info_sensors"
 label = { en = "Return temperature (i36)", fr = "Température retour (i36)" }
 evidence = ["wtc-ob-third-party-reads"]
 
+# Info values and status registers the reporter polls (answer of 2026-12-15): labels proposed
+# 2026-12-15, not yet accepted by the owner (evidence/terms.md).
+
+[[entry]]
+circuits = ["ob"]
+message = "Load"
+kind = "live"
+menu = "info"
+label = { en = "Burner load (i11)", fr = "Puissance du brûleur (i11)" }
+evidence = ["wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "OutsideWeightedTemp"
+kind = "live"
+menu = "info"
+label = { en = "Weighted outside temperature (i12)", fr = "Température extérieure pondérée (i12)" }
+evidence = ["wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "HeatDemandTemp"
+kind = "live"
+menu = "info"
+label = { en = "Flow setpoint (i13)", fr = "Consigne de température départ (i13)" }
+evidence = ["wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FlueGasTemp"
+kind = "live"
+menu = "info_sensors"
+label = { en = "Flue gas temperature (i31)", fr = "Température des fumées (i31)" }
+evidence = ["wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "OutsideTemp"
+kind = "live"
+menu = "info_sensors"
+label = { en = "Outside temperature (i33)", fr = "Température extérieure (i33)" }
+evidence = ["wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "DHWTemp"
+kind = "live"
+menu = "info_sensors"
+label = { en = "Hot-water temperature (i34)", fr = "Température ECS (i34)" }
+evidence = ["wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "PumpStatus"
+kind = "state"
+menu = "info"
+label = { en = "Pump (register 466)", fr = "Circulateur (registre 466)" }
+evidence = ["wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "ErrorStatus"
+kind = "state"
+menu = "info"
+label = { en = "Fault code", fr = "Code défaut" }
+evidence = ["wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "SupplyMaxTemp"
+kind = "setting"
+menu = "specialist"
+label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads"]
+
 # Parameters: labels proposed 2026-12-14, accepted by the owner 2026-12-14.
 
 [[entry]]

@@ -4206,6 +4206,9 @@ steepness of the heating curve (parameter P22): Steilheit der Heizkennlinie (Par
 system frost protection temperature (parameter P23): Frostschutztemperatur der Anlage (Parameter P23)
 time since the last service (info value i45 shows it in tens of hours); not yet told apart from the burner hours: Zeit seit der letzten Wartung (Anlagenwert i45 zeigt sie in Zehnerstunden); noch nicht von den Brennerstunden unterschieden
 warning (W) or fault (F): Warnung (W) oder Fehler (F)
+outside temperature, weighted over time (info value i12): gedämpfte Außentemperatur (Anlagenwert i12)
+flow setpoint (info value i13): Vorlaufsolltemperatur (Anlagenwert i13)
+"pump, 0 off and 1 on (register 466); which pump is not established": "Pumpe, 0 aus und 1 ein (Register 466); welche Pumpe, ist nicht festgestellt"
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"

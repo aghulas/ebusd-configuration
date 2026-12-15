@@ -135,6 +135,41 @@ namespace ob {
   /** return temperature (info value i36) */
   model ReturnTemp is Wolf.ReturnTemp;
 
+  // --- Info values and status registers (50 22), read only ---
+  // The register numbers the reporter polls with an own definition, each compared with the
+  // panel; the temperatures are the registers the WTC-GB answers for the same info values.
+
+  /** burner load (info value i11) */
+  @ext(0xd8, 0x50, 0x10)
+  model Load is CrcRead<power10>;
+
+  /** outside temperature, weighted over time (info value i12) */
+  model OutsideWeightedTemp is Wolf.OutsideWeightedTemp;
+
+  /** flow setpoint (info value i13) */
+  model HeatDemandTemp is Wolf.HeatDemandTemp;
+
+  /** flue gas temperature (info value i31) */
+  model FlueGasTemp is Wolf.FlueGasTemp;
+
+  /** outside temperature (info value i33) */
+  model OutsideTemp is Wolf.OutsideTemp;
+
+  /** domestic hot water temperature (info value i34) */
+  model DHWTemp is Wolf.DHWTemp;
+
+  /** pump, 0 off and 1 on (register 466); which pump is not established */
+  @ext(0x81, 0xd2, 0x01)
+  model PumpStatus is CrcRead<UIN>;
+
+  /** error status, 0 when no error is pending */
+  @ext(0x5c, 0x01, 0x00)
+  model ErrorStatus is CrcRead<UIN>;
+
+  /** maximum flow temperature (parameter P31) */
+  @ext(0xf4, 0x27, 0x00)
+  model SupplyMaxTemp is CrcRead<temp10>;
+
   // --- Heating-specialist parameters read as registers (50 22), read only ---
   // The register numbers are those of the vendor tool's oil form; each value matched the panel.
 

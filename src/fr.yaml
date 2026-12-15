@@ -631,3 +631,8 @@ operating phase (info value i10): phase de fonctionnement (valeur d'information 
 "operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons": "statistiques de fonctionnement, EEPROM 0x34a à 0x351 : démarrages brûleur, heures sous tension, mises sous tension"
 time since the last service (info value i45 shows it in tens of hours); not yet told apart from the burner hours: temps depuis le dernier entretien (la valeur d'information i45 l'affiche en dizaines d'heures) ; pas encore distingué des heures de fonctionnement du brûleur
 warning (W) or fault (F): alarme (W) ou défaut (F)
+
+# oil boiler WTC-OB (08.w.ob.HW5103), info values and status registers: proposed 2026-12-15, not yet accepted
+outside temperature, weighted over time (info value i12): température extérieure pondérée (valeur d'information i12)
+flow setpoint (info value i13): consigne de température départ (valeur d'information i13)
+"pump, 0 off and 1 on (register 466); which pump is not established": "circulateur, 0 arrêt et 1 marche (registre 466) ; quel circulateur n'est pas établi"
