@@ -235,10 +235,13 @@ namespace fs2 {
   // Control variation, vendor parameter 315 / 316 of the room unit. 1 is the value in service,
   // the factory setting "outside temperature". 0 was written and read back on 2026-11-19: the
   // modules then broadcast the constant flow setpoint of the circuit type (60 and 75 °C), as
-  // the manual describes "constant flow". The manual also lists "room" and "outside and room";
-  // which of 2 and 3 is which is not established, so the field stays a number.
+  // the manual describes "constant flow". 2 and 3 were set with the vendor service tool on
+  // 2026-12-01 on the unit of circuit 3 and read back: its entry "weather/room compensated"
+  // wrote 2, "room compensated" wrote 3. With either, the room being above its setpoint, the
+  // unit withdrew its heat demand. The tool lists the four entries in the order of the values.
+  // The field stays a number, so that clients reading or writing 0 to 3 keep working.
 
-  /** control variation of the heating circuit (parameter 315): 0 constant flow temperature, 1 outside temperature */
+  /** control variation of the heating circuit (parameter 315): 0 constant flow temperature, 1 outside temperature, 2 outside and room temperature, 3 room temperature */
   @wcrc(0x41, 0x01)
   @inherit(crcr, crcw)
   model ControlVariation {

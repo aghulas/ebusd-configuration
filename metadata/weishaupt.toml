@@ -2707,16 +2707,18 @@ label = { en = "Holiday temperature level", fr = "Niveau de température pendant
 evidence = ["choice-date-program-writes"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
-# Control variation (batch B, 2026-11-19): 1 in service, 0 written and read back; no value has
-# an established name, so the write conditions carry open = ["meaning"].
+# Control variation (batch B, 2026-11-19): 1 in service, 0 written and read back. 2 and 3 set
+# with the vendor service tool and read back on 2026-12-01, which names the four values (the
+# comment of the CSV gives them); until then the write conditions carried open = ["meaning"].
+# The field stays a number 0 to 3, so it has no value labels here.
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
 message = "ControlVariation"
 kind = "setting"
 menu = "control"
 label = { en = "Control variation", fr = "Variante de régulation" }
-evidence = ["room-units-control-variation"]
-write = { source = "ff", risk = "regulation", proof = "change-observed", open = ["meaning"] }
+evidence = ["room-units-control-variation", "service-tool-control-variation-decouple-max"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 # Holiday dates of the three room units (batch D, 2026-11-19): day and month written from ff.
 # The third register of each date was written and read back too (0 and 24). It holds the year on
