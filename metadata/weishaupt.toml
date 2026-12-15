@@ -88,13 +88,14 @@ ForcedVenting = { en = "Forced venting", fr = "Ventilation forcée" }
 # operating phase of the oil automat WTC-OB (08.w.ob): the manual's terms (83314005 p. 45), with
 # BurnerOff, StandbyCheckFan, PostPurge and ForcedVenting shared with the list above. Cutoff (12)
 # is not in the manual: seen during a W12 cutoff of one boiler (evidence/wtc-ob-third-party-reads.md).
-# Accepted by the owner on 2026-12-14.
+# Accepted by the owner on 2026-12-14; the label of ControlRelease (phase 7, burner in operation,
+# 83314005 p. 45) was completed on 2026-12-15.
 OilPreheating = { en = "Oil preheating", fr = "Préchauffage fioul" }
 PrepurgePreignition = { en = "Prepurge / pre-ignition", fr = "Préventilation / Préallumage" }
 SafetyTime = { en = "Safety time", fr = "Temps de sécurité" }
 PostIgnition = { en = "Post-ignition", fr = "Post-allumage" }
 FlameStabilisation = { en = "Flame stabilisation", fr = "Stabilisation de flamme" }
-ControlRelease = { en = "Control release", fr = "Libération du régulateur" }
+ControlRelease = { en = "Control release (burner in operation)", fr = "Libération du régulateur (brûleur en service)" }
 Cutoff = { en = "Cutoff", fr = "Coupure" }
 # entry of a fault history
 fault = { en = "Fault", fr = "Défaut" }
@@ -483,11 +484,12 @@ circulationpumprunon = { label = { en = "Circulation pump run-on (P54)", fr = "P
 serviceinterval = { label = { en = "Service interval (P70)", fr = "Intervalle d'entretien (P70)" } }
 
 # Oil boiler WTC-OB: statistics, fault counters and fault history; labels proposed 2026-12-14,
-# accepted by the owner the same day.
+# accepted by the owner the same day. flamelosses takes the manual's term (i48, 83314005 p. 46)
+# since 2026-12-15.
 [fields.ob_statistics1]
 include = "memory"
 failedignitions = { label = { en = "Failed ignitions", fr = "Allumages ratés" } }
-flamelosses = { label = { en = "Flame losses (by the symbol)", fr = "Pertes de flamme (selon le symbole)" } }
+flamelosses = { label = { en = "Flame losses", fr = "Disparitions de flamme" } }
 servicecounter = { label = { en = "Since the last service (i45)", fr = "Depuis le dernier entretien (i45)" } }
 oilconsumption = { label = { en = "Oil consumption (i46, i47)", fr = "Consommation de fioul (i46, i47)" } }
 burnerhours = { label = { en = "Burner operating hours (i42, i43)", fr = "Heures de fonctionnement du brûleur (i42, i43)" } }
@@ -867,7 +869,7 @@ label = { en = "Return temperature (i36)", fr = "Température retour (i36)" }
 evidence = ["wtc-ob-third-party-reads"]
 
 # Info values and status registers the reporter polls (answer of 2026-12-15): labels proposed
-# 2026-12-15, not yet accepted by the owner (evidence/terms.md).
+# 2026-12-15, accepted by the owner the same day (evidence/terms.md).
 
 [[entry]]
 circuits = ["ob"]
