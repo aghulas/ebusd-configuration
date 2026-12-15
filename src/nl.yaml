@@ -250,8 +250,9 @@ fan PWM drive: PWM-sturing van de ventilator
 fan set speed, actual speed in 1/s (info value i23) and PWM drive: gewenst ventilatortoerental, actueel toerental in 1/s (installatiewaarde i23) en PWM-sturing
 "heating-specialist parameters: address of the boiler in the cascade; the byte at EEPROM 0x51 (seventh data byte, not decoded) is the check byte of the block 0x1b to 0x50": "parameters van het vakmanmenu: toesteladres van de ketel in de cascade; de byte op EEPROM 0x51 (zevende databyte, niet gedecodeerd) is de controlebyte van het blok 0x1b tot 0x50"
 status of the first boiler: status van de eerste condensatieketel
-"follows the power request of the cascade manager, not the burner: on from the request to its end, also with the burner off (the name is historical)": "volgt de vermogensaanvraag van de cascademanager, niet de brander: aan van de aanvraag tot haar einde, ook bij uitgeschakelde brander (de naam is historisch)"
-"follows the power request of the cascade manager, not the fan: on before the burner starts, off in post-purge (the name is historical)": "volgt de vermogensaanvraag van de cascademanager, niet de ventilator: aan vóór de branderstart, uit tijdens de naventilatie (de naam is historisch)"
+"on while the boiler has a power request of the cascade manager, from the request to its end, whatever the burner does; turns a moment after PowerRequested": "aan zolang de ketel een vermogensaanvraag van de cascademanager heeft, van de aanvraag tot haar einde, wat de brander ook doet; schakelt kort na PowerRequested"
+"same bit as in the boiler status; never seen set in the manager's broadcast": "zelfde bit als in de ketelstatus; nooit gezet gezien in de broadcast van de manager"
+"on while the boiler has a power request of the cascade manager, from the request to its end, whatever the burner and the fan do": "aan zolang de ketel een vermogensaanvraag van de cascademanager heeft, van de aanvraag tot haar einde, wat brander en ventilator ook doen"
 status of the second boiler: status van de tweede condensatieketel
 burner hours since the last service (maintenance counter i46): werkingsuren brander sinds het laatste onderhoud (onderhoudsteller i46)
 fault minute: minuut van de fout

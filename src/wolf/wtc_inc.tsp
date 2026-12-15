@@ -1525,22 +1525,23 @@ model Status {
   @values(_onoff) Error: BI7;
   @values(_onoff) ManualStartUp: BI0;
 
-  // BurnerStatus and Fan do not show the burner or the fan on a WTC-GB under a cascade manager:
+  // PowerRequestTaken and PowerRequested follow the power request on a WTC-GB under a cascade manager:
   // over ten days (2026-11-09 to 11-19, 647 starts and 648 stops of two boilers) both equal the
   // power request of the manager's heat demand (PowerDemand status 0x66 / 0xee) in all but 24 of
   // 57 119 status telegrams, 22 of those sent within a second of a change. Both are on with the
   // burner off before a start and off while the boiler still fires after the request is
-  // withdrawn and in post-purge. What each bit is exactly is not established; Fan turns just
-  // before BurnerStatus. Names are frozen. Evidence: boiler-status-demand-bits.
-  /** follows the power request of the cascade manager, not the burner: on from the request to its end, also with the burner off (the name is historical) */
-  @values(_onoff) BurnerStatus: BI1;
+  // withdrawn and in post-purge; read against the fan speed over one start and one stop, the
+  // second bit is off in the post-purge telegram. What each bit is exactly is not established;
+  // PowerRequested turns just before PowerRequestTaken. Evidence: boiler-status-demand-bits.
+  /** on while the boiler has a power request of the cascade manager, from the request to its end, whatever the burner does; turns a moment after PowerRequested */
+  @values(_onoff) PowerRequestTaken: BI1;
 
   Ukn3_3: BI2;
   @values(_onoff) Service: BI3;
   Ukn3_5: BI4;
 
-  /** follows the power request of the cascade manager, not the fan: on before the burner starts, off in post-purge (the name is historical) */
-  @values(_onoff) Fan: BI5;
+  /** on while the boiler has a power request of the cascade manager, from the request to its end, whatever the burner and the fan do */
+  @values(_onoff) PowerRequested: BI5;
 
   @values(_onoff) CircPump: BI6;
 

@@ -92,11 +92,19 @@ namespace ka {
     @values(_onoff) Pump: BI6;
     @values(_onoff) Error: BI7;
     @values(_onoff) ManualStartUp: BI0;
-    @values(_onoff) BurnerStatus: BI1;
+
+    /** same bit as in the boiler status; never seen set in the manager's broadcast */
+    @values(_onoff)
+    PowerRequestTaken: BI1;
+
     Ukn3_3: BI2;
     @values(_onoff) Service: BI3;
     Ukn3_5: BI4;
-    @values(_onoff) Fan: BI5;
+
+    /** same bit as in the boiler status; never seen set in the manager's broadcast */
+    @values(_onoff)
+    PowerRequested: BI5;
+
     @values(_onoff) CircPump: BI6;
 
     // On from the start of a hot-water load (setpoint minus the switching difference) to its

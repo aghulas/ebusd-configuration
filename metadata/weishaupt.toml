@@ -502,9 +502,9 @@ gasvalve2 = { label = { en = "Gas valve 2", fr = "Vanne gaz 2" } }
 pump = { label = { en = "Pump", fr = "Circulateur" } }
 error = { label = { en = "Fault", fr = "Défaut" } }
 manualstartup = { label = { en = "Manual start-up", fr = "Réglage manuel de la puissance" } }
-burnerstatus = { label = { en = "Power request taken", fr = "Demande de puissance prise en compte" } }
+powerrequesttaken = { label = { en = "Power request taken", fr = "Demande de puissance prise en compte" } }
 service = { label = { en = "Service", fr = "Entretien" } }
-fan = { label = { en = "Power requested", fr = "Puissance demandée" } }
+powerrequested = { label = { en = "Power requested", fr = "Puissance demandée" } }
 circpump = { label = { en = "Circulation pump", fr = "Pompe de circulation ECS" } }
 dhwload = { label = { en = "Hot-water load", fr = "Charge ECS" } }
 load = { label = { en = "Burner load", fr = "Puissance du brûleur" }, kind = "live" }
@@ -610,9 +610,10 @@ gasvalve2 = { label = { en = "Gas valve 2", fr = "Vanne gaz 2" } }
 pump = { label = { en = "Pump", fr = "Circulateur" } }
 error = { label = { en = "Fault", fr = "Défaut" } }
 manualstartup = { label = { en = "Manual start-up", fr = "Réglage manuel de la puissance" } }
-burnerstatus = { label = { en = "Power request taken", fr = "Demande de puissance prise en compte" } }
+# 3.0.0: named burnerstatus and fan up to 2.x
+powerrequesttaken = { label = { en = "Power request taken", fr = "Demande de puissance prise en compte" }, renamed_from = "burnerstatus" }
 service = { label = { en = "Service", fr = "Entretien" } }
-fan = { label = { en = "Power requested", fr = "Puissance demandée" } }
+powerrequested = { label = { en = "Power requested", fr = "Puissance demandée" }, renamed_from = "fan" }
 circpump = { label = { en = "Circulation pump", fr = "Pompe de circulation ECS" } }
 dhwpump = { label = { en = "Hot water pump", fr = "Pompe ECS" } }
 load = { label = { en = "Burner load", fr = "Puissance du brûleur" }, kind = "live" }
