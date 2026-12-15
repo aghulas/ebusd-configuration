@@ -110,12 +110,9 @@ model OilFaultHistoryValues {
 // 0520 and hardware 5103, a single boiler without system manager. HW5103 in the file name makes
 // ebusd load this file for that hardware only: the WTC-GB automats (hardware 0501) keep
 // 08.w.bc1.SW1104, and an automat with another hardware keeps what it got before. The status
-// this boiler broadcasts (50 0A to 0xfe) matches KaStatus of the broadcast file by its ID and
-// decodes with it, but its field names describe the WTC-GB under a system manager. On this boiler
-// byte 1 is the phase of _oilOperatingPhase (KaStatus gives the gas names, 12 as a number), byte
-// 2 bits 08 / 10 / 20 the flame and oil valves 1 / 2, bit 80 set during a W12 cutoff, byte 3 bit
-// 02 the heating release from input H1, 40 / 80 the diverter valve on heating / hot water, and
-// the last byte the flow setpoint; KaStatus is left as it is. Evidence:
+// this boiler broadcasts (50 0A to 0xfe) has the ID and layout of KaStatus of the broadcast file,
+// whose field names describe the WTC-GB under a system manager; Status below decodes it with the
+// meaning of each byte on this boiler and takes it from KaStatus where this file is loaded. Evidence:
 // wtc-ob-third-party-reads, oil-series-vendor-table for where the vendor tool reads each
 // parameter, and wtc-ob-history-statistics for the statistics and the fault history.
 namespace ob {
@@ -169,6 +166,73 @@ namespace ob {
   /** maximum flow temperature (parameter P31) */
   @ext(0xf4, 0x27, 0x00)
   model SupplyMaxTemp is CrcRead<temp10>;
+
+  // --- Status broadcast (50 0A to 0xfe from 0xf1), passive ---
+  // The telegram KaStatus of the broadcast file decodes, with the meaning of the bytes on this
+  // boiler. ebusd takes a passive message with a fixed source before one without, and this file
+  // is loaded for hardware 5103 only: on the WTC-OB this message gets the telegram, elsewhere
+  // KaStatus keeps it (and stays empty on the WTC-OB). The source 0xf1 and the bits are those of
+  // one boiler without system manager. Byte 6 read 0xff in every telegram, although that boiler
+  // has a flue gas sensor; bits not named here were never seen set in 13 days.
+  /** status the oil boiler broadcasts every 30 s */
+  @passive
+  @zz(BROADCAST)
+  @qq(0xf1)
+  @ext(0x50, 0x0a)
+  model Status {
+    /** status byte */
+    Status1: UCH;
+
+    /** operating phase (info value i10) */
+    @values(Wolf._oilOperatingPhase)
+    OperatingPhase: UCH;
+
+    Ukn2_1: BI0;
+    Ukn2_2: BI1;
+    Ukn2_3: BI2;
+    @values(Wolf._onoff) Flame: BI3;
+    @values(Wolf._onoff) SolenoidValve1: BI4;
+    @values(Wolf._onoff) SolenoidValve2: BI5;
+    Ukn2_7: BI6;
+
+    /** set during the cutoff of a warning W12 (phase 12), seen once */
+    @values(Wolf._onoff)
+    Cutoff: BI7;
+
+    Ukn3_1: BI0;
+
+    /** heating release from input H1 */
+    @values(Wolf._onoff)
+    HeatingRelease: BI1;
+
+    Ukn3_3: BI2;
+    Ukn3_4: BI3;
+    Ukn3_5: BI4;
+    Ukn3_6: BI5;
+    @values(Wolf._onoff) DiverterHeating: BI6;
+    @values(Wolf._onoff) DiverterDHW: BI7;
+
+    /** burner load */
+    Load: percent0;
+
+    /** boiler flow temperature */
+    SupplyTemp: temp1;
+
+    /** flue gas temperature */
+    FlueGasTemp: temp0;
+
+    /** domestic hot water temperature */
+    DHWTemp: temp1;
+
+    /** outside temperature */
+    OutsideTemp: temp2;
+
+    /** outside temperature, weighted over time */
+    OutsideWeightedTemp: temp2;
+
+    /** boiler flow setpoint */
+    SupplySetTemp: temp0;
+  }
 
   // --- Heating-specialist parameters read as registers (50 22), read only ---
   // The register numbers are those of the vendor tool's oil form; each value matched the panel.

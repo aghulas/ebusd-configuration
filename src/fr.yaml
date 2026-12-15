@@ -637,3 +637,8 @@ warning (W) or fault (F): alarme (W) ou défaut (F)
 outside temperature, weighted over time (info value i12): température extérieure pondérée (valeur d'information i12)
 flow setpoint (info value i13): consigne de température départ (valeur d'information i13)
 "pump, 0 off and 1 on (register 466): the boiler's only pump, on in heating and while hot water is loaded (through the diverter valve), off without demand": "circulateur, 0 arrêt et 1 marche (registre 466) : seul circulateur de la chaudière, en marche en chauffage et pendant la charge ECS (par la vanne d'inversion), à l'arrêt sans demande"
+
+# oil boiler WTC-OB (08.w.ob.HW5103), status broadcast: proposed 2026-12-15, accepted by the owner the same day
+status the oil boiler broadcasts every 30 s: état que la chaudière fioul diffuse toutes les 30 s
+"set during the cutoff of a warning W12 (phase 12), seen once": "actif pendant la coupure d'une alarme W12 (phase 12), vu une fois"
+heating release from input H1: libération chauffage par l'entrée H1

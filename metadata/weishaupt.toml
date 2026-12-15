@@ -488,6 +488,27 @@ dhwsetbackreduction = { label = { en = "Hot-water setback reduction (P53)", fr =
 circulationpumprunon = { label = { en = "Circulation pump run-on (P54)", fr = "Post-fonctionnement pompe de bouclage (P54)" } }
 serviceinterval = { label = { en = "Service interval (P70)", fr = "Intervalle d'entretien (P70)" } }
 
+# Status broadcast of the oil boiler (Status of 08.w.ob): labels proposed 2026-12-15, accepted
+# by the owner the same day (evidence/terms.md).
+[fields.ob_status]
+status1 = { label = { en = "Status byte", fr = "Octet d'état" }, kind = "diagnostic" }
+operatingphase = { label = { en = "Operating phase", fr = "Phase de fonctionnement" } }
+"ukn\\d_\\d" = { skip = true }
+flame = { label = { en = "Flame", fr = "Flamme" } }
+solenoidvalve1 = { label = { en = "Oil solenoid valve 1", fr = "Électrovanne 1" } }
+solenoidvalve2 = { label = { en = "Oil solenoid valve 2", fr = "Électrovanne 2" } }
+cutoff = { label = { en = "Cutoff (W12)", fr = "Coupure (W12)" } }
+heatingrelease = { label = { en = "Heating release (H1)", fr = "Libération chauffage (H1)" } }
+diverterheating = { label = { en = "Diverter valve on heating", fr = "Vanne 3 voies sur chauffage" } }
+diverterdhw = { label = { en = "Diverter valve on hot water", fr = "Vanne 3 voies sur ECS" } }
+load = { label = { en = "Burner load", fr = "Puissance du brûleur" }, kind = "live" }
+supplytemp = { label = { en = "Flow temperature", fr = "Température de départ" }, kind = "live" }
+fluegastemp = { label = { en = "Flue gas temperature", fr = "Température des fumées" }, kind = "live" }
+dhwtemp = { label = { en = "Hot water temperature", fr = "Température ECS" }, kind = "live" }
+outsidetemp = { label = { en = "Outside temperature", fr = "Température extérieure" }, kind = "live" }
+outsideweightedtemp = { label = { en = "Weighted outside temperature", fr = "Température extérieure pondérée" }, kind = "live" }
+supplysettemp = { label = { en = "Flow setpoint", fr = "Consigne de température départ" }, kind = "live" }
+
 # Oil boiler WTC-OB: statistics, fault counters and fault history; labels proposed 2026-12-14,
 # accepted by the owner the same day. flamelosses takes the manual's term (i48, 83314005 p. 46)
 # since 2026-12-15.
@@ -947,6 +968,15 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)" }
 poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "Status"
+kind = "state"
+menu = "info"
+label = { en = "Boiler status", fr = "État de la chaudière" }
+fields = "ob_status"
 evidence = ["wtc-ob-third-party-reads"]
 
 # Parameters: labels proposed 2026-12-14, accepted by the owner 2026-12-14.
