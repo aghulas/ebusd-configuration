@@ -242,9 +242,8 @@ namespace fs1 {
     value: controlVariation;
   }
 
-  // Holiday period: start and end date, three registers each, read and written from 0xff. Day
-  // and month are the calendar values. The third register of each date took 0 and 24 and read
-  // them back; what it holds is not established (the operator's log reports it set back to 0
+  // Holiday period: start and end date, three registers each, read and written from 0xff: day,
+  // month and year, the calendar values (the operator's log reports the year set back to 0
   // when the start written is the day of the write).
 
   /** day of the month on which the holiday period starts */
@@ -270,17 +269,17 @@ namespace fs1 {
   /** year of the start date of the holiday period, two digits; 0 = no period */
   @wcrc(0x1d, 0x01)
   @inherit(crcr, crcw)
-  model HolidayStartThird {
+  model HolidayStartYear {
     value: UIN;
   }
 
   // Composite read (carrier): the three start-date registers read in one 50 22 telegram
   // (id d9 1b01 1c01 1d01, grouped read recorded in evidence/grouped-reads.md). Each field
-  // fills its own single-register message, so day/month/third keep their names and MQTT topics.
+  // fills its own single-register message, so day/month/year keep their names and MQTT topics.
   // The carrier itself is not published. A stock ebusd ignores `fills` and reads the three
   // registers one by one (unchanged behaviour).
 
-  /** holiday start date, three registers read in one telegram, distributed to day/month/third */
+  /** holiday start date, three registers read in one telegram, distributed to day/month/year */
   @crc(0x5c, 0x1b, 0x01, 0x1c, 0x01, 0x1d, 0x01)
   @inherit(crcr)
   model HolidayStart {
@@ -290,8 +289,8 @@ namespace fs1 {
     @fills(HolidayStartMonth)
     month: UIN;
 
-    @fills(HolidayStartThird)
-    third: UIN;
+    @fills(HolidayStartYear)
+    year: UIN;
   }
 
   /** day of the month on which the holiday period ends */
@@ -316,11 +315,11 @@ namespace fs1 {
   /** year of the end date of the holiday period, two digits; 0 = no period */
   @wcrc(0x20, 0x01)
   @inherit(crcr, crcw)
-  model HolidayEndThird {
+  model HolidayEndYear {
     value: UIN;
   }
 
-  /** holiday end date, three registers read in one telegram, distributed to day/month/third */
+  /** holiday end date, three registers read in one telegram, distributed to day/month/year */
   @crc(0x5c, 0x1e, 0x01, 0x1f, 0x01, 0x20, 0x01)
   @inherit(crcr)
   model HolidayEnd {
@@ -330,8 +329,8 @@ namespace fs1 {
     @fills(HolidayEndMonth)
     month: UIN;
 
-    @fills(HolidayEndThird)
-    third: UIN;
+    @fills(HolidayEndYear)
+    year: UIN;
   }
 
   // The register counts quarter hours: raw 3 is 45 min on the vendor service tool and on the

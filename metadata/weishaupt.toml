@@ -2857,7 +2857,8 @@ write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
-message = "HolidayStartThird"
+message = "HolidayStartYear"
+renamed_from = "{circuit}/HolidayStartThird"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday start year", fr = "Année de début des vacances" }
@@ -2884,7 +2885,8 @@ write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
-message = "HolidayEndThird"
+message = "HolidayEndYear"
+renamed_from = "{circuit}/HolidayEndThird"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday end year", fr = "Année de fin des vacances" }
@@ -3412,7 +3414,7 @@ evidence = "vendor-codes"
 
 [[vendor_code]]
 circuits = ["fs1", "fs2", "fs3"]
-message = "HolidayStartThird"
+message = "HolidayStartYear"
 code = "P141"
 scheme = "wcm-fs-2"
 source = "room unit and module manual 83277504, p. 32, menu Vacances; service tool form, register 285"
@@ -3436,7 +3438,7 @@ evidence = "vendor-codes"
 
 [[vendor_code]]
 circuits = ["fs1", "fs2", "fs3"]
-message = "HolidayEndThird"
+message = "HolidayEndYear"
 code = "P141"
 scheme = "wcm-fs-2"
 source = "room unit and module manual 83277504, p. 32, menu Vacances; service tool form, register 288"

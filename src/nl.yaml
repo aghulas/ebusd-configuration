@@ -262,8 +262,8 @@ fault year: jaar van de fout
 day of the month on which the holiday period starts: dag van de maand waarop de vakantieperiode begint
 month in which the holiday period starts: maand waarin de vakantieperiode begint
 year of the start date of the holiday period, two digits; 0 = no period: jaar van de begindatum van de vakantieperiode, twee cijfers; 0 = geen periode
-holiday start date, three registers read in one telegram, distributed to day/month/third: begindatum van de vakantie, drie registers in één telegram gelezen, verdeeld over day/month/third
-holiday end date, three registers read in one telegram, distributed to day/month/third: einddatum van de vakantie, drie registers in één telegram gelezen, verdeeld over day/month/third
+holiday start date, three registers read in one telegram, distributed to day/month/year: begindatum van de vakantie, drie registers in één telegram gelezen, verdeeld over day/month/year
+holiday end date, three registers read in one telegram, distributed to day/month/year: einddatum van de vakantie, drie registers in één telegram gelezen, verdeeld over day/month/year
 outside, flow and hot-water information temperatures, read in one telegram, distributed to their messages: buiten-, vertrek- en warmwatertemperatuur van de installatiewaarden, in één telegram gelezen, verdeeld over hun berichten
 day of the month on which the holiday period ends: dag van de maand waarop de vakantieperiode eindigt
 month in which the holiday period ends: maand waarin de vakantieperiode eindigt

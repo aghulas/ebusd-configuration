@@ -4041,8 +4041,8 @@ fault year: Jahr des Fehlers
 day of the month on which the holiday period starts: Tag des Monats, an dem der Urlaubszeitraum beginnt
 month in which the holiday period starts: Monat, in dem der Urlaubszeitraum beginnt
 year of the start date of the holiday period, two digits; 0 = no period: Jahr des Beginns des Urlaubszeitraums, zweistellig; 0 = kein Zeitraum
-holiday start date, three registers read in one telegram, distributed to day/month/third: Beginn des Urlaubszeitraums, drei Register in einem Telegramm gelesen, verteilt auf day/month/third
-holiday end date, three registers read in one telegram, distributed to day/month/third: Ende des Urlaubszeitraums, drei Register in einem Telegramm gelesen, verteilt auf day/month/third
+holiday start date, three registers read in one telegram, distributed to day/month/year: Beginn des Urlaubszeitraums, drei Register in einem Telegramm gelesen, verteilt auf day/month/year
+holiday end date, three registers read in one telegram, distributed to day/month/year: Ende des Urlaubszeitraums, drei Register in einem Telegramm gelesen, verteilt auf day/month/year
 outside, flow and hot-water information temperatures, read in one telegram, distributed to their messages: Außen-, Vorlauf- und Warmwassertemperatur der Anlagenwerte, in einem Telegramm gelesen, verteilt auf ihre Nachrichten
 day of the month on which the holiday period ends: Tag des Monats, an dem der Urlaubszeitraum endet
 month in which the holiday period ends: Monat, in dem der Urlaubszeitraum endet
