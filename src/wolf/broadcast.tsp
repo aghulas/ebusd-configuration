@@ -17,6 +17,8 @@ namespace Broadcast {
   @zz(BROADCAST)
   model w {}
 
+  // From 0xf1. Where a system manager answers the scan, Status of its file takes the telegram (the
+  // manager's state); a WTC-OB has Status of its own file. Evidence: kastatus-manager-fields.
   /** boiler status broadcast by the WTC */
   @inherit(b)
   model KaStatus is Status;

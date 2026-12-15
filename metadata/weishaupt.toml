@@ -490,6 +490,31 @@ serviceinterval = { label = { en = "Service interval (P70)", fr = "Intervalle d'
 
 # Status broadcast of the oil boiler (Status of 08.w.ob): labels proposed 2026-12-15, accepted
 # by the owner the same day (evidence/terms.md).
+# Status broadcast of the system manager (ka/Status, from 3.0.0): the four fields renamed from
+# KaStatus, their names and labels accepted by the owner on 2026-12-15 (evidence/terms.md).
+[fields.ka_status]
+status1 = { label = { en = "Status byte", fr = "Octet d'état" }, kind = "diagnostic" }
+operatingphase = { label = { en = "Operating phase", fr = "Phase de fonctionnement" } }
+"ukn\\d_\\d" = { skip = true }
+boilerdemand = { label = { en = "Power requested from the boilers", fr = "Puissance demandée aux chaudières" } }
+gasvalve1 = { label = { en = "Gas valve 1", fr = "Vanne gaz 1" } }
+gasvalve2 = { label = { en = "Gas valve 2", fr = "Vanne gaz 2" } }
+pump = { label = { en = "Pump", fr = "Circulateur" } }
+error = { label = { en = "Fault", fr = "Défaut" } }
+manualstartup = { label = { en = "Manual start-up", fr = "Réglage manuel de la puissance" } }
+burnerstatus = { label = { en = "Power request taken", fr = "Demande de puissance prise en compte" } }
+service = { label = { en = "Service", fr = "Entretien" } }
+fan = { label = { en = "Power requested", fr = "Puissance demandée" } }
+circpump = { label = { en = "Circulation pump", fr = "Pompe de circulation ECS" } }
+dhwload = { label = { en = "Hot-water load", fr = "Charge ECS" } }
+load = { label = { en = "Burner load", fr = "Puissance du brûleur" }, kind = "live" }
+decoupletemp = { label = { en = "De-couple temperature (B22)", fr = "Température de bouteille casse-pression (B22)" }, kind = "live" }
+fluegastemp = { label = { en = "Flue gas temperature", fr = "Température des fumées" }, kind = "live" }
+dhwtemp = { label = { en = "Hot water temperature", fr = "Température ECS" }, kind = "live" }
+outsidetemp = { label = { en = "Outside temperature", fr = "Température extérieure" }, kind = "live" }
+outsideweightedtemp = { label = { en = "Weighted outside temperature", fr = "Température extérieure pondérée" }, kind = "live" }
+heatdemandtemp = { label = { en = "Heat demand", fr = "Demande de chaleur" }, kind = "live" }
+
 [fields.ob_status]
 status1 = { label = { en = "Status byte", fr = "Octet d'état" }, kind = "diagnostic" }
 operatingphase = { label = { en = "Operating phase", fr = "Phase de fonctionnement" } }
@@ -1317,6 +1342,15 @@ label = { en = "Boiler {n} status", fr = "État de la chaudière {n}" }
 fields = "status"
 compose = true
 evidence = ["bc1-boiler-status", "boiler-status-demand-bits"]
+
+[[entry]]
+circuits = ["ka"]
+message = "Status"
+kind = "state"
+menu = "process"
+label = { en = "System manager status", fr = "État du manager de cascade" }
+fields = "ka_status"
+evidence = ["kastatus-manager-fields", "bridge-reads-2026-12-01", "broadcast-kastatus"]
 
 [[entry]]
 circuits = ["ka"]

@@ -4211,6 +4211,9 @@ outside temperature, weighted over time (info value i12): gedämpfte Außentempe
 flow setpoint (info value i13): Vorlaufsolltemperatur (Anlagenwert i13)
 "pump, 0 off and 1 on (register 466): the boiler's only pump, on in heating and while hot water is loaded (through the diverter valve), off without demand": "Pumpe, 0 aus und 1 ein (Register 466): einzige Pumpe des Kessels, ein im Heizbetrieb und während der Warmwasser-Ladung (über das Umschaltventil), aus ohne Anforderung"
 status the oil boiler broadcasts every 30 s: Status, den der Ölkessel alle 30 s sendet
+status the system manager broadcasts every 10 s: Status, den der Kaskadenmanager alle 10 s sendet
+the manager requests power from at least one boiler: der Manager fordert von mindestens einem Kessel Leistung an
+hot-water load of the manager: Warmwasserladung des Managers
 "set during the cutoff of a warning W12 (phase 12), seen once": "gesetzt während der Abschaltung einer Warnung W12 (Phase 12), einmal gesehen"
 heating release from input H1: Heizungsfreigabe über den Eingang H1
 

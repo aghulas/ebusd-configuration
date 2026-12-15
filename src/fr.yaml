@@ -640,5 +640,8 @@ flow setpoint (info value i13): consigne de température départ (valeur d'infor
 
 # oil boiler WTC-OB (08.w.ob.HW5103), status broadcast: proposed 2026-12-15, accepted by the owner the same day
 status the oil boiler broadcasts every 30 s: état que la chaudière fioul diffuse toutes les 30 s
+status the system manager broadcasts every 10 s: état que le manager de cascade diffuse toutes les 10 s
+the manager requests power from at least one boiler: le manager demande de la puissance à au moins une chaudière
+hot-water load of the manager: charge ECS du manager
 "set during the cutoff of a warning W12 (phase 12), seen once": "actif pendant la coupure d'une alarme W12 (phase 12), vu une fois"
 heating release from input H1: libération chauffage par l'entrée H1

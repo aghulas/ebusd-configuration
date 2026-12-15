@@ -42,7 +42,7 @@ namespace ka {
 
   /** status of the first boiler */
   @inherit(up1)
-  model Boiler1Status is Status;
+  model Boiler1Status is Wolf.Status;
 
   /** burner load of the first boiler */
   @inherit(up1)
@@ -50,11 +50,85 @@ namespace ka {
 
   /** status of the second boiler */
   @inherit(up2)
-  model Boiler2Status is Status;
+  model Boiler2Status is Wolf.Status;
 
   /** burner load of the second boiler */
   @inherit(up2)
   model Boiler2Power is Power;
+
+  // --- Status broadcast of the system manager (50 0A to 0xfe from 0xf1), passive ---
+  // The telegram KaStatus of the broadcast file decodes. Under a system manager it is sent by the
+  // manager and carries the manager's state, not a boiler's; a boiler without a manager sends it
+  // with the boiler's state, which KaStatus names. ebusd takes a passive message with a fixed
+  // source before one without, and this file is loaded only where the manager answers the scan:
+  // here this message gets the telegram, elsewhere KaStatus keeps it (and stays empty here).
+  // Over ten days (85 534 telegrams, two boilers in cascade) the phase read 0, load and flue gas
+  // were never available, and only BoilerDemand, Pump and DHWLoad were ever set. Pump was off
+  // exactly while no room unit released heating; whether it is a pump or the release is not
+  // separated. Evidence: kastatus-manager-fields.
+  /** status the system manager broadcasts every 10 s */
+  @passive
+  @zz(BROADCAST)
+  @qq(0xf1)
+  @ext(0x50, 0x0a)
+  model Status {
+    /** status byte */
+    Status1: UCH;
+
+    OperatingPhase: operatingPhase;
+    Ukn2_1: BI0;
+    Ukn2_2: BI1;
+    Ukn2_3: BI2;
+
+    // Equal to the power request of the manager's heat demand (PowerDemand status 0x66 / 0xee
+    // to at least one boiler) in 99.3 % of the telegrams; on before the flame and off while a
+    // burner still fires after the request.
+    /** the manager requests power from at least one boiler */
+    @values(_onoff)
+    BoilerDemand: BI3;
+
+    @values(_onoff) GasValve1: BI4;
+    @values(_onoff) GasValve2: BI5;
+    @values(_onoff) Pump: BI6;
+    @values(_onoff) Error: BI7;
+    @values(_onoff) ManualStartUp: BI0;
+    @values(_onoff) BurnerStatus: BI1;
+    Ukn3_3: BI2;
+    @values(_onoff) Service: BI3;
+    Ukn3_5: BI4;
+    @values(_onoff) Fan: BI5;
+    @values(_onoff) CircPump: BI6;
+
+    // On from the start of a hot-water load (setpoint minus the switching difference) to its
+    // end, and with the one-time load started on the display; the same bit of a boiler's own
+    // status stays off. Whether it is the load pump or the load request is not separated.
+    /** hot-water load of the manager */
+    @values(_onoff)
+    DHWLoad: BI7;
+
+    /** burner load */
+    Load: percent0;
+
+    // Equal to the manager's DeCoupleTemp (70.0 for 70.2, 67.0 for 67.0, 45.0 for 45.1).
+    /** de-couple sensor B22 (hydraulic separator or plate exchanger, secondary side) */
+    DeCoupleTemp: temp1;
+
+    /** flue gas temperature */
+    FlueGasTemp: temp0;
+
+    /** domestic hot water temperature */
+    DHWTemp: temp1;
+
+    /** outside temperature */
+    OutsideTemp: temp2;
+
+    /** outside temperature, weighted over time */
+    OutsideWeightedTemp: temp2;
+
+    // The manager's HeatDemandTemp in whole degrees (70 for 70.4, 35 for 34.7).
+    /** heat demand of the heating circuit */
+    HeatDemandTemp: temp0;
+  }
 
   /** error status, 0 when no error is pending */
   @ext(0x5c, 0x01, 0x00)

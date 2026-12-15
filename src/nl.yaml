@@ -352,6 +352,9 @@ outside temperature, weighted over time (info value i12): gedempte buitentempera
 flow setpoint (info value i13): gewenste vertrektemperatuur (installatiewaarde i13)
 "pump, 0 off and 1 on (register 466): the boiler's only pump, on in heating and while hot water is loaded (through the diverter valve), off without demand": "pomp, 0 uit en 1 aan (register 466): enige pomp van de ketel, aan bij verwarming en tijdens de warmwaterlading (via het drie-weg-ventiel), uit zonder vraag"
 status the oil boiler broadcasts every 30 s: status die de stookolieketel elke 30 s uitzendt
+status the system manager broadcasts every 10 s: status die de cascademanager elke 10 s uitzendt
+the manager requests power from at least one boiler: de manager vraagt vermogen aan minstens één ketel
+hot-water load of the manager: warmwaterlading van de manager
 "set during the cutoff of a warning W12 (phase 12), seen once": "gezet tijdens de uitschakeling bij een waarschuwing W12 (fase 12), één keer gezien"
 heating release from input H1: vrijgave verwarming via ingang H1
 
