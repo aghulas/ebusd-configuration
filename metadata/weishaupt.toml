@@ -4567,3 +4567,72 @@ messages = ["ErrorStatus"]
 field = "value"
 lists = ["wtc-gb-faults", "wcm-faults"]
 evidence = "vendor-codes"
+
+# Heating curve (from 3.0.1): how the room units compute their flow setpoint, record
+# heating-curve. The formula is empirical: fitted to the bus pairs of three room units and to
+# the vendor chart. `established` is what the bus covers, `chart` what only the vendor chart
+# supports (its top at 90 °C); `not_established` lists what neither shows.
+[curve_formulas.wcm_curve_empirical_1]
+label = { en = "Heating curve", fr = "Courbe de chauffe", de = "Heizkennlinie", nl = "Stookcurve" }
+expression = "flow = room + c0 + slope * (a*x + b*x^2 + c*x^3), x = room - outside"
+c0 = { below_slope_10 = 0.0, from_slope_10 = 6.99 }
+a = 0.12704
+b = -0.0015740
+c = 0.0000105244
+established = { slope = [19.0, 21.0], x = [-3.8, 18.8] }
+chart = { slope = [2.5, 22.5], x = [5.0, 55.0], flow_max = 90.0 }
+not_established = [
+  "x_beyond_established",
+  "slope_scaling",
+  "jump_slope_9_5_to_10",
+  "circuit_type",
+  "changeover",
+  "flow_max",
+  "room_influence",
+  "module_and_manager_curves",
+  "mixing_ratio",
+]
+evidence = ["heating-curve"]
+status = "accepted"
+date = "2026-12-15"
+
+[curves.fs1]
+formula = "wcm_curve_empirical_1"
+slope = "fs1/GradientCurve"
+outside = "fs1/OutsideMixedTemp"
+room = "fs1/RoomSetpointTemp"
+computed = "fs1/SupplyHCSetTemp"
+room_normal = "fs1/RoomNormalTemp"
+room_setback = "fs1/RoomSetbackTemp"
+room_frost = "fs1/RoomFrostProtectionTemp"
+flow_min = "fs1/SupplyMinTemp"
+flow_max = "fs1/SupplyMaxTemp"
+changeover = "fs1/SummerWinterChangeOverTemp"
+
+[curves.fs2]
+formula = "wcm_curve_empirical_1"
+slope = "fs2/GradientCurve"
+outside = "fs2/OutsideMixedTemp"
+room = "fs2/RoomSetpointTemp"
+computed = "fs2/SupplyHCSetTemp"
+room_normal = "fs2/RoomNormalTemp"
+room_setback = "fs2/RoomSetbackTemp"
+room_frost = "fs2/RoomFrostProtectionTemp"
+flow_min = "fs2/SupplyMinTemp"
+flow_max = "fs2/SupplyMaxTemp"
+changeover = "fs2/SummerWinterChangeOverTemp"
+boost = "fs2/BoilerMCBoostTemp"
+
+[curves.fs3]
+formula = "wcm_curve_empirical_1"
+slope = "fs3/GradientCurve"
+outside = "fs3/OutsideMixedTemp"
+room = "fs3/RoomSetpointTemp"
+computed = "fs3/SupplyHCSetTemp"
+room_normal = "fs3/RoomNormalTemp"
+room_setback = "fs3/RoomSetbackTemp"
+room_frost = "fs3/RoomFrostProtectionTemp"
+flow_min = "fs3/SupplyMinTemp"
+flow_max = "fs3/SupplyMaxTemp"
+changeover = "fs3/SummerWinterChangeOverTemp"
+boost = "fs3/BoilerMCBoostTemp"
