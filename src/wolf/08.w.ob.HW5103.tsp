@@ -197,9 +197,11 @@ namespace ob {
     ign1: IGN;
 
     /** system pressure (info value i19); moves by 0.1 to 0.2 bar with the pump on or off, so a step of that size is no leak */
+    // Named water pressure, not system pressure: stock ebusd discovery for Home Assistant
+    // matches "temp" anywhere in message plus field name, and "systempressure" contains it.
     @unit("bar")
     @divisor(10)
-    SystemPressure: UCH;
+    WaterPressure: UCH;
 
     /** combustion-chamber pressure (info value i16) */
     @unit("mbar")
@@ -300,9 +302,10 @@ namespace ob {
   @ext(0xb0, 0x34, 0x10)
   model BurnerLoadStage2 is CrcRead<power10>;
 
+  // Named water pressure for the same reason as the field of SensorValues.
   /** minimum system pressure for a warning (parameter P39) */
   @ext(0x68, 0x33, 0x00)
-  model SystemPressureMin is CrcRead<pressure10>;
+  model WaterPressureMin is CrcRead<pressure10>;
 
   /** post-purge time (parameter P62) */
   @ext(0x2c, 0x48, 0x0c)
