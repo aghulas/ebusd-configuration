@@ -1603,6 +1603,93 @@ model Status {
   SupplySetTemp: temp0;
 }
 
+// --- Gas boiler WTC 15-A to 45-A (WTC-A series), used by 08.w.ga12.SW1200 ---
+
+// Phases of info value i10 of the WTC-A series: 0 to 9 as the manual of the WTC 15-A to 32-A
+// lists them (83053005 p. 41). Where the term is the one of the WTC-GB list (_operatingPhase) or
+// of the oil automat (_oilOperatingPhase), the name is the same. The status broadcast of these
+// boilers also carries phases above 9 that no manual names (12 to 14, 19): ebusd prints the
+// number. Evidence: broadcast-kastatus, wtc45a-third-party-data.
+enum _gasAOperatingPhase {
+  BurnerOff: 0x00,
+  StandbyCheckFan: 0x01,
+  PrepurgeSpeedAchieved: 0x02,
+  Prepurge: 0x03,
+  IgnitionSpeedAchieved: 0x04,
+  SafetyTime: 0x05,
+  BurnerInOperation: 0x06,
+  GasValve1Check: 0x07,
+  GasValve2Check: 0x08,
+  PostPurge: 0x09,
+}
+
+/**
+ * Status a single gas boiler of the WTC-A series broadcasts every 30 s (50 0A to 0xfe from
+ * 0xf1). The layout of Status; the meaning of the bytes on these boilers, from three
+ * installations without a system manager (third-party data). Bits not named here were either
+ * never seen set or not seen to follow anything.
+ */
+model GasAStatus {
+  /** status byte */
+  Status1: UCH;
+
+  // On a WTC 45-A (software 12.00) phases 0, 6 and 8 were seen in three hours, 8 once, after
+  // the flame and both gas valves went off and 30 s before phase 0; on a WTC 25-A (software
+  // 03.15) also 19, while the burner was starting.
+  /** operating phase (info value i10) */
+  @values(_gasAOperatingPhase)
+  OperatingPhase: UCH;
+
+  Ukn2_1: BI0;
+  Ukn2_2: BI1;
+  Ukn2_3: BI2;
+  @values(_onoff) Flame: BI3;
+  @values(_onoff) GasValve1: BI4;
+  @values(_onoff) GasValve2: BI5;
+  @values(_onoff) Pump: BI6;
+  Ukn2_8: BI7;
+  Ukn3_1: BI0;
+
+  // Set in every broadcast of a WTC 45-A and of one WTC 25-A, burner off included; clear in the
+  // one broadcast of a second WTC 25-A (burner off, pump off). Not named.
+  Ukn3_2: BI1;
+
+  Ukn3_3: BI2;
+  Ukn3_4: BI3;
+  Ukn3_5: BI4;
+  Ukn3_6: BI5;
+
+  // The bit CircPump of Status. On a WTC 45-A it is on in exactly the 184 of 357 broadcasts
+  // that show phase 6, while Pump is on throughout; on a WTC 25-A it is on in the one broadcast
+  // that shows phase 6 and off while the burner starts (phase 19) and is off.
+  /** on while the burner is in operation (phase 6) */
+  @values(_onoff)
+  BurnerRunning: BI6;
+
+  Ukn3_8: BI7;
+
+  /** burner load */
+  Load: percent0;
+
+  /** boiler flow temperature */
+  SupplyTemp: temp1;
+
+  /** flue gas temperature */
+  FlueGasTemp: temp0;
+
+  /** domestic hot water temperature */
+  DHWTemp: temp1;
+
+  /** outside temperature */
+  OutsideTemp: temp2;
+
+  /** outside temperature, weighted over time */
+  OutsideWeightedTemp: temp2;
+
+  /** boiler flow setpoint */
+  SupplySetTemp: temp0;
+}
+
 /** temperature difference */
 @unit("K")
 scalar temp1k extends D1C;

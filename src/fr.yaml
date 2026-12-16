@@ -653,3 +653,9 @@ heating release from input H1: libération chauffage par l'entrée H1
 "burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge": "phase de fonctionnement du brûleur ; sur une chaudière de la série WTC-A (WTC 15-A à 32-A, notice du fabricant), 7 et 8 sont les contrôles des vannes gaz V1 et V2 et 9 la post-ventilation"
 "on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations)": "sur une WTC-GB, égal à Pump ; sur une chaudière gaz seule WTC 25-A ou 45-A, actif pendant que le brûleur fonctionne, pas une pompe de circulation (vu sur deux autres installations)"
 "storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one": "température du réservoir de stockage ; la sonde (stock tampon B10 ou B11 sur une WTC-A) n'est pas établie ; non disponible sans sonde"
+
+# gas boilers of the WTC-A series (08.w.ga12.SW1200): proposed 2026-12-16; P42 / P43 in the manual's terms (83053005 p. 43)
+status the gas boiler broadcasts every 30 s: état que la chaudière gaz diffuse toutes les 30 s
+on while the burner is in operation (phase 6): actif pendant que le brûleur est en fonctionnement (phase 6)
+"heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "paramètres du niveau chauffagiste P31, P32, P41 et P42, EEPROM 0x17 à 0x20"
+minimum pump rating (parameter P42): vitesse minimale du circulateur (paramètre P42)

@@ -73,6 +73,7 @@ import "./vaillant/general.tsp";
 import "./vaillant/scan.tsp";
 import "./wolf/08..hc.tsp";
 import "./wolf/08.w.bc1.SW1104.tsp";
+import "./wolf/08.w.ga12.SW1200.tsp";
 import "./wolf/08.w.ob.HW5103.tsp";
 import "./wolf/15.w.ka.tsp";
 import "./wolf/18.w.bc2.SW1104.tsp";
