@@ -1514,7 +1514,15 @@ model Status {
   /** status byte */
   Status1: UCH;
 
+  // Phases 7 to 9 differ on the WTC-A series: the manual of the WTC 15-A to 32-A (83053005
+  // p. 41) lists 7 and 8 as the checks of gas valves V1 and V2 and 9 as the post-purge. On a
+  // WTC 45-A (automat software 12.00) phase 8 was seen once, after the flame and both gas
+  // valves went off and 30 s before phase 0, and the owner of that boiler names it the check of
+  // gas valve V2: third-party data, no bus read of this project. The names of the value list
+  // stay those of the WTC-GB. Evidence: broadcast-kastatus, wtc45a-third-party-data.
+  /** burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge */
   OperatingPhase: operatingPhase;
+
   Ukn2_1: BI0;
   Ukn2_2: BI1;
   Ukn2_3: BI2;
@@ -1543,6 +1551,13 @@ model Status {
   /** on while the boiler has a power request of the cascade manager, from the request to its end, whatever the burner and the fan do */
   @values(_onoff) PowerRequested: BI5;
 
+  // On the WTC-GB this bit equals Pump in every telegram (boiler-status-demand-bits). On a single
+  // gas boiler WTC 45-A (357 broadcasts, wtc45a-third-party-data) it is on exactly in phase 6
+  // while Pump is on throughout, and on a WTC 25-A (second-installation-ebus2mqtt) it is on with
+  // the burner: there it is no circulation pump. On both, PowerRequestTaken is on in every
+  // telegram, burner off included. Third-party data, no bus read of this project; the name is
+  // kept.
+  /** on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations) */
   @values(_onoff) CircPump: BI6;
 
   // The last status bit is the hot-water load: on 2026-11-29 it went from off to on in the second

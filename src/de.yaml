@@ -4218,6 +4218,8 @@ the manager requests power from at least one boiler: der Manager fordert von min
 hot-water load of the manager: Warmwasserladung des Managers
 "set during the cutoff of a warning W12 (phase 12), seen once": "gesetzt während der Abschaltung einer Warnung W12 (Phase 12), einmal gesehen"
 heating release from input H1: Heizungsfreigabe über den Eingang H1
+"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge": "Betriebsphase des Brenners; bei einem Kessel der Reihe WTC-A (WTC 15-A bis 32-A, Herstelleranleitung) sind 7 und 8 die Prüfungen der Gasventile V1 und V2 und 9 die Nachbelüftung"
+"on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations)": "bei einem WTC-GB gleich Pump; bei einem einzelnen Gaskessel WTC 25-A oder 45-A ein, solange der Brenner in Betrieb ist, keine Zirkulationspumpe (auf zwei anderen Anlagen gesehen)"
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"

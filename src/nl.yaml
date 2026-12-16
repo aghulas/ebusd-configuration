@@ -359,6 +359,8 @@ the manager requests power from at least one boiler: de manager vraagt vermogen 
 hot-water load of the manager: warmwaterlading van de manager
 "set during the cutoff of a warning W12 (phase 12), seen once": "gezet tijdens de uitschakeling bij een waarschuwing W12 (fase 12), één keer gezien"
 heating release from input H1: vrijgave verwarming via ingang H1
+"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge": "bedrijfsfase van de brander; bij een ketel van de reeks WTC-A (WTC 15-A tot 32-A, handleiding van de fabrikant) zijn 7 en 8 de controles van de gasventielen V1 en V2 en 9 de naventilatie"
+"on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations)": "bij een WTC-GB gelijk aan Pump; bij een alleenstaande gasketel WTC 25-A of 45-A aan zolang de brander in werking is, geen circulatiepomp (gezien op twee andere installaties)"
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, maandag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
