@@ -662,6 +662,11 @@ combustionairtemp = { label = { en = "Combustion air temperature (i37)", fr = "T
 systempressure = { label = { en = "System pressure (i19)", fr = "Pression de l'installation (i19)", de = "Anlagendruck (i19)", nl = "Installatiedruk (i19)" } }
 combustionchamberpressure = { label = { en = "Combustion-chamber pressure (i16)", fr = "Pression du foyer (i16)", de = "Feuerraumdruck (i16)", nl = "Vuurhaarddruk (i16)" } }
 
+# Oil boiler WTC-OB: i22; label proposed 2026-12-16, accepted by the owner the same day.
+[fields.ob_pumpload]
+include = "memory"
+value = { label = { en = "Heating pump rating (i22)", fr = "Puissance circulateur chauffage (i22)", de = "Pumpenleistung Heizbetrieb (i22)", nl = "Pompvermogen verwarming (i22)" } }
+
 [fields.faultcounters]
 include = "memory"
 "code(?P<n>\\d+)" = { label = { en = "Fault {n} counter", fr = "Compteur du défaut {n}", de = "Zähler des Fehlers {n}", nl = "Teller van fout {n}" } }
@@ -1019,6 +1024,18 @@ menu = "info_sensors"
 label = { en = "Temperatures and pressures (i30, i31, i36, i37, i19, i16)", fr = "Températures et pressions (i30, i31, i36, i37, i19, i16)", de = "Temperaturen und Drücke (i30, i31, i36, i37, i19, i16)", nl = "Temperaturen en drukken (i30, i31, i36, i37, i19, i16)" }
 fields = "ob_sensors"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob-xram-reads"]
+
+# i22 of the oil automat (answers of 2026-12-16): name and labels proposed 2026-12-16, accepted
+# by the owner the same day.
+
+[[entry]]
+circuits = ["ob"]
+message = "PumpLoad"
+kind = "live"
+menu = "info_sensors"
+label = { en = "Heating pump rating (i22)", fr = "Puissance circulateur chauffage (i22)", de = "Pumpenleistung Heizbetrieb (i22)", nl = "Pompvermogen verwarming (i22)" }
+fields = "ob_pumpload"
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
 
 # Info values and status registers the reporter polls (answer of 2026-12-15): labels proposed
 # 2026-12-15, accepted by the owner the same day (evidence/terms.md).

@@ -207,6 +207,16 @@ namespace ob {
     CombustionChamberPressure: UCH;
   }
 
+  // XRAM 0xe245 of WH04370, page 0xe2. The vendor table gives the byte signed and the form two
+  // items for it (100 minus the byte, and the byte); on the tested 05.20 automat the panel's i22
+  // showed the byte itself.
+  /** heating pump rating set value (info value i22), XRAM 0xe245: 0 with the pump off, the rating of parameter P44 just after the pump started with the burner off */
+  @inherit(memr)
+  @ext(0xe5, 0x06, 0xe2, 0x03, 0x45)
+  model PumpLoad {
+    value: percent0;
+  }
+
   // --- Status broadcast (50 0A to 0xfe from 0xf1), passive ---
   // The telegram KaStatus of the broadcast file decodes, with the meaning of the bytes on this
   // boiler. ebusd takes a passive message with a fixed source before one without, and this file
