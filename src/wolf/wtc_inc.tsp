@@ -1674,8 +1674,11 @@ model GasAStatus {
   /** boiler flow temperature */
   SupplyTemp: temp1;
 
-  /** flue gas temperature */
-  FlueGasTemp: temp0;
+  // Byte 6 as in Status: the storage tank temperature in half degrees. It is 0xff on the WTC 45-A
+  // and on one WTC 25-A, and 0x60 on the WTC 25-A whose panel showed "Calorifer 48.0" at the same
+  // time. Evidence: boiler-status-byte6.
+  /** storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one */
+  StorageTemp: temp1;
 
   /** domestic hot water temperature */
   DHWTemp: temp1;

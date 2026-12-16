@@ -19,8 +19,8 @@ namespace ga12 {
   // The telegram KaStatus of the broadcast file decodes, with the meaning of the bytes on this
   // boiler. ebusd takes a passive message with a fixed source before one without, and this file
   // is loaded for software 1200 only: there this message gets the telegram, elsewhere KaStatus
-  // keeps it. On the WTC 45-A the flue gas and hot-water bytes read 0xff in every telegram (no
-  // sensor, no tank at the boiler).
+  // keeps it. On the WTC 45-A the storage tank and hot-water bytes read 0xff in every telegram
+  // (no tank sensor at the boiler).
   /** status the gas boiler broadcasts every 30 s */
   @passive
   @zz(BROADCAST)
