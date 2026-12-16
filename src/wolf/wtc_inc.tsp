@@ -1547,7 +1547,7 @@ model Status {
   // withdrawn and in post-purge; read against the fan speed over one start and one stop, the
   // second bit is off in the post-purge telegram. What each bit is exactly is not established;
   // PowerRequested turns just before PowerRequestTaken. Evidence: boiler-status-demand-bits.
-  /** on while the boiler has a power request of the cascade manager, from the request to its end, whatever the burner does; turns a moment after PowerRequested */
+  /** on while the boiler has a power request of the cascade manager, from the request to its end, whatever the burner does; turns a moment after PowerRequested; on a single boiler without manager what it follows is not established */
   @values(_onoff) PowerRequestTaken: BI1;
 
   Ukn3_3: BI2;
@@ -1560,9 +1560,11 @@ model Status {
   // On the WTC-GB this bit equals Pump in every telegram (boiler-status-demand-bits). On a single
   // gas boiler WTC 45-A (357 broadcasts, wtc45a-third-party-data) it is on exactly in phase 6
   // while Pump is on throughout, and on a WTC 25-A (second-installation-ebus2mqtt) it is on with
-  // the burner: there it is no circulation pump. On both, PowerRequestTaken is on in every
-  // telegram, burner off included. Third-party data, no bus read of this project; the name is
-  // kept.
+  // the burner: there it is no circulation pump. On both, PowerRequestTaken was on in every
+  // telegram, burner off included; on a third single gas boiler, a WTC 25-A, it is off in the one
+  // telegram posted, with burner and pump off (wtc25a-sw0315-third-party-reads), so it is not on
+  // in every telegram of these boilers and what it follows there is not established. Third-party
+  // data, no bus read of this project; the name is kept.
   /** on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations) */
   @values(_onoff) CircPump: BI6;
 
