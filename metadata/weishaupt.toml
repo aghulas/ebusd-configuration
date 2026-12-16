@@ -1743,7 +1743,7 @@ message = "DeCoupleMinTemp"
 kind = "setting"
 menu = "separator"
 label = { en = "De-couple minimum temperature", fr = "Température minimale de bouteille casse-pression", de = "Minimale Vorlauftemperatur (Fühler B22)", nl = "Minimale vertrektemperatuur (voeler B22)" }
-evidence = ["settings-writes", "register-write-crc"]
+evidence = ["settings-writes", "register-write-crc", "decouple-min-range"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]

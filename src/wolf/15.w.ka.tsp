@@ -141,12 +141,14 @@ namespace ka {
     value: hours;
   }
 
+  // Parameter 552. Range 8.0 to 78.0, factory 8.0, from the manual (83258404 p. 91). 8.0, 8.5,
+  // 10.0 and 50.5 are taken from ff.
   /** minimum temperature at the de-couple sensor */
   @wcrc(0xe7, 0xfd)
   @inherit(crcr, crcw)
   model DeCoupleMinTemp {
-    @minValue(0)
-    @maxValue(50)
+    @minValue(8)
+    @maxValue(78)
     @step(0.5)
     value: temp10;
   }
