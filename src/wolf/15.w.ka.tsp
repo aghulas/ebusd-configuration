@@ -62,7 +62,7 @@ namespace ka {
   // with the boiler's state, which KaStatus names. ebusd takes a passive message with a fixed
   // source before one without, and this file is loaded only where the manager answers the scan:
   // here this message gets the telegram, elsewhere KaStatus keeps it (and stays empty here).
-  // Over ten days (85 534 telegrams, two boilers in cascade) the phase read 0, load and flue gas
+  // Over ten days (85 534 telegrams, two boilers in cascade) the phase read 0, load and byte 6
   // were never available, and only BoilerDemand, Pump and DHWLoad were ever set. Pump was off
   // exactly while no room unit released heating; whether it is a pump or the release is not
   // separated. Evidence: kastatus-manager-fields.
@@ -121,8 +121,10 @@ namespace ka {
     /** de-couple sensor B22 (hydraulic separator or plate exchanger, secondary side) */
     DeCoupleTemp: temp1;
 
-    /** flue gas temperature */
-    FlueGasTemp: temp0;
+    // Byte 6 as in the boiler status (Status of wtc_inc, boiler-status-byte6); 0xff in every
+    // telegram of the manager here.
+    /** storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one */
+    StorageTemp: temp1;
 
     /** domestic hot water temperature */
     DHWTemp: temp1;

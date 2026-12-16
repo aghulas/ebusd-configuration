@@ -218,8 +218,9 @@ namespace ob {
     /** boiler flow temperature */
     SupplyTemp: temp1;
 
-    /** flue gas temperature */
-    FlueGasTemp: temp0;
+    // Byte 6, typed as on the other boilers' status (boiler-status-byte6); 0xff on this boiler.
+    /** storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one */
+    StorageTemp: temp1;
 
     /** domestic hot water temperature */
     DHWTemp: temp1;

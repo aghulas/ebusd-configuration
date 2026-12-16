@@ -522,7 +522,7 @@ circpump = { label = { en = "Circulation pump", fr = "Pompe de circulation ECS",
 dhwload = { label = { en = "Hot-water load", fr = "Charge ECS", de = "Warmwasserladung", nl = "Warmwaterlading" } }
 load = { label = { en = "Burner load", fr = "Puissance du brûleur", de = "Brennerleistung", nl = "Brandervermogen" }, kind = "live" }
 decoupletemp = { label = { en = "De-couple temperature (B22)", fr = "Température de bouteille casse-pression (B22)", de = "Weichentemperatur (B22)", nl = "Evenwichtsflestemperatuur (B22)" }, kind = "live" }
-fluegastemp = { label = { en = "Flue gas temperature", fr = "Température des fumées", de = "Abgastemperatur", nl = "Rookgastemperatuur" }, kind = "live" }
+storagetemp = { label = { en = "Storage tank temperature", fr = "Température du réservoir de stockage", de = "Speichertemperatur", nl = "Temperatuur opslagvat" }, kind = "live" }
 dhwtemp = { label = { en = "Hot water temperature", fr = "Température ECS", de = "Warmwassertemperatur", nl = "Warmwatertemperatuur" }, kind = "live" }
 outsidetemp = { label = { en = "Outside temperature", fr = "Température extérieure", de = "Außentemperatur", nl = "Buitentemperatuur" }, kind = "live" }
 outsideweightedtemp = { label = { en = "Weighted outside temperature", fr = "Température extérieure pondérée", de = "Gedämpfte Außentemperatur", nl = "Gedempte buitentemperatuur" }, kind = "live" }
@@ -541,7 +541,7 @@ diverterheating = { label = { en = "Diverter valve on heating", fr = "Vanne 3 vo
 diverterdhw = { label = { en = "Diverter valve on hot water", fr = "Vanne 3 voies sur ECS", de = "Dreiwegeventil auf Warmwasser", nl = "Drie-weg-ventiel op warm water" } }
 load = { label = { en = "Burner load", fr = "Puissance du brûleur", de = "Brennerleistung", nl = "Brandervermogen" }, kind = "live" }
 supplytemp = { label = { en = "Flow temperature", fr = "Température de départ", de = "Vorlauftemperatur", nl = "Vertrektemperatuur" }, kind = "live" }
-fluegastemp = { label = { en = "Flue gas temperature", fr = "Température des fumées", de = "Abgastemperatur", nl = "Rookgastemperatuur" }, kind = "live" }
+storagetemp = { label = { en = "Storage tank temperature", fr = "Température du réservoir de stockage", de = "Speichertemperatur", nl = "Temperatuur opslagvat" }, kind = "live" }
 dhwtemp = { label = { en = "Hot water temperature", fr = "Température ECS", de = "Warmwassertemperatur", nl = "Warmwatertemperatuur" }, kind = "live" }
 outsidetemp = { label = { en = "Outside temperature", fr = "Température extérieure", de = "Außentemperatur", nl = "Buitentemperatuur" }, kind = "live" }
 outsideweightedtemp = { label = { en = "Weighted outside temperature", fr = "Température extérieure pondérée", de = "Gedämpfte Außentemperatur", nl = "Gedempte buitentemperatuur" }, kind = "live" }
@@ -613,6 +613,9 @@ fluegastemp = { label = { en = "Flue gas temperature", fr = "Température des fu
 ionisation = { label = { en = "Ionisation signal", fr = "Signal d'ionisation", de = "Ionisationssignal", nl = "Ionisatiesignaal" } }
 returntemp = { label = { en = "Return temperature", fr = "Température retour", de = "Rücklauftemperatur", nl = "Teruglooptemperatuur" } }
 
+# 3.1.0: storagetemp is byte 6, named fluegastemp (whole degrees) up to 3.0.2; no renamed_from:
+# it never carried the flue gas, so an entity of the old field is retired, not moved
+# (evidence/boiler-status-byte6.md). Same in ka_status and ob_status.
 [fields.status]
 status1 = { label = { en = "Status byte", fr = "Octet d'état", de = "Statusbyte", nl = "Statusbyte" }, kind = "diagnostic" }
 operatingphase = { label = { en = "Operating phase", fr = "Phase de fonctionnement", de = "Betriebsphase", nl = "Bedrijfsfase" } }
@@ -631,7 +634,7 @@ circpump = { label = { en = "Circulation pump", fr = "Pompe de circulation ECS",
 dhwpump = { label = { en = "Hot water pump", fr = "Pompe ECS", de = "Warmwasserpumpe", nl = "Warmwaterpomp" } }
 load = { label = { en = "Burner load", fr = "Puissance du brûleur", de = "Brennerleistung", nl = "Brandervermogen" }, kind = "live" }
 supplytemp = { label = { en = "Boiler flow temperature", fr = "Température de départ de la chaudière", de = "Vorlauftemperatur des Kessels", nl = "Vertrektemperatuur van de ketel" }, kind = "live" }
-fluegastemp = { label = { en = "Flue gas temperature", fr = "Température des fumées", de = "Abgastemperatur", nl = "Rookgastemperatuur" }, kind = "live" }
+storagetemp = { label = { en = "Storage tank temperature", fr = "Température du réservoir de stockage", de = "Speichertemperatur", nl = "Temperatuur opslagvat" }, kind = "live" }
 dhwtemp = { label = { en = "Hot water temperature", fr = "Température ECS", de = "Warmwassertemperatur", nl = "Warmwatertemperatuur" }, kind = "live" }
 outsidetemp = { label = { en = "Outside temperature", fr = "Température extérieure", de = "Außentemperatur", nl = "Buitentemperatuur" }, kind = "live" }
 outsideweightedtemp = { label = { en = "Weighted outside temperature", fr = "Température extérieure pondérée", de = "Gedämpfte Außentemperatur", nl = "Gedempte buitentemperatuur" }, kind = "live" }

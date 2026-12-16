@@ -1579,8 +1579,16 @@ model Status {
   /** boiler flow temperature */
   SupplyTemp: temp1;
 
-  /** flue gas temperature */
-  FlueGasTemp: temp0;
+  // Byte 6 was named flue gas temperature and read in whole degrees up to 3.0.2. Boilers whose
+  // flue gas sensor works send 0xff here on five series, firing included (on the test site the
+  // info value i31 read 49 while this byte read 0xff, and 142 657 status telegrams of ten days
+  // all read 0xff). Where a value comes, it fits half degrees: on a WTC 25-A with a solar tank
+  // 0x60 was the panel's "Calorifer 48.0", and three other installations with a value send
+  // 28.0 to 60.0, at or below the flow temperature. The WTC 15-A to 32-A has optional buffer
+  // sensors B10 and B11 (info values I38 and I39, vendor manual 83053005 p. 40); which one this
+  // is, is not established. Evidence: boiler-status-byte6.
+  /** storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one */
+  StorageTemp: temp1;
 
   /** domestic hot water temperature */
   DHWTemp: temp1;
