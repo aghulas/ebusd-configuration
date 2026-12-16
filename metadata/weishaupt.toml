@@ -445,6 +445,23 @@ fanspeedset = { label = { en = "Fan set speed", fr = "Vitesse de consigne du ven
 fanspeedactual = { label = { en = "Fan actual speed", fr = "Vitesse réelle du ventilateur", de = "Aktuelle Gebläsedrehzahl", nl = "Actueel ventilatortoerental" } }
 fanpwm = { label = { en = "Fan PWM drive", fr = "Commande PWM du ventilateur", de = "PWM-Ansteuerung des Gebläses", nl = "PWM-sturing van de ventilator" } }
 
+# Input and output bits of the WTC-GB (3.2.1): a bit whose meaning is not established keeps
+# its neutral name in the CSV and is not shown (evidence automat-statistics-inventory).
+[fields.inputs]
+include = "memory"
+"ukn\\d" = { skip = true }
+airpressureswitch = { label = { en = "Air pressure switch", fr = "Pressostat d'air", de = "Luftdruckwächter", nl = "Luchtdrukschakelaar" } }
+flame = { label = { en = "Flame input", fr = "Entrée flamme", de = "Eingang Flamme", nl = "Ingang vlam" } }
+
+[fields.outputs]
+include = "memory"
+"ukn\\d" = { skip = true }
+gasvalvesbit0 = { label = { en = "Gas valves, bit 0", fr = "Vannes gaz, bit 0", de = "Gasventile, Bit 0", nl = "Gasventielen, bit 0" } }
+gasvalvesbit2 = { label = { en = "Gas valves, bit 2", fr = "Vannes gaz, bit 2", de = "Gasventile, Bit 2", nl = "Gasventielen, bit 2" } }
+gasvalvesbit3 = { label = { en = "Gas valves, bit 3", fr = "Vannes gaz, bit 3", de = "Gasventile, Bit 3", nl = "Gasventielen, bit 3" } }
+ignition = { label = { en = "Ignition", fr = "Allumage", de = "Zündung", nl = "Ontsteking" } }
+mfa1 = { label = { en = "Output MFA1", fr = "Sortie MFA1", de = "Ausgang MFA1", nl = "Uitgang MFA1" } }
+
 [fields.installerparameters1]
 include = "memory"
 supplymaxtemp = { label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)", de = "Maximale Vorlauftemperatur (P31)", nl = "Maximale vertrektemperatuur (P31)" } }
@@ -888,6 +905,24 @@ label = { en = "Fan", fr = "Ventilateur", de = "Gebläse", nl = "Ventilator" }
 fields = "fanoperation"
 poll = "cyclic"
 evidence = ["boiler-firing-values", "on-site-displays-2026-11-29", "bc-live-value-units"]
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "Inputs"
+kind = "diagnostic"
+menu = "process"
+label = { en = "Inputs", fr = "Entrées", de = "Eingänge", nl = "Ingangen" }
+fields = "inputs"
+evidence = ["automat-statistics-inventory", "service-tool-log"]
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "Outputs"
+kind = "diagnostic"
+menu = "process"
+label = { en = "Outputs", fr = "Sorties", de = "Ausgänge", nl = "Uitgangen" }
+fields = "outputs"
+evidence = ["automat-statistics-inventory", "boiler-firing-values"]
 
 [[entry]]
 circuits = ["bc1", "bc2"]

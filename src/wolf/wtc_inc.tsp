@@ -666,6 +666,85 @@ model FanOperation {
   FanPWM: percent0;
 }
 
+// RAM 0x27 and 0x2b hold the input and output bits the vendor tool plots in its graph window,
+// one byte each; the tool reads them with these one-item requests. The bit numbers were tied to
+// a start, a run and a stop of a burner read byte by byte; the bit layout of the tool's symbol
+// table does not give them (it puts MFA1 at bit 1 of the outputs, which is the ignition by
+// the bus). Bits that never moved, or whose meaning was not established, keep a neutral name.
+// Evidence: automat-statistics-inventory (section 5), boiler-firing-values.
+
+/**
+ * Input bits of the boiler automat, RAM 0x27. Firing: 0xdd; pre-purge: 0x9f or 0x1f; idle: 0xad.
+ */
+@inherit(memr)
+@ext(0x7b, 0x01, 0x27)
+model Inputs {
+  /** never seen to change, set on a running and on an idle burner */
+  Ukn0: BI0;
+
+  /** air pressure switch: closed while the fan runs at pre-purge or post-purge speed, open at the low firing speed and at rest */
+  @values(_onoff)
+  AirPressureSwitch: BI1;
+
+  /** never seen to change, set on a running and on an idle burner */
+  Ukn2: BI2;
+
+  /** never seen to change, set on a running and on an idle burner */
+  Ukn3: BI3;
+
+  /** set from the start of a burner cycle to the end of its post-purge, one reading after MFA1 at the start, with it at the stop */
+  Ukn4: BI4;
+
+  /** set at rest, clear during a burner cycle; bits 4 and 5 were both clear for one reading at each change */
+  Ukn5: BI5;
+
+  /** flame: on from the ignition to the first step of the stop */
+  @values(_onoff)
+  Flame: BI6;
+
+  /** clear around the start and the stop of a burner cycle, toggling in the pre-purge; set while firing and at rest */
+  Ukn7: BI7;
+}
+
+/**
+ * Output bits of the boiler automat, RAM 0x2b. Firing: 0xfd; ignition: 0xff; pre-purge:
+ * 0xf0; idle: 0x80, deep idle: 0x00.
+ */
+@inherit(memr)
+@ext(0x77, 0x01, 0x2b)
+model Outputs {
+  // Bits 0, 2 and 3 switch together at the ignition and at the stop: the gas valve outputs.
+  // Which one drives which valve is not separated.
+  /** gas valve group, bit 0: on from the ignition to the first step of the stop, with bits 2 and 3 */
+  @values(_onoff)
+  GasValvesBit0: BI0;
+
+  /** ignition: on for a few seconds at the start of the flame */
+  @values(_onoff)
+  Ignition: BI1;
+
+  /** gas valve group, bit 2: on from the ignition to the first step of the stop, with bits 0 and 3 */
+  @values(_onoff)
+  GasValvesBit2: BI2;
+
+  /** gas valve group, bit 3: on from the ignition to the first step of the stop, with bits 0 and 2 */
+  @values(_onoff)
+  GasValvesBit3: BI3;
+
+  /** multi-function output MFA1: on from the start of a burner cycle to the end of its post-purge */
+  @values(_onoff)
+  MFA1: BI4;
+
+  /** on from the start of a burner cycle to about a minute after its post-purge, with bit 6 */
+  Ukn5: BI5;
+
+  /** on from the start of a burner cycle to about a minute after its post-purge, with bit 5 */
+  Ukn6: BI6;
+
+  /** on while the boiler is in standby and through every burner cycle, off in deep idle */
+  Ukn7: BI7;
+}
+
 /*
  * Parameters of the heating-specialist level of the boiler automat (P12 to P70 of the boiler
  * manual), read only, with the five memory reads of EEPROM 0x1b to 0x51 the vendor tool sends
