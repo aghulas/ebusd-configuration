@@ -2458,7 +2458,16 @@ menu = "settings"
 label = { en = "Summer time end, month", fr = "Fin heure d'été, mois", de = "Sommerzeit Ende, Monat", nl = "Zomertijd einde, maand" }
 evidence = ["survey-reads"]
 
-# Clock of the room unit, registers 290 to 294, read only (raw probe of 2026-12-01).
+# Clock of the room unit, registers 290 to 294, read only (raw probe of 2026-12-01); the day of
+# the week, register 289, on the room unit of circuits 1 and 2 only (raw probe of 2026-12-16).
+[[entry]]
+circuits = ["fs1"]
+message = "SystemWeekday"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, day of the week", fr = "Horloge, jour de la semaine", de = "Uhr, Wochentag", nl = "Klok, weekdag" }
+evidence = ["raw-probe-2026-12-16"]
+
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
 message = "SystemDay"

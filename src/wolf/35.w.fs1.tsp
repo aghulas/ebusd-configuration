@@ -96,6 +96,9 @@ namespace fs1 {
 
   // Clock of the room unit, read only.
 
+  /** clock of the room unit, day of the week */
+  model SystemWeekday is Wolf.UnitSystemWeekday;
+
   /** clock of the room unit, day of the month */
   model SystemDay is Wolf.UnitSystemDay;
 

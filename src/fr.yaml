@@ -538,6 +538,7 @@ fault history slot 6: mémoire de défauts, emplacement 6
 "month of the start of summer time": "mois du début de l'heure d'été"
 "day of the end of summer time": "jour de la fin de l'heure d'été"
 "month of the end of summer time": "mois de la fin de l'heure d'été"
+"clock of the room unit, day of the week": "horloge de la commande à distance, jour de la semaine"
 "clock of the room unit, day of the month": "horloge de la commande à distance, jour du mois"
 "clock of the room unit, month": "horloge de la commande à distance, mois"
 "clock of the room unit, year on two digits": "horloge de la commande à distance, année sur deux chiffres"

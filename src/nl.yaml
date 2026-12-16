@@ -324,6 +324,7 @@ number of mains switch-ons: aantal inschakelingen van de netspanning
 sixth to eighth byte, meaning not established: zesde tot achtste byte, betekenis niet vastgesteld
 number of resets: aantal resets
 number of shut-offs: aantal uitschakelingen
+clock of the room unit, day of the week: klok van de afstandsbedieningseenheid, weekdag
 clock of the room unit, day of the month: klok van de afstandsbedieningseenheid, dag van de maand
 clock of the room unit, month: klok van de afstandsbedieningseenheid, maand
 clock of the room unit, year on two digits: klok van de afstandsbedieningseenheid, jaar in twee cijfers
