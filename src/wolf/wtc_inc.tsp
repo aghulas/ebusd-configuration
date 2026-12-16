@@ -1603,7 +1603,7 @@ model Status {
   SupplySetTemp: temp0;
 }
 
-// --- Gas boiler WTC 15-A to 45-A (WTC-A series), used by 08.w.ga12.SW1200 ---
+// --- Gas boiler WTC 15-A to 45-A (WTC-A series), used by 08.w.ga12.SW1200 and 08.w.ga315.SW0315 ---
 
 // Phases of info value i10 of the WTC-A series: 0 to 9 as the manual of the WTC 15-A to 32-A
 // lists them (83053005 p. 41). Where the term is the one of the WTC-GB list (_operatingPhase) or
@@ -1689,6 +1689,19 @@ model GasAStatus {
   /** boiler flow setpoint */
   SupplySetTemp: temp0;
 }
+
+/**
+ * Display slot read of a boiler automat of the WTC-A series (PB SB 50 03): the master sends 01
+ * and the slot number (the parameter number for P15 and above, 0x80 plus the number for an
+ * info value), the automat answers six bytes for a parameter: a type byte, the value, and four
+ * bytes that hold slot numbers and the lower bound of the parameter. No check byte.
+ */
+@base(MF, 0x03)
+model slotr {}
+
+/** temperature difference */
+@unit("K")
+scalar temp0sk extends SCH;
 
 /** temperature difference */
 @unit("K")

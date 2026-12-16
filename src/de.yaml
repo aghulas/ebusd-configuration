@@ -4495,8 +4495,10 @@ fault history slot 6: Fehlerspeicher, Speicherplatz 6
 "fault history entry 16, in memory order: pressure, valves, temperatures and burner starts": "Fehlerspeicher, Eintrag 16 in Speicherreihenfolge: Druck, Ventile, Temperaturen und Brennerstarts"
 # end of the patterned entries
 
-# gas boilers of the WTC-A series (08.w.ga12.SW1200): proposed 2026-12-16
+# gas boilers of the WTC-A series (08.w.ga12.SW1200, 08.w.ga315.SW0315): proposed 2026-12-16
 status the gas boiler broadcasts every 30 s: Status, den der Gaskessel alle 30 s sendet
 on while the burner is in operation (phase 6): an, solange der Brenner in Betrieb ist (Phase 6)
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "Parameter der Fachmann-Ebene P31, P32, P41 und P42, EEPROM 0x17 bis 0x20"
+"heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26": "Parameter der Fachmann-Ebene P42 und P43, EEPROM 0x1b bis 0x26"
 minimum pump rating (parameter P42): minimale Pumpendrehzahl (Parameter P42)
+maximum pump rating (parameter P43): maximale Pumpendrehzahl (Parameter P43)

@@ -110,7 +110,7 @@ PostIgnition = { en = "Post-ignition", fr = "Post-allumage", de = "Nachzündung"
 FlameStabilisation = { en = "Flame stabilisation", fr = "Stabilisation de flamme", de = "Flammenstabilisierung", nl = "Vlamstabilisatie" }
 ControlRelease = { en = "Control release (burner in operation)", fr = "Libération du régulateur (brûleur en service)", de = "Reglerfreigabe (Brenner in Betrieb)", nl = "Regelvrijgave (brander in werking)" }
 Cutoff = { en = "Cutoff", fr = "Coupure", de = "Abschaltung", nl = "Uitschakeling" }
-# operating phase of the gas automats of the WTC-A series (08.w.ga12): the manual's
+# operating phase of the gas automats of the WTC-A series (08.w.ga12, 08.w.ga315): the manual's
 # terms (83053005 p. 41); the other phases share the names of the lists above. Proposed
 # 2026-12-16, not yet put to the owner.
 GasValve1Check = { en = "Gas valve V1 check", fr = "Contrôle de la vanne gaz V1", de = "Prüfung Gasventil V1", nl = "Controle gasventiel V1" }
@@ -190,12 +190,13 @@ type = "oil_boiler"
 circuits = ["ob"]
 label = { en = "Oil boiler WTC-OB", fr = "Chaudière fioul WTC-OB", de = "Öl-Brennwertkessel WTC-OB", nl = "Stookoliecondensatieketel WTC-OB" }
 
-# Gas boilers of the WTC-A series (08.w.ga12.SW1200; from 3.1.0). Its own type: these automats give P42 another
+# Gas boilers of the WTC-A series (08.w.ga12.SW1200, 08.w.ga315.SW0315; from 3.1.0): one device
+# for both files, since a scan loads one of them. Its own type: these automats give P42 another
 # meaning than the WTC-GB (minimum pump speed, where the WTC-GB has the hot-water pump run-on).
 # Labels proposed 2026-12-16, not yet put to the owner of the project.
 [devices.gas-boiler-a]
 type = "gas_boiler_a"
-circuits = ["ga12"]
+circuits = ["ga12", "ga315"]
 label = { en = "Gas boiler WTC-A", fr = "Chaudière gaz WTC-A", de = "Gas-Brennwertkessel WTC-A", nl = "Gascondensatieketel WTC-A" }
 
 [devices.manager]
@@ -570,7 +571,7 @@ outsidetemp = { label = { en = "Outside temperature", fr = "Température extéri
 outsideweightedtemp = { label = { en = "Weighted outside temperature", fr = "Température extérieure pondérée", de = "Gedämpfte Außentemperatur", nl = "Gedempte buitentemperatuur" }, kind = "live" }
 supplysettemp = { label = { en = "Flow setpoint", fr = "Consigne de température départ", de = "Vorlaufsollwert", nl = "Gewenste vertrektemperatuur" }, kind = "live" }
 
-# Gas boilers of the WTC-A series (08.w.ga12): labels proposed 2026-12-16, not yet put
+# Gas boilers of the WTC-A series (08.w.ga12, 08.w.ga315): labels proposed 2026-12-16, not yet put
 # to the owner. P42 / P43 take the manual's terms (83053005 p. 43, "vitesse mini / maxi pompe").
 [fields.ga_status]
 status1 = { label = { en = "Status byte", fr = "Octet d'état", de = "Statusbyte", nl = "Statusbyte" }, kind = "diagnostic" }
@@ -595,6 +596,11 @@ supplymaxtemp = { label = { en = "Maximum flow temperature (P31)", fr = "Tempér
 supplyswitchdiff = { label = { en = "Flow switching difference (P32)", fr = "Différentiel de départ (P32)", de = "Schaltdifferenz Vorlauftemperatur (P32)", nl = "Schakeldifferentieel vertrektemperatuur (P32)" } }
 pumprunonheating = { label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)" } }
 pumploadmin = { label = { en = "Minimum pump speed (P42)", fr = "Vitesse mini pompe (P42)", de = "Minimale Pumpendrehzahl (P42)", nl = "Minimaal pomptoerental (P42)" } }
+
+[fields.ga315_installerparameters]
+include = "memory"
+pumploadmin = { label = { en = "Minimum pump speed (P42)", fr = "Vitesse mini pompe (P42)", de = "Minimale Pumpendrehzahl (P42)", nl = "Minimaal pomptoerental (P42)" } }
+pumploadmax = { label = { en = "Maximum pump speed (P43)", fr = "Vitesse maxi pompe (P43)", de = "Maximale Pumpendrehzahl (P43)", nl = "Maximaal pomptoerental (P43)" } }
 
 # Oil boiler WTC-OB: statistics, fault counters and fault history; labels proposed 2026-12-14,
 # accepted by the owner the same day. flamelosses takes the manual's term (i48, 83314005 p. 46)
@@ -1399,18 +1405,18 @@ compose = true
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
 
-# --- gas boiler automats of the WTC-A series (08, software 1200), third-party data -----
+# --- gas boiler automats of the WTC-A series (08, software 1200 or 0315), third-party data -----
 # Read only. Labels proposed 2026-12-16, not yet put to the owner of the project. No poll class:
 # no record shows how the vendor tool reads these automats.
 
 [[entry]]
-circuits = ["ga12"]
+circuits = ["ga12", "ga315"]
 message = "Status"
 kind = "state"
 menu = "info"
 label = { en = "Boiler status", fr = "État de la chaudière", de = "Kesselstatus", nl = "Ketelstatus" }
 fields = "ga_status"
-evidence = ["wtc45a-third-party-data"]
+evidence = ["wtc45a-third-party-data", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga12"]
@@ -1420,6 +1426,31 @@ menu = "specialist"
 label = { en = "Flow limits and pump", fr = "Limites de départ et circulateur", de = "Vorlaufgrenzen und Pumpe", nl = "Vertrekgrenzen en pomp" }
 fields = "ga12_installerparameters"
 evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "InstallerParameters"
+kind = "setting"
+menu = "specialist"
+label = { en = "Flow limits and pump", fr = "Limites de départ et circulateur", de = "Vorlaufgrenzen und Pumpe", nl = "Vertrekgrenzen en pomp" }
+fields = "ga315_installerparameters"
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "SupplyMinTemp"
+kind = "setting"
+menu = "specialist"
+label = { en = "Minimum flow temperature (P30)", fr = "Température de départ minimale (P30)", de = "Minimale Vorlauftemperatur (P30)", nl = "Minimale vertrektemperatuur (P30)" }
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "OutsideTempCorrection"
+kind = "setting"
+menu = "specialist"
+label = { en = "Outside sensor correction (P20)", fr = "Correction de la sonde extérieure (P20)", de = "Außenfühler-Korrektur (P20)", nl = "Buitenvoeler-correctie (P20)" }
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
 
 # --- system manager (15) ---------------------------------------------------------------------
 
