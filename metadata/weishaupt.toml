@@ -2266,7 +2266,8 @@ message = "DeCoupleMaxTemp"
 kind = "setting"
 menu = "separator"
 label = { en = "De-couple maximum", fr = "Température maximale casse-pression", de = "Maximale Vorlauftemperatur (Fühler B22)", nl = "Maximale vertrektemperatuur (voeler B22)" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "settings-writes", "register-write-crc", "service-tool-control-variation-decouple-max"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]

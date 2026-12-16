@@ -151,6 +151,18 @@ namespace ka {
     value: temp10;
   }
 
+  // Range 8.0 to 78.0 from the manual (83258404 p. 92). A write of 78.5 is acknowledged and not
+  // taken; 77.5 is taken.
+  /** de-couple maximum temperature (parameter 553) */
+  @wcrc(0xe6, 0xfd)
+  @inherit(crcr, crcw)
+  model DeCoupleMaxTemp {
+    @minValue(8)
+    @maxValue(78)
+    @step(0.5)
+    value: temp10;
+  }
+
   /** maximum flow temperature limit */
   @wcrc(0x28, 0x00)
   @inherit(crcr, crcw)
@@ -286,11 +298,6 @@ namespace ka {
   /** de-couple excess over the system setpoint (parameter 551) */
   @ext(0x11, 0xe8, 0xfd)
   model DeCoupleExcessTemp is CrcRead<diff10>;
-
-  // Read only: a write of 78.5 was acknowledged and not taken (the vendor tool sets this parameter up to 78.0).
-  /** de-couple maximum temperature (parameter 553) */
-  @ext(0xdd, 0xe6, 0xfd)
-  model DeCoupleMaxTemp is CrcRead<temp10>;
 
   // The calorifier of the cascade is the buffer storage ("stock tampon", menu "Tampon" of the
   // manual, parameter 561, 0.0 to 10.0 K), not the hot-water cylinder.
