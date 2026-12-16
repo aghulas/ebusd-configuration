@@ -648,6 +648,20 @@ dhwtemp = { label = { en = "Hot-water temperature (i34)", fr = "Température ECS
 combustionairtemp = { label = { en = "Combustion air temperature (i37)", fr = "Température de l'air comburant (i37)", de = "Verbrennungslufttemperatur (i37)", nl = "Verbrandingsluchttemperatuur (i37)" } }
 startssincelastfault = { label = { en = "Burner starts since the previous fault", fr = "Démarrages brûleur depuis le défaut précédent", de = "Brennerstarts seit dem vorherigen Fehler", nl = "Branderstarts sinds de vorige fout" } }
 
+# Oil boiler WTC-OB: info values of the XRAM block; labels proposed 2026-12-16, accepted by the
+# owner the same day. Combustion air and i16 take the labels of the fault history. Flow, flue
+# gas and return are also the registers SupplyTemp, FlueGasTemp and ReturnTemp (tenths of a
+# degree): their labels here say "whole degrees", from the automat's memory, so a client tells
+# the two apart.
+[fields.ob_sensors]
+include = "memory"
+supplytemp = { label = { en = "Flow temperature, whole degrees (i30)", fr = "Température de départ, degrés entiers (i30)", de = "Vorlauftemperatur, ganze Grad (i30)", nl = "Vertrektemperatuur, hele graden (i30)" } }
+fluegastemp = { label = { en = "Flue gas temperature, whole degrees (i31)", fr = "Température des fumées, degrés entiers (i31)", de = "Abgastemperatur, ganze Grad (i31)", nl = "Rookgastemperatuur, hele graden (i31)" } }
+returntemp = { label = { en = "Return temperature, whole degrees (i36)", fr = "Température retour, degrés entiers (i36)", de = "Rücklauftemperatur, ganze Grad (i36)", nl = "Teruglooptemperatuur, hele graden (i36)" } }
+combustionairtemp = { label = { en = "Combustion air temperature (i37)", fr = "Température de l'air comburant (i37)", de = "Verbrennungslufttemperatur (i37)", nl = "Verbrandingsluchttemperatuur (i37)" } }
+systempressure = { label = { en = "System pressure (i19)", fr = "Pression de l'installation (i19)", de = "Anlagendruck (i19)", nl = "Installatiedruk (i19)" } }
+combustionchamberpressure = { label = { en = "Combustion-chamber pressure (i16)", fr = "Pression du foyer (i16)", de = "Feuerraumdruck (i16)", nl = "Vuurhaarddruk (i16)" } }
+
 [fields.faultcounters]
 include = "memory"
 "code(?P<n>\\d+)" = { label = { en = "Fault {n} counter", fr = "Compteur du défaut {n}", de = "Zähler des Fehlers {n}", nl = "Teller van fout {n}" } }
@@ -993,6 +1007,18 @@ kind = "live"
 menu = "info_sensors"
 label = { en = "Return temperature (i36)", fr = "Température retour (i36)", de = "Rücklauftemperatur (i36)", nl = "Teruglooptemperatuur (i36)" }
 evidence = ["wtc-ob-third-party-reads"]
+
+# XRAM block of the oil automat (answer of 2026-12-16): label proposed 2026-12-16, accepted by
+# the owner the same day.
+
+[[entry]]
+circuits = ["ob"]
+message = "SensorValues"
+kind = "live"
+menu = "info_sensors"
+label = { en = "Temperatures and pressures (i30, i31, i36, i37, i19, i16)", fr = "Températures et pressions (i30, i31, i36, i37, i19, i16)", de = "Temperaturen und Drücke (i30, i31, i36, i37, i19, i16)", nl = "Temperaturen en drukken (i30, i31, i36, i37, i19, i16)" }
+fields = "ob_sensors"
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-xram-reads"]
 
 # Info values and status registers the reporter polls (answer of 2026-12-15): labels proposed
 # 2026-12-15, accepted by the owner the same day (evidence/terms.md).

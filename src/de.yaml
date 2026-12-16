@@ -4146,6 +4146,8 @@ combustion-chamber pressure (info value i16): Feuerraumdruck (Anlagenwert i16)
 configuration, the device type (parameter P10): Konfiguration, der Gerätetyp (Parameter P10)
 control difference at the hydraulic separator (parameter P47): Regeldifferenz an der hydraulischen Weiche (Parameter P47)
 counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: Zähler des Fehlers F12 und der Warnung W12, Vorlauftemperatur über ihrer Grenze, EEPROM 0x354 bis 0x357
+"info values i30, i31, i36, i37, i19 and i16, XRAM 0xe316 to 0xe31c": "Anlagenwerte i30, i31, i36, i37, i19 und i16, XRAM 0xe316 bis 0xe31c"
+"system pressure (info value i19); moves by 0.1 to 0.2 bar with the pump on or off, so a step of that size is no leak": "Anlagendruck (Anlagenwert i19); ändert sich um 0,1 bis 0,2 bar mit laufender oder stehender Pumpe, ein Sprung dieser Größe ist also kein Leck"
 "diverter valve (info value i20): 0 heating, otherwise hot water": "Umschaltventil (Anlagenwert i20): 0 Heizung, sonst Warmwasser"
 eBUS supply option, 0 or 1 (parameter P71): Option eBUS-Versorgung, 0 oder 1 (Parameter P71)
 "fan speed of stage 1 (parameter P78): 2700 + 20 x this value, in 1/min": "Gebläsedrehzahl Stufe 1 (Parameter P78): 2700 + 20 x dieser Wert, in 1/min"

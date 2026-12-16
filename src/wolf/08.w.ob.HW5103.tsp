@@ -114,7 +114,8 @@ model OilFaultHistoryValues {
 // whose field names describe the WTC-GB under a system manager; Status below decodes it with the
 // meaning of each byte on this boiler and takes it from KaStatus where this file is loaded. Evidence:
 // wtc-ob-third-party-reads, oil-series-vendor-table for where the vendor tool reads each
-// parameter, and wtc-ob-history-statistics for the statistics and the fault history.
+// parameter, wtc-ob-history-statistics for the statistics and the fault history, and
+// wtc-ob-xram-reads for the XRAM block.
 namespace ob {
   /** power */
   @unit("kW")
@@ -166,6 +167,45 @@ namespace ob {
   /** maximum flow temperature (parameter P31) */
   @ext(0xf4, 0x27, 0x00)
   model SupplyMaxTemp is CrcRead<temp10>;
+
+  // --- Info values in XRAM (50 00, area 3), read only ---
+  // Block 0xe316 to 0xe31c of the vendor tool's oil table WH04370 (04.xx), which the tool's oil
+  // form reads for these info values. Its XRAM page is 0xe0, so an address in page 0xe3 is sent
+  // with the page item 06 0xe3 in front of the area item, never with area 0. The tested 05.20
+  // automat answered with the layout of that table: each byte with a reference matched the panel
+  // or the register read at the same moment (the return temperature one degree above ReturnTemp).
+
+  /** info values i30, i31, i36, i37, i19 and i16, XRAM 0xe316 to 0xe31c */
+  @inherit(memr)
+  @ext(0x4e, 0x06, 0xe3, 0x63, 0x16)
+  model SensorValues {
+    /** flow temperature (info value i30) */
+    SupplyTemp: oilTemp;
+
+    /** flue gas temperature (info value i31) */
+    FlueGasTemp: oilTemp;
+
+    /** return temperature (info value i36) */
+    ReturnTemp: oilTemp;
+
+    /** combustion air temperature (info value i37) */
+    CombustionAirTemp: oilTemp;
+
+    // XRAM 0xe31a: the vendor table names it after a water-pocket temperature sensor; it read
+    // 0xd8 (-40 as a signed byte) on the tested boiler, possibly what an absent sensor reads.
+    // Meaning not established.
+    ign1: IGN;
+
+    /** system pressure (info value i19); moves by 0.1 to 0.2 bar with the pump on or off, so a step of that size is no leak */
+    @unit("bar")
+    @divisor(10)
+    SystemPressure: UCH;
+
+    /** combustion-chamber pressure (info value i16) */
+    @unit("mbar")
+    @divisor(10)
+    CombustionChamberPressure: UCH;
+  }
 
   // --- Status broadcast (50 0A to 0xfe from 0xf1), passive ---
   // The telegram KaStatus of the broadcast file decodes, with the meaning of the bytes on this

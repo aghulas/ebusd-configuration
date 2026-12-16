@@ -346,6 +346,8 @@ manufacturer parameter A39 of the vendor tool, raw value, meaning not establishe
 manufacturer parameter A41 of the vendor tool, raw value, meaning not established: fabrikantparameter A41 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
 manufacturer parameter A43 of the vendor tool, raw value, meaning not established: fabrikantparameter A43 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
 counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: tellers van fout F12 en waarschuwing W12, vertrektemperatuur boven de grenswaarde, EEPROM 0x354 tot 0x357
+"info values i30, i31, i36, i37, i19 and i16, XRAM 0xe316 to 0xe31c": "installatiewaarden i30, i31, i36, i37, i19 en i16, XRAM 0xe316 tot 0xe31c"
+"system pressure (info value i19); moves by 0.1 to 0.2 bar with the pump on or off, so a step of that size is no leak": "installatiedruk (installatiewaarde i19); verandert 0,1 tot 0,2 bar met de pomp aan of uit, dus een sprong van die grootte is geen lek"
 "fault history: number (1 to 16) of the most recent entry, EEPROM 0x2bc; the entries are numbered in memory order, so entry 1 is not the most recent": "foutgeheugen: nummer (1 tot 16) van de meest recente vermelding, EEPROM 0x2bc; de vermeldingen zijn genummerd in geheugenvolgorde, vermelding 1 is dus niet de meest recente"
 number of failed ignitions: aantal mislukte ontstekingen
 number of flame losses, by the firmware symbol: teller vlamuitval, volgens het firmwaresymbool
