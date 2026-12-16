@@ -16,6 +16,12 @@ namespace Wolf;
 // changes made on the panel). Read only. Evidence: wtc45a-third-party-data.
 namespace ga12 {
   // --- Status broadcast (50 0A to 0xfe from 0xf1), passive ---
+  // Conditional on purpose: the condition holds wherever this file is loaded (it is selected by
+  // that scan answer), and a conditional message is not refused by ebusd next to another
+  // conditional one with the same key. ka/Status of the broadcast file has this key, and takes
+  // the telegram while a system manager (Kromschroeder at 15) answers the scan; without the
+  // condition ebusd would refuse this message where it loads the file of 15 first, and stop
+  // reading this file at it. Evidence: status-broadcast-owner.
   // The telegram KaStatus of the broadcast file decodes, with the meaning of the bytes on this
   // boiler. ebusd takes a passive message with a fixed source before one without, and this file
   // is loaded for software 1200 only: there this message gets the telegram, elsewhere KaStatus
@@ -26,6 +32,7 @@ namespace ga12 {
   @zz(BROADCAST)
   @qq(0xf1)
   @ext(0x50, 0x0a)
+  @conditionExt(Id.Id.mf, 0x08, "80")
   model Status is Wolf.GasAStatus;
 
   // --- Heating-specialist parameters in EEPROM (50 00, area 2), read only ---

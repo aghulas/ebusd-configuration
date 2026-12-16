@@ -220,6 +220,12 @@ namespace ob {
   }
 
   // --- Status broadcast (50 0A to 0xfe from 0xf1), passive ---
+  // Conditional on purpose: the condition holds wherever this file is loaded (it is selected by
+  // that scan answer), and a conditional message is not refused by ebusd next to another
+  // conditional one with the same key. ka/Status of the broadcast file has this key, and takes
+  // the telegram while a system manager (Kromschroeder at 15) answers the scan; without the
+  // condition ebusd would refuse this message where it loads the file of 15 first, and stop
+  // reading this file at it. Evidence: status-broadcast-owner.
   // The telegram KaStatus of the broadcast file decodes, with the meaning of the bytes on this
   // boiler. ebusd takes a passive message with a fixed source before one without, and this file
   // is loaded for hardware 5103 only: on the WTC-OB this message gets the telegram, elsewhere
@@ -231,6 +237,7 @@ namespace ob {
   @zz(BROADCAST)
   @qq(0xf1)
   @ext(0x50, 0x0a)
+  @conditionExt(Id.Id.mf, 0x08, "80")
   model Status {
     /** status byte */
     Status1: UCH;
