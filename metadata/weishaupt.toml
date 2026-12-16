@@ -665,7 +665,10 @@ dhwsettemp = { skip = true }
 "ukn3_(\\d)" = { skip = true, renamed_from = "opmode_\\1" }
 heating = { label = { en = "Heating", fr = "Chauffage", de = "Heizbetrieb", nl = "Verwarming" } }
 supplyhcsettemp = { label = { en = "Requested flow setpoint", fr = "Consigne de température départ demandée", de = "Angeforderter Vorlaufsollwert", nl = "Gevraagde gewenste vertrektemperatuur" }, kind = "live" }
-roomtemp = { label = { en = "Room temperature", fr = "Température ambiante", de = "Raumtemperatur", nl = "Ruimtetemperatuur" }, kind = "live" }
+# absent_below (from 3.0.2): a room unit that sends no room temperature puts about -100 here
+# (-99.2 to -99.9 on two other installations, never exactly -100.0), so absent cannot name it;
+# -50 is the lower bound the field had up to 3.0.0 (evidence em-hcmode).
+roomtemp = { label = { en = "Room temperature", fr = "Température ambiante", de = "Raumtemperatur", nl = "Ruimtetemperatuur" }, kind = "live", absent_below = -50.0 }
 dhw = { label = { en = "Hot water", fr = "ECS", de = "Warmwasser", nl = "Warm water" } }
 opmode = { label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand" } }
 pump = { label = { en = "Pump", fr = "Pompe", de = "Pumpe", nl = "Pomp" } }
