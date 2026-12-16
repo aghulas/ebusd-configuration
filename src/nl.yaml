@@ -13,6 +13,7 @@ temperature difference: temperatuurverschil
 outside temperature: buitentemperatuur
 outside temperature, weighted over time: gedempte buitentemperatuur
 outside temperature, -100.0 when the module has no outside sensor: buitentemperatuur, -100.0 als de module geen buitenvoeler heeft
+room temperature, about -100 when the room unit sends none: ruimtetemperatuur, ongeveer -100 als de afstandsbedieningseenheid er geen stuurt
 outside sensor B1: buitenvoeler B1
 room temperature: ruimtetemperatuur
 room-thermostat temperature, 0x8000 when no room thermostat is connected: temperatuur van de ruimtethermostaat, 0x8000 als er geen ruimtethermostaat aangesloten is

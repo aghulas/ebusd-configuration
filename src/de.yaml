@@ -3878,6 +3878,7 @@ ZweipunktAnalogSlct: Zweipunkt / Analogbetrieb
 temperature difference: Differenztemperatur
 outside temperature, weighted over time: gedämpfte Außentemperatur
 outside temperature, -100.0 when the module has no outside sensor: Außentemperatur, -100.0 wenn das Modul keinen Außenfühler hat
+room temperature, about -100 when the room unit sends none: Raumtemperatur, etwa -100 wenn die Fernbedienstation keine sendet
 outside sensor B1: Außenfühler B1
 room temperature: Raumtemperatur
 normal room temperature setpoint: Normal Raumtemperatur (Sollwert)

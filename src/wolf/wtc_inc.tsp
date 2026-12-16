@@ -1579,7 +1579,8 @@ model Status {
 scalar temp1k extends D1C;
 
 // Signed with a fraction byte, without the range of temp2: a heating module that has no
-// outside sensor answers -100.0, and ebusd rejects a whole message for one value out of range.
+// outside sensor answers -100.0, a room unit that has no room temperature to send sends about
+// -100, and ebusd rejects a whole message for one value out of range.
 /** temperature */
 @unit("°C")
 scalar otemp2 extends D2B;
@@ -1605,8 +1606,8 @@ model HcMode {
   /** requested flow setpoint */
   @out SupplyHCSetTemp: temp2;
 
-  /** room temperature */
-  @out RoomTemp: temp2;
+  /** room temperature, about -100 when the room unit sends none */
+  @out RoomTemp: otemp2;
 
   @out Ukn2_1: BI0;
   @out Ukn2_2: BI1;
