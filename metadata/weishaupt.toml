@@ -111,8 +111,8 @@ FlameStabilisation = { en = "Flame stabilisation", fr = "Stabilisation de flamme
 ControlRelease = { en = "Control release (burner in operation)", fr = "Libération du régulateur (brûleur en service)", de = "Reglerfreigabe (Brenner in Betrieb)", nl = "Regelvrijgave (brander in werking)" }
 Cutoff = { en = "Cutoff", fr = "Coupure", de = "Abschaltung", nl = "Uitschakeling" }
 # operating phase of the gas automats of the WTC-A series (08.w.ga12, 08.w.ga315): the manual's
-# terms (83053005 p. 41); the other phases share the names of the lists above. Proposed
-# 2026-12-16, not yet put to the owner.
+# terms (83053005 p. 41); the other phases share the names of the lists above. Accepted
+# by the owner 2026-12-16.
 GasValve1Check = { en = "Gas valve V1 check", fr = "Contrôle de la vanne gaz V1", de = "Prüfung Gasventil V1", nl = "Controle gasventiel V1" }
 GasValve2Check = { en = "Gas valve V2 check", fr = "Contrôle de la vanne gaz V2", de = "Prüfung Gasventil V2", nl = "Controle gasventiel V2" }
 # entry of a fault history
@@ -193,7 +193,7 @@ label = { en = "Oil boiler WTC-OB", fr = "Chaudière fioul WTC-OB", de = "Öl-Br
 # Gas boilers of the WTC-A series (08.w.ga12.SW1200, 08.w.ga315.SW0315; from 3.1.0): one device
 # for both files, since a scan loads one of them. Its own type: these automats give P42 another
 # meaning than the WTC-GB (minimum pump speed, where the WTC-GB has the hot-water pump run-on).
-# Labels proposed 2026-12-16, not yet put to the owner of the project.
+# Labels accepted by the owner 2026-12-16.
 [devices.gas-boiler-a]
 type = "gas_boiler_a"
 circuits = ["ga12", "ga315"]
@@ -292,7 +292,7 @@ label = { en = "Fault history", fr = "Mémoire de défauts", de = "Fehlerspeiche
 source = "oil boiler manual 83314005, fault memory, p. 104"
 
 # The gas boilers of the WTC-A series: the labels of the boiler menus, the pages of the manual of
-# the WTC 15-A to 32-A. Proposed 2026-12-16, not yet put to the owner.
+# the WTC 15-A to 32-A. Accepted by the owner 2026-12-16.
 [menus.gas_boiler_a.info]
 label = { en = "Info", fr = "Info", de = "Info", nl = "Info" }
 source = "boiler manual 83053005 (WTC 15-A to 32-A), Info mode, operating phases, p. 41"
@@ -571,8 +571,8 @@ outsidetemp = { label = { en = "Outside temperature", fr = "Température extéri
 outsideweightedtemp = { label = { en = "Weighted outside temperature", fr = "Température extérieure pondérée", de = "Gedämpfte Außentemperatur", nl = "Gedempte buitentemperatuur" }, kind = "live" }
 supplysettemp = { label = { en = "Flow setpoint", fr = "Consigne de température départ", de = "Vorlaufsollwert", nl = "Gewenste vertrektemperatuur" }, kind = "live" }
 
-# Gas boilers of the WTC-A series (08.w.ga12, 08.w.ga315): labels proposed 2026-12-16, not yet put
-# to the owner. P42 / P43 take the manual's terms (83053005 p. 43, "vitesse mini / maxi pompe").
+# Gas boilers of the WTC-A series (08.w.ga12, 08.w.ga315): labels accepted by the owner 2026-12-16
+# (German and Dutch without a native reader). P42 / P43 take the manual's terms (83053005 p. 43, "vitesse mini / maxi pompe").
 [fields.ga_status]
 status1 = { label = { en = "Status byte", fr = "Octet d'état", de = "Statusbyte", nl = "Statusbyte" }, kind = "diagnostic" }
 operatingphase = { label = { en = "Operating phase", fr = "Phase de fonctionnement", de = "Betriebsphase", nl = "Bedrijfsfase" } }
@@ -1406,7 +1406,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
 
 # --- gas boiler automats of the WTC-A series (08, software 1200 or 0315), third-party data -----
-# Read only. Labels proposed 2026-12-16, not yet put to the owner of the project. No poll class:
+# Read only. Labels accepted by the owner 2026-12-16. No poll class:
 # no record shows how the vendor tool reads these automats.
 
 [[entry]]
