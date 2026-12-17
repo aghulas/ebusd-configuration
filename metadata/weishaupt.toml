@@ -270,7 +270,7 @@ circuits = ["fs3"]
 label = { en = "Room unit 3", fr = "Commande à distance 3", de = "Fernbedienstation 3", nl = "Afstandsbedieningseenheid 3" }
 
 # WRSol 2.0 solar controller (tem/15..sol.SW2522, manufacturer TEM; from 3.4.0): its own type.
-# Device label, menu and short labels proposed, to be put to the owner of the project; the
+# Device label, menu and short labels accepted by the owner of the project on 2026-12-17; the
 # French terms are those of its manual 83258305. Evidence: sol-identification.
 [devices.solar]
 type = "solar"
@@ -3454,7 +3454,7 @@ shared_with = "fs1/{name}"
 evidence = ["room-units-programs", "room-units-shared-store"]
 
 # --- WRSol solar controller (15, manufacturer TEM, software 2522), third-party reads -----------
-# Short labels proposed (see [devices.solar]).
+# Short labels accepted on 2026-12-17 (see [devices.solar]).
 
 [[entry]]
 circuits = ["sol"]
