@@ -682,3 +682,12 @@ maximum pump rating (parameter P43): vitesse maximale du circulateur (paramètre
 "set from the start of a burner cycle to the end of its post-purge, one reading after MFA1 at the start, with it at the stop": "à 1 du début d'un cycle du brûleur à la fin de sa post-ventilation, une lecture après MFA1 au début, avec elle à l'arrêt"
 "set at rest, clear during a burner cycle; bits 4 and 5 were both clear for one reading at each change": "à 1 à l'arrêt, à 0 pendant un cycle du brûleur ; les bits 4 et 5 étaient tous deux à 0 pendant une lecture à chaque changement"
 "clear around the start and the stop of a burner cycle, toggling in the pre-purge; set while firing and at rest": "à 0 autour du démarrage et de l'arrêt d'un cycle du brûleur, basculant pendant la pré-ventilation ; à 1 en fonctionnement et à l'arrêt"
+
+# WRSol 2.0 solar controller (tem/15..sol.SW2522): terms of its manual 83258305, section 6.2
+"buffer tank temperature, top (sensor TPO)": température en haut du stock tampon (sonde TPO)
+"buffer tank temperature, bottom (sensor TPU)": température en bas du stock tampon (sonde TPU)
+collector temperature (sensor TKO): température du capteur (sonde TKO)
+collector yield since the last reset of the partial counter: rendement du capteur depuis la dernière remise à zéro du compteur partiel
+"collector yield since commissioning, cannot be reset": "rendement cumulé du capteur depuis la mise en service, ne peut pas être remis à zéro"
+"operating hours of the solar pump since commissioning, cannot be reset": "heures de marche de la pompe solaire depuis la mise en service, ne peuvent pas être remises à zéro"
+"highest collector temperature since the last reset: at midnight when the clock is set, by Reset, at power-on": "température la plus élevée du capteur depuis la dernière remise à zéro : à 0 heure si l'heure est réglée, par Reset, à la mise sous tension"

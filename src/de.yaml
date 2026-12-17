@@ -4523,3 +4523,12 @@ maximum pump rating (parameter P43): maximale Pumpendrehzahl (Parameter P43)
 "set from the start of a burner cycle to the end of its post-purge, one reading after MFA1 at the start, with it at the stop": "gesetzt vom Beginn eines Brennerzyklus bis zum Ende seiner Nachspülung, beim Start eine Lesung nach MFA1, beim Abschalten mit ihm"
 "set at rest, clear during a burner cycle; bits 4 and 5 were both clear for one reading at each change": "gesetzt im Stillstand, gelöscht während eines Brennerzyklus; die Bits 4 und 5 waren bei jedem Wechsel eine Lesung lang beide gelöscht"
 "clear around the start and the stop of a burner cycle, toggling in the pre-purge; set while firing and at rest": "gelöscht um Start und Abschaltung eines Brennerzyklus, wechselnd während der Vorspülung; gesetzt im Betrieb und im Stillstand"
+
+# WRSol 2.0 solar controller (tem/15..sol.SW2522): proposed, no German manual read
+"buffer tank temperature, top (sensor TPO)": Pufferspeichertemperatur oben (Fühler TPO)
+"buffer tank temperature, bottom (sensor TPU)": Pufferspeichertemperatur unten (Fühler TPU)
+collector temperature (sensor TKO): Kollektortemperatur (Fühler TKO)
+collector yield since the last reset of the partial counter: Kollektorertrag seit dem letzten Zurücksetzen des Teilzählers
+"collector yield since commissioning, cannot be reset": "Kollektorertrag seit der Inbetriebnahme, nicht rücksetzbar"
+"operating hours of the solar pump since commissioning, cannot be reset": "Betriebsstunden der Solarpumpe seit der Inbetriebnahme, nicht rücksetzbar"
+"highest collector temperature since the last reset: at midnight when the clock is set, by Reset, at power-on": "höchste Kollektortemperatur seit dem letzten Zurücksetzen: um Mitternacht bei eingestellter Uhrzeit, durch Reset, beim Einschalten"

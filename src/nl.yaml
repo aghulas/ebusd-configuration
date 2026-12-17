@@ -664,3 +664,12 @@ maximum pump rating (parameter P43): maximaal pomptoerental (parameter P43)
 "set from the start of a burner cycle to the end of its post-purge, one reading after MFA1 at the start, with it at the stop": "gezet van het begin van een branderperiode tot het einde van het naspoelen, bij de start één uitlezing na MFA1, bij het uitschakelen samen ermee"
 "set at rest, clear during a burner cycle; bits 4 and 5 were both clear for one reading at each change": "gezet in rust, gewist tijdens een branderperiode; bits 4 en 5 waren bij elke wissel één uitlezing lang beide gewist"
 "clear around the start and the stop of a burner cycle, toggling in the pre-purge; set while firing and at rest": "gewist rond de start en het uitschakelen van een branderperiode, wisselend tijdens het voorspoelen; gezet in bedrijf en in rust"
+
+# WRSol 2.0 solar controller (tem/15..sol.SW2522): proposed, no Dutch manual read
+"buffer tank temperature, top (sensor TPO)": buffervattemperatuur boven (voeler TPO)
+"buffer tank temperature, bottom (sensor TPU)": buffervattemperatuur onder (voeler TPU)
+collector temperature (sensor TKO): collectortemperatuur (voeler TKO)
+collector yield since the last reset of the partial counter: collectoropbrengst sinds de laatste reset van de deelteller
+"collector yield since commissioning, cannot be reset": "collectoropbrengst sinds de inbedrijfstelling, kan niet worden teruggezet"
+"operating hours of the solar pump since commissioning, cannot be reset": "bedrijfsuren van de zonnepomp sinds de inbedrijfstelling, kunnen niet worden teruggezet"
+"highest collector temperature since the last reset: at midnight when the clock is set, by Reset, at power-on": "hoogste collectortemperatuur sinds de laatste reset: om middernacht als de klok is ingesteld, door Reset, bij inschakelen"
