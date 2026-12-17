@@ -269,6 +269,14 @@ type = "room"
 circuits = ["fs3"]
 label = { en = "Room unit 3", fr = "Commande à distance 3", de = "Fernbedienstation 3", nl = "Afstandsbedieningseenheid 3" }
 
+# WRSol 2.0 solar controller (tem/15..sol.SW2522, manufacturer TEM; from 3.4.0): its own type.
+# Device label, menu and short labels proposed, to be put to the owner of the project; the
+# French terms are those of its manual 83258305. Evidence: sol-identification.
+[devices.solar]
+type = "solar"
+circuits = ["sol"]
+label = { en = "Solar controller WRSol", fr = "Régulation solaire WRSol", de = "Solarregler WRSol", nl = "Zonneregelaar WRSol" }
+
 [devices.system]
 type = "system"
 circuits = ["broadcast"]
@@ -428,6 +436,10 @@ source = "room unit and module manual 83277504, menu of parameters P501 to P508,
 [menus.room.programs]
 label = { en = "Time programs", fr = "Programmes horaires", de = "Zeitprogramm", nl = "Tijdprogramma" }
 source = "room unit and module manual 83277504, time-program menu of the user level, p. 32"
+
+[menus.solar.info]
+label = { en = "Temperatures and values", fr = "Lecture températures et valeurs", de = "Temperaturen und Werte", nl = "Temperaturen en waarden" }
+source = "WRSol 2.0 manual 83258305, section 6.2, reading of temperatures and values, pp. 55 to 58"
 
 [menus.system.status]
 label = { en = "Boiler status", fr = "État de la chaudière", de = "Kesselstatus", nl = "Ketelstatus" }
@@ -3440,6 +3452,65 @@ stored_only = true
 fields = "slot"
 shared_with = "fs1/{name}"
 evidence = ["room-units-programs", "room-units-shared-store"]
+
+# --- WRSol solar controller (15, manufacturer TEM, software 2522), third-party reads -----------
+# Short labels proposed (see [devices.solar]).
+
+[[entry]]
+circuits = ["sol"]
+message = "BufferTopTemp"
+kind = "live"
+menu = "info"
+label = { en = "Buffer tank top temperature", fr = "Température en haut du stock tampon", de = "Pufferspeichertemperatur oben", nl = "Buffervattemperatuur boven" }
+evidence = ["sol-identification"]
+
+[[entry]]
+circuits = ["sol"]
+message = "BufferBottomTemp"
+kind = "live"
+menu = "info"
+label = { en = "Buffer tank bottom temperature", fr = "Température en bas du stock tampon", de = "Pufferspeichertemperatur unten", nl = "Buffervattemperatuur onder" }
+evidence = ["sol-identification"]
+
+[[entry]]
+circuits = ["sol"]
+message = "CollectorTemp"
+kind = "live"
+menu = "info"
+label = { en = "Collector temperature", fr = "Température capteur", de = "Kollektortemperatur", nl = "Collectortemperatuur" }
+evidence = ["sol-identification"]
+
+[[entry]]
+circuits = ["sol"]
+message = "CollectorMaxTemp"
+kind = "live"
+menu = "info"
+label = { en = "Collector maximum temperature", fr = "Température maxi capteur", de = "Maximale Kollektortemperatur", nl = "Maximale collectortemperatuur" }
+evidence = ["sol-identification"]
+
+[[entry]]
+circuits = ["sol"]
+message = "YieldPartial"
+kind = "counter"
+menu = "info"
+label = { en = "Collector partial energy", fr = "Énergie partielle capteur", de = "Teilertrag Kollektor", nl = "Deelopbrengst collector" }
+evidence = ["sol-identification"]
+
+[[entry]]
+circuits = ["sol"]
+message = "YieldTotal"
+kind = "counter"
+menu = "info"
+label = { en = "Collector cumulated energy", fr = "Énergie cumulée capteur", de = "Gesamtertrag Kollektor", nl = "Totale opbrengst collector" }
+evidence = ["sol-identification"]
+
+[[entry]]
+circuits = ["sol"]
+message = "CollectorPumpHours"
+kind = "counter"
+menu = "info"
+label = { en = "Solar pump operating hours", fr = "Heures de marche pompe solaire", de = "Betriebsstunden Solarpumpe", nl = "Bedrijfsuren zonnepomp" }
+evidence = ["sol-identification"]
 
 # --- broadcast -------------------------------------------------------------------------------
 
