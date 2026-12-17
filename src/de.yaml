@@ -4084,6 +4084,8 @@ device that raised the selected entry: Fehlerquelle des ausgewählten Eintrags
 percent: Prozent
 heat demand of the cascade manager to the first boiler: Wärmeanforderung des Kaskadenmanagers an das erste Brennwertgerät
 heat demand of the cascade manager to the second boiler: Wärmeanforderung des Kaskadenmanagers an das zweite Brennwertgerät
+heat demand of the cascade manager to the third boiler: Wärmeanforderung des Kaskadenmanagers an das dritte Brennwertgerät
+heat demand of the cascade manager to the fourth boiler: Wärmeanforderung des Kaskadenmanagers an das vierte Brennwertgerät
 heat demand of the room unit, sent to master 0xf1 (the cascade manager where one is fitted): Wärmeanforderung der Fernbedienstation, an Master 0xf1 gesendet (den Kaskadenmanager, wo einer eingebaut ist)
 requested flow temperature: angeforderte Vorlauftemperatur
 modulation demand: Modulationsanforderung

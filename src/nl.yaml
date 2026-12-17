@@ -143,6 +143,8 @@ switching differential of the calorifier: bufferschakeldifferentieel
 operating hours, burner hours and burner starts: werkingsuren, werkingsuren brander en branderstarts
 heat demand of the cascade manager to the first boiler: warmtevraag van de cascademanager aan de eerste condensatieketel
 heat demand of the cascade manager to the second boiler: warmtevraag van de cascademanager aan de tweede condensatieketel
+heat demand of the cascade manager to the third boiler: warmtevraag van de cascademanager aan de derde condensatieketel
+heat demand of the cascade manager to the fourth boiler: warmtevraag van de cascademanager aan de vierde condensatieketel
 flow temperature (info value i35): vertrektemperatuur (installatiewaarde i35)
 return temperature (info value i37): teruglooptemperatuur (installatiewaarde i37)
 flue gas temperature (info value i31): rookgastemperatuur (installatiewaarde i31)
