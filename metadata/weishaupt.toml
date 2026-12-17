@@ -182,9 +182,9 @@ type = "boiler"
 circuits = ["bc2"]
 label = { en = "Boiler 2", fr = "Chaudière 2", de = "Kessel 2", nl = "Ketel 2" }
 
-# Boilers 3 and 4 (38.w.bc3.SW1104, 78.w.bc4.SW1104; addresses C and D of a cascade): labels
-# proposed on 2026-12-17 in the pattern of the accepted ones, put to the owner of the project
-# with the change. Evidence: larger-cascades.
+# Boilers 3 and 4 (38.w.bc3.SW1104, 78.w.bc4.SW1104; addresses C and D of a cascade): labels in
+# the pattern of the accepted ones, accepted by the owner of the project on 2026-12-17.
+# Evidence: larger-cascades.
 [devices.boiler3]
 type = "boiler"
 circuits = ["bc3"]
@@ -227,8 +227,8 @@ type = "module"
 circuits = ["em3"]
 label = { en = "Heating module 3", fr = "Module d'extension 3", de = "Erweiterungsmodul 3", nl = "Uitbreidingsmodule 3" }
 
-# Heating modules 4 to 8 (53.w.em4 to 57.w.em8): labels proposed on 2026-12-17 in the pattern of
-# the accepted ones, put to the owner of the project with the change. Evidence: larger-cascades.
+# Heating modules 4 to 8 (53.w.em4 to 57.w.em8): labels in the pattern of the accepted ones,
+# accepted by the owner of the project on 2026-12-17. Evidence: larger-cascades.
 [devices.module4]
 type = "module"
 circuits = ["em4"]
