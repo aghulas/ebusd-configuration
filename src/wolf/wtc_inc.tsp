@@ -1775,10 +1775,11 @@ model GasAStatus {
 }
 
 /**
- * Display slot read of a boiler automat of the WTC-A series (PB SB 50 03): the master sends 01
- * and the slot number (the parameter number for P15 and above, 0x80 plus the number for an
- * info value), the automat answers six bytes for a parameter: a type byte, the value, and four
- * bytes that hold slot numbers and the lower bound of the parameter. No check byte.
+ * Display slot read of a boiler automat of the WTC-A series (PB SB 50 03): the master sends one
+ * data byte, the slot number (the parameter number for P15 and above, 0x80 plus the number for
+ * an info value), so the request reads NN 01 and the slot. The automat answers six bytes for a
+ * parameter: a type byte, the value, and four bytes that hold slot numbers and the lower bound
+ * of the parameter. No check byte.
  */
 @base(MF, 0x03)
 model slotr {}

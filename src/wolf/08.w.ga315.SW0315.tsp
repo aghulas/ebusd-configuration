@@ -58,11 +58,12 @@ namespace ga315 {
   }
 
   // --- Heating-specialist parameters read through the display slots (50 03), read only ---
-  // Each value equalled the boiler display on the WTC 25-A.
+  // The request is one data byte, the slot. Each value equalled the boiler display on two
+  // WTC 25-A.
 
   /** minimum flow temperature (parameter P30) */
   @inherit(slotr)
-  @ext(0x01, 0x1e)
+  @ext(0x1e)
   model SupplyMinTemp {
     @maxLength(1)
     ign1: IGN;
@@ -75,7 +76,7 @@ namespace ga315 {
 
   /** outside sensor correction (parameter P20) */
   @inherit(slotr)
-  @ext(0x01, 0x14)
+  @ext(0x14)
   model OutsideTempCorrection {
     @maxLength(1)
     ign1: IGN;
