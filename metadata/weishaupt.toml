@@ -227,6 +227,33 @@ type = "module"
 circuits = ["em3"]
 label = { en = "Heating module 3", fr = "Module d'extension 3", de = "Erweiterungsmodul 3", nl = "Uitbreidingsmodule 3" }
 
+# Heating modules 4 to 8 (53.w.em4 to 57.w.em8): labels proposed on 2026-12-17 in the pattern of
+# the accepted ones, put to the owner of the project with the change. Evidence: larger-cascades.
+[devices.module4]
+type = "module"
+circuits = ["em4"]
+label = { en = "Heating module 4", fr = "Module d'extension 4", de = "Erweiterungsmodul 4", nl = "Uitbreidingsmodule 4" }
+
+[devices.module5]
+type = "module"
+circuits = ["em5"]
+label = { en = "Heating module 5", fr = "Module d'extension 5", de = "Erweiterungsmodul 5", nl = "Uitbreidingsmodule 5" }
+
+[devices.module6]
+type = "module"
+circuits = ["em6"]
+label = { en = "Heating module 6", fr = "Module d'extension 6", de = "Erweiterungsmodul 6", nl = "Uitbreidingsmodule 6" }
+
+[devices.module7]
+type = "module"
+circuits = ["em7"]
+label = { en = "Heating module 7", fr = "Module d'extension 7", de = "Erweiterungsmodul 7", nl = "Uitbreidingsmodule 7" }
+
+[devices.module8]
+type = "module"
+circuits = ["em8"]
+label = { en = "Heating module 8", fr = "Module d'extension 8", de = "Erweiterungsmodul 8", nl = "Uitbreidingsmodule 8" }
+
 [devices.room1]
 type = "room"
 circuits = ["fs1"]
@@ -2101,38 +2128,38 @@ write = { source = "31", risk = "comfort", proof = "family", proof_slot = "CircP
 # --- heating modules (51, 52) ----------------------------------------------------------------
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "HcMode"
 kind = "state"
 menu = "info"
 label = { en = "Room unit / module exchange", fr = "Échange commande à distance / module d'extension", de = "Datenaustausch Fernbedienstation / Erweiterungsmodul", nl = "Gegevensuitwisseling afstandsbedieningseenheid / uitbreidingsmodule" }
 fields = "hcmode"
-evidence = ["em-hcmode"]
+evidence = ["em-hcmode", "larger-cascades"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "SupplyHCSetTemp"
 kind = "live"
 menu = "info"
 label = { en = "Flow setpoint", fr = "Consigne de température départ", de = "Vorlaufsollwert", nl = "Gewenste vertrektemperatuur" }
-evidence = ["heating-modules-reads"]
+evidence = ["heating-modules-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "SupplyHCTemp"
 absent = -100.0
 kind = "live"
 menu = "info"
 label = { en = "Flow temperature", fr = "Température de départ", de = "Vorlauftemperatur", nl = "Vertrektemperatuur" }
-evidence = ["heating-modules-reads"]
+evidence = ["heating-modules-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "BoilerMCBoostTemp"
 kind = "setting"
 menu = "flow"
 label = { en = "Boiler boost offset", fr = "Surélévation de température chaudière", de = "Kessel-Mischerkreisüberhöhung", nl = "Ketel-mengkringverhoging" }
-evidence = ["heating-modules-reads"]
+evidence = ["heating-modules-reads", "larger-cascades"]
 
 # The seven settings written on 51. A room unit and its heating module answer the same
 # registers with different values; which copy the regulation uses is not established.
@@ -2210,6 +2237,14 @@ evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp" }
 
 [[entry]]
+circuits = ["em4", "em5", "em6", "em7", "em8"]
+message = "RoomNormalTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Normal room temperature", fr = "Température ambiante normale", de = "Normal Raumtemperatur", nl = "Normale ruimtetemperatuur" }
+evidence = ["settings-writes", "heating-modules-reads", "larger-cascades"]
+
+[[entry]]
 circuits = ["em3"]
 message = "RoomSetbackTemp"
 kind = "setting"
@@ -2217,6 +2252,14 @@ menu = "settings"
 label = { en = "Setback room temperature", fr = "Température ambiante réduite", de = "Absenk Raumtemperatur", nl = "Verlaagde ruimtetemperatuur" }
 evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "ff", risk = "comfort", proof = "change-observed", min = 10.0, max = 21.5, step = 0.5, range_source = "room unit user manual 83277702, p. 29, section 4.7.10; evidence settings-writes", below = "RoomNormalTemp" }
+
+[[entry]]
+circuits = ["em4", "em5", "em6", "em7", "em8"]
+message = "RoomSetbackTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Setback room temperature", fr = "Température ambiante réduite", de = "Absenk Raumtemperatur", nl = "Verlaagde ruimtetemperatuur" }
+evidence = ["settings-writes", "heating-modules-reads", "larger-cascades"]
 
 [[entry]]
 circuits = ["em3"]
@@ -2228,6 +2271,14 @@ evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
+circuits = ["em4", "em5", "em6", "em7", "em8"]
+message = "RoomFrostProtectionTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Frost protection room temperature", fr = "Température ambiante hors-gel", de = "Raumfrosttemperatur", nl = "Ruimtevorsttemperatuur" }
+evidence = ["settings-writes", "heating-modules-reads", "larger-cascades"]
+
+[[entry]]
 circuits = ["em3"]
 message = "GradientCurve"
 kind = "setting"
@@ -2235,6 +2286,14 @@ menu = "settings"
 label = { en = "Heating curve gradient", fr = "Pente de la courbe de chauffe", de = "Steilheit der Heizkennlinie", nl = "Steilheid van de stookcurve" }
 evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "ff", risk = "regulation", proof = "change-observed", min = 2.5, max = 40.0, step = 0.5, range_source = "room unit user manual 83277702, p. 31, section 4.7.14 (type Universal; narrower per type of heating circuit); evidence settings-writes" }
+
+[[entry]]
+circuits = ["em4", "em5", "em6", "em7", "em8"]
+message = "GradientCurve"
+kind = "setting"
+menu = "settings"
+label = { en = "Heating curve gradient", fr = "Pente de la courbe de chauffe", de = "Steilheit der Heizkennlinie", nl = "Steilheid van de stookcurve" }
+evidence = ["settings-writes", "heating-modules-reads", "larger-cascades"]
 
 [[entry]]
 circuits = ["em3"]
@@ -2246,6 +2305,14 @@ evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
+circuits = ["em4", "em5", "em6", "em7", "em8"]
+message = "SummerWinterChangeOverTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling" }
+evidence = ["settings-writes", "heating-modules-reads", "larger-cascades"]
+
+[[entry]]
 circuits = ["em3"]
 message = "SupplyMaxTemp"
 kind = "setting"
@@ -2255,6 +2322,14 @@ evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "31", risk = "regulation", proof = "change-observed", above = "SupplyMinTemp" }
 
 [[entry]]
+circuits = ["em4", "em5", "em6", "em7", "em8"]
+message = "SupplyMaxTemp"
+kind = "setting"
+menu = "flow"
+label = { en = "Maximum flow temperature", fr = "Température de départ maximale", de = "Maximale Vorlauftemperatur", nl = "Maximale vertrektemperatuur" }
+evidence = ["settings-writes", "heating-modules-reads", "larger-cascades"]
+
+[[entry]]
 circuits = ["em3"]
 message = "SupplyMinTemp"
 kind = "setting"
@@ -2262,6 +2337,16 @@ menu = "flow"
 label = { en = "Minimum flow temperature", fr = "Température de départ minimale", de = "Minimale Vorlauftemperatur", nl = "Minimale vertrektemperatuur" }
 evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "31", risk = "regulation", proof = "change-observed", below = "SupplyMaxTemp" }
+
+# --- room units (35, 75, f5) -----------------------------------------------------------------
+
+[[entry]]
+circuits = ["em4", "em5", "em6", "em7", "em8"]
+message = "SupplyMinTemp"
+kind = "setting"
+menu = "flow"
+label = { en = "Minimum flow temperature", fr = "Température de départ minimale", de = "Minimale Vorlauftemperatur", nl = "Minimale vertrektemperatuur" }
+evidence = ["settings-writes", "heating-modules-reads", "larger-cascades"]
 
 # --- room units (35, 75, f5) -----------------------------------------------------------------
 
@@ -2458,12 +2543,12 @@ evidence = ["survey-reads"]
 # its tie to this register shown for the value 11 only (evidence/operating-mode.md). The value is
 # the mode selected on the unit, not the state of the circuit: 11 in setback and in standby by H1.
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
+circuits = ["fs1", "fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "OperatingMode"
 kind = "setting"
 menu = "settings"
 label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand" }
-evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29"]
+evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29", "larger-cascades"]
 
 # Second group of survey reads (approved 2026-11-19): room units and heating modules.
 [[entry]]
@@ -2595,28 +2680,28 @@ label = { en = "Fault year", fr = "Année du défaut", de = "Jahr des Fehlers", 
 evidence = ["survey-reads"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "MixerParameter"
 kind = "setting"
 menu = "settings"
 label = { en = "Mixer parameter", fr = "Paramètre de la vanne mélangeuse", de = "Mischerparameter", nl = "Mengkraanparameter" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "VersionMajor"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Software version, major part", fr = "Version du logiciel, partie majeure", de = "Softwareversion, Hauptteil", nl = "Softwareversie, hoofddeel" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "VersionMinor"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Software version, minor part", fr = "Version du logiciel, partie mineure", de = "Softwareversion, Nebenteil", nl = "Softwareversie, subdeel" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "larger-cascades"]
 
 # Third group of survey reads (approved 2026-11-19).
 [[entry]]
@@ -2710,31 +2795,31 @@ label = { en = "Clock, minute", fr = "Horloge, minute", de = "Uhr, Minute", nl =
 evidence = ["raw-probe-2026-12-01"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "MixerPump"
 kind = "state"
 menu = "info"
 label = { en = "Mixer circuit pump", fr = "Pompe du circuit mélangé", de = "Mischer-Heizkreispumpe", nl = "Mengkraan-stookkringpomp" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "larger-cascades"]
 
 # Digital input H1 of the heating module (register 29 0a, 2601): read 1 on 51 and 0 on 52 in the
 # register survey; the vendor service tool labels 2601 "Input H1". The system manager's own H1
 # (28 0a, 2600) read only 0 and is left out.
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "H1Status"
 kind = "state"
 menu = "info"
 label = { en = "H1 input", fr = "Entrée H1", de = "Eingang H1", nl = "Ingang H1" }
-evidence = ["register-survey-findings", "service-tool-ui-exploration", "on-site-displays-2026-11-29"]
+evidence = ["register-survey-findings", "service-tool-ui-exploration", "on-site-displays-2026-11-29", "larger-cascades"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "CirculationReturnSetTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Circulation return setpoint", fr = "Consigne retour circulation ECS", de = "Rücklauftemperatur Zirkulation", nl = "Teruglooptemperatuur circulatie" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
@@ -3618,7 +3703,7 @@ source = "system manager manual 83258404, p. 66, menu Date; service tool form, r
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
+circuits = ["fs1", "fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "RoomNormalTemp"
 code = "P112"
 scheme = "wcm-fs-2"
@@ -3626,7 +3711,7 @@ source = "room unit and module manual 83277504, p. 32, menu Réglage#1; service 
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
+circuits = ["fs1", "fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "RoomSetbackTemp"
 code = "P113"
 scheme = "wcm-fs-2"
@@ -3634,7 +3719,7 @@ source = "room unit and module manual 83277504, p. 32, menu Réglage#1; service 
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
+circuits = ["fs1", "fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "RoomFrostProtectionTemp"
 code = "P118"
 scheme = "wcm-fs-2"
@@ -3802,7 +3887,7 @@ source = "room unit and module manual 83277504, p. 39, menu ECS; service tool fo
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "CirculationReturnSetTemp"
 code = "P610"
 scheme = "wcm-fs-2"
@@ -4425,7 +4510,7 @@ source = "room unit and module manual 83277504, p. 36 and p. 52-53, installer me
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "VersionMajor"
 code = "P341"
 scheme = "wcm-fs-2"
@@ -4433,7 +4518,7 @@ source = "room unit and module manual 83277504, p. 36 and p. 52, installer menu 
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "VersionMinor"
 code = "P341"
 scheme = "wcm-fs-2"
@@ -4632,7 +4717,7 @@ reason = "display"
 note = "P313, P117, P119 and P526 expected for the own circuit of a unit; these screens were not opened on the unit for circuit 3"
 
 [[vendor_open]]
-circuits = ["em3"]
+circuits = ["em3", "em4", "em5", "em6", "em7", "em8"]
 messages = ["GradientCurve", "SummerWinterChangeOverTemp"]
 reason = "display"
 note = "P117 and P119 expected; the user level was not opened on the unit for circuit 3"
@@ -4644,13 +4729,13 @@ reason = "mismatch"
 note = "571 (Variante ECS, 83258404 p. 94) is the hydraulic position of the hot-water tank, another register in the service tool's form; the direct-circuit menus have no hot-water priority"
 
 [[vendor_open]]
-circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
+circuits = ["fs1", "fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 messages = ["OperatingMode"]
 reason = "display"
 note = "candidate P111 (Mode Fct Chauf, 83277504 p. 32; Fct Chauffage#2 shows 111 too, p. 98): the tie of register 274 to that setting rests on the value 11. Display pass 2026-11-29: the operating mode screen has no number in its title line, and the register was not read"
 
 [[vendor_open]]
-circuits = ["em2", "em3"]
+circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 messages = ["SupplyHCSetTemp", "SupplyHCTemp"]
 reason = "display"
 note = "P526 / P527 Temp. Consigne agrees with the room unit's SupplyHCSetTemp, the module's copy was not compared; P523 Départ#2 read 26.3 between two bus reads of em2 (26.7, 26.2), not at the same instant; not read for circuit 3"
@@ -4661,6 +4746,12 @@ note = "P526 / P527 Temp. Consigne agrees with the room unit's SupplyHCSetTemp, 
 # a fault log is looked up in both and lands in one at most. 0 (end of a fault, none pending) is
 # in neither. The labels were accepted by the owner on 2026-11-28 (status);
 # evidence/vendor-codes.md, lot 3.
+
+[[vendor_open]]
+circuits = ["em4", "em5", "em6", "em7", "em8"]
+messages = ["SupplyMinTemp", "SupplyMaxTemp", "BoilerMCBoostTemp", "MixerParameter"]
+reason = "display"
+note = "P421, P422, P424, P425 expected on the room unit of the circuit, as read on the unit for circuit 3; no unit for circuits 4 to 8 was read"
 
 [vendor_code_lists.wtc-gb-faults]
 scheme = "wtc-gb"
