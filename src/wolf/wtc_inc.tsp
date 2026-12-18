@@ -1793,18 +1793,33 @@ scalar temp0sk extends SCH;
 scalar temp1k extends D1C;
 
 // Signed with a fraction byte, without the range of temp2: a heating module that has no
-// outside sensor answers -100.0, a room unit that has no room temperature to send sends about
-// -100, and ebusd rejects a whole message for one value out of range.
+// outside sensor answers -100.0, and ebusd rejects a whole message for one value out of range.
 /** temperature */
 @unit("°C")
 scalar otemp2 extends D2B;
 
+// The flow setpoint a room unit sends to its heating module: whole degrees first, then the
+// fraction in 1/256, a D2B in big-endian order.
+/** temperature */
+@unit("°C")
+@divisor(256)
+scalar temp2r extends SIR;
+
+// The room temperature a room unit sends to its heating module: signed whole degrees, -100
+// when it sends none.
+/** temperature */
+@unit("°C")
+scalar rtemp0s extends SCH;
+
 /**
  * Exchange between a room controller and its heating module (PBSB 50 14). Incoming only:
  * the room controller sends the first part, the module answers with the second; ebusd decodes
- * both passively. Field layout confirmed against a live frame (see evidence). The bits whose
- * meaning is not established are named Ukn<byte>_<bit>: bytes 1 and 2 are the two flag bytes
- * the room controller sends, byte 3 the flag byte of the answer that holds Pump and the valves.
+ * both passively. Field layout confirmed against a live frame (see evidence); the room
+ * controller's part is a flag byte, a byte not interpreted, the flow setpoint in whole degrees
+ * and 1/256, the room temperature in whole degrees, a flag byte and a byte not interpreted. The
+ * bits whose meaning is not established are named Ukn<byte>_<bit>: bytes 1 and 2 are the two
+ * flag bytes the room controller sends, byte 3 the flag byte of the answer that holds Pump and
+ * the valves.
  */
 @ext(0x50, 0x14)
 model HcMode {
@@ -1816,12 +1831,13 @@ model HcMode {
   @out Ukn1_6: BI5;
   @out Ukn1_7: BI6;
   @out Ukn1_8: BI7;
+  @out @maxLength(1) ign1: IGN;
 
   /** requested flow setpoint */
-  @out SupplyHCSetTemp: temp2;
+  @out SupplyHCSetTemp: temp2r;
 
-  /** room temperature, about -100 when the room unit sends none */
-  @out RoomTemp: otemp2;
+  /** room temperature in whole degrees, -100 when the room unit sends none */
+  @out RoomTemp: rtemp0s;
 
   @out Ukn2_1: BI0;
   @out Ukn2_2: BI1;
@@ -1831,7 +1847,7 @@ model HcMode {
   @out Ukn2_6: BI5;
   @out Ukn2_7: BI6;
   @out Ukn2_8: BI7;
-  @out @maxLength(1) ign: IGN;
+  @out @maxLength(1) ign2: IGN;
 
   /** operating mode */
   @in Opmode: UCH;
