@@ -264,6 +264,22 @@ model OutsideMixedTemp is CrcRead<otemp10>;
 @ext(0x19, 0x73, 0x09)
 model HeatingCircuitType is CrcRead<circuitType>;
 
+// Parameters 501 and 504 of the room unit (installer menu, regulation behaviour), registers 306
+// and 296. Which register holds which parameter is in the vendor service tool's code: its
+// room-unit forms (FS 2.0, earlier FS, remote control FB) bind register 306 to the combo box of
+// parameter 501 (381 on the earlier FS, 350 on the FB) and register 296 to that of parameter
+// 504 (385, 371), with the value lists below in that order. A third-party bridge gives register
+// 306 as parameter 501 with the same list. Both read 1 on two room units; the service tool showed
+// 1 of 306 as setback. Read only.
+
+/** behaviour of the heating circuit in its reduced periods: frost protection only, or the setback room temperature */
+@ext(0x35, 0x32, 0x01)
+model ReducedOperation is CrcRead<reducedOperation>;
+
+/** building construction of the heated rooms, heavy or light */
+@ext(0x65, 0x28, 0x01)
+model BuildingConstruction is CrcRead<buildingConstruction>;
+
 // Register 274 of the vendor service tool ("type of operation"), read 11 on the three room units
 // and 12 on the two modules. The value list is the one the vendor's eBUS / Modbus gateway gives
 // for the operating mode of a room unit or a heating module (83272304 p. 46), plus value 20 named
@@ -1757,6 +1773,19 @@ enum _holidayLevel {
 /** temperature level during a holiday period */
 @values(_holidayLevel)
 scalar holidayLevel extends UIN;
+
+/** temperature level of the reduced periods of a heating circuit (same list as the holiday level) */
+@values(_holidayLevel)
+scalar reducedOperation extends UIN;
+
+enum _buildingConstruction {
+  Heavy: 0,
+  Light: 1,
+}
+
+/** building construction */
+@values(_buildingConstruction)
+scalar buildingConstruction extends UIN;
 
 // Order of the values as the vendor service tool lists them; the manual of the room unit lists
 // "room" before "outside and room".

@@ -130,9 +130,13 @@ naturalGasFlueDamper = { en = "Natural gas with flue-gas damper", fr = "Gaz natu
 Priority = { en = "Priority", fr = "Priorité", de = "Vorrang", nl = "Voorrang" }
 Sliding = { en = "Sliding", fr = "Mobile", de = "Gleitend", nl = "Glijdend" }
 Parallel = { en = "Parallel", fr = "Parallèle", de = "Parallel", nl = "Parallel" }
-# temperature level of a holiday period
+# temperature level of a holiday period, and of the reduced periods of a circuit (ReducedOperation)
 Antifreeze = { en = "Antifreeze", fr = "Hors-gel", de = "Frost", nl = "Vorst" }
 Setback = { en = "Setback", fr = "Réduit", de = "Absenk", nl = "Verlaagd" }
+# building construction of a room unit (parameter 504, BuildingConstruction): the names of the
+# vendor tool's list; labels proposed 2026-12-18, to be accepted by the owner of the project
+Heavy = { en = "Heavy", fr = "Lourde", de = "Schwer", nl = "Zwaar" }
+Light = { en = "Light", fr = "Légère", de = "Leicht", nl = "Licht" }
 # control variation of a heating circuit (room unit manual 83277504, p. 36, and its display)
 ConstantFlow = { en = "Constant flow temperature", fr = "Départ constant", de = "Konstante Vorlauftemperatur", nl = "Constante vertrektemperatuur" }
 Outside = { en = "Outside temperature", fr = "Extérieur", de = "Außentemperaturgeführt", nl = "Weersafhankelijk" }
@@ -2675,6 +2679,26 @@ kind = "setting"
 menu = "control"
 label = { en = "Heating circuit type", fr = "Type de circuit de chauffage", de = "Heizkreistyp", nl = "Stookkringtype" }
 evidence = ["survey-reads"]
+
+# Parameters 501 and 504 of the room unit (registers 306 and 296), read only: the register of
+# each parameter from the vendor service tool's code (evidence/room-unit-reduced-operation-
+# construction.md of the workbench). Labels proposed 2026-12-18, to be accepted by the owner of
+# the project.
+[[entry]]
+circuits = ["fs1", "fs3"]
+message = "ReducedOperation"
+kind = "setting"
+menu = "control"
+label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Absenkart", nl = "Verlaagde werking" }
+evidence = ["room-unit-reduced-operation-construction"]
+
+[[entry]]
+circuits = ["fs1", "fs3"]
+message = "BuildingConstruction"
+kind = "setting"
+menu = "control"
+label = { en = "Building construction", fr = "Type de construction", de = "Bauweise", nl = "Bouwwijze" }
+evidence = ["room-unit-reduced-operation-construction"]
 
 # Program selector 12 01 (register 274): read only; value list from the vendor's gateway manual,
 # its tie to this register shown for the value 11 only (evidence/operating-mode.md). The value is

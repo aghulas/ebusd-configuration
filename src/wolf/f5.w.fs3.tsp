@@ -46,6 +46,12 @@ namespace fs3 {
   /** heating circuit type, read only */
   model HeatingCircuitType is Wolf.HeatingCircuitType;
 
+  /** reduced periods: frost protection or setback (parameter 501), read only */
+  model ReducedOperation is Wolf.ReducedOperation;
+
+  /** building construction, heavy or light (parameter 504), read only */
+  model BuildingConstruction is Wolf.BuildingConstruction;
+
   /** operating mode */
   model OperatingMode is Wolf.OperatingMode;
 

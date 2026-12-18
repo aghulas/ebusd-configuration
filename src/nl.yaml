@@ -167,6 +167,10 @@ de-couple excess over the system setpoint (parameter 551): temperatuurverhoging 
 de-couple maximum temperature (parameter 553): maximale vertrektemperatuur aan voeler B22 (parameter 553)
 heating circuit type: stookkringtype
 heating circuit type, read only: stookkringtype, alleen leesbaar
+"reduced periods: frost protection or setback (parameter 501), read only": "verlaagde perioden: vorstbeveiliging of verlaagd (parameter 501), alleen leesbaar"
+"building construction, heavy or light (parameter 504), read only": "bouwwijze, zwaar of licht (parameter 504), alleen leesbaar"
+"temperature level of the reduced periods of a heating circuit (same list as the holiday level)": "temperatuurniveau van de verlaagde perioden van een stookkring (dezelfde lijst als het vakantieniveau)"
+"building construction": "bouwwijze"
 modulation differential added to the system setpoint for the modulation limit (parameter 538): "regeldifferentieel: opgeteld bij de gewenste systeemtemperatuur geeft het de modulatiegrens (parameter 538)"
 month of the end of summer time (parameter 594): maand van het einde van de zomertijd (parameter 594)
 month of the start of summer time (parameter 593): maand van de start van de zomertijd (parameter 593)
