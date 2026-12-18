@@ -269,15 +269,18 @@ type = "room"
 circuits = ["fs3"]
 label = { en = "Room unit 3", fr = "Commande à distance 3", de = "Fernbedienstation 3", nl = "Afstandsbedieningseenheid 3" }
 
-# WRSol 2.0 solar controller (tem/15..sol.SW2522, manufacturer TEM; from 3.4.0): its own type.
+# WRSol 2.0 solar controller (tem/15..wrsol.SW2522, manufacturer TEM; from 3.4.0): its own type.
+# Circuit wrsol from 3.7.0, sol up to 3.6.x (every entry below names its sol message in
+# renamed_from): sol did not say which solar device, and a Kromschröder WCM-SOL module answers at
+# 15 too.
 # Device label, menu and short labels accepted by the owner of the project on 2026-12-17; the
 # French terms are those of its manual 83258305. Evidence: sol-identification.
-# From 3.7.0 also the WRSol at internal version 2.40 (tem/fc..sol.SW2422, software 2422, at fc),
-# from the vendor's RAM map, not read on such a unit yet: the same circuit sol and the same
-# messages, so the entries below cover both files; the device lists sol at 15 and at fc.
+# From 3.7.0 also the WRSol at internal version 2.40 (tem/fc..wrsol.SW2422, software 2422, at
+# fc), from the vendor's RAM map, not read on such a unit yet: the same circuit wrsol and the same
+# messages, so the entries below cover both files; the device lists wrsol at 15 and at fc.
 [devices.solar]
 type = "solar"
-circuits = ["sol"]
+circuits = ["wrsol"]
 label = { en = "Solar controller WRSol", fr = "Régulation solaire WRSol", de = "Solarregler WRSol", nl = "Zonneregelaar WRSol" }
 
 [devices.system]
@@ -3516,12 +3519,12 @@ evidence = ["room-units-programs", "room-units-shared-store"]
 
 # --- WRSol solar controller (15, manufacturer TEM, software 2522), third-party reads -----------
 # Short labels accepted on 2026-12-17 (see [devices.solar]). From 3.7.0 the same messages of the
-# WRSol 2.40 (fc, software 2422, file fc..sol.SW2422), from the vendor's RAM map.
+# WRSol 2.40 (fc, software 2422, file fc..wrsol.SW2422), from the vendor's RAM map.
 
 # 3.7.0: named BufferTopTemp up to 3.6.x (the vendor's TSO / TSU, the storage tank); label
 # accepted by the owner of the project on 2026-12-18.
 [[entry]]
-circuits = ["sol"]
+circuits = ["wrsol"]
 message = "StorageTopTemp"
 renamed_from = "sol/BufferTopTemp"
 kind = "live"
@@ -3532,7 +3535,7 @@ evidence = ["sol-identification"]
 # 3.7.0: named BufferBottomTemp up to 3.6.x (the vendor's TSO / TSU, the storage tank); label
 # accepted by the owner of the project on 2026-12-18.
 [[entry]]
-circuits = ["sol"]
+circuits = ["wrsol"]
 message = "StorageBottomTemp"
 renamed_from = "sol/BufferBottomTemp"
 kind = "live"
@@ -3541,40 +3544,45 @@ label = { en = "Storage tank bottom temperature", fr = "Température bas ballon"
 evidence = ["sol-identification"]
 
 [[entry]]
-circuits = ["sol"]
+circuits = ["wrsol"]
 message = "CollectorTemp"
+renamed_from = "sol/{name}"
 kind = "live"
 menu = "info"
 label = { en = "Collector temperature", fr = "Température capteur", de = "Kollektortemperatur", nl = "Collectortemperatuur" }
 evidence = ["sol-identification"]
 
 [[entry]]
-circuits = ["sol"]
+circuits = ["wrsol"]
 message = "CollectorMaxTemp"
+renamed_from = "sol/{name}"
 kind = "live"
 menu = "info"
 label = { en = "Collector maximum temperature", fr = "Température maxi capteur", de = "Maximale Kollektortemperatur", nl = "Maximale collectortemperatuur" }
 evidence = ["sol-identification"]
 
 [[entry]]
-circuits = ["sol"]
+circuits = ["wrsol"]
 message = "YieldPartial"
+renamed_from = "sol/{name}"
 kind = "counter"
 menu = "info"
 label = { en = "Collector partial energy", fr = "Énergie partielle capteur", de = "Teilertrag Kollektor", nl = "Deelopbrengst collector" }
 evidence = ["sol-identification"]
 
 [[entry]]
-circuits = ["sol"]
+circuits = ["wrsol"]
 message = "YieldTotal"
+renamed_from = "sol/{name}"
 kind = "counter"
 menu = "info"
 label = { en = "Collector cumulated energy", fr = "Énergie cumulée capteur", de = "Gesamtertrag Kollektor", nl = "Totale opbrengst collector" }
 evidence = ["sol-identification"]
 
 [[entry]]
-circuits = ["sol"]
+circuits = ["wrsol"]
 message = "CollectorPumpHours"
+renamed_from = "sol/{name}"
 kind = "counter"
 menu = "info"
 label = { en = "Solar pump operating hours", fr = "Heures de marche pompe solaire", de = "Betriebsstunden Solarpumpe", nl = "Bedrijfsuren zonnepomp" }

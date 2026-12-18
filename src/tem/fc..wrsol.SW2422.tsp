@@ -8,16 +8,16 @@ namespace Tem;
 
 // Weishaupt WRSol solar controller, internal version 2.40: master 0xf7, slave 0xfc, identified as
 // manufacturer TEM, ID WRSol, software 2422 and hardware 1112 (two units on record). Selected by
-// the software version; no identification read here, for the reason given in 15..sol.SW2522.
+// the software version; no identification read here, for the reason given in 15..wrsol.SW2522.
 // Values are read from the controller's RAM with service 09 00 (two bytes, low byte first).
 // From the vendor document "Implementierte eBUS-Befehle der Weishaupt-Geräte", chapter 11
 // (RAM map for internal version 2.40), not read on a unit with software 2422 yet: each address
-// is the one of a value of 15..sol.SW2522 read next to the display of a WRSol 2.0 (software 2522),
+// is the one of a value of 15..wrsol.SW2522 read next to the display of a WRSol 2.0 (software 2522),
 // at the constant shift between the two maps (0x0c in the 0xf5xx range, 6 for the tank pair).
-// Circuit sol, as 15..sol.SW2522: the message names and comments are the same, so a client sees
-// one solar controller whichever file the scan loads. The namespace has its own name because
+// Circuit wrsol, as 15..wrsol.SW2522: the message names and comments are the same, so a client
+// sees one solar controller whichever file the scan loads. The namespace has its own name because
 // TypeSpec merges namespaces of one name. Read only. Evidence: sol-identification.
-namespace sol_SW2422 {
+namespace wrsol_SW2422 {
   /** temperature */
   @unit("°C")
   @divisor(10)

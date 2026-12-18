@@ -17,9 +17,10 @@ namespace Tem;
 // meanings from the controller's manual 83258305, section 6.2 (reading of temperatures
 // and values), pp. 55 to 58. The tank pair is the storage tank's TSO / TSU: the vendor's RAM
 // map, the manual's sensor table for hydraulic variant 54 (p. 10, no buffer sensor) and the
-// controller's display agree; named BufferTopTemp / BufferBottomTemp up to 3.6.x. Read only.
-// Evidence: sol-identification.
-namespace sol {
+// controller's display agree; named BufferTopTemp / BufferBottomTemp up to 3.6.x. Circuit wrsol
+// from 3.7.0 (sol up to 3.6.x, a name that did not say which solar device: a Kromschröder WCM-SOL
+// module answers at 0x15 too). Read only. Evidence: sol-identification.
+namespace wrsol {
   /** temperature */
   @unit("°C")
   @divisor(10)
