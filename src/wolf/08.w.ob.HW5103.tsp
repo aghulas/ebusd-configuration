@@ -11,7 +11,10 @@ namespace Wolf;
 // --- Shared models of the oil automat WTC-OB, used by 08.w.ob.HW5103 only ---
 
 // On the oil automat bit 7 of a fault-history code is set for a fault and clear for a warning,
-// the opposite of the WTC-GB (_faultKind): a warning W12 read 0x0c on the tested boiler.
+// the opposite of the WTC-GB (_faultKind): a warning W12 read 0x0c on the tested boiler. On a
+// second WTC-OB, faults F21, F23 and F43 decoded with bit 7 set, each in the phase its meaning
+// implies (no flame in the safety time, a flame signal in prepurge, the fan in postpurge), and a
+// warning W22 with it clear in flame stabilisation; not compared with that boiler's panel.
 enum _oilFaultKind {
   warning: 0,
   fault: 1,
@@ -504,9 +507,10 @@ namespace ob {
     FlameLosses: UIN;
 
     // EEA_H_WART_BON: read 340 with the burner hours at 340, where the panel showed i45 = 34
-    // (the manual gives i45 in h x 10). Not yet told apart from the burner hours: no service
-    // since the installation of the tested boiler, both read 340.
-    /** time since the last service (info value i45 shows it in tens of hours); not yet told apart from the burner hours */
+    // (the manual gives i45 in h x 10); no service since the installation of that boiler. A
+    // second WTC-OB (05.20) read 903 against 3661 burner hours: a counter of its own. Its panel
+    // value was not compared.
+    /** time since the last service (info value i45 shows it in tens of hours) */
     @unit("h")
     ServiceCounter: UIN;
 

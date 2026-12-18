@@ -1535,7 +1535,7 @@ menu = "statistics"
 label = { en = "Ignitions, flame losses, service, oil, burner hours", fr = "Allumages, pertes de flamme, entretien, fioul, heures brûleur", de = "Zündungen, Flammenausfälle, Wartung, Öl, Brennerstunden", nl = "Ontstekingen, vlamuitval, onderhoud, stookolie, branderuren" }
 fields = "ob_statistics1"
 poll = "on_demand"
-evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics", "report-issue-9"]
 
 [[entry]]
 circuits = ["ob"]
@@ -1583,7 +1583,7 @@ pointer = { message = "FaultHistoryPointer", field = "value", base = 0, step = 1
 fields = "ob_faulthistory"
 compose = true
 poll = "on_demand"
-evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics", "report-issue-9"]
 
 [[entry]]
 circuits = ["ob"]
@@ -1597,7 +1597,7 @@ part_of = "FaultHistoryEntry{n}"
 fields = "ob_faulthistoryvalues"
 compose = true
 poll = "on_demand"
-evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics", "report-issue-9"]
 
 # --- gas boiler automats of the WTC-A series (08, software 1200 or 0315), third-party data -----
 # Read only. Labels accepted by the owner 2026-12-16. No poll class:

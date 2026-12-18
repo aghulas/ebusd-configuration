@@ -4213,7 +4213,7 @@ pump continuous run, 0 or 1 (parameter P40): Pumpendauerlauf, 0 oder 1 (Paramete
 return temperature (info value i36): Rücklauftemperatur (Anlagenwert i36)
 steepness of the heating curve (parameter P22): Steilheit der Heizkennlinie (Parameter P22)
 system frost protection temperature (parameter P23): Frostschutztemperatur der Anlage (Parameter P23)
-time since the last service (info value i45 shows it in tens of hours); not yet told apart from the burner hours: Zeit seit der letzten Wartung (Anlagenwert i45 zeigt sie in Zehnerstunden); noch nicht von den Brennerstunden unterschieden
+time since the last service (info value i45 shows it in tens of hours): Zeit seit der letzten Wartung (Anlagenwert i45 zeigt sie in Zehnerstunden)
 warning (W) or fault (F): Warnung (W) oder Fehler (F)
 outside temperature, weighted over time (info value i12): gedämpfte Außentemperatur (Anlagenwert i12)
 flow setpoint (info value i13): Vorlaufsolltemperatur (Anlagenwert i13)
