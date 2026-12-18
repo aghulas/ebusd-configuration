@@ -13,7 +13,7 @@ temperature difference: différentiel de température
 outside temperature: température extérieure
 outside temperature, weighted over time: température extérieure pondérée
 "outside temperature, -100.0 when the module has no outside sensor": "température extérieure, -100.0 lorsque le module n'a pas de sonde extérieure"
-"room temperature, about -100 when the room unit sends none": "température ambiante, environ -100 lorsque la commande à distance n'en envoie pas"
+"room temperature in whole degrees, -100 when the room unit sends none": "température ambiante en degrés entiers, -100 lorsque la commande à distance n'en envoie pas"
 outside sensor B1: sonde extérieure B1
 room temperature: température ambiante
 "floor-drying temperature, 0x8000 when no floor-drying sensor is connected": "température de séchage de chape, 0x8000 lorsqu'aucune sonde de séchage de chape n'est raccordée"

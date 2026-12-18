@@ -814,9 +814,10 @@ dhwsettemp = { skip = true }
 "ukn3_(\\d)" = { skip = true, renamed_from = "opmode_\\1" }
 heating = { label = { en = "Heating", fr = "Chauffage", de = "Heizbetrieb", nl = "Verwarming" } }
 supplyhcsettemp = { label = { en = "Requested flow setpoint", fr = "Consigne de température départ demandée", de = "Angeforderter Vorlaufsollwert", nl = "Gevraagde gewenste vertrektemperatuur" }, kind = "live" }
-# absent_below (from 3.0.2): a room unit that sends no room temperature puts about -100 here
-# (-99.2 to -99.9 on two other installations, never exactly -100.0), so absent cannot name it;
-# -50 is the lower bound the field had up to 3.0.0 (evidence em-hcmode).
+# absent_below (from 3.0.2): a room unit that sends no room temperature puts -100 here, in
+# whole degrees since the layout correction (before it, a misplaced fraction byte made it read
+# -99.2 to -99.9); kept rather than replaced by absent, so that readers of 3.0.2 to 3.4.0 keep
+# working (evidence em-hcmode, hcmode-layout).
 roomtemp = { label = { en = "Room temperature", fr = "Température ambiante", de = "Raumtemperatur", nl = "Ruimtetemperatuur" }, kind = "live", absent_below = -50.0 }
 dhw = { label = { en = "Hot water", fr = "ECS", de = "Warmwasser", nl = "Warm water" } }
 opmode = { label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand" } }
@@ -1905,7 +1906,7 @@ kind = "state"
 menu = "circuit"
 label = { en = "Room unit / circuit exchange", fr = "Échange commande à distance / circuit", de = "Datenaustausch Fernbedienstation / Heizkreis", nl = "Gegevensuitwisseling afstandsbedieningseenheid / stookkring" }
 fields = "hcmode"
-evidence = ["em-hcmode"]
+evidence = ["em-hcmode", "hcmode-layout"]
 
 [[entry]]
 circuits = ["em1"]
@@ -2146,7 +2147,7 @@ kind = "state"
 menu = "info"
 label = { en = "Room unit / module exchange", fr = "Échange commande à distance / module d'extension", de = "Datenaustausch Fernbedienstation / Erweiterungsmodul", nl = "Gegevensuitwisseling afstandsbedieningseenheid / uitbreidingsmodule" }
 fields = "hcmode"
-evidence = ["em-hcmode", "larger-cascades"]
+evidence = ["em-hcmode", "larger-cascades", "hcmode-layout"]
 
 [[entry]]
 circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
