@@ -666,6 +666,14 @@ supplyswitchdiff = { label = { en = "Flow switching difference (P32)", fr = "Dif
 pumprunonheating = { label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)" } }
 pumploadmin = { label = { en = "Minimum pump speed (P42)", fr = "Vitesse mini pompe (P42)", de = "Minimale Pumpendrehzahl (P42)", nl = "Minimaal pomptoerental (P42)" } }
 
+[fields.ga315_installerparameters0]
+include = "memory"
+supplymaxtemp = { label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)", de = "Maximale Vorlauftemperatur (P31)", nl = "Maximale vertrektemperatuur (P31)" } }
+
+[fields.ga315_installerparameters4]
+include = "memory"
+pumprunonheating = { label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)" } }
+
 [fields.ga315_installerparameters]
 include = "memory"
 pumploadmin = { label = { en = "Minimum pump speed (P42)", fr = "Vitesse mini pompe (P42)", de = "Minimale Pumpendrehzahl (P42)", nl = "Minimaal pomptoerental (P42)" } }
@@ -1572,6 +1580,26 @@ menu = "specialist"
 label = { en = "Flow limits and pump", fr = "Limites de départ et circulateur", de = "Vorlaufgrenzen und Pumpe", nl = "Vertrekgrenzen en pomp" }
 fields = "ga12_installerparameters"
 evidence = ["wtc45a-third-party-data"]
+
+# P31 and P41 of the WTC 25-A read from EEPROM (InstallerParameters0 and InstallerParameters4,
+# after 3.5.0): the labels accepted for the same parameters of 08.w.ga12.
+[[entry]]
+circuits = ["ga315"]
+message = "InstallerParameters0"
+kind = "setting"
+menu = "specialist"
+label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)", de = "Maximale Vorlauftemperatur (P31)", nl = "Maximale vertrektemperatuur (P31)" }
+fields = "ga315_installerparameters0"
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "InstallerParameters4"
+kind = "setting"
+menu = "specialist"
+label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)" }
+fields = "ga315_installerparameters4"
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
 
 [[entry]]
 circuits = ["ga315"]
