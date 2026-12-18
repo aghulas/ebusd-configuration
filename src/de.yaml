@@ -4537,6 +4537,7 @@ maximum pump rating (parameter P43): maximale Pumpendrehzahl (Parameter P43)
 "storage tank temperature, top (sensor TSO; on hydraulic variant 54 the WES energy store)": "Speichertemperatur oben (Fühler TSO; bei Hydraulikvariante 54 der Multifunktions-Energiespeicher WES)"
 "storage tank temperature, bottom (sensor TSU; on hydraulic variant 54 the WES energy store)": "Speichertemperatur unten (Fühler TSU; bei Hydraulikvariante 54 der Multifunktions-Energiespeicher WES)"
 collector temperature (sensor TKO): Kollektortemperatur (Fühler TKO)
+speed of the solar pump PS: Drehzahl der Solarpumpe PS
 collector yield since the last reset of the partial counter: Kollektorertrag seit dem letzten Zurücksetzen des Teilzählers
 "collector yield since commissioning, cannot be reset": "Kollektorertrag seit der Inbetriebnahme, nicht rücksetzbar"
 "operating hours of the solar pump since commissioning, cannot be reset": "Betriebsstunden der Solarpumpe seit der Inbetriebnahme, nicht rücksetzbar"

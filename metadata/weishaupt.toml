@@ -3649,6 +3649,16 @@ menu = "info"
 label = { en = "Solar pump operating hours", fr = "Heures de marche pompe solaire", de = "Betriebsstunden Solarpumpe", nl = "Bedrijfsuren zonnepomp" }
 evidence = ["sol-identification"]
 
+# Pump PS on the controller's display (third-party reads of 2026-12-18); label proposed, to be
+# accepted by the owner of the project.
+[[entry]]
+circuits = ["wrsol"]
+message = "CollectorPumpSpeed"
+kind = "live"
+menu = "info"
+label = { en = "Solar pump speed", fr = "Vitesse pompe solaire", de = "Drehzahl Solarpumpe", nl = "Toerental zonnepomp" }
+evidence = ["sol-identification"]
+
 # --- broadcast -------------------------------------------------------------------------------
 
 [[entry]]

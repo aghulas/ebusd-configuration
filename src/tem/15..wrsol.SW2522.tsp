@@ -15,11 +15,13 @@ namespace Tem;
 // same addresses give zeros with 09 02. Established on one WRSol 2.0 at 0x15, without a system
 // manager, each value read next to the controller's display (third-party data); names and
 // meanings from the controller's manual 83258305, section 6.2 (reading of temperatures
-// and values), pp. 55 to 58. The tank pair is the storage tank's TSO / TSU: the vendor's RAM
-// map, the manual's sensor table for hydraulic variant 54 (p. 10, no buffer sensor) and the
-// controller's display agree; named BufferTopTemp / BufferBottomTemp up to 3.6.x. Circuit wrsol
-// from 3.7.0 (sol up to 3.6.x, a name that did not say which solar device: a Kromschröder WCM-SOL
-// module answers at 0x15 too). Read only. Evidence: sol-identification.
+// and values), pp. 55 to 58, and for the pump speed the display's PS (solar pump, p. 9) and the
+// vendor's RAM map (Drehzahl_K1, in tenths of a percent). The tank pair is the storage tank's
+// TSO / TSU: the vendor's RAM map, the manual's sensor table for hydraulic variant 54 (p. 10, no
+// buffer sensor) and the controller's display agree; named BufferTopTemp / BufferBottomTemp up
+// to 3.6.x. Circuit wrsol from 3.7.0 (sol up to 3.6.x, a name that did not say which solar
+// device: a Kromschröder WCM-SOL module answers at 0x15 too). Read only.
+// Evidence: sol-identification.
 namespace wrsol {
   /** temperature */
   @unit("°C")
@@ -49,6 +51,15 @@ namespace wrsol {
   @ext(0x28, 0xf5, 0x02)
   model CollectorTemp {
     value: soltemp;
+  }
+
+  /** speed of the solar pump PS */
+  @inherit(r)
+  @ext(0x3c, 0xf5, 0x02)
+  model CollectorPumpSpeed {
+    @unit("%")
+    @divisor(10)
+    value: UIN;
   }
 
   /** collector yield since the last reset of the partial counter */
