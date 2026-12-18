@@ -671,6 +671,17 @@ include = "memory"
 pumploadmin = { label = { en = "Minimum pump speed (P42)", fr = "Vitesse mini pompe (P42)", de = "Minimale Pumpendrehzahl (P42)", nl = "Minimaal pomptoerental (P42)" } }
 pumploadmax = { label = { en = "Maximum pump speed (P43)", fr = "Vitesse maxi pompe (P43)", de = "Maximale Pumpendrehzahl (P43)", nl = "Maximaal pomptoerental (P43)" } }
 
+# P20 and P30 of the WTC 25-A read from EEPROM (InstallerParameters2 / 3 of 08.w.ga315, after
+# 3.4.0): the parameters of the slot reads OutsideTempCorrection / SupplyMinTemp, the same terms
+# with "EEPROM" to tell them apart. Labels proposed 2026-12-18.
+[fields.ga315_installerparameters2]
+include = "memory"
+outsidetempcorrection = { label = { en = "Outside sensor correction (P20, EEPROM)", fr = "Correction de la sonde extérieure (P20, EEPROM)", de = "Außenfühler-Korrektur (P20, EEPROM)", nl = "Buitenvoeler-correctie (P20, EEPROM)" } }
+
+[fields.ga315_installerparameters3]
+include = "memory"
+supplymintemp = { label = { en = "Minimum flow temperature (P30, EEPROM)", fr = "Température de départ minimale (P30, EEPROM)", de = "Minimale Vorlauftemperatur (P30, EEPROM)", nl = "Minimale vertrektemperatuur (P30, EEPROM)" } }
+
 # Oil boiler WTC-OB: statistics, fault counters and fault history; labels proposed 2026-12-14,
 # accepted by the owner the same day. flamelosses takes the manual's term (i48, 83314005 p. 46)
 # since 2026-12-15.
@@ -1569,6 +1580,24 @@ menu = "specialist"
 label = { en = "Flow limits and pump", fr = "Limites de départ et circulateur", de = "Vorlaufgrenzen und Pumpe", nl = "Vertrekgrenzen en pomp" }
 fields = "ga315_installerparameters"
 evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "InstallerParameters2"
+kind = "setting"
+menu = "specialist"
+label = { en = "Outside sensor correction (P20, EEPROM)", fr = "Correction de la sonde extérieure (P20, EEPROM)", de = "Außenfühler-Korrektur (P20, EEPROM)", nl = "Buitenvoeler-correctie (P20, EEPROM)" }
+fields = "ga315_installerparameters2"
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "InstallerParameters3"
+kind = "setting"
+menu = "specialist"
+label = { en = "Minimum flow temperature (P30, EEPROM)", fr = "Température de départ minimale (P30, EEPROM)", de = "Minimale Vorlauftemperatur (P30, EEPROM)", nl = "Minimale vertrektemperatuur (P30, EEPROM)" }
+fields = "ga315_installerparameters3"
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
 
 [[entry]]
 circuits = ["ga315"]
