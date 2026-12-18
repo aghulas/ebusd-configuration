@@ -711,6 +711,13 @@ pumploadmax = { label = { en = "Maximum pump speed (P43)", fr = "Vitesse maxi po
 # P20 and P30 of the WTC 25-A read from EEPROM (InstallerParameters2 / 3 of 08.w.ga315, from
 # 3.5.0): the parameters of the slot reads OutsideTempCorrection / SupplyMinTemp, the same terms
 # with "EEPROM" to tell them apart. Labels proposed 2026-12-18, accepted by the owner the same day.
+# P36 and P37 of the WTC 25-A (InstallerParameters5 of 08.w.ga315, after 3.6.0): the labels of
+# 08.w.ga12, the same value list _ratingPercent.
+[fields.ga315_installerparameters5]
+include = "memory"
+loadmin = { label = { en = "Minimum boiler rating (P36)", fr = "Puissance minimale chaudière (P36)", de = "Minimale Leistung (P36)", nl = "Minimaal vermogen (P36)" } }
+loadmaxheating = { label = { en = "Maximum rating, heating (P37)", fr = "Puissance maximale, chauffage (P37)", de = "Maximale Leistung Heizbetrieb (P37)", nl = "Maximaal vermogen verwarming (P37)" } }
+
 [fields.ga315_installerparameters2]
 include = "memory"
 outsidetempcorrection = { label = { en = "Outside sensor correction (P20, EEPROM)", fr = "Correction de la sonde extérieure (P20, EEPROM)", de = "Außenfühler-Korrektur (P20, EEPROM)", nl = "Buitenvoeler-correctie (P20, EEPROM)" } }
@@ -1647,6 +1654,15 @@ menu = "specialist"
 label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)" }
 fields = "ga315_installerparameters4"
 evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "InstallerParameters5"
+kind = "setting"
+menu = "specialist"
+label = { en = "Boiler ratings", fr = "Puissances de la chaudière", de = "Kesselleistungen", nl = "Ketelvermogens" }
+fields = "ga315_installerparameters5"
+evidence = ["second-installation-ebus2mqtt", "vendor-tool-against-new-data"]
 
 [[entry]]
 circuits = ["ga315"]

@@ -652,6 +652,7 @@ on while the burner is in operation (phase 6): aan zolang de brander in werking 
 "heating-specialist parameter P31, EEPROM 0x17 to 0x1a": "parameter van het vakmanmenu P31, EEPROM 0x17 tot 0x1a"
 "heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26": "parameters van het vakmanmenu P42 en P43, EEPROM 0x1b tot 0x26"
 "heating-specialist parameter P41, EEPROM 0x1f": "parameter van het vakmanmenu P41, EEPROM 0x1f"
+"heating-specialist parameters P36 and P37, EEPROM 0x1c to 0x1e": "parameters van het vakmanmenu P36 en P37, EEPROM 0x1c tot 0x1e"
 "heating-specialist parameter P20, EEPROM 0x27 to 0x32": "parameter van het vakmanmenu P20, EEPROM 0x27 tot 0x32"
 "heating-specialist parameter P30, EEPROM 0x33 to 0x3e": "parameter van het vakmanmenu P30, EEPROM 0x33 tot 0x3e"
 minimum pump rating (parameter P42): minimaal pomptoerental (parameter P42)

@@ -55,9 +55,8 @@ namespace ga315 {
   // A11, P37, P40/P21/P41, P42, P43, P45/P51, P50, P38, P39 and the cascade address in these
   // bytes, and every byte read decodes inside the range of its parameter; only P42 and P43 were
   // compared with the display (60 and 70 %), and P43 followed a change made on the boiler. The
-  // other bytes are left out until a value backs them: P41 is read by InstallerParameters4, and
-  // P36 and P37, which equalled the display too (32 and 60 %), have a scale (0.390625 per step
-  // plus 0.39) that no integer divisor of ebusd gives.
+  // other bytes are left out until a value backs them: P41 is read by InstallerParameters4, P36
+  // and P37 by InstallerParameters5.
 
   /** heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26 */
   @inherit(memr)
@@ -88,6 +87,32 @@ namespace ga315 {
     /** pump run-on time after heating operation (parameter P41) */
     @unit("min")
     PumpRunOnHeating: BI0_6;
+  }
+
+  // P36 at 0x1c and P37 at 0x1e, in a message of its own so that InstallerParameters keeps its
+  // fields. Both equalled the display on the same WTC 25-A (0x51 = 32 %, 0x99 = 60 %, the
+  // gateway showing 60 too). The table's scale, 0.390625 per step plus 0.39, has no integer
+  // divisor in ebusd: the value list _ratingPercent, shared with 08.w.ga12, names each raw value,
+  // by its whole percent where the panel sets it (percent x 2.55 rounded down: 81 = 32, 153 = 60).
+  // 0x1d (A11 by the table) is left out. This three-byte request was not sent by the reporter:
+  // the bytes are known from the answer to df b2 1b and from the dump.
+
+  /** heating-specialist parameters P36 and P37, EEPROM 0x1c to 0x1e */
+  @inherit(memr)
+  @ext(0x98, 0x22, 0x1c)
+  model InstallerParameters5 {
+    /** minimum boiler rating (parameter P36) */
+    @values(_ratingPercent)
+    @unit("%")
+    LoadMin: U1L;
+
+    @maxLength(1)
+    ign1: IGN;
+
+    /** maximum rating in heating operation (parameter P37) */
+    @values(_ratingPercent)
+    @unit("%")
+    LoadMaxHeating: U1L;
   }
 
   // The next twelve bytes from 0x27 and from 0x33, the requests and answers of the same WTC 25-A.
