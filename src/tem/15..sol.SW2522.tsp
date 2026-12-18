@@ -15,7 +15,10 @@ namespace Tem;
 // same addresses give zeros with 09 02. Established on one WRSol 2.0 at 0x15, without a system
 // manager, each value read next to the controller's display (third-party data); names and
 // meanings from the controller's manual 83258305, section 6.2 (reading of temperatures
-// and values), pp. 55 to 58. Read only. Evidence: sol-identification.
+// and values), pp. 55 to 58. The tank pair is the storage tank's TSO / TSU: the vendor's RAM
+// map, the manual's sensor table for hydraulic variant 54 (p. 10, no buffer sensor) and the
+// controller's display agree; named BufferTopTemp / BufferBottomTemp up to 3.6.x. Read only.
+// Evidence: sol-identification.
 namespace sol {
   /** temperature */
   @unit("°C")
@@ -26,17 +29,17 @@ namespace sol {
   @base(0x09, 0x00)
   model r {}
 
-  /** buffer tank temperature, top (sensor TPO) */
+  /** storage tank temperature, top (sensor TSO; on hydraulic variant 54 the WES energy store) */
   @inherit(r)
   @ext(0x8a, 0xf4, 0x02)
-  model BufferTopTemp {
+  model StorageTopTemp {
     value: soltemp;
   }
 
-  /** buffer tank temperature, bottom (sensor TPU) */
+  /** storage tank temperature, bottom (sensor TSU; on hydraulic variant 54 the WES energy store) */
   @inherit(r)
   @ext(0x8e, 0xf4, 0x02)
-  model BufferBottomTemp {
+  model StorageBottomTemp {
     value: soltemp;
   }
 

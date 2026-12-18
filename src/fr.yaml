@@ -688,8 +688,8 @@ maximum pump rating (parameter P43): vitesse maximale du circulateur (paramètre
 "clear around the start and the stop of a burner cycle, toggling in the pre-purge; set while firing and at rest": "à 0 autour du démarrage et de l'arrêt d'un cycle du brûleur, basculant pendant la pré-ventilation ; à 1 en fonctionnement et à l'arrêt"
 
 # WRSol 2.0 solar controller (tem/15..sol.SW2522): terms of its manual 83258305, section 6.2
-"buffer tank temperature, top (sensor TPO)": température en haut du stock tampon (sonde TPO)
-"buffer tank temperature, bottom (sensor TPU)": température en bas du stock tampon (sonde TPU)
+"storage tank temperature, top (sensor TSO; on hydraulic variant 54 the WES energy store)": "température en haut du ballon (sonde TSO ; sur la variante hydraulique 54, l'accumulateur d'énergie multifonctions WES)"
+"storage tank temperature, bottom (sensor TSU; on hydraulic variant 54 the WES energy store)": "température en bas du ballon (sonde TSU ; sur la variante hydraulique 54, l'accumulateur d'énergie multifonctions WES)"
 collector temperature (sensor TKO): température du capteur (sonde TKO)
 collector yield since the last reset of the partial counter: rendement du capteur depuis la dernière remise à zéro du compteur partiel
 "collector yield since commissioning, cannot be reset": "rendement cumulé du capteur depuis la mise en service, ne peut pas être remis à zéro"

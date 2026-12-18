@@ -3514,20 +3514,26 @@ evidence = ["room-units-programs", "room-units-shared-store"]
 # --- WRSol solar controller (15, manufacturer TEM, software 2522), third-party reads -----------
 # Short labels accepted on 2026-12-17 (see [devices.solar]).
 
+# 3.7.0: named BufferTopTemp up to 3.6.x (the vendor's TSO / TSU, the storage tank); label
+# accepted by the owner of the project on 2026-12-18.
 [[entry]]
 circuits = ["sol"]
-message = "BufferTopTemp"
+message = "StorageTopTemp"
+renamed_from = "sol/BufferTopTemp"
 kind = "live"
 menu = "info"
-label = { en = "Buffer tank top temperature", fr = "Température en haut du stock tampon", de = "Pufferspeichertemperatur oben", nl = "Buffervattemperatuur boven" }
+label = { en = "Storage tank top temperature", fr = "Température haut ballon", de = "Speichertemperatur oben", nl = "Temperatuur opslagvat boven" }
 evidence = ["sol-identification"]
 
+# 3.7.0: named BufferBottomTemp up to 3.6.x (the vendor's TSO / TSU, the storage tank); label
+# accepted by the owner of the project on 2026-12-18.
 [[entry]]
 circuits = ["sol"]
-message = "BufferBottomTemp"
+message = "StorageBottomTemp"
+renamed_from = "sol/BufferBottomTemp"
 kind = "live"
 menu = "info"
-label = { en = "Buffer tank bottom temperature", fr = "Température en bas du stock tampon", de = "Pufferspeichertemperatur unten", nl = "Buffervattemperatuur onder" }
+label = { en = "Storage tank bottom temperature", fr = "Température bas ballon", de = "Speichertemperatur unten", nl = "Temperatuur opslagvat onder" }
 evidence = ["sol-identification"]
 
 [[entry]]

@@ -670,8 +670,8 @@ maximum pump rating (parameter P43): maximaal pomptoerental (parameter P43)
 "clear around the start and the stop of a burner cycle, toggling in the pre-purge; set while firing and at rest": "gewist rond de start en het uitschakelen van een branderperiode, wisselend tijdens het voorspoelen; gezet in bedrijf en in rust"
 
 # WRSol 2.0 solar controller (tem/15..sol.SW2522): proposed, no Dutch manual read
-"buffer tank temperature, top (sensor TPO)": buffervattemperatuur boven (voeler TPO)
-"buffer tank temperature, bottom (sensor TPU)": buffervattemperatuur onder (voeler TPU)
+"storage tank temperature, top (sensor TSO; on hydraulic variant 54 the WES energy store)": "temperatuur opslagvat boven (voeler TSO; bij hydraulische variant 54 de multifunctionele energieopslag WES)"
+"storage tank temperature, bottom (sensor TSU; on hydraulic variant 54 the WES energy store)": "temperatuur opslagvat onder (voeler TSU; bij hydraulische variant 54 de multifunctionele energieopslag WES)"
 collector temperature (sensor TKO): collectortemperatuur (voeler TKO)
 collector yield since the last reset of the partial counter: collectoropbrengst sinds de laatste reset van de deelteller
 "collector yield since commissioning, cannot be reset": "collectoropbrengst sinds de inbedrijfstelling, kan niet worden teruggezet"

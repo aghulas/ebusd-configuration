@@ -4529,8 +4529,8 @@ maximum pump rating (parameter P43): maximale Pumpendrehzahl (Parameter P43)
 "clear around the start and the stop of a burner cycle, toggling in the pre-purge; set while firing and at rest": "gelöscht um Start und Abschaltung eines Brennerzyklus, wechselnd während der Vorspülung; gesetzt im Betrieb und im Stillstand"
 
 # WRSol 2.0 solar controller (tem/15..sol.SW2522): proposed, no German manual read
-"buffer tank temperature, top (sensor TPO)": Pufferspeichertemperatur oben (Fühler TPO)
-"buffer tank temperature, bottom (sensor TPU)": Pufferspeichertemperatur unten (Fühler TPU)
+"storage tank temperature, top (sensor TSO; on hydraulic variant 54 the WES energy store)": "Speichertemperatur oben (Fühler TSO; bei Hydraulikvariante 54 der Multifunktions-Energiespeicher WES)"
+"storage tank temperature, bottom (sensor TSU; on hydraulic variant 54 the WES energy store)": "Speichertemperatur unten (Fühler TSU; bei Hydraulikvariante 54 der Multifunktions-Energiespeicher WES)"
 collector temperature (sensor TKO): Kollektortemperatur (Fühler TKO)
 collector yield since the last reset of the partial counter: Kollektorertrag seit dem letzten Zurücksetzen des Teilzählers
 "collector yield since commissioning, cannot be reset": "Kollektorertrag seit der Inbetriebnahme, nicht rücksetzbar"
