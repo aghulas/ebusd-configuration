@@ -700,4 +700,9 @@ namespace fs2 {
 
   /** circulation program stored in the room unit, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1 */
   model CircProgramSun3 is Wolf.CircProgramSun3;
+
+  // Read only, from the vendor service tool's screens (evidence ebusd-test-session-2026-12-18).
+
+  /** level outside the heating times: frost protection or setback */
+  model ReducedOperation is Wolf.ReducedOperation;
 }

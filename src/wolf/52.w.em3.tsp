@@ -117,4 +117,21 @@ namespace em3 {
 
   /** software version, minor part */
   model VersionMinor is Wolf.UnitVersionMinor;
+
+  // Read only, from the vendor service tool's screens (evidence ebusd-test-session-2026-12-18).
+
+  /** normal flow temperature setpoint */
+  model NormalSupplyTemp is Wolf.NormalSupplyTemp;
+
+  /** setback flow temperature setpoint */
+  model SetbackSupplyTemp is Wolf.SetbackSupplyTemp;
+
+  /** level outside the heating times: frost protection or setback */
+  model ReducedOperation is Wolf.ReducedOperation;
+
+  /** control of the heating-circuit pump */
+  model PumpControl is Wolf.PumpControl;
+
+  /** use of a solar yield by the heating circuit */
+  model SolarYieldHC is Wolf.SolarYieldHC;
 }

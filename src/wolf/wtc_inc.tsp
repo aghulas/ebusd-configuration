@@ -1756,6 +1756,59 @@ enum _operatingMode {
 @values(_operatingMode)
 scalar operatingMode extends UIN;
 
+// Settings of a heating circuit the vendor service tool reads with `09 02` on the room unit's
+// screens (evidence ebusd-test-session-2026-12-18 of the workbench): each answers the same by
+// `50 22`. Read only. A room unit answers 0x8000 for the circuit settings its module holds.
+
+/** normal flow temperature setpoint (vendor form, register 297) */
+@ext(0x39, 0x29, 0x01)
+model NormalSupplyTemp is CrcRead<temp10>;
+
+/** setback flow temperature setpoint (vendor form, register 298) */
+@ext(0xdd, 0x2a, 0x01)
+model SetbackSupplyTemp is CrcRead<temp10>;
+
+enum _roomSensor {
+  ExternalRoomSensor: 1,
+  InternalRoomSensor: 2,
+  SensorInBoiler: 4,
+}
+
+/** room temperature sensor of a room unit */
+@values(_roomSensor)
+scalar roomSensor extends UIN;
+
+/** room temperature sensor the room unit uses (vendor form: configuration FS, register 16) */
+@ext(0xb0, 0x10, 0x00)
+model RoomSensorConfig is CrcRead<roomSensor>;
+
+enum _pumpControl {
+  Stepped: 0,
+  PWM: 1,
+}
+
+/** control of a heating-circuit pump */
+@values(_pumpControl)
+scalar pumpControl extends UIN;
+
+/** control of the heating-circuit pump (vendor form: pump, register 857) */
+@ext(0xcf, 0x59, 0x03)
+model PumpControl is CrcRead<pumpControl>;
+
+enum _solarYieldHC {
+  Off: 0,
+  HeatingProgram3: 1,
+  SupplyMax: 2,
+}
+
+/** use of a solar yield by a heating circuit */
+@values(_solarYieldHC)
+scalar solarYieldHC extends UIN;
+
+/** use of a solar yield by the heating circuit (vendor form, register 1710) */
+@ext(0x06, 0xae, 0x06)
+model SolarYieldHC is CrcRead<solarYieldHC>;
+
 enum _cascadeBoiler {
   A: 0,
   B: 1,

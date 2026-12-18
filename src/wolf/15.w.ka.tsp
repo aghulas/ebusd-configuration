@@ -21,6 +21,56 @@ enum _DHWOperation {
 @values(_DHWOperation)
 scalar DHWOperation extends UIN;
 
+/** boiler load in whole percent, two bytes */
+@unit("%")
+@maxValue(100)
+scalar loadPercent extends UIN;
+
+enum _outputFunction {
+  Fault: 0,
+  DHWPump: 1,
+  CirculationPump: 2,
+  FeedPump: 3,
+  NeutralisationPump: 4,
+}
+
+// Value lists of the vendor service tool's system-manager form (evidence
+// ebusd-test-session-2026-12-18 of the workbench). MFA 1 and VA list 0 to 3, MFA 2 also 4.
+/** function of a configurable output of the system manager */
+@values(_outputFunction)
+scalar outputFunction extends UIN;
+
+enum _inputH1Function {
+  HeatingRelease: 0,
+  DHWRelease: 1,
+  SystemStandby: 2,
+  SpecialLevel: 3,
+}
+
+/** function of the H1 input of the system manager */
+@values(_inputH1Function)
+scalar inputH1Function extends UIN;
+
+enum _inputN1Signal {
+  Voltage2To10: 0,
+  Current4To20: 1,
+}
+
+/** signal of the N1 analogue input: 2 to 10 V or 4 to 20 mA */
+@values(_inputN1Signal)
+scalar inputN1Signal extends UIN;
+
+enum _sequenceChange {
+  Sequence1: 0,
+  Sequence2: 1,
+  ByTime: 2,
+  ByLoad: 3,
+}
+
+/** how the cascade changes the boiler sequence */
+@values(_sequenceChange)
+scalar sequenceChange extends UIN;
+
 // The register-read template (crcr / CrcRead) and otemp10 are shared from wtc_inc.tsp.
 
 @zz(0x15) // system manager (KA)
@@ -358,4 +408,39 @@ namespace ka {
   /** primary sensor B24 of the plate exchanger; -100.0 when not fitted */
   @ext(0x72, 0x40, 0x0a)
   model PlateExchangerPrimaryTemp is CrcRead<otemp10>;
+
+  // Read only, from the vendor service tool's screens (evidence ebusd-test-session-2026-12-18):
+  // the tool reads them with `09 02`, which the manager answers as `50 22`.
+
+  /** maximum hot water setpoint (Engineer DHW, register 385) */
+  @ext(0xad, 0x81, 0x01)
+  model DHWMaxTemp is CrcRead<temp10>;
+
+  /** maximum boiler load for hot water (Engineer DHW, register 5106) */
+  @ext(0xaf, 0xf2, 0x13)
+  model DHWMaxLoad is CrcRead<loadPercent>;
+
+  /** function of output MFA 1 (register 65011) */
+  @ext(0x1d, 0xf3, 0xfd)
+  model OutputMFA1Function is CrcRead<outputFunction>;
+
+  /** function of output MFA 2 (register 64932) */
+  @ext(0x1d, 0xa4, 0xfd)
+  model OutputMFA2Function is CrcRead<outputFunction>;
+
+  /** function of output VA (register 65009) */
+  @ext(0xa5, 0xf1, 0xfd)
+  model OutputVAFunction is CrcRead<outputFunction>;
+
+  /** function of input H1 (register 65007) */
+  @ext(0xd9, 0xef, 0xfd)
+  model InputH1Function is CrcRead<inputH1Function>;
+
+  /** signal of the N1 analogue input (register 64962) */
+  @ext(0xcd, 0xc2, 0xfd)
+  model InputN1Signal is CrcRead<inputN1Signal>;
+
+  /** sequence change of the cascade (register 65005) */
+  @ext(0x61, 0xed, 0xfd)
+  model SequenceChange is CrcRead<sequenceChange>;
 }

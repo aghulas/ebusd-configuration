@@ -180,6 +180,32 @@ October = { en = "October", fr = "Octobre", de = "Oktober", nl = "oktober" }
 November = { en = "November", fr = "Novembre", de = "November", nl = "november" }
 December = { en = "December", fr = "Décembre", de = "Dezember", nl = "december" }
 
+# Values of the read-only settings read from the vendor service tool's screens (evidence
+# ebusd-test-session-2026-12-18 of the workbench): the names of the tool's lists; labels
+# proposed 2026-12-18, not accepted yet
+Fault = { en = "Fault", fr = "Défaut", de = "Störung", nl = "Storing" }
+DHWPump = { en = "Hot water pump", fr = "Pompe ECS", de = "Warmwasserpumpe", nl = "Warmwaterpomp" }
+CirculationPump = { en = "Circulation pump", fr = "Pompe de bouclage", de = "Zirkulationspumpe", nl = "Circulatiepomp" }
+FeedPump = { en = "Feed pump", fr = "Pompe d'alimentation", de = "Zubringerpumpe", nl = "Toevoerpomp" }
+NeutralisationPump = { en = "Neutralisation pump", fr = "Pompe de neutralisation", de = "Neutralisationspumpe", nl = "Neutralisatiepomp" }
+HeatingRelease = { en = "Heating release", fr = "Validation chauffage", de = "Heizungsfreigabe", nl = "Vrijgave verwarming" }
+DHWRelease = { en = "Hot water release", fr = "Validation ECS", de = "Warmwasserfreigabe", nl = "Vrijgave warm water" }
+SystemStandby = { en = "System standby", fr = "Installation en veille", de = "Anlage Standby", nl = "Installatie stand-by" }
+SpecialLevel = { en = "Special level", fr = "Niveau spécial", de = "Sonderniveau", nl = "Speciaal niveau" }
+Voltage2To10 = { en = "2–10 V", fr = "2–10 V", de = "2–10 V", nl = "2–10 V" }
+Current4To20 = { en = "4–20 mA", fr = "4–20 mA", de = "4–20 mA", nl = "4–20 mA" }
+Sequence1 = { en = "Sequence 1", fr = "Séquence 1", de = "Folge 1", nl = "Volgorde 1" }
+Sequence2 = { en = "Sequence 2", fr = "Séquence 2", de = "Folge 2", nl = "Volgorde 2" }
+ByTime = { en = "By time", fr = "Par durée", de = "Nach Zeit", nl = "Op tijd" }
+ByLoad = { en = "By load", fr = "Par charge", de = "Nach Last", nl = "Op belasting" }
+ExternalRoomSensor = { en = "External room sensor", fr = "Sonde d'ambiance externe", de = "Externer Raumfühler", nl = "Externe ruimtevoeler" }
+InternalRoomSensor = { en = "Internal room sensor", fr = "Sonde d'ambiance interne", de = "Interner Raumfühler", nl = "Interne ruimtevoeler" }
+SensorInBoiler = { en = "Unit in the boiler", fr = "Commande dans la chaudière", de = "Bedienteil im Kessel", nl = "Bediening in de ketel" }
+Stepped = { en = "Stepped", fr = "Étagée", de = "Gestuft", nl = "Getrapt" }
+PWM = { en = "PWM", fr = "PWM", de = "PWM", nl = "PWM" }
+Off = { en = "Off", fr = "Arrêt", de = "Aus", nl = "Uit" }
+SupplyMax = { en = "Maximum flow", fr = "Départ max.", de = "Vorlauf max.", nl = "Vertrek max." }
+
 # --- devices -----------------------------------------------------------------------------
 # One device per controller. The circuit em1 (address 50) is the direct heating circuit of the
 # system manager, the same device as ka (address 15).
@@ -2690,7 +2716,7 @@ message = "ReducedOperation"
 kind = "setting"
 menu = "control"
 label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Absenkart", nl = "Verlaagde werking" }
-evidence = ["room-unit-reduced-operation-construction"]
+evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18"]
 
 [[entry]]
 circuits = ["fs1", "fs3"]
@@ -2698,7 +2724,7 @@ message = "BuildingConstruction"
 kind = "setting"
 menu = "control"
 label = { en = "Building construction", fr = "Type de construction", de = "Bauweise", nl = "Bouwwijze" }
-evidence = ["room-unit-reduced-operation-construction"]
+evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "raw-probe-2026-12-16"]
 
 # Program selector 12 01 (register 274): read only; value list from the vendor's gateway manual,
 # its tie to this register shown for the value 11 only (evidence/operating-mode.md). The value is
@@ -3740,6 +3766,121 @@ pattern = "[0-9]{3}"
 label = { en = "WTC-OB oil boiler automat", fr = "Automate de la chaudière fioul WTC-OB", de = "Kesselelektronik des Öl-Brennwertkessels WTC-OB", nl = "Ketelelektronica van de stookolie-condensatieketel WTC-OB" }
 document = "83314005"
 pattern = "[PiWF][0-9]{2}"
+
+
+# Read-only settings from the vendor service tool's screens, read through ebusd on 2026-12-18
+# (labels proposed 2026-12-18, not accepted yet).
+[[entry]]
+circuits = ["ka"]
+message = "DHWMaxTemp"
+kind = "setting"
+menu = "dhw"
+label = { en = "Hot water maximum", fr = "ECS maximum", de = "Warmwasser maximal", nl = "Warm water maximum" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "DHWMaxLoad"
+kind = "setting"
+menu = "dhw"
+label = { en = "Maximum load for hot water", fr = "Charge max. ECS", de = "Maximale Last Warmwasser", nl = "Maximale belasting warm water" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "OutputMFA1Function"
+kind = "setting"
+menu = "settings"
+label = { en = "Output MFA 1 function", fr = "Fonction sortie MFA 1", de = "Funktion Ausgang MFA 1", nl = "Functie uitgang MFA 1" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "OutputMFA2Function"
+kind = "setting"
+menu = "settings"
+label = { en = "Output MFA 2 function", fr = "Fonction sortie MFA 2", de = "Funktion Ausgang MFA 2", nl = "Functie uitgang MFA 2" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "OutputVAFunction"
+kind = "setting"
+menu = "settings"
+label = { en = "Output VA function", fr = "Fonction sortie VA", de = "Funktion Ausgang VA", nl = "Functie uitgang VA" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "InputH1Function"
+kind = "setting"
+menu = "settings"
+label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion Eingang H1", nl = "Functie ingang H1" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "InputN1Signal"
+kind = "setting"
+menu = "settings"
+label = { en = "Input N1 signal", fr = "Signal entrée N1", de = "Signal Eingang N1", nl = "Signaal ingang N1" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "SequenceChange"
+kind = "setting"
+menu = "cascade"
+label = { en = "Sequence change", fr = "Changement de séquence", de = "Folgeumschaltung", nl = "Volgordewissel" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "NormalSupplyTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Normal flow setpoint", fr = "Consigne départ normale", de = "Vorlaufsollwert Normal", nl = "Gewenste vertrektemperatuur normaal" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "SetbackSupplyTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Setback flow setpoint", fr = "Consigne départ réduite", de = "Vorlaufsollwert Absenk", nl = "Gewenste vertrektemperatuur verlaagd" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["em2", "em3", "fs2"]
+message = "ReducedOperation"
+kind = "setting"
+menu = "settings"
+label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Absenkart", nl = "Verlaagde werking" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["em3"]
+message = "PumpControl"
+kind = "setting"
+menu = "settings"
+label = { en = "Pump control", fr = "Commande de la pompe", de = "Pumpenansteuerung", nl = "Pompsturing" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["em3"]
+message = "SolarYieldHC"
+kind = "setting"
+menu = "settings"
+label = { en = "Solar yield heating circuit", fr = "Apport solaire circuit", de = "Solarertrag Heizkreis", nl = "Zonne-opbrengst verwarmingskring" }
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["fs1", "fs3"]
+message = "RoomSensorConfig"
+kind = "setting"
+menu = "control"
+label = { en = "Room sensor", fr = "Sonde d'ambiance", de = "Raumfühler", nl = "Ruimtevoeler" }
+evidence = ["ebusd-test-session-2026-12-18"]
 
 [[vendor_code]]
 circuits = ["ka"]

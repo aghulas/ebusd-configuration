@@ -800,4 +800,9 @@ namespace fs3 {
   /** circulation program stored in the room unit, Sunday slot 3 */
   @wcrc(0x72, 0x1a)
   model CircProgramSun3 is Wolf.SwitchTimesSetting;
+
+  // Read only, from the vendor service tool's screens (evidence ebusd-test-session-2026-12-18).
+
+  /** room temperature sensor the room unit uses */
+  model RoomSensorConfig is Wolf.RoomSensorConfig;
 }
