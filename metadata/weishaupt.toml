@@ -688,7 +688,8 @@ pumploadmax = { label = { en = "Maximum pump speed (P43)", fr = "Vitesse maxi po
 
 # P36, P37 and P38 of the WTC 45-A (InstallerParameters3 of 08.w.ga12, after 3.6.0): the labels
 # accepted for the same parameters of bc*/InstallerParameters2 and 4. The values are the names of
-# the list _ratingPercent (whole percents as the panel shows them), labelled as numbers.
+# the list _ratingPercent (whole percents as the panel shows them), labelled as numbers. The label
+# of the entry, "Boiler ratings", proposed 2026-12-18, accepted by the owner the same day.
 [fields.ga12_installerparameters3]
 include = "memory"
 loadmin = { label = { en = "Minimum boiler rating (P36)", fr = "Puissance minimale chaudière (P36)", de = "Minimale Leistung (P36)", nl = "Minimaal vermogen (P36)" } }
@@ -712,7 +713,7 @@ pumploadmax = { label = { en = "Maximum pump speed (P43)", fr = "Vitesse maxi po
 # 3.5.0): the parameters of the slot reads OutsideTempCorrection / SupplyMinTemp, the same terms
 # with "EEPROM" to tell them apart. Labels proposed 2026-12-18, accepted by the owner the same day.
 # P36 and P37 of the WTC 25-A (InstallerParameters5 of 08.w.ga315, after 3.6.0): the labels of
-# 08.w.ga12, the same value list _ratingPercent.
+# 08.w.ga12, the same value list _ratingPercent; the label of the entry accepted 2026-12-18.
 [fields.ga315_installerparameters5]
 include = "memory"
 loadmin = { label = { en = "Minimum boiler rating (P36)", fr = "Puissance minimale chaudière (P36)", de = "Minimale Leistung (P36)", nl = "Minimaal vermogen (P36)" } }
