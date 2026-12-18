@@ -646,6 +646,7 @@ status the gas boiler broadcasts every 30 s: status die de gasketel elke 30 s ui
 on while the burner is in operation (phase 6): aan zolang de brander in werking is (fase 6)
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "parameters van het vakmanmenu P31, P32, P41 en P42, EEPROM 0x17 tot 0x20"
 "heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24": "parameters van het vakmanmenu P34, P11 en P43, EEPROM 0x19 tot 0x24"
+"heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24": "parameters van het vakmanmenu P36, P37 en P38, EEPROM 0x1c tot 0x24"
 "burner short-cycle lock (parameter P34)": "uitstel van de branderstart (parameter P34)"
 "gas type (parameter P11)": "gassoort (parameter P11)"
 "heating-specialist parameter P31, EEPROM 0x17 to 0x1a": "parameter van het vakmanmenu P31, EEPROM 0x17 tot 0x1a"

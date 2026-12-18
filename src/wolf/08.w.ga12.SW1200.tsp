@@ -75,9 +75,9 @@ namespace ga12 {
   // - P11 (bits 4 and 5 of 0x19, the list index plus one) and P43 (0x21): offset from the vendor
   //   table only, not yet seen to change on a bus; one value each in the dumps (2, natural gas;
   //   90 %), not compared with the panel.
-  // P36 (0x1c), P37 (0x1e) and P38 (0x24) are left out: their scale (0.390625 per step plus
-  // 0.39) has no integer divisor in ebusd. The request shape (code b2) is answered by automats
-  // 03.06 and 03.15; a request of this ID to software 1200 has not been seen.
+  // P36 (0x1c), P37 (0x1e) and P38 (0x24) are read by InstallerParameters3. The request shape
+  // (code b2) is answered by automats 03.06 and 03.15; a request of this ID to software 1200 has
+  // not been seen.
 
   /** heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24 */
   @inherit(memr)
@@ -99,6 +99,42 @@ namespace ga12 {
 
     @maxLength(3)
     ign2: IGN;
+  }
+
+  // Nine bytes from 0x1c, placed by the vendor tool's table for this software (0012366), with its
+  // scale: the raw byte times 0.390625 plus 0.39, in %. ebusd has no integer divisor for that
+  // scale, so the three fields take the value list _ratingPercent, which names the raw values the
+  // panel sets by their whole percent (percent x 2.55 rounded down: 252 = 99, 255 = 100) and the
+  // others by the vendor formula (253 = 99.2). U1L, since 0xff is a value here (100 %). Per field:
+  // - P37 (0x1e) changed with the panel in the dumps, 0xff to 0xfc with 100 to 99 %.
+  // - P36 (0x1c) and P38 (0x24): offset and scale from the vendor table only, not yet seen to
+  //   change on a bus; one value each in the dumps, not compared with the panel.
+  // The request (code 82, nine bytes of area 2) has not been seen answered by software 1200.
+
+  /** heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24 */
+  @inherit(memr)
+  @ext(0x54, 0x82, 0x1c)
+  model InstallerParameters3 {
+    /** minimum boiler rating (parameter P36) */
+    @values(_ratingPercent)
+    @unit("%")
+    LoadMin: U1L;
+
+    @maxLength(1)
+    ign1: IGN;
+
+    /** maximum rating in heating operation (parameter P37) */
+    @values(_ratingPercent)
+    @unit("%")
+    LoadMaxHeating: U1L;
+
+    @maxLength(5)
+    ign2: IGN;
+
+    /** maximum rating in hot-water operation (parameter P38) */
+    @values(_ratingPercent)
+    @unit("%")
+    LoadMaxDHW: U1L;
   }
 }
 

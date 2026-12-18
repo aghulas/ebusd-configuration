@@ -686,6 +686,15 @@ burnerblockingtime = { label = { en = "Burner short-cycle lock (P34)", fr = "Blo
 gastype = { label = { en = "Gas type (P11)", fr = "Type de gaz (P11)", de = "Gasart (P11)", nl = "Gassoort (P11)" } }
 pumploadmax = { label = { en = "Maximum pump speed (P43)", fr = "Vitesse maxi pompe (P43)", de = "Maximale Pumpendrehzahl (P43)", nl = "Maximaal pomptoerental (P43)" } }
 
+# P36, P37 and P38 of the WTC 45-A (InstallerParameters3 of 08.w.ga12, after 3.6.0): the labels
+# accepted for the same parameters of bc*/InstallerParameters2 and 4. The values are the names of
+# the list _ratingPercent (whole percents as the panel shows them), labelled as numbers.
+[fields.ga12_installerparameters3]
+include = "memory"
+loadmin = { label = { en = "Minimum boiler rating (P36)", fr = "Puissance minimale chaudière (P36)", de = "Minimale Leistung (P36)", nl = "Minimaal vermogen (P36)" } }
+loadmaxheating = { label = { en = "Maximum rating, heating (P37)", fr = "Puissance maximale, chauffage (P37)", de = "Maximale Leistung Heizbetrieb (P37)", nl = "Maximaal vermogen verwarming (P37)" } }
+loadmaxdhw = { label = { en = "Maximum rating, hot water (P38)", fr = "Puissance maximale, ECS (P38)", de = "Maximale Leistung Warmwasserbetrieb (P38)", nl = "Maximaal vermogen warm water (P38)" } }
+
 [fields.ga315_installerparameters0]
 include = "memory"
 supplymaxtemp = { label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)", de = "Maximale Vorlauftemperatur (P31)", nl = "Maximale vertrektemperatuur (P31)" } }
@@ -1608,6 +1617,15 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Burner lock, gas type and pump", fr = "Blocage brûleur, type de gaz et circulateur", de = "Brennersperre, Gasart und Pumpe", nl = "Branderuitstel, gassoort en pomp" }
 fields = "ga12_installerparameters2"
+evidence = ["wtc45a-third-party-data", "vendor-tool-against-new-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "InstallerParameters3"
+kind = "setting"
+menu = "specialist"
+label = { en = "Boiler ratings", fr = "Puissances de la chaudière", de = "Kesselleistungen", nl = "Ketelvermogens" }
+fields = "ga12_installerparameters3"
 evidence = ["wtc45a-third-party-data", "vendor-tool-against-new-data"]
 
 # P31 and P41 of the WTC 25-A read from EEPROM (InstallerParameters0 and InstallerParameters4,
