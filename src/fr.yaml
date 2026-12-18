@@ -664,6 +664,8 @@ status the gas boiler broadcasts every 30 s: état que la chaudière gaz diffuse
 on while the burner is in operation (phase 6): actif pendant que le brûleur est en fonctionnement (phase 6)
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "paramètres du niveau chauffagiste P31, P32, P41 et P42, EEPROM 0x17 à 0x20"
 "heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26": "paramètres du niveau chauffagiste P42 et P43, EEPROM 0x1b à 0x26"
+"heating-specialist parameter P20, EEPROM 0x27 to 0x32": "paramètre du niveau chauffagiste P20, EEPROM 0x27 à 0x32"
+"heating-specialist parameter P30, EEPROM 0x33 to 0x3e": "paramètre du niveau chauffagiste P30, EEPROM 0x33 à 0x3e"
 minimum pump rating (parameter P42): vitesse minimale du circulateur (paramètre P42)
 maximum pump rating (parameter P43): vitesse maximale du circulateur (paramètre P43)
 "output bits: gas valves, ignition, MFA1": "bits de sortie : vannes gaz, allumage, MFA1"
