@@ -121,6 +121,11 @@ warning = { en = "Warning", fr = "Alarme", de = "Warnung", nl = "Waarschuwing" }
 # state of an output, bit of a status
 off = { en = "Off", fr = "Arrêt", de = "Aus", nl = "Uit" }
 on = { en = "On", fr = "Marche", de = "Ein", nl = "Aan" }
+# gas type of a WTC-A automat (parameter P11, 08.w.ga12): the names of the vendor tool's list;
+# labels proposed 2026-12-18
+liquefiedGas = { en = "Liquefied gas", fr = "Gaz liquéfié", de = "Flüssiggas", nl = "Vloeibaar gas" }
+naturalGas = { en = "Natural gas", fr = "Gaz naturel", de = "Erdgas", nl = "Aardgas" }
+naturalGasFlueDamper = { en = "Natural gas with flue-gas damper", fr = "Gaz naturel avec clapet de fumées", de = "Erdgas mit Abgasklappe", nl = "Aardgas met rookgasklep" }
 # hot-water loading priority
 Priority = { en = "Priority", fr = "Priorité", de = "Vorrang", nl = "Voorrang" }
 Sliding = { en = "Sliding", fr = "Mobile", de = "Gleitend", nl = "Glijdend" }
@@ -671,6 +676,14 @@ supplymaxtemp = { label = { en = "Maximum flow temperature (P31)", fr = "Tempér
 supplyswitchdiff = { label = { en = "Flow switching difference (P32)", fr = "Différentiel de départ (P32)", de = "Schaltdifferenz Vorlauftemperatur (P32)", nl = "Schakeldifferentieel vertrektemperatuur (P32)" } }
 pumprunonheating = { label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)" } }
 pumploadmin = { label = { en = "Minimum pump speed (P42)", fr = "Vitesse mini pompe (P42)", de = "Minimale Pumpendrehzahl (P42)", nl = "Minimaal pomptoerental (P42)" } }
+
+# P34, P11 and P43 of the WTC 45-A (InstallerParameters2 of 08.w.ga12, after 3.6.0): P34 and P43
+# take the labels accepted for 08.w.ob and 08.w.ga315; "Gas type (P11)" proposed 2026-12-18.
+[fields.ga12_installerparameters2]
+include = "memory"
+burnerblockingtime = { label = { en = "Burner short-cycle lock (P34)", fr = "Blocage anti-court-cycle du brûleur (P34)", de = "Brennertaktsperre (P34)", nl = "Uitstel van de branderstart (P34)" } }
+gastype = { label = { en = "Gas type (P11)", fr = "Type de gaz (P11)", de = "Gasart (P11)", nl = "Gassoort (P11)" } }
+pumploadmax = { label = { en = "Maximum pump speed (P43)", fr = "Vitesse maxi pompe (P43)", de = "Maximale Pumpendrehzahl (P43)", nl = "Maximaal pomptoerental (P43)" } }
 
 [fields.ga315_installerparameters0]
 include = "memory"
@@ -1586,6 +1599,15 @@ menu = "specialist"
 label = { en = "Flow limits and pump", fr = "Limites de départ et circulateur", de = "Vorlaufgrenzen und Pumpe", nl = "Vertrekgrenzen en pomp" }
 fields = "ga12_installerparameters"
 evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "InstallerParameters2"
+kind = "setting"
+menu = "specialist"
+label = { en = "Burner lock, gas type and pump", fr = "Blocage brûleur, type de gaz et circulateur", de = "Brennersperre, Gasart und Pumpe", nl = "Branderuitstel, gassoort en pomp" }
+fields = "ga12_installerparameters2"
+evidence = ["wtc45a-third-party-data", "vendor-tool-against-new-data"]
 
 # P31 and P41 of the WTC 25-A read from EEPROM (InstallerParameters0 and InstallerParameters4,
 # after 3.5.0): the labels accepted for the same parameters of 08.w.ga12.
