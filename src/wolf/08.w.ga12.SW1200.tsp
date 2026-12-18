@@ -67,4 +67,45 @@ namespace ga12 {
     /** minimum pump rating (parameter P42) */
     PumpLoadMin: percent0;
   }
+
+  // Twelve bytes from 0x19, placed by the vendor tool's table for this software (0012366), whose
+  // byte for every parameter changed in the dumps is the byte that moved (P31, P32, P34, P37, P41,
+  // P42) and whose check byte 0x3c is the one the dumps hold. Per field:
+  // - P34 (low nibble of 0x19) changed with the panel in the dumps, 5 to 15 min.
+  // - P11 (bits 4 and 5 of 0x19, the list index plus one) and P43 (0x21): offset from the vendor
+  //   table only, not yet seen to change on a bus; one value each in the dumps (2, natural gas;
+  //   90 %), not compared with the panel.
+  // P36 (0x1c), P37 (0x1e) and P38 (0x24) are left out: their scale (0.390625 per step plus
+  // 0.39) has no integer divisor in ebusd. The request shape (code b2) is answered by automats
+  // 03.06 and 03.15; a request of this ID to software 1200 has not been seen.
+
+  /** heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24 */
+  @inherit(memr)
+  @ext(0xdd, 0xb2, 0x19)
+  model InstallerParameters2 {
+    /** burner short-cycle lock (parameter P34) */
+    @unit("min")
+    BurnerBlockingTime: BI0_4;
+
+    /** gas type (parameter P11) */
+    @values(_gasType)
+    GasType: BI4_2;
+
+    @maxLength(7)
+    ign1: IGN;
+
+    /** maximum pump rating (parameter P43) */
+    PumpLoadMax: percent0;
+
+    @maxLength(3)
+    ign2: IGN;
+  }
+}
+
+// Gas type of a WTC-A automat (parameter P11): bits 4 and 5 of EEPROM 0x19 hold the index of the
+// vendor tool's list plus one.
+enum _gasType {
+  liquefiedGas: 1,
+  naturalGas: 2,
+  naturalGasFlueDamper: 3,
 }
