@@ -134,7 +134,7 @@ Parallel = { en = "Parallel", fr = "Parallèle", de = "Parallel", nl = "Parallel
 Antifreeze = { en = "Antifreeze", fr = "Hors-gel", de = "Frost", nl = "Vorst" }
 Setback = { en = "Setback", fr = "Réduit", de = "Absenk", nl = "Verlaagd" }
 # building construction of a room unit (parameter 504, BuildingConstruction): the names of the
-# vendor tool's list; labels proposed 2026-12-18, to be accepted by the owner of the project
+# vendor tool's list; labels accepted by the owner of the project on 2026-12-18
 Heavy = { en = "Heavy", fr = "Lourde", de = "Schwer", nl = "Zwaar" }
 Light = { en = "Light", fr = "Légère", de = "Leicht", nl = "Licht" }
 # control variation of a heating circuit (room unit manual 83277504, p. 36, and its display)
@@ -2682,8 +2682,8 @@ evidence = ["survey-reads"]
 
 # Parameters 501 and 504 of the room unit (registers 306 and 296), read only: the register of
 # each parameter from the vendor service tool's code (evidence/room-unit-reduced-operation-
-# construction.md of the workbench). Labels proposed 2026-12-18, to be accepted by the owner of
-# the project.
+# construction.md of the workbench). Labels accepted by the owner of the project on 2026-12-18
+# (en, fr as proposed; de, nl provisional).
 [[entry]]
 circuits = ["fs1", "fs3"]
 message = "ReducedOperation"
