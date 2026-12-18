@@ -671,9 +671,9 @@ include = "memory"
 pumploadmin = { label = { en = "Minimum pump speed (P42)", fr = "Vitesse mini pompe (P42)", de = "Minimale Pumpendrehzahl (P42)", nl = "Minimaal pomptoerental (P42)" } }
 pumploadmax = { label = { en = "Maximum pump speed (P43)", fr = "Vitesse maxi pompe (P43)", de = "Maximale Pumpendrehzahl (P43)", nl = "Maximaal pomptoerental (P43)" } }
 
-# P20 and P30 of the WTC 25-A read from EEPROM (InstallerParameters2 / 3 of 08.w.ga315, after
-# 3.4.0): the parameters of the slot reads OutsideTempCorrection / SupplyMinTemp, the same terms
-# with "EEPROM" to tell them apart. Labels proposed 2026-12-18.
+# P20 and P30 of the WTC 25-A read from EEPROM (InstallerParameters2 / 3 of 08.w.ga315, from
+# 3.5.0): the parameters of the slot reads OutsideTempCorrection / SupplyMinTemp, the same terms
+# with "EEPROM" to tell them apart. Labels proposed 2026-12-18, accepted by the owner the same day.
 [fields.ga315_installerparameters2]
 include = "memory"
 outsidetempcorrection = { label = { en = "Outside sensor correction (P20, EEPROM)", fr = "Correction de la sonde extérieure (P20, EEPROM)", de = "Außenfühler-Korrektur (P20, EEPROM)", nl = "Buitenvoeler-correctie (P20, EEPROM)" } }
