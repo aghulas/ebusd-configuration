@@ -5121,13 +5121,13 @@ status = "accepted"
 
 # The oil automat WTC-OB numbers its warnings and faults in the same range as the WTC-GB, but
 # several numbers mean other things there (F30, W35, F37, F38, F41, F47, F55), so it has a list
-# of its own: proposed 2026-12-18, not accepted yet; evidence/wtc-ob-fault-codes.md.
+# of its own: labels proposed 2026-12-18, accepted by the owner the same day; evidence/wtc-ob-fault-codes.md.
 [vendor_code_lists.wtc-ob-faults]
 scheme = "wtc-ob"
 label = { en = "WTC-OB oil boiler warning and fault codes", fr = "Codes d'alarme et de défaut de la chaudière fioul WTC-OB", de = "Warn- und Fehlercodes des Öl-Brennwertkessels WTC-OB", nl = "Waarschuwings- en foutcodes van de stookolie-condensatieketel WTC-OB" }
 source = "oil boiler manual 83314005 (1/2024-06), pp. 106-108 (warnings W), pp. 109-113 (faults F)"
 evidence = "wtc-ob-fault-codes"
-status = "proposed"
+status = "accepted"
 
 [vendor_code_lists.wtc-ob-faults.entries]
 11 = { codes = ["F11"], label = { en = "Flow sensor above 105 °C", fr = "Sonde de départ au-dessus de 105 °C", de = "Vorlauffühler über 105 °C", nl = "Vertrekvoeler boven 105 °C" } }
