@@ -1998,13 +1998,24 @@ model GasAStatus {
   Ukn2_8: BI7;
   Ukn3_1: BI0;
 
-  // Set in every broadcast of a WTC 45-A and of one WTC 25-A, burner off included; clear in the
-  // one broadcast of a second WTC 25-A (burner off, pump off). Not named.
+  // Bit 02. Single boilers without a system manager: set in all 357 broadcasts of a WTC 45-A
+  // (12.00) and in the three of a WTC 25-A (03.15), burner off included; on a WTC 15-A (03.15)
+  // set in 9 of 11 and clear in the two received about 1.5 min after a restart of its room unit;
+  // clear in the one broadcast of a second WTC 25-A (03.15), burner and pump off. On a WTC-GB
+  // under a system manager the same bit is PowerRequestTaken and follows the manager's demand.
+  // Meaning here not established: not named. Evidence: wtc45a-third-party-data,
+  // second-installation-ebus2mqtt (T1 to T3), wtc15a-sw0315-third-party-data (section 1),
+  // wtc25a-sw0315-third-party-reads, boiler-status-demand-bits.
   Ukn3_2: BI1;
 
   Ukn3_3: BI2;
   Ukn3_4: BI3;
   Ukn3_5: BI4;
+
+  // Bit 20. Never set on a single boiler: none of the 357 broadcasts of the WTC 45-A, none of the
+  // 11 received from three automats 03.15 (and the 4 one owner reconstructed), burner firing
+  // included. On a WTC-GB it is PowerRequested and follows a cascade manager's request, so it
+  // may need a manager to be set. Not named. Evidence: as for bit 02.
   Ukn3_6: BI5;
 
   // The bit CircPump of Status. On a WTC 45-A it is on in exactly the 184 of 357 broadcasts
