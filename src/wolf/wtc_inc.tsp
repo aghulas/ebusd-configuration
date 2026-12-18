@@ -266,8 +266,9 @@ model HeatingCircuitType is CrcRead<circuitType>;
 
 // Register 274 of the vendor service tool ("type of operation"), read 11 on the three room units
 // and 12 on the two modules. The value list is the one the vendor's eBUS / Modbus gateway gives
-// for the operating mode of a room unit or a heating module (83272304 p. 46); its tie to this
-// register rests on the value 11, shown on the bus to select heating program 1 (see evidence).
+// for the operating mode of a room unit or a heating module (83272304 p. 46), plus value 20 named
+// from the vendor service tool (see the list); its tie to this register rests on the value 11,
+// shown on the bus to select heating program 1 (see evidence).
 // A module reports the mode it would apply without a room unit; with one fitted, it follows
 // the room unit. The value is the mode selected on the unit, not the state the circuit is in: 11
 // was read in setback and in standby by the H1 input alike (four reads on three devices, the
@@ -1726,6 +1727,13 @@ enum _operatingMode {
   HeatingProgram1: 11,
   HeatingProgram2: 12,
   HeatingProgram3: 13,
+
+  // Not in the gateway manual's list for a room unit or a heating module (83272304, range 1 to
+  // 13) and never read on this project's bus. Named from the vendor service tool, whose
+  // system-manager form lists value 20 of register 274 as a standby of the boiler (WTC); its
+  // room-unit forms carry no list. A third party names the same value "standbyWtc" on a heat-pump
+  // room unit, software 8002, without bytes. Read only, like the message.
+  BoilerStandby: 20,
 }
 
 /** operating mode of a heating circuit */

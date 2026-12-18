@@ -156,6 +156,9 @@ HolidaySummer = { en = "Holiday / summer", fr = "Vacances / Été", de = "Urlaub
 HeatingProgram1 = { en = "Heating program 1", fr = "Programme de chauffage 1", de = "Heizprogramm 1", nl = "Stookprogramma 1" }
 HeatingProgram2 = { en = "Heating program 2", fr = "Programme de chauffage 2", de = "Heizprogramm 2", nl = "Stookprogramma 2" }
 HeatingProgram3 = { en = "Heating program 3", fr = "Programme de chauffage 3", de = "Heizprogramm 3", nl = "Stookprogramma 3" }
+# value 20, from the vendor tool's system-manager list and a third-party name on a W;8002 room
+# unit (evidence/vendor-tool-against-new-data.md, section 1); labels accepted by the owner 2026-12-18
+BoilerStandby = { en = "Boiler standby (WTC)", fr = "Veille chaudière (WTC)", de = "Kessel-Standby (WTC)", nl = "Stand-by ketel (WTC)" }
 # switch time of a weekly program
 Enabled = { en = "Enabled", fr = "Activé", de = "Aktiviert", nl = "Ingeschakeld" }
 Disabled = { en = "Disabled", fr = "Désactivé", de = "Deaktiviert", nl = "Uitgeschakeld" }
@@ -2682,7 +2685,7 @@ message = "OperatingMode"
 kind = "setting"
 menu = "settings"
 label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand" }
-evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29", "larger-cascades"]
+evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29", "larger-cascades", "vendor-tool-against-new-data"]
 
 # Second group of survey reads (approved 2026-11-19): room units and heating modules.
 [[entry]]
