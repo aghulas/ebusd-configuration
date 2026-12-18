@@ -3702,6 +3702,11 @@ label = { en = "WCM controllers: system manager, room unit, heating module", fr 
 document = "83277504"
 pattern = "[0-9]{3}"
 
+[vendor_schemes.wtc-ob]
+label = { en = "WTC-OB oil boiler automat", fr = "Automate de la chaudière fioul WTC-OB", de = "Kesselelektronik des Öl-Brennwertkessels WTC-OB", nl = "Ketelelektronica van de stookolie-condensatieketel WTC-OB" }
+document = "83314005"
+pattern = "[PiWF][0-9]{2}"
+
 [[vendor_code]]
 circuits = ["ka"]
 message = "ChangeOverTime"
@@ -5114,6 +5119,73 @@ status = "accepted"
 201 = { codes = ["201"], label = { en = "Device address inside the cascade system", fr = "Adresse de l'appareil dans le système de cascade", de = "Adresse W-Gerät im Kaskadensystem", nl = "Adres W-toestel in cascadesysteem" } }
 202 = { codes = ["202"], label = { en = "Room unit address assigned to a hot-water loading circuit", fr = "Adresse de commande à distance affectée à un circuit de charge ECS", de = "Adresse der Fernbedienstation einem Warmwasser-Ladekreis zugeordnet", nl = "Adres afstandsbedieningseenheid aan een warmwaterlaadkring toegewezen" } }
 
+# The oil automat WTC-OB numbers its warnings and faults in the same range as the WTC-GB, but
+# several numbers mean other things there (F30, W35, F37, F38, F41, F47, F55), so it has a list
+# of its own: proposed 2026-12-18, not accepted yet; evidence/wtc-ob-fault-codes.md.
+[vendor_code_lists.wtc-ob-faults]
+scheme = "wtc-ob"
+label = { en = "WTC-OB oil boiler warning and fault codes", fr = "Codes d'alarme et de défaut de la chaudière fioul WTC-OB", de = "Warn- und Fehlercodes des Öl-Brennwertkessels WTC-OB", nl = "Waarschuwings- en foutcodes van de stookolie-condensatieketel WTC-OB" }
+source = "oil boiler manual 83314005 (1/2024-06), pp. 106-108 (warnings W), pp. 109-113 (faults F)"
+evidence = "wtc-ob-fault-codes"
+status = "proposed"
+
+[vendor_code_lists.wtc-ob-faults.entries]
+11 = { codes = ["F11"], label = { en = "Flow sensor above 105 °C", fr = "Sonde de départ au-dessus de 105 °C", de = "Vorlauffühler über 105 °C", nl = "Vertrekvoeler boven 105 °C" } }
+12 = { codes = ["W12", "F12"], label = { en = "Flow sensor above 95 °C", fr = "Sonde de départ au-dessus de 95 °C", de = "Vorlauffühler über 95 °C", nl = "Vertrekvoeler boven 95 °C" } }
+13 = { codes = ["F13"], label = { en = "Flue gas temperature at its limit (parameter 33)", fr = "Température des fumées à sa limite (paramètre 33)", de = "Abgastemperatur am Grenzwert (Parameter 33)", nl = "Rookgastemperatuur op de grenswaarde (parameter 33)" } }
+15 = { codes = ["W15", "F15"], label = { en = "Flow/return difference too large", fr = "Écart départ/retour trop élevé", de = "Differenz Vorlauf/Rücklauf zu groß", nl = "Verschil vertrek/terugloop te groot" } }
+16 = { codes = ["W16", "F16"], label = { en = "Flue gas temperature too high", fr = "Température des fumées trop élevée", de = "Abgastemperatur zu hoch", nl = "Rookgastemperatuur te hoog" } }
+17 = { codes = ["W17", "F17"], label = { en = "Combustion air temperature too high", fr = "Température de l'air comburant trop élevée", de = "Verbrennungslufttemperatur zu hoch", nl = "Verbrandingsluchttemperatuur te hoog" } }
+19 = { codes = ["W19", "F19"], label = { en = "Combustion-chamber pressure too high", fr = "Pression du foyer trop élevée", de = "Feuerraumdruck zu hoch", nl = "Vuurhaarddruk te hoog" } }
+21 = { codes = ["F21"], label = { en = "No flame at burner start", fr = "Pas de flamme au démarrage du brûleur", de = "Keine Flammenbildung beim Brennerstart", nl = "Geen vlamvorming bij branderstart" } }
+22 = { codes = ["W22", "F22"], label = { en = "Flame lost in operation", fr = "Perte de flamme en fonctionnement", de = "Flammenausfall im Betrieb", nl = "Vlamuitval tijdens de werking" } }
+23 = { codes = ["F23"], label = { en = "Flame signal without a flame", fr = "Flamme parasite", de = "Flammenvortäuschung", nl = "Vlamsimulatie" } }
+24 = { codes = ["W24"], label = { en = "Input H2 closed, burner lockout", fr = "Entrée H2 fermée, verrouillage du brûleur", de = "Eingang H2 geschlossen, Brennersperre", nl = "Ingang H2 gesloten, branderverhindering" } }
+25 = { codes = ["W25"], label = { en = "Condensate lifting unit alarm (float switch)", fr = "Alarme du relevage des condensats (niveau à flotteur)", de = "Alarm der Kondensathebeeinrichtung (Schwimmerschalter)", nl = "Alarm van de condensaatopvoerpomp (vlotterschakelaar)" } }
+27 = { codes = ["W27"], label = { en = "Combustion-chamber pressure sensor fault", fr = "Défaut de la sonde de pression du foyer", de = "Feuerraumdruckfühler defekt", nl = "Vuurhaarddrukvoeler defect" } }
+28 = { codes = ["W28"], label = { en = "System pressure or return sensor fault", fr = "Défaut de la sonde de pression d'eau ou de la sonde de retour", de = "Anlagendruckfühler oder Rücklauffühler defekt", nl = "Installatiedrukvoeler of terugloopvoeler defect" } }
+30 = { codes = ["F30"], label = { en = "Flow sensor fault", fr = "Défaut de la sonde de départ", de = "Vorlauffühler defekt", nl = "Vertrekvoeler defect" } }
+31 = { codes = ["F31"], label = { en = "Flue gas sensor fault", fr = "Défaut de la sonde fumées", de = "Abgasfühler defekt", nl = "Rookgasvoeler defect" } }
+33 = { codes = ["W33"], label = { en = "Outside sensor fault", fr = "Défaut de la sonde extérieure", de = "Außenfühler defekt", nl = "Buitenvoeler defect" } }
+34 = { codes = ["W34"], label = { en = "Hot-water sensor fault (B3)", fr = "Défaut de la sonde ECS (B3)", de = "Warmwasserfühler defekt (B3)", nl = "Warmwatervoeler defect (B3)" } }
+35 = { codes = ["W35"], label = { en = "Hot-water draw-off sensor fault (B12)", fr = "Défaut de la sonde de soutirage ECS (B12)", de = "Warmwasser-Zapffühler defekt (B12)", nl = "Warmwatertapvoeler defect (B12)" } }
+36 = { codes = ["W36", "F36"], label = { en = "System water pressure too low", fr = "Pression de l'installation trop faible", de = "Anlagendruck zu niedrig", nl = "Installatiedruk te laag" } }
+37 = { codes = ["F37"], label = { en = "Fresh-air sensor fault", fr = "Défaut de la sonde d'amenée d'air frais", de = "Frischluftfühler defekt", nl = "Verseluchtvoeler defect" } }
+38 = { codes = ["F38"], label = { en = "Buffer sensor fault (B10)", fr = "Défaut de la sonde du stock tampon (B10)", de = "Pufferfühler defekt (B10)", nl = "Buffervatvoeler defect (B10)" } }
+39 = { codes = ["F39"], label = { en = "Buffer or hydraulic separator sensor fault (B11)", fr = "Défaut de la sonde du stock tampon ou de la bouteille de découplage (B11)", de = "Puffer- oder Weichenfühler defekt (B11)", nl = "Buffervat- of evenwichtsflesvoeler defect (B11)" } }
+41 = { codes = ["F41"], label = { en = "Flue gas damper does not switch", fr = "Le clapet de fumées ne s'enclenche pas", de = "Abgasklappe schaltet nicht", nl = "Rookgasklep schakelt niet" } }
+42 = { codes = ["W42"], label = { en = "No control signal for the pump", fr = "Aucun signal de commande pour le circulateur", de = "Kein Steuersignal für die Pumpe", nl = "Geen stuursignaal voor de pomp" } }
+43 = { codes = ["W43", "F43"], label = { en = "Fan speed not reached", fr = "Vitesse du ventilateur non atteinte", de = "Gebläsedrehzahl wird nicht erreicht", nl = "Ventilatortoerental wordt niet bereikt" } }
+44 = { codes = ["F44"], label = { en = "Fan rest position faulty", fr = "Position de repos du ventilateur défectueuse", de = "Gebläsestillstand fehlerhaft", nl = "Probleem bij ventilatorstilstand" } }
+47 = { codes = ["F47"], label = { en = "Ignition faulty", fr = "Allumage défectueux", de = "Zündung fehlerhaft", nl = "Ontsteking defect" } }
+50 = { codes = ["F50"], label = { en = "Electronic fault", fr = "Défaut électronique", de = "Elektronikfehler", nl = "Elektronische fout" } }
+51 = { codes = ["F51"], label = { en = "Boiler data transmission error", fr = "Erreur de transmission des données de la chaudière", de = "Datenübertragungsfehler Kessel", nl = "Fout bij gegevensoverdracht ketel" } }
+52 = { codes = ["F52"], label = { en = "Data transmission to the burner faulty", fr = "Défaut de transmission des données vers le brûleur", de = "Datenübertragung zum Brenner fehlerhaft", nl = "Gegevensoverdracht naar de brander defect" } }
+53 = { codes = ["F53"], label = { en = "Supply voltage or mains frequency out of tolerance", fr = "Tension d'alimentation ou fréquence du réseau hors tolérances", de = "Spannungsversorgung oder Netzfrequenz außerhalb Toleranz", nl = "Voedingsspanning of netfrequentie buiten tolerantie" } }
+54 = { codes = ["F54"], label = { en = "Electronic fault", fr = "Défaut électronique", de = "Elektronikfehler", nl = "Elektronische fout" } }
+55 = { codes = ["F55"], label = { en = "Memory fault", fr = "Défaut de mémoire", de = "Speicherfehler", nl = "Geheugenfout" } }
+56 = { codes = ["F56"], label = { en = "Component test failed", fr = "Test des composants négatif", de = "Bauteiltest negativ", nl = "Componententest negatief" } }
+57 = { codes = ["F57"], label = { en = "Automat/control panel communication", fr = "Communication automate/tableau de commande", de = "Kommunikation Kesselelektronik/Kesselschaltfeld", nl = "Communicatie ketelelektronica/ketelschakelveld" } }
+58 = { codes = ["F58"], label = { en = "Reset key faulty", fr = "Touche de déverrouillage défectueuse", de = "Entriegelungstaste defekt", nl = "Ontgrendeltoets defect" } }
+59 = { codes = ["F59"], label = { en = "Internal communication fault", fr = "Défaut de communication interne", de = "Interner Kommunikationsfehler", nl = "Interne communicatiefout" } }
+60 = { codes = ["F60"], label = { en = "Automat data transmission error", fr = "Erreur de transmission des données de l'automate", de = "Datenübertragungsfehler Kesselelektronik", nl = "Fout bij gegevensoverdracht ketelelektronica" } }
+61 = { codes = ["W61", "F61"], label = { en = "BCC coding key missing", fr = "Clé de codage BCC absente", de = "BCC-Codierstecker fehlt", nl = "BCC-coderingssleutel ontbreekt" } }
+62 = { codes = ["F62"], label = { en = "BCC data error", fr = "Erreur de données BCC", de = "BCC-Datenfehler", nl = "Fout BCC-gegevens" } }
+63 = { codes = ["F63"], label = { en = "Data differ, wrong BCC key", fr = "Données différentes, mauvaise clé BCC", de = "Daten abweichend, falscher BCC-Codierstecker", nl = "Gegevens verschillend, verkeerde BCC-sleutel" } }
+64 = { codes = ["F64"], label = { en = "Data transfer failed", fr = "Transfert des données incorrect", de = "Datenübertragung fehlgeschlagen", nl = "Gegevensoverdracht mislukt" } }
+65 = { codes = ["F65"], label = { en = "Data transfer failed or wrong BCC key", fr = "Transfert des données incorrect ou mauvaise clé BCC", de = "Datenübertragung fehlgeschlagen oder falscher BCC-Codierstecker", nl = "Gegevensoverdracht mislukt of verkeerde BCC-sleutel" } }
+70 = { codes = ["F70"], label = { en = "No oil preheating release", fr = "Pas de libération du réchauffage du fioul", de = "Keine Freigabe der Ölvorwärmung", nl = "Geen vrijgave van de olievoorverwarming" } }
+80 = { codes = ["W80"], label = { en = "No communication with the system manager or WCM-Sol", fr = "Pas de communication avec le manager de cascade ou le WCM-Sol", de = "Kommunikationsfehler zum Kaskadenmanager oder WCM-Sol", nl = "Communicatiefout naar de cascademanager of WCM-Sol" } }
+81 = { codes = ["W81"], label = { en = "No communication with room unit WCM-FS#1", fr = "Pas de communication avec la commande à distance WCM-FS#1", de = "Kommunikation zur Fernbedienstation WCM-FS#1 fehlerhaft", nl = "Probleem communicatie met afstandsbedieningseenheid WCM-FS#1" } }
+82 = { codes = ["W82"], label = { en = "No communication with EM#2 or WCM-FS#2", fr = "Pas de communication avec EM#2 ou WCM-FS#2", de = "Kommunikation zu EM#2 oder WCM-FS#2 fehlerhaft", nl = "Probleem communicatie met EM#2 of WCM-FS#2" } }
+83 = { codes = ["W83"], label = { en = "No communication with EM#3 or WCM-FS#3", fr = "Pas de communication avec EM#3 ou WCM-FS#3", de = "Kommunikation zu EM#3 oder WCM-FS#3 fehlerhaft", nl = "Probleem communicatie met EM#3 of WCM-FS#3" } }
+84 = { codes = ["W84"], label = { en = "No communication with EM#4 or WCM-FS#4", fr = "Pas de communication avec EM#4 ou WCM-FS#4", de = "Kommunikation zu EM#4 oder WCM-FS#4 fehlerhaft", nl = "Probleem communicatie met EM#4 of WCM-FS#4" } }
+85 = { codes = ["W85"], label = { en = "No communication with EM#5 or WCM-FS#5", fr = "Pas de communication avec EM#5 ou WCM-FS#5", de = "Kommunikation zu EM#5 oder WCM-FS#5 fehlerhaft", nl = "Probleem communicatie met EM#5 of WCM-FS#5" } }
+86 = { codes = ["W86"], label = { en = "No communication with EM#6 or WCM-FS#6", fr = "Pas de communication avec EM#6 ou WCM-FS#6", de = "Kommunikation zu EM#6 oder WCM-FS#6 fehlerhaft", nl = "Probleem communicatie met EM#6 of WCM-FS#6" } }
+87 = { codes = ["W87"], label = { en = "No communication with EM#7 or WCM-FS#7", fr = "Pas de communication avec EM#7 ou WCM-FS#7", de = "Kommunikation zu EM#7 oder WCM-FS#7 fehlerhaft", nl = "Probleem communicatie met EM#7 of WCM-FS#7" } }
+88 = { codes = ["W88"], label = { en = "No communication with EM#8 or WCM-FS#8", fr = "Pas de communication avec EM#8 ou WCM-FS#8", de = "Kommunikation zu EM#8 oder WCM-FS#8 fehlerhaft", nl = "Probleem communicatie met EM#8 of WCM-FS#8" } }
+89 = { codes = ["W89"], label = { en = "Remote temperature control failed", fr = "Pilotage à distance des températures défaillant", de = "Temperaturfernsteuerung fehlerhaft", nl = "Fout bij afstandssturing temperatuur" } }
+
 [[vendor_code_list_use]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]
 messages = ["FaultHistorySlot1", "FaultHistorySlot2", "FaultHistorySlot3", "FaultHistorySlot4", "FaultHistorySlot5", "FaultHistorySlot6"]
@@ -5134,6 +5206,15 @@ messages = ["ErrorStatus"]
 field = "value"
 lists = ["wtc-gb-faults", "wcm-faults"]
 evidence = "vendor-codes"
+
+# The fault-history entries of the oil automat: bits 0-6 of byte 0 are the number, bit 7 (field
+# kind) the letter. Not on ob/ErrorStatus, whose coding on the oil automat is not known.
+[[vendor_code_list_use]]
+circuits = ["ob"]
+messages = ["FaultHistoryEntry1", "FaultHistoryEntry2", "FaultHistoryEntry3", "FaultHistoryEntry4", "FaultHistoryEntry5", "FaultHistoryEntry6", "FaultHistoryEntry7", "FaultHistoryEntry8", "FaultHistoryEntry9", "FaultHistoryEntry10", "FaultHistoryEntry11", "FaultHistoryEntry12", "FaultHistoryEntry13", "FaultHistoryEntry14", "FaultHistoryEntry15", "FaultHistoryEntry16"]
+field = "number"
+lists = ["wtc-ob-faults"]
+evidence = "wtc-ob-fault-codes"
 
 # Heating curve (from 3.0.1): how the room units compute their flow setpoint, record
 # heating-curve. The formula is empirical: fitted to the bus pairs of three room units and to
