@@ -2094,7 +2094,11 @@ model HcMode {
   @out @values(_onoff) Heating: BI1;
   @out Ukn1_3: BI2;
   @out Ukn1_4: BI3;
+
+  // Set during the comfort times of a WCM-FS's time program, by one frame and its owner's
+  // reading (WTC 15-A installation): a candidate for a comfort period, not established.
   @out Ukn1_5: BI4;
+
   @out Ukn1_6: BI5;
   @out Ukn1_7: BI6;
   @out Ukn1_8: BI7;
@@ -2103,6 +2107,8 @@ model HcMode {
   /** requested flow setpoint */
   @out SupplyHCSetTemp: temp2r;
 
+  // Truncated, not rounded: 17.8, 17.6, 15.9 and 16.7 in the room unit's register were sent as
+  // 17, 17, 15 and 16 (WTC 15-A installation, 20 raw frames).
   /** room temperature in whole degrees, -100 when the room unit sends none */
   @out RoomTemp: rtemp0s;
 
@@ -2114,6 +2120,12 @@ model HcMode {
   @out Ukn2_6: BI5;
   @out Ukn2_7: BI6;
   @out Ukn2_8: BI7;
+
+  // Byte 6. From a WCM-FS without a system manager (nothing answers at 50): twice the hot-water
+  // setpoint in force, 5a by day and 3c at night for 45 and 30 °C, switching at the edges of its
+  // time program. Where 50 answers (heating module, system manager) it is ff. Not a named field:
+  // no telegram ebusd can decode shows another value than ff, since an unanswered 50 14 is
+  // refused, and clients read the fields of this message by position.
   @out @maxLength(1) ign2: IGN;
 
   /** operating mode */
