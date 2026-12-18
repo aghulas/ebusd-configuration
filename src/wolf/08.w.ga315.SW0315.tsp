@@ -57,9 +57,43 @@ namespace ga315 {
     ign2: IGN;
   }
 
+  // The next twelve bytes from 0x27 and from 0x33, the requests and answers of the same WTC 25-A.
+  // The vendor tool's table predicted P20 at 0x2e and P30 at 0x37; both bytes equalled the
+  // display and the slot reads below (-1 K and 41 °C). Each field reads the same parameter as
+  // the slot read of the same name; the other bytes are left out until a value backs them.
+
+  /** heating-specialist parameter P20, EEPROM 0x27 to 0x32 */
+  @inherit(memr)
+  @ext(0xe3, 0xb2, 0x27)
+  model InstallerParameters2 {
+    @maxLength(7)
+    ign1: IGN;
+
+    /** outside sensor correction (parameter P20) */
+    OutsideTempCorrection: temp0sk;
+
+    @maxLength(4)
+    ign2: IGN;
+  }
+
+  /** heating-specialist parameter P30, EEPROM 0x33 to 0x3e */
+  @inherit(memr)
+  @ext(0xf7, 0xb2, 0x33)
+  model InstallerParameters3 {
+    @maxLength(4)
+    ign1: IGN;
+
+    /** minimum flow temperature (parameter P30) */
+    SupplyMinTemp: temp0;
+
+    @maxLength(7)
+    ign2: IGN;
+  }
+
   // --- Heating-specialist parameters read through the display slots (50 03), read only ---
   // The request is one data byte, the slot. Each value equalled the boiler display on two
-  // WTC 25-A.
+  // WTC 25-A. InstallerParameters2 and InstallerParameters3 above read the same two parameters
+  // from EEPROM.
 
   /** minimum flow temperature (parameter P30) */
   @inherit(slotr)

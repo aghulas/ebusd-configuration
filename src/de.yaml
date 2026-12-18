@@ -4505,6 +4505,8 @@ status the gas boiler broadcasts every 30 s: Status, den der Gaskessel alle 30 s
 on while the burner is in operation (phase 6): an, solange der Brenner in Betrieb ist (Phase 6)
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "Parameter der Fachmann-Ebene P31, P32, P41 und P42, EEPROM 0x17 bis 0x20"
 "heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26": "Parameter der Fachmann-Ebene P42 und P43, EEPROM 0x1b bis 0x26"
+"heating-specialist parameter P20, EEPROM 0x27 to 0x32": "Parameter der Fachmann-Ebene P20, EEPROM 0x27 bis 0x32"
+"heating-specialist parameter P30, EEPROM 0x33 to 0x3e": "Parameter der Fachmann-Ebene P30, EEPROM 0x33 bis 0x3e"
 minimum pump rating (parameter P42): minimale Pumpendrehzahl (Parameter P42)
 maximum pump rating (parameter P43): maximale Pumpendrehzahl (Parameter P43)
 "output bits: gas valves, ignition, MFA1": "Ausgangsbits: Gasventile, Zündung, MFA1"
