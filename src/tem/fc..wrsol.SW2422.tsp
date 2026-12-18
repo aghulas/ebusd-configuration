@@ -48,6 +48,15 @@ namespace wrsol_SW2422 {
     value: soltemp;
   }
 
+  /** speed of the solar pump PS */
+  @inherit(r)
+  @ext(0x30, 0xf5, 0x02)
+  model CollectorPumpSpeed {
+    @unit("%")
+    @divisor(10)
+    value: UIN;
+  }
+
   /** collector yield since the last reset of the partial counter */
   @inherit(r)
   @ext(0x3a, 0xf5, 0x02)
