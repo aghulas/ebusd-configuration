@@ -663,7 +663,9 @@ heating release from input H1: libération chauffage par l'entrée H1
 status the gas boiler broadcasts every 30 s: état que la chaudière gaz diffuse toutes les 30 s
 on while the burner is in operation (phase 6): actif pendant que le brûleur est en fonctionnement (phase 6)
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "paramètres du niveau chauffagiste P31, P32, P41 et P42, EEPROM 0x17 à 0x20"
+"heating-specialist parameter P31, EEPROM 0x17 to 0x1a": "paramètre du niveau chauffagiste P31, EEPROM 0x17 à 0x1a"
 "heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26": "paramètres du niveau chauffagiste P42 et P43, EEPROM 0x1b à 0x26"
+"heating-specialist parameter P41, EEPROM 0x1f": "paramètre du niveau chauffagiste P41, EEPROM 0x1f"
 "heating-specialist parameter P20, EEPROM 0x27 to 0x32": "paramètre du niveau chauffagiste P20, EEPROM 0x27 à 0x32"
 "heating-specialist parameter P30, EEPROM 0x33 to 0x3e": "paramètre du niveau chauffagiste P30, EEPROM 0x33 à 0x3e"
 minimum pump rating (parameter P42): vitesse minimale du circulateur (paramètre P42)

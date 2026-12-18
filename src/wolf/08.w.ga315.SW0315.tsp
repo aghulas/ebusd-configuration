@@ -34,11 +34,30 @@ namespace ga315 {
   model Status is Wolf.GasAStatus;
 
   // --- Heating-specialist parameters in EEPROM (50 00, area 2), read only ---
-  // Twelve bytes from 0x1b, the request and answer of one WTC 25-A. The vendor tool's table for
-  // this software places P36, A11, P37, P40/P21/P41, P42, P43, P45/P51, P50, P38, P39 and the
-  // cascade address in these bytes, and every byte read decodes inside the range of its
-  // parameter; only P42 and P43 were compared with the display (60 and 70 %), and P43 followed
-  // a change made on the boiler. The other bytes are left out until a value backs them.
+  // The vendor tool's table for this software starts the block at 0x17 and ends it with a check
+  // byte at 0x3c, computed as on the WTC-GB; a dump of one WTC 25-A from 0x00 confirms that byte.
+  // P31 at 0x17, the first byte of the block. It equalled the display (44 °C) on that boiler,
+  // where a room-led control moves P31 several times a day, so it may change between reads.
+  // This four-byte request was not sent by the reporter, whose dump does not say how it was read.
+
+  /** heating-specialist parameter P31, EEPROM 0x17 to 0x1a */
+  @inherit(memr)
+  @ext(0x23, 0x32, 0x17)
+  model InstallerParameters0 {
+    /** maximum flow temperature (parameter P31) */
+    SupplyMaxTemp: temp0;
+
+    @maxLength(3)
+    ign1: IGN;
+  }
+
+  // Twelve bytes from 0x1b, the request and answer of the same WTC 25-A. The table places P36,
+  // A11, P37, P40/P21/P41, P42, P43, P45/P51, P50, P38, P39 and the cascade address in these
+  // bytes, and every byte read decodes inside the range of its parameter; only P42 and P43 were
+  // compared with the display (60 and 70 %), and P43 followed a change made on the boiler. The
+  // other bytes are left out until a value backs them: P41 is read by InstallerParameters4, and
+  // P36 and P37, which equalled the display too (32 and 60 %), have a scale (0.390625 per step
+  // plus 0.39) that no integer divisor of ebusd gives.
 
   /** heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26 */
   @inherit(memr)
@@ -55,6 +74,20 @@ namespace ga315 {
 
     @maxLength(5)
     ign2: IGN;
+  }
+
+  // P41 in the low six bits of 0x1f, in a message of its own so that InstallerParameters keeps
+  // its fields. It equalled the display (3 min) on the same WTC 25-A; bits 6 and 7 (P40, P21 by
+  // the table) are left out. This one-byte request was not sent by the reporter: the byte is
+  // known from the answer to df b2 1b and from the dump.
+
+  /** heating-specialist parameter P41, EEPROM 0x1f */
+  @inherit(memr)
+  @ext(0xa7, 0x02, 0x1f)
+  model InstallerParameters4 {
+    /** pump run-on time after heating operation (parameter P41) */
+    @unit("min")
+    PumpRunOnHeating: BI0_6;
   }
 
   // The next twelve bytes from 0x27 and from 0x33, the requests and answers of the same WTC 25-A.
