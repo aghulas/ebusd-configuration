@@ -3859,20 +3859,20 @@ label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Abse
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["em3"]
+circuits = ["em2", "em3"]
 message = "PumpControl"
 kind = "setting"
 menu = "settings"
 label = { en = "Pump control", fr = "Commande de la pompe", de = "Pumpenansteuerung", nl = "Pompsturing" }
-evidence = ["ebusd-test-session-2026-12-18"]
+evidence = ["ebusd-test-session-2026-12-18", "ebusd-test-session-2026-12-19"]
 
 [[entry]]
-circuits = ["em3"]
+circuits = ["em2", "em3"]
 message = "SolarYieldHC"
 kind = "setting"
 menu = "settings"
 label = { en = "Solar yield heating circuit", fr = "Apport solaire circuit", de = "Solarertrag Heizkreis", nl = "Zonne-opbrengst verwarmingskring" }
-evidence = ["ebusd-test-session-2026-12-18"]
+evidence = ["ebusd-test-session-2026-12-18", "ebusd-test-session-2026-12-19"]
 
 [[entry]]
 circuits = ["fs1", "fs3"]

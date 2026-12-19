@@ -133,4 +133,10 @@ namespace em2 {
 
   /** level outside the heating times: frost protection or setback */
   model ReducedOperation is Wolf.ReducedOperation;
+
+  /** control of the heating-circuit pump */
+  model PumpControl is Wolf.PumpControl;
+
+  /** use of a solar yield by the heating circuit */
+  model SolarYieldHC is Wolf.SolarYieldHC;
 }
