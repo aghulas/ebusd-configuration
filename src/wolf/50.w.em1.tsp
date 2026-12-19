@@ -303,12 +303,15 @@ namespace em1 {
   @wcrc(0x72, 0x17)
   model DHWProgramSun3 is SwitchTimesSetting;
 
-  // --- Fault log, read side. ErrorId selects the entry (0 = most recent); the other fields
-  // return that entry's code, source and timestamp. Selecting an entry is a write (later lot).
+  // --- Fault log, read side. HistorySelector selects the entry (0 = most recent); the other
+  // fields return that entry's code, source and timestamp. Selecting an entry is a write (not
+  // defined). The vendor tool's History tab writes it 0 to 9 as soon as the tab is shown, and
+  // again on Read, and leaves it at 9 (simulator write test W5, 2026-12-19): what it reads is the
+  // selector's position, not a fault. Named ErrorId until 3.9.0.
 
   /** selected fault-log entry (0 = most recent) */
   @ext(0xab, 0x9a, 0x0b)
-  model ErrorId is CrcRead<UIN>;
+  model HistorySelector is CrcRead<UIN>;
 
   /** fault code of the selected entry */
   @ext(0xf7, 0x9b, 0x0b)

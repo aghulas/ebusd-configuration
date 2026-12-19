@@ -104,11 +104,13 @@ model UnitDHWLegionellaDay is CrcRead<legionellaDay>;
 model UnitLegionellaCirculationTime is CrcRead<seconds>;
 
 // Fault log of the room unit, the same registers as on the system manager's circuit: the
-// selector picks the entry (0 = most recent); the vendor tool's History tab writes it.
+// selector picks the entry (0 = most recent); the vendor tool's History tab writes it 0 to 9
+// as soon as the tab is shown, and again on Read, and leaves it at 9 (simulator write test W5,
+// 2026-12-19). It is not a fault: named ErrorId until 3.9.0.
 
 /** selected fault-log entry (0 = most recent) */
 @ext(0xab, 0x9a, 0x0b)
-model UnitErrorId is CrcRead<UIN>;
+model UnitHistorySelector is CrcRead<UIN>;
 
 /** fault code of the selected entry */
 @ext(0xf7, 0x9b, 0x0b)

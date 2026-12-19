@@ -108,7 +108,7 @@ namespace fs2 {
   // Fault log, read side: the entry selector is written by the vendor tool's History tab.
 
   /** selected fault-log entry (0 = most recent) */
-  model ErrorId is Wolf.UnitErrorId;
+  model HistorySelector is Wolf.UnitHistorySelector;
 
   /** fault code of the selected entry */
   model ErrorCode is Wolf.UnitErrorCode;

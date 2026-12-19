@@ -2194,11 +2194,12 @@ evidence = ["em1-clock-program"]
 
 [[entry]]
 circuits = ["em1"]
-message = "ErrorId"
+message = "HistorySelector"
+renamed_from = "{circuit}/ErrorId"
 kind = "diagnostic"
 menu = "faultlog"
-label = { en = "Selected fault-log entry", fr = "Entrée sélectionnée de l'historique des défauts", de = "Ausgewählter Eintrag der Fehlerhistorie", nl = "Geselecteerde vermelding van de foutenhistoriek" }
-evidence = ["em1-fault-log"]
+label = { en = "History selector (entry shown)", fr = "Sélecteur de l'historique (entrée affichée)", de = "Auswahl der Fehlerhistorie (angezeigter Eintrag)", nl = "Keuze van de foutenhistoriek (getoonde vermelding)" }
+evidence = ["em1-fault-log", "vendor-tool-write-tests-2026-12-19"]
 
 [[entry]]
 circuits = ["em1"]
@@ -2796,11 +2797,12 @@ evidence = ["survey-reads"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
-message = "ErrorId"
+message = "HistorySelector"
+renamed_from = "{circuit}/ErrorId"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Selected fault-log entry", fr = "Entrée sélectionnée de l'historique des défauts", de = "Ausgewählter Eintrag der Fehlerhistorie", nl = "Geselecteerde vermelding van de foutenhistoriek" }
-evidence = ["survey-reads"]
+label = { en = "History selector (entry shown)", fr = "Sélecteur de l'historique (entrée affichée)", de = "Auswahl der Fehlerhistorie (angezeigter Eintrag)", nl = "Keuze van de foutenhistoriek (getoonde vermelding)" }
+evidence = ["survey-reads", "vendor-tool-write-tests-2026-12-19"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
