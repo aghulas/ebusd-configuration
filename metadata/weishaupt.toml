@@ -3376,7 +3376,7 @@ write = { source = "ff", risk = "regulation", proof = "change-observed" }
 # by the vendor service tool, 2026-11-29: on-site-displays-2026-11-29, section 8); until then
 # its meaning was not established and the write conditions carried open = ["meaning"].
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "HolidayStartDay"
 kind = "setting"
 menu = "settings"
@@ -3385,7 +3385,7 @@ evidence = ["holiday-dates"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "HolidayStartMonth"
 kind = "setting"
 menu = "settings"
@@ -3394,7 +3394,7 @@ evidence = ["holiday-dates"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "HolidayStartYear"
 renamed_from = "{circuit}/HolidayStartThird"
 kind = "setting"
@@ -3404,7 +3404,7 @@ evidence = ["holiday-dates", "on-site-displays-2026-11-29"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "HolidayEndDay"
 kind = "setting"
 menu = "settings"
@@ -3413,7 +3413,7 @@ evidence = ["holiday-dates"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "HolidayEndMonth"
 kind = "setting"
 menu = "settings"
@@ -3422,7 +3422,7 @@ evidence = ["holiday-dates"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "HolidayEndYear"
 renamed_from = "{circuit}/HolidayEndThird"
 kind = "setting"
@@ -3430,6 +3430,67 @@ menu = "settings"
 label = { en = "Holiday end year", fr = "Année de fin des vacances", de = "Urlaubsende, Jahr", nl = "Einde vakantie, jaar" }
 evidence = ["holiday-dates", "on-site-displays-2026-11-29"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+# Room unit 2 (75) answers the six holiday-date registers from the store of room unit 1 (35):
+# one room unit for circuits 1 and 2, one holiday period (2026-12-19: two writes to 35 read at 75
+# within 13 s, no write to 75 in between; a write to 75 moved 35 as well). The write lines of the
+# CSV stay (the unit keeps a write at 75, in the same store); the period is written on fs1, so no
+# write conditions here. fs3 is a unit of its own and keeps its own period.
+[[entry]]
+circuits = ["fs2"]
+message = "HolidayStartDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Urlaubsbeginn, Tag", nl = "Begin vakantie, dag" }
+shared_with = "fs1/{name}"
+evidence = ["holiday-dates", "room-units-shared-store"]
+
+[[entry]]
+circuits = ["fs2"]
+message = "HolidayStartMonth"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "Urlaubsbeginn, Monat", nl = "Begin vakantie, maand" }
+shared_with = "fs1/{name}"
+evidence = ["holiday-dates", "room-units-shared-store"]
+
+[[entry]]
+circuits = ["fs2"]
+message = "HolidayStartYear"
+renamed_from = "{circuit}/HolidayStartThird"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday start year", fr = "Année de début des vacances", de = "Urlaubsbeginn, Jahr", nl = "Begin vakantie, jaar" }
+shared_with = "fs1/{name}"
+evidence = ["holiday-dates", "on-site-displays-2026-11-29", "room-units-shared-store"]
+
+[[entry]]
+circuits = ["fs2"]
+message = "HolidayEndDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubsende, Tag", nl = "Einde vakantie, dag" }
+shared_with = "fs1/{name}"
+evidence = ["holiday-dates", "room-units-shared-store"]
+
+[[entry]]
+circuits = ["fs2"]
+message = "HolidayEndMonth"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlaubsende, Monat", nl = "Einde vakantie, maand" }
+shared_with = "fs1/{name}"
+evidence = ["holiday-dates", "room-units-shared-store"]
+
+[[entry]]
+circuits = ["fs2"]
+message = "HolidayEndYear"
+renamed_from = "{circuit}/HolidayEndThird"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday end year", fr = "Année de fin des vacances", de = "Urlaubsende, Jahr", nl = "Einde vakantie, jaar" }
+shared_with = "fs1/{name}"
+evidence = ["holiday-dates", "on-site-displays-2026-11-29", "room-units-shared-store"]
 
 # The five programs of room unit 1 are read and written: in each, one slot captured changed
 # and read back (proof_slot), the other 20 by the owner's rule of 2026-11-18 (same codec and

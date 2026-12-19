@@ -250,6 +250,11 @@ namespace fs2 {
   // Holiday period: start and end date, three registers each, read and written from 0xff: day,
   // month and year, the calendar values (the operator's log reports the year set back to 0
   // when the start written is the day of the write).
+  // On the test installation this address answers the six registers from the store of the room
+  // unit at 35 (one room unit addressed for circuits 1 and 2, one holiday period): two writes to
+  // 35 were read here within 13 s with no write to this address in between, and a write here
+  // moved 35 as well. The write lines stay, since the unit keeps such a write in the same store;
+  // a client writes the period through 35.w.fs1.
 
   /** day of the month on which the holiday period starts */
   @wcrc(0x1b, 0x01)
