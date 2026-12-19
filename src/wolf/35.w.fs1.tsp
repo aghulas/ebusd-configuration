@@ -201,7 +201,7 @@ namespace fs1 {
 
   /** maximum flow temperature */
   @wcrc(0x28, 0x00)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model SupplyMaxTemp {
     @minValue(8)
     @maxValue(82)
@@ -211,7 +211,7 @@ namespace fs1 {
 
   /** minimum flow temperature */
   @wcrc(0x2b, 0x01)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model SupplyMinTemp {
     @minValue(8)
     @maxValue(82)
@@ -246,7 +246,7 @@ namespace fs1 {
 
   /** control variation of the heating circuit (parameter 315) */
   @wcrc(0x41, 0x01)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model ControlVariation {
     value: controlVariation;
   }
@@ -355,7 +355,7 @@ namespace fs1 {
   // carried the raw value as minutes, with the range 0 to 10.
   /** lead time of the optimised switch-on, in minutes (steps of 15); 0 = off */
   @wcrc(0x10, 0x01)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model SwitchOnRuntime {
     @minValue(0)
     @maxValue(240)
@@ -371,7 +371,7 @@ namespace fs1 {
   // through these definitions. Both fields are named "value" in the CSV.
   /** outside temperature below which the frost protection starts; 1.0 = off */
   @wcrc(0xbe, 0x02)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model FrostProtectionLimitTemp {
     @in(false)
     @minValue(-20)
@@ -388,7 +388,7 @@ namespace fs1 {
 
   /** boiler boost offset: added to the flow setpoint for the demand to the heat source */
   @wcrc(0x11, 0x01)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model BoilerMCBoostTemp {
     @minValue(0)
     @maxValue(20)

@@ -175,7 +175,7 @@ namespace ka {
 
   /** blocking time before a further boiler of the cascade is switched on */
   @wcrc(0x25, 0x00)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model BlockingTime {
     @minValue(0)
     @maxValue(30)
@@ -184,7 +184,7 @@ namespace ka {
 
   /** running time after which the boiler sequence of the cascade changes over */
   @wcrc(0xec, 0xfd)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model ChangeOverTime {
     @minValue(0)
     @maxValue(250)
@@ -195,7 +195,7 @@ namespace ka {
   // 10.0 and 50.5 are taken from ff.
   /** minimum temperature at the de-couple sensor */
   @wcrc(0xe7, 0xfd)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model DeCoupleMinTemp {
     @minValue(8)
     @maxValue(78)
@@ -207,7 +207,7 @@ namespace ka {
   // taken; 77.5 is taken.
   /** de-couple maximum temperature (parameter 553) */
   @wcrc(0xe6, 0xfd)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model DeCoupleMaxTemp {
     @minValue(8)
     @maxValue(78)
@@ -217,7 +217,7 @@ namespace ka {
 
   /** maximum flow temperature limit */
   @wcrc(0x28, 0x00)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model SupplyMaxTemp {
     @minValue(8)
     @maxValue(82)
@@ -227,7 +227,7 @@ namespace ka {
 
   /** configured hot water setpoint */
   @wcrc(0x13, 0x00)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model DHWSetpoint {
     @minValue(40)
     @maxValue(60)
@@ -237,14 +237,14 @@ namespace ka {
 
   /** day of the legionella protection */
   @wcrc(0x01, 0x01)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model DHWLegionellaDay {
     value: legionellaDay;
   }
 
   /** circulation pump during the legionella protection */
   @wcrc(0xf3, 0x13)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model CircWithLegionella {
     value: onoff16;
   }
@@ -253,7 +253,7 @@ namespace ka {
   // (simulator write test, 2026-12-19). Until 3.9.0 the upper bound was 20.
   /** switching differential of the calorifier */
   @wcrc(0xe2, 0xfd)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model CalorifierSwitchDiff {
     @minValue(1)
     @maxValue(7)
@@ -263,7 +263,7 @@ namespace ka {
 
   /** hot water switching differential, below the setpoint */
   @wcrc(0x40, 0x01)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model DHWSwitchDiff {
     @minValue(-10)
     @maxValue(-1)
@@ -273,7 +273,7 @@ namespace ka {
 
   /** maximum hot water loading time */
   @wcrc(0x80, 0x01)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model DHWLoadTime {
     @minValue(0)
     @maxValue(180)
@@ -283,7 +283,7 @@ namespace ka {
 
   /** hot water setpoint of the legionella protection */
   @wcrc(0x87, 0x05)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model LegionellaSetpoint {
     @minValue(40)
     @maxValue(80)
@@ -293,7 +293,7 @@ namespace ka {
 
   /** running time of the circulation pump during legionella protection */
   @wcrc(0xb1, 0x09)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model LegionellaCirculationTime {
     @minValue(180)
     @maxValue(1200)
@@ -303,7 +303,7 @@ namespace ka {
 
   /** factor 1/P of the power controller of the cascade */
   @wcrc(0x9f, 0x02)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model RegulationP {
     @minValue(10)
     @maxValue(300)
@@ -312,7 +312,7 @@ namespace ka {
 
   /** factor I of the power controller of the cascade */
   @wcrc(0x9e, 0x02)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model RegulationI {
     @minValue(10)
     @maxValue(200)
@@ -325,7 +325,7 @@ namespace ka {
 
   /** upper limit of the optimal operating range of the cascade */
   @wcrc(0xea, 0xfd)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model ModulationMax {
     @minValue(30)
     @maxValue(100)
@@ -334,7 +334,7 @@ namespace ka {
 
   /** lower limit of the optimal operating range of the cascade */
   @wcrc(0xeb, 0xfd)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model ModulationMin {
     @minValue(30)
     @maxValue(100)
