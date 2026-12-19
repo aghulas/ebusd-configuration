@@ -20,7 +20,7 @@ room-thermostat temperature, 0x8000 when no room thermostat is connected: temper
 normal room temperature setpoint: normale ruimtetemperatuur (gewenste waarde)
 setback room temperature setpoint: verlaagde ruimtetemperatuur (gewenste waarde)
 room temperature setpoint of the frost protection: ruimtevorsttemperatuur (gewenste waarde van de vorstbeveiliging)
-outside temperature below which the frost protection starts: "vorstgrens: buitentemperatuur waaronder de vorstbeveiliging start"
+outside temperature below which the frost protection starts; 1.0 = off: "vorstgrens: buitentemperatuur waaronder de vorstbeveiliging start; 1.0 = uit"
 outside temperature of the summer / winter changeover: buitentemperatuur van de zomer/winter-omschakeling
 steepness of the heating curve: steilheid van de stookcurve
 lead time of the optimised switch-on, in minutes (steps of 15); 0 = off: voorprogrammering van de aanschakeloptimalisatie, in minuten (per 15); 0 = uit

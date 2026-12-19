@@ -3884,7 +3884,7 @@ room temperature: Raumtemperatur
 normal room temperature setpoint: Normal Raumtemperatur (Sollwert)
 setback room temperature setpoint: Absenk Raumtemperatur (Sollwert)
 room temperature setpoint of the frost protection: Raumfrosttemperatur (Sollwert des Frostschutzes)
-outside temperature below which the frost protection starts: "Frostgrenze: Außentemperatur, unter der der Frostschutz einsetzt"
+outside temperature below which the frost protection starts; 1.0 = off: "Frostgrenze: Außentemperatur, unter der der Frostschutz einsetzt; 1.0 = aus"
 outside temperature of the summer / winter changeover: Außentemperatur der Sommer/Winter Umschaltung
 steepness of the heating curve: Steilheit der Heizkennlinie
 operating mode: Betriebsart

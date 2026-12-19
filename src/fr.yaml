@@ -21,7 +21,7 @@ room temperature: température ambiante
 normal room temperature setpoint: consigne de température ambiante normale
 setback room temperature setpoint: consigne de température ambiante réduite
 room temperature setpoint of the frost protection: consigne de température ambiante hors-gel
-outside temperature below which the frost protection starts: température extérieure limite de la protection hors-gel
+outside temperature below which the frost protection starts; 1.0 = off: température extérieure limite de la protection hors-gel ; 1.0 = arrêt
 outside temperature of the summer / winter changeover: température extérieure de commutation été/hiver
 steepness of the heating curve: pente de la courbe de chauffe
 "lead time of the optimised switch-on, in minutes (steps of 15); 0 = off": "durée d'anticipation de l'optimisation au démarrage, en minutes (par pas de 15) ; 0 = arrêt"

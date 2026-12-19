@@ -3113,7 +3113,8 @@ message = "FrostProtectionLimitTemp"
 kind = "setting"
 menu = "control"
 label = { en = "Frost protection limit", fr = "Température limite hors-gel", de = "Frostgrenze", nl = "Vorstgrens" }
-evidence = ["settings-writes", "room-units-reads"]
+evidence = ["settings-writes", "room-units-reads", "vendor-tool-write-tests-2026-12-19", "frost-limit-off"]
+off = 1.0
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 # Written on fs1 only. The heating modules answer the same register (read in lot G) with
@@ -3240,7 +3241,8 @@ message = "FrostProtectionLimitTemp"
 kind = "setting"
 menu = "control"
 label = { en = "Frost protection limit", fr = "Température limite hors-gel", de = "Frostgrenze", nl = "Vorstgrens" }
-evidence = ["settings-writes", "room-units-reads"]
+evidence = ["settings-writes", "room-units-reads", "vendor-tool-write-tests-2026-12-19", "frost-limit-off"]
+off = 1.0
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 # The eleven settings written on room unit 3 (f5), each seen changed and restored on the bus.
@@ -3341,7 +3343,8 @@ message = "FrostProtectionLimitTemp"
 kind = "setting"
 menu = "control"
 label = { en = "Frost protection limit", fr = "Température limite hors-gel", de = "Frostgrenze", nl = "Vorstgrens" }
-evidence = ["settings-writes", "room-units-reads"]
+evidence = ["settings-writes", "room-units-reads", "vendor-tool-write-tests-2026-12-19", "frost-limit-off"]
+off = 1.0
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]

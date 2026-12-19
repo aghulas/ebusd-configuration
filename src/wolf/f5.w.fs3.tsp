@@ -359,14 +359,26 @@ namespace fs3 {
     value: minutes;
   }
 
-  /** outside temperature below which the frost protection starts */
+  // The vendor service tool lists "off" below 0 and stores it as +1.0 (raw 0a 00): its write of
+  // "off" sent be 02 0a 00 and nothing else (simulator write test, 2026-12-19, W2). A reading of
+  // +1.0 is therefore "off", and the read line takes -20 to 1 so that ebusd decodes it (with -20 to
+  // 0 it refused the answer as out of range). The write line keeps -20 to 0: "off" is not written
+  // through these definitions. Both fields are named "value" in the CSV.
+  /** outside temperature below which the frost protection starts; 1.0 = off */
   @wcrc(0xbe, 0x02)
   @inherit(crcr, crcw)
   model FrostProtectionLimitTemp {
+    @in(false)
+    @minValue(-20)
+    @maxValue(1)
+    @step(0.5)
+    value: otemp10;
+
+    @out(true)
     @minValue(-20)
     @maxValue(0)
     @step(0.5)
-    value: otemp10;
+    Value: otemp10;
   }
 
   // Weekly heating programs: three switch-time slots per weekday, read and written (the room
