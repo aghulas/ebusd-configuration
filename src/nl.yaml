@@ -250,6 +250,17 @@ operating phase (info value i10): bedrijfsfase (installatiewaarde i10)
 time since the last service (info value i45 shows it in tens of hours): tijd sinds het laatste onderhoud (installatiewaarde i45 toont ze in tientallen uren)
 warning (W) or fault (F): waarschuwing (W) of fout (F)
 
+# hypotheses (level NOT_YET_CONFIRMED, records of the workbench): provisional terms
+"operating mode of the system manager, in the list of the heating circuits; hypothesis, not established": "werkingsstand van de cascademanager, in de lijst van de stookkringen; hypothese, niet vastgesteld"
+"room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established": "ruimtethermostaatfunctie van de stookkring, ruwe waarde gedeeld door 10; hypothese, niet vastgesteld"
+"function of input H1 of the room unit; hypothesis, not established": "functie van ingang H1 van de afstandsbedieningseenheid; hypothese, niet vastgesteld"
+"delay WTC of the vendor form, in seconds; hypothesis, not established": "vertraging WTC van het formulier van de fabrikant, in seconden; hypothese, niet vastgesteld"
+"screed drying function; hypothesis, not established": "dekvloerdroogfunctie; hypothese, niet vastgesteld"
+value in tenths: waarde in tienden
+function of input H1 of a room unit: functie van ingang H1 van een afstandsbedieningseenheid
+delay in seconds: vertraging in seconden
+screed drying function of a heating circuit: dekvloerdroogfunctie van een stookkring
+
 # provisional: at least one term of the comment has no Dutch vendor source at hand
 floor-drying temperature, 0x8000 when no floor-drying sensor is connected: dekvloertemperatuur, 0x8000 als er geen dekvloervoeler aangesloten is
 set fan speed: gewenst ventilatortoerental

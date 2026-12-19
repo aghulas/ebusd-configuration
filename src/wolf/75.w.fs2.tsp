@@ -1,6 +1,7 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
+import "./hypotheses_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -9,6 +10,22 @@ namespace Wolf;
 
 @zz(0x75) // room unit of heating circuit #2 (FS)
 namespace fs2 {
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h003, h004, h005): read-only messages
+  // whose meaning comes from the vendor service tool's forms, not from a display comparison.
+  // Level NOT_YET_CONFIRMED: hidden from a client without that level.
+
+  /** function of input H1 of the room unit; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model InputH1Function is Wolf.HcInputH1Function;
+
+  /** delay WTC of the vendor form, in seconds; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model WTCDelay is Wolf.HcWTCDelay;
+
+  /** screed drying function; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedDryingFunction is Wolf.HcScreedDryingFunction;
+
   // Heat demand, passive: sent by this room unit (QQ 0x70, its master address) to master
   // 0xf1, whose slave address has no file of its own. 0xf1 is the cascade manager on the
   // installation this was established on; a single boiler without one is reported to have

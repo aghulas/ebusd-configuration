@@ -1,6 +1,7 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
+import "./hypotheses_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -9,6 +10,14 @@ namespace Wolf;
 
 // Exchange between the room controller (QQ 0x70) and heating module #2 (ZZ 0x51).
 namespace em2 {
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h002): read-only messages
+  // whose meaning comes from the vendor service tool's forms, not from a display comparison.
+  // Level NOT_YET_CONFIRMED: hidden from a client without that level.
+
+  /** room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model RoomThermostatFunction is Wolf.HcRoomThermostatFunction;
+
   /** room-controller / heating-module exchange */
   @passive
   @qq(0x70)

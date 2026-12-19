@@ -175,6 +175,17 @@ seconds: secondes
 "W12: temperature at the safety limiter, flow or return sensor above 95 °C": "W12 : température au thermostat de sécurité, à la sonde de départ ou de retour supérieure à 95 °C"
 "F11: temperature at the safety limiter above 105 °C": "F11 : température au thermostat de sécurité supérieure à 105 °C"
 
+# hypotheses (level NOT_YET_CONFIRMED, records of the workbench): provisional terms
+"operating mode of the system manager, in the list of the heating circuits; hypothesis, not established": "mode de fonctionnement du manager de cascade, dans la liste des circuits de chauffage ; hypothèse, non établie"
+"room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established": "fonction thermostat d'ambiance du circuit de chauffage, valeur brute divisée par 10 ; hypothèse, non établie"
+"function of input H1 of the room unit; hypothesis, not established": "fonction de l'entrée H1 de la commande à distance ; hypothèse, non établie"
+"delay WTC of the vendor form, in seconds; hypothesis, not established": "temporisation WTC du formulaire du fabricant, en secondes ; hypothèse, non établie"
+"screed drying function; hypothesis, not established": "fonction de séchage de chape ; hypothèse, non établie"
+value in tenths: valeur en dixièmes
+"function of input H1 of a room unit": "fonction de l'entrée H1 d'une commande à distance"
+delay in seconds: temporisation en secondes
+"screed drying function of a heating circuit": "fonction de séchage de chape d'un circuit de chauffage"
+
 # accepted by the operator: at least one term of the comment has no vendor source
 requested flow setpoint: consigne de température départ demandée
 flow temperature the heating circuit requests from the heat source: température de départ demandée par le circuit de chauffage au générateur de chaleur

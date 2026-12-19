@@ -87,6 +87,15 @@ Sun = { en = "Sunday", fr = "dimanche", de = "Sonntag", nl = "zondag" }
 # Dutch manuals, see [status.languages]. provisional: no source says what the entry is; the
 # label may change.
 [values]
+# Hypotheses (level NOT_YET_CONFIRMED, docs/test-channel.md of the workbench): entries of the value
+# lists of hypothesis messages, as the vendor service tool's forms name them; provisional
+StandbyFrostProtection = { en = "Standby with frost protection", fr = "Veille avec protection hors-gel", de = "Standby mit Frostschutz", nl = "Stand-by met vorstbeveiliging", provisional = true }
+SetbackLevel = { en = "Setback level", fr = "Niveau réduit", de = "Absenkniveau", nl = "Verlaagd niveau", provisional = true }
+NormalLevel = { en = "Normal level", fr = "Niveau normal", de = "Normalniveau", nl = "Normaal niveau", provisional = true }
+DryingOff = { en = "Off", fr = "Arrêt", de = "Aus", nl = "Uit", provisional = true }
+FunctionalHeating = { en = "Functional heating", fr = "Chauffage fonctionnel", de = "Funktionsheizen", nl = "Functieverwarming", provisional = true }
+CuringHeating = { en = "Curing heating", fr = "Chauffage de séchage", de = "Belegreifheizen", nl = "Droogstoken", provisional = true }
+FunctionalThenCuringHeating = { en = "Functional then curing heating", fr = "Chauffage fonctionnel puis de séchage", de = "Funktions- und Belegreifheizen", nl = "Functieverwarming en droogstoken", provisional = true }
 # burner operating phase
 BurnerOff = { en = "Burner off", fr = "Brûleur arrêté", de = "Brenner aus", nl = "Brander uit" }
 StandbyCheckFan = { en = "Standby check fan", fr = "Contrôle du ventilateur à l'arrêt", de = "Ruhestandskontrolle Gebläse", nl = "Ruststandscontrole ventilator" }
@@ -933,6 +942,63 @@ fromtime = { label = { en = "Start", fr = "Début", de = "Beginn", nl = "Begin" 
 fromenabled = { label = { en = "Start enabled", fr = "Début activé", de = "Beginn aktiviert", nl = "Begin ingeschakeld" } }
 totime = { label = { en = "End", fr = "Fin", de = "Ende", nl = "Einde" } }
 toenabled = { label = { en = "End enabled", fr = "Fin activée", de = "Ende aktiviert", nl = "Einde ingeschakeld" } }
+
+# --- hypotheses, level NOT_YET_CONFIRMED (docs/test-channel.md of the workbench) -------------
+# Read-only messages whose meaning comes from the vendor service tool's forms; each names its
+# record in hypotheses/test-channel.toml, which says what to compare on the panel. Every line of
+# the message carries the ebusd level NOT_YET_CONFIRMED; the checks refuse a hypothesis without
+# it. Promoted: the message loses the level, the entry loses status and hypothesis and gets its
+# evidence record; refuted: the entry and the message are removed.
+
+[[entry]]
+circuits = ["ka"]
+message = "OperatingMode"
+kind = "setting"
+menu = "settings"
+label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand" }
+status = "hypothesis"
+hypothesis = "h001"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "RoomThermostatFunction"
+kind = "setting"
+menu = "settings"
+label = { en = "Room thermostat function", fr = "Fonction thermostat d'ambiance", de = "Raumthermostatfunktion", nl = "Ruimtethermostaatfunctie" }
+status = "hypothesis"
+hypothesis = "h002"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "InputH1Function"
+kind = "setting"
+menu = "settings"
+label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion Eingang H1", nl = "Functie ingang H1" }
+status = "hypothesis"
+hypothesis = "h003"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "WTCDelay"
+kind = "setting"
+menu = "settings"
+label = { en = "Boiler delay", fr = "Temporisation chaudière", de = "Verzögerung Kessel", nl = "Vertraging ketel" }
+status = "hypothesis"
+hypothesis = "h004"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "ScreedDryingFunction"
+kind = "setting"
+menu = "settings"
+label = { en = "Screed drying", fr = "Séchage de chape", de = "Estrichtrocknung", nl = "Dekvloerdroging" }
+status = "hypothesis"
+hypothesis = "h005"
+evidence = ["ebusd-test-session-2026-12-18"]
 
 # --- boiler automats (08, 18) ----------------------------------------------------------------
 

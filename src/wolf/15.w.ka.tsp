@@ -1,6 +1,7 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
+import "./hypotheses_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -75,6 +76,14 @@ scalar sequenceChange extends UIN;
 
 @zz(0x15) // system manager (KA)
 namespace ka {
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h001): read-only messages
+  // whose meaning comes from the vendor service tool's forms, not from a display comparison.
+  // Level NOT_YET_CONFIRMED: hidden from a client without that level.
+
+  /** operating mode of the system manager, in the list of the heating circuits; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model OperatingMode is Wolf.OperatingMode;
+
   // Status each boiler sends to the cascade master (ZZ 0x10, the master address of this
   // device). ebusd loads a file for a scanned slave address only, hence these messages are here.
 
