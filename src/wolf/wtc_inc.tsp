@@ -30,6 +30,15 @@ model CrcRead<T> {
 model crcw {}
 
 /**
+ * register write as crcw, for user level "install": a setting the device shows only on its
+ * installer level (menu key held 3 s on the room unit, module and system manager)
+ */
+@write
+@auth("install")
+@base(MF, 0x23)
+model crcwi {}
+
+/**
  * Setting read with 50 22 and written with 50 23, one register per telegram, both with the
  * checksum computed at run time (`@wcrc` on the model).
  */

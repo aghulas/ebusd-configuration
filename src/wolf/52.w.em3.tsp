@@ -67,7 +67,7 @@ namespace em3 {
 
   /** maximum flow temperature */
   @wcrc(0x28, 0x00)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model SupplyMaxTemp {
     @minValue(8)
     @maxValue(82)
@@ -77,7 +77,7 @@ namespace em3 {
 
   /** minimum flow temperature */
   @wcrc(0x2b, 0x01)
-  @inherit(crcr, crcw)
+  @inherit(crcr, crcwi)
   model SupplyMinTemp {
     @minValue(8)
     @maxValue(82)
