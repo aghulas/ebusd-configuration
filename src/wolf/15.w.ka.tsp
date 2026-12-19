@@ -249,12 +249,14 @@ namespace ka {
     value: onoff16;
   }
 
+  // The vendor service tool takes 1.0 to 7.0 K: it refuses 8.0 with "1-7K" and sends nothing
+  // (simulator write test, 2026-12-19). Until 3.9.0 the upper bound was 20.
   /** switching differential of the calorifier */
   @wcrc(0xe2, 0xfd)
   @inherit(crcr, crcw)
   model CalorifierSwitchDiff {
     @minValue(1)
-    @maxValue(20)
+    @maxValue(7)
     @step(0.5)
     value: diff10;
   }
