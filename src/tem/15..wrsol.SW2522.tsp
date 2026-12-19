@@ -62,6 +62,32 @@ namespace wrsol {
     value: UIN;
   }
 
+  /** average speed of the solar pump PS */
+  // The vendor's MittlDrehz_1 (0xf532 at v2.40) at the +0x0c shift: 287, 298, 317 and 325 read
+  // beside a displayed average of 29, 30, 32 and 33 %, tenths of a percent (third-party data,
+  // 2026-12-19). From 3.9.0.
+  @inherit(r)
+  @ext(0x3e, 0xf5, 0x02)
+  model CollectorPumpAverageSpeed {
+    @unit("%")
+    @divisor(10)
+    @minValue(0)
+    @maxValue(100)
+    value: UIN;
+  }
+
+  /** collector power */
+  // The vendor's SolarLeistung1 (0xf536 at v2.40) at the +0x0c shift: 9, 8 and 7 read beside a
+  // displayed collector power of 0.9, 0.8 and 0.7 kW, tenths of a kW (third-party data,
+  // 2026-12-19). From 3.9.0.
+  @inherit(r)
+  @ext(0x42, 0xf5, 0x02)
+  model CollectorPower {
+    @unit("kW")
+    @divisor(10)
+    value: UIN;
+  }
+
   /** collector yield since the last reset of the partial counter */
   @inherit(r)
   @ext(0x46, 0xf5, 0x02)

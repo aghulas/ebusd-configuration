@@ -701,6 +701,8 @@ maximum pump rating (parameter P43): vitesse maximale du circulateur (paramètre
 "storage tank temperature, bottom (sensor TSU; on hydraulic variant 54 the WES energy store)": "température en bas du ballon (sonde TSU ; sur la variante hydraulique 54, l'accumulateur d'énergie multifonctions WES)"
 collector temperature (sensor TKO): température du capteur (sonde TKO)
 speed of the solar pump PS: vitesse de rotation de la pompe solaire PS
+average speed of the solar pump PS: vitesse moyenne de la pompe solaire PS
+collector power: puissance des capteurs
 collector yield since the last reset of the partial counter: rendement du capteur depuis la dernière remise à zéro du compteur partiel
 "collector yield since commissioning, cannot be reset": "rendement cumulé du capteur depuis la mise en service, ne peut pas être remis à zéro"
 "operating hours of the solar pump since commissioning, cannot be reset": "heures de marche de la pompe solaire depuis la mise en service, ne peuvent pas être remises à zéro"

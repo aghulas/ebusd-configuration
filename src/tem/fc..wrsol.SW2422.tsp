@@ -14,7 +14,8 @@ namespace Tem;
 // (RAM map for internal version 2.40), not read on a unit with software 2422 yet: each address
 // is the one of a value of 15..wrsol.SW2522 read next to the display of a WRSol 2.0 (software 2522),
 // at the constant shift between the two maps (0x0c in the 0xf5xx range, 6 for the tank pair).
-// Circuit wrsol, as 15..wrsol.SW2522: the message names and comments are the same, so a client
+// Circuit wrsol, as 15..wrsol.SW2522: the message names and comments are the same (CollectorPower
+// apart, defined on the 2.0 only), so a client
 // sees one solar controller whichever file the scan loads. The namespace has its own name because
 // TypeSpec merges namespaces of one name. Read only. Evidence: sol-identification.
 namespace wrsol_SW2422 {
@@ -54,6 +55,20 @@ namespace wrsol_SW2422 {
   model CollectorPumpSpeed {
     @unit("%")
     @divisor(10)
+    value: UIN;
+  }
+
+  /** average speed of the solar pump PS */
+  // MittlDrehz_1 of the vendor's map, tenths of a percent as on the WRSol 2.0 (from 3.9.0). The
+  // collector power (SolarLeistung1, 0xf536) is not defined here: the vendor's map gives it in kW,
+  // the WRSol 2.0 in tenths of a kW, and no 2.40 has been read.
+  @inherit(r)
+  @ext(0x32, 0xf5, 0x02)
+  model CollectorPumpAverageSpeed {
+    @unit("%")
+    @divisor(10)
+    @minValue(0)
+    @maxValue(100)
     value: UIN;
   }
 

@@ -683,6 +683,8 @@ maximum pump rating (parameter P43): maximaal pomptoerental (parameter P43)
 "storage tank temperature, bottom (sensor TSU; on hydraulic variant 54 the WES energy store)": "temperatuur opslagvat onder (voeler TSU; bij hydraulische variant 54 de multifunctionele energieopslag WES)"
 collector temperature (sensor TKO): collectortemperatuur (voeler TKO)
 speed of the solar pump PS: toerental van de zonnepomp PS
+average speed of the solar pump PS: gemiddeld toerental van de zonnepomp PS
+collector power: collectorvermogen
 collector yield since the last reset of the partial counter: collectoropbrengst sinds de laatste reset van de deelteller
 "collector yield since commissioning, cannot be reset": "collectoropbrengst sinds de inbedrijfstelling, kan niet worden teruggezet"
 "operating hours of the solar pump since commissioning, cannot be reset": "bedrijfsuren van de zonnepomp sinds de inbedrijfstelling, kunnen niet worden teruggezet"

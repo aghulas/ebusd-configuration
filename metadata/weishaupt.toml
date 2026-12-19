@@ -3714,6 +3714,22 @@ menu = "info"
 label = { en = "Solar pump speed", fr = "Vitesse pompe solaire", de = "Drehzahl Solarpumpe", nl = "Toerental zonnepomp" }
 evidence = ["sol-identification"]
 
+[[entry]]
+circuits = ["wrsol"]
+message = "CollectorPumpAverageSpeed"
+kind = "live"
+menu = "info"
+label = { en = "Solar pump average speed", fr = "Vitesse moyenne pompe solaire", de = "Mittlere Drehzahl Solarpumpe", nl = "Gemiddeld toerental zonnepomp" }
+evidence = ["sol-identification"]
+
+[[entry]]
+circuits = ["wrsol"]
+message = "CollectorPower"
+kind = "live"
+menu = "info"
+label = { en = "Collector power", fr = "Puissance capteurs", de = "Kollektorleistung", nl = "Collectorvermogen" }
+evidence = ["sol-identification"]
+
 # --- broadcast -------------------------------------------------------------------------------
 
 [[entry]]
