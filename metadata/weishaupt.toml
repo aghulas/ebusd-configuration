@@ -20,7 +20,11 @@
 #           captured slot, named by proof_slot), open questions; and min, max, step with
 #           range_source where the definition cannot carry the range (a fractional bound on an
 #           integer register). Risk class comfort: the room setpoints (normal, setback), the
-#           hot-water setpoint and the program slots, on every device; the rest regulation.
+#           hot-water setpoint of the room units, the program slots and the holiday dates and
+#           level (the panel's user menu "Vacances"), on every device; the rest regulation.
+#           The settings the panel shows only on its installer level are regulation, and their
+#           write line carries the ebusd level "install" (the system manager's hot-water
+#           setpoint 572 among them).
 # evidence  records under evidence/ of the workbench repository.
 #
 # [days] names the weekdays for the labels of the program slots and of the weekday value
@@ -1904,7 +1908,7 @@ kind = "setting"
 menu = "dhw"
 label = { en = "Hot water setpoint", fr = "Consigne de température ECS", de = "Warmwasser-Solltemperatur", nl = "Gewenste warmwatertemperatuur" }
 evidence = ["settings-writes", "ka-reads"]
-write = { source = "ff", risk = "comfort", proof = "change-observed" }
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -3356,7 +3360,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Holiday temperature level", fr = "Niveau de température pendant les vacances", de = "Temperaturniveau Urlaub", nl = "Vakantie-temperatuurniveau" }
 evidence = ["choice-date-program-writes"]
-write = { source = "ff", risk = "regulation", proof = "change-observed" }
+write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 # Control variation (batch B, 2026-11-19): 1 in service, 0 written and read back. 2 and 3 set
 # with the vendor service tool and read back on 2026-12-01, which names the four values; until
@@ -3382,7 +3386,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Urlaubsbeginn, Tag", nl = "Begin vakantie, dag" }
 evidence = ["holiday-dates"]
-write = { source = "ff", risk = "regulation", proof = "change-observed" }
+write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1", "fs3"]
@@ -3391,7 +3395,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "Urlaubsbeginn, Monat", nl = "Begin vakantie, maand" }
 evidence = ["holiday-dates"]
-write = { source = "ff", risk = "regulation", proof = "change-observed" }
+write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1", "fs3"]
@@ -3401,7 +3405,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Holiday start year", fr = "Année de début des vacances", de = "Urlaubsbeginn, Jahr", nl = "Begin vakantie, jaar" }
 evidence = ["holiday-dates", "on-site-displays-2026-11-29"]
-write = { source = "ff", risk = "regulation", proof = "change-observed" }
+write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1", "fs3"]
@@ -3410,7 +3414,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubsende, Tag", nl = "Einde vakantie, dag" }
 evidence = ["holiday-dates"]
-write = { source = "ff", risk = "regulation", proof = "change-observed" }
+write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1", "fs3"]
@@ -3419,7 +3423,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlaubsende, Monat", nl = "Einde vakantie, maand" }
 evidence = ["holiday-dates"]
-write = { source = "ff", risk = "regulation", proof = "change-observed" }
+write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1", "fs3"]
@@ -3429,7 +3433,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Holiday end year", fr = "Année de fin des vacances", de = "Urlaubsende, Jahr", nl = "Einde vakantie, jaar" }
 evidence = ["holiday-dates", "on-site-displays-2026-11-29"]
-write = { source = "ff", risk = "regulation", proof = "change-observed" }
+write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 # Room unit 2 (75) answers the six holiday-date registers from the store of room unit 1 (35):
 # one room unit for circuits 1 and 2, one holiday period (2026-12-19: two writes to 35 read at 75
