@@ -4022,6 +4022,17 @@ state of the mixer-circuit pump: Zustand der Mischer-Heizkreispumpe
 "state of the H1 digital input: on while its contact is closed": "Zustand des Eingangs H1: ein, solange sein Kontakt geschlossen ist"
 circulation return temperature setpoint: Rücklauftemperatur Zirkulation (Sollwert)
 calorifier (buffer storage) excess, to make up for the losses of the pipes (parameter 561): Pufferüberhöhung, zum Ausgleich der Leitungsverluste (Parameter 561)
+# hypotheses (level NOT_YET_CONFIRMED, records of the workbench): provisional terms
+"operating mode of the system manager, in the list of the heating circuits; hypothesis, not established": "Betriebsart des Kaskadenmanagers, in der Liste der Heizkreise; Hypothese, nicht belegt"
+"room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established": "Raumthermostatfunktion des Heizkreises, Rohwert durch 10 geteilt; Hypothese, nicht belegt"
+"function of input H1 of the room unit; hypothesis, not established": "Funktion des Eingangs H1 der Fernbedienstation; Hypothese, nicht belegt"
+"delay WTC of the vendor form, in seconds; hypothesis, not established": "Verzögerung WTC des Herstellerformulars, in Sekunden; Hypothese, nicht belegt"
+"screed drying function; hypothesis, not established": "Estrichtrocknungsfunktion; Hypothese, nicht belegt"
+value in tenths: Wert in Zehnteln
+function of input H1 of a room unit: Funktion des Eingangs H1 einer Fernbedienstation
+delay in seconds: Verzögerung in Sekunden
+screed drying function of a heating circuit: Estrichtrocknungsfunktion eines Heizkreises
+
 # provisional terms, no German vendor source at hand
 floor-drying temperature, 0x8000 when no floor-drying sensor is connected: Estrichtemperatur, 0x8000 wenn kein Estrichfühler angeschlossen ist
 room-thermostat temperature, 0x8000 when no room thermostat is connected: Temperatur des Raumthermostats, 0x8000 wenn kein Raumthermostat angeschlossen ist
