@@ -280,6 +280,8 @@ namespace fs3 {
   @wcrc(0x1d, 0x01)
   @inherit(crcr, crcw)
   model HolidayStartYear {
+    @minValue(0)
+    @maxValue(99)
     value: UIN;
   }
 
@@ -320,6 +322,8 @@ namespace fs3 {
   @wcrc(0x20, 0x01)
   @inherit(crcr, crcw)
   model HolidayEndYear {
+    @minValue(0)
+    @maxValue(99)
     value: UIN;
   }
 
