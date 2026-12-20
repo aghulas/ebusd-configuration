@@ -414,6 +414,22 @@ model memr {
 }
 
 /**
+ * Hot-water switching difference P51 of a WTC-A automat in K (08.w.ga306), as the panel shows it.
+ * The vendor tool's table 0003362 stores minus three minus the panel value in three bits: raw 2
+ * is -5 K, raw 3 is -6 K, both read beside the panel.
+ */
+enum _dhwSwitchDiffGa {
+  `-3`: 0,
+  `-4`: 1,
+  `-5`: 2,
+  `-6`: 3,
+  `-7`: 4,
+  `-8`: 5,
+  `-9`: 6,
+  `-10`: 7,
+}
+
+/**
  * Rating of a WTC-A automat in % (08.w.ga12, 08.w.ga315). The panel sets whole percents and stores percent x 2.55,
  * rounded down: those 101 raw values are named by their percent as the panel shows it. The
  * other raw values, which the panel does not set, are named by the vendor tool's formula, raw
