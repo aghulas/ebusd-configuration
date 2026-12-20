@@ -1,6 +1,7 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
+import "./hypotheses_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -168,4 +169,28 @@ namespace bc4 {
   /** fault history slot 6 */
   @ext(0x72, 0x06, 0x02, 0x72, 0x2a)
   model FaultHistorySlot6 is FaultHistorySlot;
+
+  // --- memory reads whose meaning comes from the vendor service tool alone (symbol table
+  // WH11928): hypotheses at the user level NOT_YET_CONFIRMED, answered by the test boilers
+  // (evidence ebusd-test-session-2026-12-18); records h026 to h030 of the workbench ---
+
+  /** hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatDHWDemand is Wolf.HcAutomatDHWDemand;
+
+  /** heating release of the boiler automat, RAM 0x25 bit 1; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatHeatingRelease is Wolf.HcAutomatHeatingRelease;
+
+  /** current fault code of the boiler automat, RAM 0x65; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatFaultCode is Wolf.HcAutomatFaultCode;
+
+  /** hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatDHWTemp is Wolf.HcAutomatDHWTemp;
+
+  /** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ManufacturerSettings is Wolf.HcManufacturerSettings;
 }

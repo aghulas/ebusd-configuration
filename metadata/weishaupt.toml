@@ -542,6 +542,55 @@ operatinghours = { label = { en = "Operating hours", fr = "Heures de fonctionnem
 burnerhours = { label = { en = "Burner operating hours", fr = "Heures de fonctionnement du brûleur", de = "Betriebsstunden Brenner", nl = "Werkingsuren brander", pl = "Godziny pracy palnika", it = "Ore di funzionamento bruciatore" } }
 burnerstarts = { label = { en = "Burner starts", fr = "Démarrages brûleur", de = "Brennerstarts", nl = "Branderstarts", pl = "Starty palnika", it = "Avviamenti bruciatore" } }
 
+# Boiler automat R5 memory read as hypotheses (h026 to h030).
+
+[fields.automat_dhwdemand]
+include = "memory"
+dhwdemand = { label = { en = "Hot-water demand", fr = "Demande d'eau chaude", de = "Warmwasseranforderung", nl = "Warmwateraanvraag", pl = "Zapotrzebowanie na CWU", it = "Richiesta acqua calda" } }
+
+[fields.automat_heatingrelease]
+include = "memory"
+heatingrelease = { label = { en = "Heating release", fr = "Libération du chauffage", de = "Heizungsfreigabe", nl = "Vrijgave verwarming", pl = "Zezwolenie na ogrzewanie", it = "Abilitazione riscaldamento" } }
+
+[fields.automat_faultcode]
+include = "memory"
+faultcode = { label = { en = "Fault code", fr = "Code de défaut", de = "Störcode", nl = "Storingscode", pl = "Kod usterki", it = "Codice guasto" } }
+
+[fields.automat_dhwtemp]
+include = "memory"
+dhwtemp = { label = { en = "Hot-water temperature", fr = "Température d'eau chaude", de = "Warmwassertemperatur", nl = "Warmwatertemperatuur", pl = "Temperatura CWU", it = "Temperatura acqua calda" }, absent = -40 }
+
+[fields.manufacturersettings]
+include = "memory"
+"ukn\\d+" = { skip = true }
+restart = { label = { en = "S01 restart", fr = "S01 redémarrage", de = "S01 Wiederanlauf", nl = "S01 herstart", pl = "S01 ponowny start", it = "S01 riavvio" } }
+valvecheck = { label = { en = "S03 valve check", fr = "S03 contrôle des vannes", de = "S03 Ventilprüfung", nl = "S03 ventielcontrole", pl = "S03 kontrola zaworów", it = "S03 controllo valvole" } }
+airpressureprepurgeonly = { label = { en = "S02 air pressure switch in pre-purge only", fr = "S02 pressostat d'air en pré-ventilation seulement", de = "S02 Luftdruckwächter nur in Vorspülung", nl = "S02 luchtdrukschakelaar alleen bij voorspoelen", pl = "S02 presostat powietrza tylko przy przewietrzaniu wstępnym", it = "S02 pressostato aria solo in preventilazione" } }
+airpressureswitch = { label = { en = "S42 air pressure switch", fr = "S42 pressostat d'air", de = "S42 Luftdruckwächter", nl = "S42 luchtdrukschakelaar", pl = "S42 presostat powietrza", it = "S42 pressostato aria" } }
+valveproving = { label = { en = "S43 valve proving", fr = "S43 contrôle d'étanchéité des vannes", de = "S43 Ventildichtheitskontrolle", nl = "S43 ventieldichtheidscontrole", pl = "S43 kontrola szczelności zaworów", it = "S43 controllo tenuta valvole" } }
+gaspressureswitch = { label = { en = "S41 gas pressure switch", fr = "S41 pressostat gaz", de = "S41 Gasdruckwächter", nl = "S41 gasdrukschakelaar", pl = "S41 presostat gazu", it = "S41 pressostato gas" } }
+prepurgetime = { label = { en = "S21 pre-purge time", fr = "S21 durée de pré-ventilation", de = "S21 Vorspülzeit", nl = "S21 voorspoeltijd", pl = "S21 czas przewietrzania wstępnego", it = "S21 tempo di preventilazione" } }
+safetytime = { label = { en = "S24 safety time", fr = "S24 temps de sécurité", de = "S24 Sicherheitszeit", nl = "S24 veiligheidstijd", pl = "S24 czas bezpieczeństwa", it = "S24 tempo di sicurezza" } }
+postpurgetime = { label = { en = "S23 post-purge time", fr = "S23 durée de post-ventilation", de = "S23 Nachspülzeit", nl = "S23 naspoeltijd", pl = "S23 czas przewietrzania końcowego", it = "S23 tempo di postventilazione" } }
+stabilisationtimemax = { label = { en = "S22 maximum stabilisation time", fr = "S22 temps de stabilisation maximal", de = "S22 maximale Stabilisierungszeit", nl = "S22 maximale stabilisatietijd", pl = "S22 maksymalny czas stabilizacji", it = "S22 tempo massimo di stabilizzazione" } }
+prepurgespeed = { label = { en = "S52 pre-purge fan speed", fr = "S52 vitesse ventilateur en pré-ventilation", de = "S52 Gebläsedrehzahl Vorspülung", nl = "S52 ventilatortoerental voorspoelen", pl = "S52 prędkość wentylatora przewietrzania wstępnego", it = "S52 velocità ventilatore preventilazione" } }
+postpurgespeed = { label = { en = "S53 post-purge fan speed", fr = "S53 vitesse ventilateur en post-ventilation", de = "S53 Gebläsedrehzahl Nachspülung", nl = "S53 ventilatortoerental naspoelen", pl = "S53 prędkość wentylatora przewietrzania końcowego", it = "S53 velocità ventilatore postventilazione" } }
+fanconfig = { label = { en = "S55 fan configuration byte", fr = "S55 octet de configuration du ventilateur", de = "S55 Konfigurationsbyte Gebläse", nl = "S55 configuratiebyte ventilator", pl = "S55 bajt konfiguracji wentylatora", it = "S55 byte configurazione ventilatore" } }
+maxspeedinputlimit = { label = { en = "S51 maximum speed input limit", fr = "S51 limite d'entrée vitesse maximale", de = "S51 Eingangsgrenze Maximaldrehzahl", nl = "S51 ingangsgrens maximumtoerental", pl = "S51 granica wejściowa prędkości maks.", it = "S51 limite ingresso velocità massima" } }
+maxspeedlimit = { label = { en = "Maximum fan speed limit", fr = "Limite de vitesse maximale du ventilateur", de = "Grenze maximale Gebläsedrehzahl", nl = "Grens maximaal ventilatortoerental", pl = "Granica maks. prędkości wentylatora", it = "Limite velocità massima ventilatore" } }
+stbcutouttemp = { label = { en = "S12 safety limiter cut-out temperature", fr = "S12 température de coupure du limiteur de sécurité", de = "S12 Abschalttemperatur STB", nl = "S12 uitschakeltemperatuur maximaalthermostaat", pl = "S12 temperatura wyłączenia ogranicznika bezpieczeństwa", it = "S12 temperatura intervento limitatore di sicurezza" } }
+twcutouttemp = { label = { en = "S13 temperature monitor cut-out temperature", fr = "S13 température de coupure du contrôleur", de = "S13 Abschalttemperatur TW", nl = "S13 uitschakeltemperatuur temperatuurbewaking", pl = "S13 temperatura wyłączenia czujnika nadzoru", it = "S13 temperatura intervento termostato di controllo" } }
+ionisationon = { label = { en = "S32 ionisation threshold, flame on", fr = "S32 seuil d'ionisation, flamme présente", de = "S32 Ionisationsschwelle Flamme ein", nl = "S32 ionisatiedrempel vlam aan", pl = "S32 próg jonizacji, płomień obecny", it = "S32 soglia ionizzazione, fiamma presente" } }
+ionisationoff = { label = { en = "S33 ionisation threshold, flame off", fr = "S33 seuil d'ionisation, flamme absente", de = "S33 Ionisationsschwelle Flamme aus", nl = "S33 ionisatiedrempel vlam uit", pl = "S33 próg jonizacji, brak płomienia", it = "S33 soglia ionizzazione, fiamma assente" } }
+ionisationstabilisationend = { label = { en = "S31 ionisation threshold, end of stabilisation", fr = "S31 seuil d'ionisation, fin de stabilisation", de = "S31 Ionisationsschwelle Ende Stabilisierung", nl = "S31 ionisatiedrempel einde stabilisatie", pl = "S31 próg jonizacji, koniec stabilizacji", it = "S31 soglia ionizzazione, fine stabilizzazione" } }
+valveprovingtimeprepurge = { label = { en = "S44 valve proving time, pre-purge", fr = "S44 durée contrôle d'étanchéité, pré-ventilation", de = "S44 Prüfzeit Ventildichtheit Vorspülung", nl = "S44 testtijd ventieldichtheid voorspoelen", pl = "S44 czas testu szczelności, przewietrzanie wstępne", it = "S44 tempo prova tenuta, preventilazione" } }
+valveprovingtimepostpurge = { label = { en = "S45 valve proving time, post-purge", fr = "S45 durée contrôle d'étanchéité, post-ventilation", de = "S45 Prüfzeit Ventildichtheit Nachspülung", nl = "S45 testtijd ventieldichtheid naspoelen", pl = "S45 czas testu szczelności, przewietrzanie końcowe", it = "S45 tempo prova tenuta, postventilazione" } }
+lpgload = { label = { en = "S62 and S61 LPG byte", fr = "S62 et S61 octet propane", de = "S62 und S61 Flüssiggasbyte", nl = "S62 en S61 lpg-byte", pl = "S62 i S61 bajt LPG", it = "S62 e S61 byte GPL" } }
+cascadeloadincrease = { label = { en = "S63 cascade load increase", fr = "S63 augmentation de puissance en cascade", de = "S63 Leistungsanhebung Kaskade", nl = "S63 vermogensverhoging cascade", pl = "S63 zwiększenie mocy w kaskadzie", it = "S63 aumento potenza in cascata" } }
+fluegasdamperloadincrease = { label = { en = "S64 flue gas damper load increase", fr = "S64 augmentation de puissance clapet de fumées", de = "S64 Leistungsanhebung Abgasklappe", nl = "S64 vermogensverhoging rookgasklep", pl = "S64 zwiększenie mocy z klapą spalin", it = "S64 aumento potenza serranda fumi" } }
+startattemptsmax = { label = { en = "S34 maximum start attempts", fr = "S34 nombre maximal de tentatives de démarrage", de = "S34 maximale Startversuche", nl = "S34 maximaal aantal startpogingen", pl = "S34 maks. liczba prób startu", it = "S34 numero massimo tentativi di avvio" } }
+minload = { label = { en = "S11 minimum load", fr = "S11 puissance minimale", de = "S11 Minimalleistung", nl = "S11 minimaal vermogen", pl = "S11 moc minimalna", it = "S11 potenza minima" } }
+
 # absent: the value a temperature reads when its sensor is not fitted. Boilers -40 (seen on the
 # outside, hot-water and separator registers and in RAM, evidence bc-info-values, bc-live-values);
 # system manager and heating modules -100.0 (seen on the outside temperature of the modules and on
@@ -1212,6 +1261,61 @@ menu = "info"
 label = { en = "Current start optimisation", fr = "Optimisation d'enclenchement actuelle", de = "Aktuelle Einschaltoptimierung", nl = "Actuele inschakeloptimalisatie", pl = "Aktualna optymalizacja załączenia", it = "Ottimizzazione di accensione attuale" }
 status = "hypothesis"
 hypothesis = "h025"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "AutomatDHWDemand"
+kind = "diagnostic"
+menu = "process"
+label = { en = "Hot-water demand (automat)", fr = "Demande d'eau chaude (automate)", de = "Warmwasseranforderung (Automat)", nl = "Warmwateraanvraag (automaat)", pl = "Zapotrzebowanie na CWU (automat)", it = "Richiesta acqua calda (centralina)" }
+fields = "automat_dhwdemand"
+status = "hypothesis"
+hypothesis = "h026"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "AutomatHeatingRelease"
+kind = "diagnostic"
+menu = "process"
+label = { en = "Heating release (automat)", fr = "Libération du chauffage (automate)", de = "Heizungsfreigabe (Automat)", nl = "Vrijgave verwarming (automaat)", pl = "Zezwolenie na ogrzewanie (automat)", it = "Abilitazione riscaldamento (centralina)" }
+fields = "automat_heatingrelease"
+status = "hypothesis"
+hypothesis = "h027"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "AutomatFaultCode"
+kind = "diagnostic"
+menu = "process"
+label = { en = "Current fault code (automat)", fr = "Code de défaut en cours (automate)", de = "Aktueller Störcode (Automat)", nl = "Actuele storingscode (automaat)", pl = "Bieżący kod usterki (automat)", it = "Codice guasto attuale (centralina)" }
+fields = "automat_faultcode"
+status = "hypothesis"
+hypothesis = "h028"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "AutomatDHWTemp"
+kind = "diagnostic"
+menu = "process"
+label = { en = "Hot-water temperature (automat)", fr = "Température d'eau chaude (automate)", de = "Warmwassertemperatur (Automat)", nl = "Warmwatertemperatuur (automaat)", pl = "Temperatura CWU (automat)", it = "Temperatura acqua calda (centralina)" }
+fields = "automat_dhwtemp"
+status = "hypothesis"
+hypothesis = "h029"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "ManufacturerSettings"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer settings (S codes)", fr = "Réglages constructeur (codes S)", de = "Herstellereinstellungen (S-Codes)", nl = "Fabrikantinstellingen (S-codes)", pl = "Ustawienia producenta (kody S)", it = "Impostazioni costruttore (codici S)" }
+fields = "manufacturersettings"
+status = "hypothesis"
+hypothesis = "h030"
 evidence = ["ebusd-test-session-2026-12-18"]
 
 # --- boiler automats (08, 18) ----------------------------------------------------------------

@@ -403,6 +403,45 @@ burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 an
 on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations): su una WTC-GB uguale a Pump; su una singola caldaia a gas WTC 25-A o 45-A acceso mentre il bruciatore è in funzione, non una pompa di ricircolo (visto su altri due impianti)
 storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one: temperatura del bollitore; non è accertato di quale sonda si tratti (accumulo B10 o B11 su una WTC-A); non disponibile in sua assenza
 
+# boiler automat R5 memory, hypotheses h026 to h030
+hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established: richiesta di acqua calda della centralina caldaia, RAM 0x21 bit 1; ipotesi, non accertata
+heating release of the boiler automat, RAM 0x25 bit 1; hypothesis, not established: abilitazione al riscaldamento della centralina caldaia, RAM 0x25 bit 1; ipotesi, non accertata
+current fault code of the boiler automat, RAM 0x65; hypothesis, not established: codice guasto attuale della centralina caldaia, RAM 0x65; ipotesi, non accertata
+hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established: temperatura dell'acqua calda della centralina caldaia, RAM 0x6a; ipotesi, non accertata
+manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established: impostazioni del costruttore della centralina caldaia (codici S), EEPROM da 0x02 a 0x17, valori grezzi; ipotesi, non accertata
+hot-water demand: richiesta di acqua calda
+heating release: abilitazione al riscaldamento
+current fault code, 0 = none: codice guasto attuale, 0 = nessuno
+hot-water temperature, -40 when no sensor is fitted: temperatura dell'acqua calda, -40 senza sonda
+S01 restart option: S01 opzione riavvio
+S03 valve check option: S03 opzione controllo valvole
+S02 air pressure switch checked during the pre-purge only: S02 pressostato aria controllato solo durante la preventilazione
+bit not named by the tool: bit senza nome nello strumento
+S42 air pressure switch option: S42 opzione pressostato aria
+S43 valve proving option: S43 opzione controllo tenuta valvole
+S41 gas pressure switch option: S41 opzione pressostato gas
+S21 pre-purge time, raw: S21 tempo di preventilazione, grezzo
+S24 safety time, raw: S24 tempo di sicurezza, grezzo
+S23 post-purge time, raw: S23 tempo di postventilazione, grezzo
+S22 maximum stabilisation time, raw: S22 tempo massimo di stabilizzazione, grezzo
+S52 pre-purge fan speed, raw: S52 velocità del ventilatore in preventilazione, grezza
+S53 post-purge fan speed, raw: S53 velocità del ventilatore in postventilazione, grezza
+"fan configuration byte: S55 pulses per revolution in bits 5 and 6, fan speed sampling flag in bit 7, raw": "byte di configurazione del ventilatore: S55 impulsi per giro nei bit 5 e 6, indicatore di campionamento della velocità nel bit 7, grezzo"
+S51 upper input limit of the maximum speed, raw: S51 limite superiore di ingresso della velocità massima, grezzo
+limit of the maximum fan speed, no S code, raw: limite della velocità massima del ventilatore, senza codice S, grezzo
+S12 cut-out temperature of the safety temperature limiter, raw: S12 temperatura di intervento del limitatore di sicurezza, grezza
+S13 cut-out temperature of the temperature monitor, raw: S13 temperatura di intervento del termostato di controllo, grezza
+S32 ionisation threshold for flame on in operation, raw: S32 soglia di ionizzazione fiamma presente in funzionamento, grezza
+S33 ionisation threshold for flame off in operation, raw: S33 soglia di ionizzazione fiamma assente in funzionamento, grezza
+S31 ionisation threshold for flame on at the end of the stabilisation time, raw: S31 soglia di ionizzazione fiamma presente alla fine del tempo di stabilizzazione, grezza
+S44 test time of the valve proving at the pre-purge, raw: S44 tempo di prova della tenuta valvole in preventilazione, grezzo
+S45 test time of the valve proving at the post-purge, raw: S45 tempo di prova della tenuta valvole in postventilazione, grezzo
+"LPG byte: S62 start load in bits 0 to 3, S61 load reduction in bits 4 to 7, raw": "byte GPL: S62 potenza di avvio nei bit da 0 a 3, S61 riduzione di potenza nei bit da 4 a 7, grezzo"
+S63 lower load increase in a cascade, raw: S63 aumento inferiore di potenza in cascata, grezzo
+S64 upper load increase with a flue gas damper, raw: S64 aumento superiore di potenza con serranda fumi, grezzo
+S34 maximum number of start attempts: S34 numero massimo di tentativi di avvio
+S11 minimum load, raw: S11 potenza minima, grezza
+
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "programma di riscaldamento 1, lunedì, fase di riscaldamento 1, sola lettura: risulta essere la fase dell'unità ambiente 1, scritta tramite 35.w.fs1"
 "heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "programma di riscaldamento 1, lunedì, fase di riscaldamento 2, sola lettura: risulta essere la fase dell'unità ambiente 1, scritta tramite 35.w.fs1"

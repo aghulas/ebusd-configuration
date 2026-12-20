@@ -4268,6 +4268,45 @@ heating release from input H1: Heizungsfreigabe über den Eingang H1
 "on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations)": "bei einem WTC-GB gleich Pump; bei einem einzelnen Gaskessel WTC 25-A oder 45-A ein, solange der Brenner in Betrieb ist, keine Zirkulationspumpe (auf zwei anderen Anlagen gesehen)"
 "storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one": "Speichertemperatur; welcher Fühler es ist (Pufferfühler B10 oder B11 bei einem WTC-A), ist nicht ermittelt; ohne Fühler nicht verfügbar"
 
+# boiler automat R5 memory, hypotheses h026 to h030
+hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established: Warmwasseranforderung des Feuerungsautomaten, RAM 0x21 Bit 1; Hypothese, nicht belegt
+heating release of the boiler automat, RAM 0x25 bit 1; hypothesis, not established: Heizungsfreigabe des Feuerungsautomaten, RAM 0x25 Bit 1; Hypothese, nicht belegt
+current fault code of the boiler automat, RAM 0x65; hypothesis, not established: aktueller Störcode des Feuerungsautomaten, RAM 0x65; Hypothese, nicht belegt
+hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established: Warmwassertemperatur des Feuerungsautomaten, RAM 0x6a; Hypothese, nicht belegt
+manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established: Herstellereinstellungen des Feuerungsautomaten (S-Codes), EEPROM 0x02 bis 0x17, Rohwerte; Hypothese, nicht belegt
+hot-water demand: Warmwasseranforderung
+heating release: Heizungsfreigabe
+current fault code, 0 = none: aktueller Störcode, 0 = keiner
+hot-water temperature, -40 when no sensor is fitted: Warmwassertemperatur, -40 ohne Fühler
+S01 restart option: S01 Option Wiederanlauf
+S03 valve check option: S03 Option Ventilprüfung
+S02 air pressure switch checked during the pre-purge only: S02 Luftdruckwächter nur während der Vorspülung geprüft
+bit not named by the tool: vom Werkzeug nicht benanntes Bit
+S42 air pressure switch option: S42 Option Luftdruckwächter
+S43 valve proving option: S43 Option Ventildichtheitskontrolle
+S41 gas pressure switch option: S41 Option Gasdruckwächter
+S21 pre-purge time, raw: S21 Vorspülzeit, roh
+S24 safety time, raw: S24 Sicherheitszeit, roh
+S23 post-purge time, raw: S23 Nachspülzeit, roh
+S22 maximum stabilisation time, raw: S22 maximale Stabilisierungszeit, roh
+S52 pre-purge fan speed, raw: S52 Gebläsedrehzahl Vorspülung, roh
+S53 post-purge fan speed, raw: S53 Gebläsedrehzahl Nachspülung, roh
+"fan configuration byte: S55 pulses per revolution in bits 5 and 6, fan speed sampling flag in bit 7, raw": "Konfigurationsbyte des Gebläses: S55 Impulse pro Umdrehung in den Bits 5 und 6, Abtastkennung der Drehzahl in Bit 7, roh"
+S51 upper input limit of the maximum speed, raw: S51 obere Eingangsgrenze der Maximaldrehzahl, roh
+limit of the maximum fan speed, no S code, raw: Grenze der maximalen Gebläsedrehzahl, ohne S-Code, roh
+S12 cut-out temperature of the safety temperature limiter, raw: S12 Abschalttemperatur des Sicherheitstemperaturbegrenzers, roh
+S13 cut-out temperature of the temperature monitor, raw: S13 Abschalttemperatur des Temperaturwächters, roh
+S32 ionisation threshold for flame on in operation, raw: S32 Ionisationsschwelle Flamme ein im Betrieb, roh
+S33 ionisation threshold for flame off in operation, raw: S33 Ionisationsschwelle Flamme aus im Betrieb, roh
+S31 ionisation threshold for flame on at the end of the stabilisation time, raw: S31 Ionisationsschwelle Flamme ein am Ende der Stabilisierungszeit, roh
+S44 test time of the valve proving at the pre-purge, raw: S44 Prüfzeit der Ventildichtheitskontrolle bei der Vorspülung, roh
+S45 test time of the valve proving at the post-purge, raw: S45 Prüfzeit der Ventildichtheitskontrolle bei der Nachspülung, roh
+"LPG byte: S62 start load in bits 0 to 3, S61 load reduction in bits 4 to 7, raw": "Flüssiggasbyte: S62 Startleistung in den Bits 0 bis 3, S61 Leistungsreduzierung in den Bits 4 bis 7, roh"
+S63 lower load increase in a cascade, raw: S63 untere Leistungsanhebung in Kaskade, roh
+S64 upper load increase with a flue gas damper, raw: S64 obere Leistungsanhebung mit Abgasklappe, roh
+S34 maximum number of start attempts: S34 maximale Anzahl der Startversuche
+S11 minimum load, raw: S11 Minimalleistung, roh
+
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
 "heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
