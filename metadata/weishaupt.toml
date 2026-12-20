@@ -3233,6 +3233,1316 @@ label = { en = "Minimum flow temperature", fr = "Température de départ minimal
 evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "31", risk = "regulation", proof = "change-observed", below = "SupplyMaxTemp" }
 
+# --- remote controls WCM-FB (35.w.fs1.HW0000, 75.w.fs2.HW0000), hypotheses ------------------
+# The messages of the room-unit files the remote control's vendor form shows, renamed Fb<name>,
+# read only, level NOT_YET_CONFIRMED (records h300 to h419). The label is that of the
+# room-unit message.
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHeatDemandTemp"
+kind = "live"
+menu = "info"
+label = { en = "Requested flow temperature", fr = "Température de départ demandée", de = "Angeforderte Vorlauftemperatur", nl = "Gevraagde vertrektemperatuur", pl = "Żądana temperatura zasilania", it = "Temperatura di mandata richiesta" }
+status = "hypothesis"
+hypothesis = "h300"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbOutsideMixedTemp"
+kind = "live"
+menu = "info"
+label = { en = "Outside temperature, mixed", fr = "Température extérieure mélangée", de = "Außentemperatur gemischt", nl = "Buitentemperatuur gemengd", pl = "Temperatura zewnętrzna, mieszana", it = "Temperatura esterna, miscelata" }
+status = "hypothesis"
+hypothesis = "h301"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWLegionellaDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Legionella day (stored)", fr = "Jour anti-légionelle (mémorisé)", de = "Legionellenschutz, Wochentag (gespeichert)", nl = "Legionellenbescherming, weekdag (opgeslagen)", pl = "Dzień ochrony przed legionellą (zapisany)", it = "Giorno antilegionella (memorizzato)" }
+status = "hypothesis"
+hypothesis = "h302"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbRoomNormalTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Normal room temperature", fr = "Température ambiante normale", de = "Normal Raumtemperatur", nl = "Normale ruimtetemperatuur", pl = "Normalna temperatura pomieszczenia", it = "Temperatura ambiente normale" }
+status = "hypothesis"
+hypothesis = "h303"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbRoomSetbackTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Setback room temperature", fr = "Température ambiante réduite", de = "Absenk Raumtemperatur", nl = "Verlaagde ruimtetemperatuur", pl = "Obniżona temperatura pomieszczenia", it = "Temperatura ambiente ridotta" }
+status = "hypothesis"
+hypothesis = "h304"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbRoomFrostProtectionTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Frost protection room temperature", fr = "Température ambiante hors-gel", de = "Raumfrosttemperatur", nl = "Ruimtevorsttemperatuur", pl = "Temperatura pomieszczenia ochrony przed zamarzaniem", it = "Temperatura ambiente antigelo" }
+status = "hypothesis"
+hypothesis = "h305"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbGradientCurve"
+kind = "setting"
+menu = "settings"
+label = { en = "Heating curve gradient", fr = "Pente de la courbe de chauffe", de = "Steilheit der Heizkennlinie", nl = "Steilheid van de stookcurve", pl = "Nachylenie krzywej grzewczej", it = "Pendenza della curva climatica" }
+status = "hypothesis"
+hypothesis = "h306"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbSummerWinterChangeOverTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
+status = "hypothesis"
+hypothesis = "h307"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbSupplyMaxTemp"
+kind = "setting"
+menu = "flow"
+label = { en = "Maximum flow temperature", fr = "Température de départ maximale", de = "Maximale Vorlauftemperatur", nl = "Maximale vertrektemperatuur", pl = "Maksymalna temperatura zasilania", it = "Temperatura di mandata massima" }
+status = "hypothesis"
+hypothesis = "h308"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbSupplyMinTemp"
+kind = "setting"
+menu = "flow"
+label = { en = "Minimum flow temperature", fr = "Température de départ minimale", de = "Minimale Vorlauftemperatur", nl = "Minimale vertrektemperatuur", pl = "Minimalna temperatura zasilania", it = "Temperatura di mandata minima" }
+status = "hypothesis"
+hypothesis = "h309"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWSetpoint"
+kind = "setting"
+menu = "settings"
+label = { en = "Hot water setpoint", fr = "Consigne de température ECS", de = "Warmwasser-Solltemperatur", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda sanitaria" }
+status = "hypothesis"
+hypothesis = "h310"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHolidayStartDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Urlaubsbeginn, Tag", nl = "Begin vakantie, dag", pl = "Dzień początku urlopu", it = "Giorno inizio vacanze" }
+status = "hypothesis"
+hypothesis = "h311"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHolidayStartMonth"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "Urlaubsbeginn, Monat", nl = "Begin vakantie, maand", pl = "Miesiąc początku urlopu", it = "Mese inizio vacanze" }
+status = "hypothesis"
+hypothesis = "h312"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHolidayEndDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubsende, Tag", nl = "Einde vakantie, dag", pl = "Dzień końca urlopu", it = "Giorno fine vacanze" }
+status = "hypothesis"
+hypothesis = "h313"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHolidayEndMonth"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlaubsende, Monat", nl = "Einde vakantie, maand", pl = "Miesiąc końca urlopu", it = "Mese fine vacanze" }
+status = "hypothesis"
+hypothesis = "h314"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Mon1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Monday slot 1", fr = "Programme de chauffe 1, lundi, plage horaire 1", de = "Heizprogramm 1, Montag, Heizphase 1", nl = "Stookprogramma 1, maandag, verwarmingsfase 1", pl = "Program grzewczy 1, Poniedziałek, przedział 1", it = "Programma di riscaldamento 1, Lunedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h315"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Mon2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Monday slot 2", fr = "Programme de chauffe 1, lundi, plage horaire 2", de = "Heizprogramm 1, Montag, Heizphase 2", nl = "Stookprogramma 1, maandag, verwarmingsfase 2", pl = "Program grzewczy 1, Poniedziałek, przedział 2", it = "Programma di riscaldamento 1, Lunedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h316"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Mon3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Monday slot 3", fr = "Programme de chauffe 1, lundi, plage horaire 3", de = "Heizprogramm 1, Montag, Heizphase 3", nl = "Stookprogramma 1, maandag, verwarmingsfase 3", pl = "Program grzewczy 1, Poniedziałek, przedział 3", it = "Programma di riscaldamento 1, Lunedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h317"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Tue1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Tuesday slot 1", fr = "Programme de chauffe 1, mardi, plage horaire 1", de = "Heizprogramm 1, Dienstag, Heizphase 1", nl = "Stookprogramma 1, dinsdag, verwarmingsfase 1", pl = "Program grzewczy 1, Wtorek, przedział 1", it = "Programma di riscaldamento 1, Martedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h318"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Tue2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Tuesday slot 2", fr = "Programme de chauffe 1, mardi, plage horaire 2", de = "Heizprogramm 1, Dienstag, Heizphase 2", nl = "Stookprogramma 1, dinsdag, verwarmingsfase 2", pl = "Program grzewczy 1, Wtorek, przedział 2", it = "Programma di riscaldamento 1, Martedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h319"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Tue3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Tuesday slot 3", fr = "Programme de chauffe 1, mardi, plage horaire 3", de = "Heizprogramm 1, Dienstag, Heizphase 3", nl = "Stookprogramma 1, dinsdag, verwarmingsfase 3", pl = "Program grzewczy 1, Wtorek, przedział 3", it = "Programma di riscaldamento 1, Martedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h320"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Wed1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Wednesday slot 1", fr = "Programme de chauffe 1, mercredi, plage horaire 1", de = "Heizprogramm 1, Mittwoch, Heizphase 1", nl = "Stookprogramma 1, woensdag, verwarmingsfase 1", pl = "Program grzewczy 1, Środa, przedział 1", it = "Programma di riscaldamento 1, Mercoledì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h321"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Wed2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Wednesday slot 2", fr = "Programme de chauffe 1, mercredi, plage horaire 2", de = "Heizprogramm 1, Mittwoch, Heizphase 2", nl = "Stookprogramma 1, woensdag, verwarmingsfase 2", pl = "Program grzewczy 1, Środa, przedział 2", it = "Programma di riscaldamento 1, Mercoledì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h322"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Wed3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Wednesday slot 3", fr = "Programme de chauffe 1, mercredi, plage horaire 3", de = "Heizprogramm 1, Mittwoch, Heizphase 3", nl = "Stookprogramma 1, woensdag, verwarmingsfase 3", pl = "Program grzewczy 1, Środa, przedział 3", it = "Programma di riscaldamento 1, Mercoledì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h323"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Thu1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Thursday slot 1", fr = "Programme de chauffe 1, jeudi, plage horaire 1", de = "Heizprogramm 1, Donnerstag, Heizphase 1", nl = "Stookprogramma 1, donderdag, verwarmingsfase 1", pl = "Program grzewczy 1, Czwartek, przedział 1", it = "Programma di riscaldamento 1, Giovedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h324"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Thu2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Thursday slot 2", fr = "Programme de chauffe 1, jeudi, plage horaire 2", de = "Heizprogramm 1, Donnerstag, Heizphase 2", nl = "Stookprogramma 1, donderdag, verwarmingsfase 2", pl = "Program grzewczy 1, Czwartek, przedział 2", it = "Programma di riscaldamento 1, Giovedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h325"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Thu3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Thursday slot 3", fr = "Programme de chauffe 1, jeudi, plage horaire 3", de = "Heizprogramm 1, Donnerstag, Heizphase 3", nl = "Stookprogramma 1, donderdag, verwarmingsfase 3", pl = "Program grzewczy 1, Czwartek, przedział 3", it = "Programma di riscaldamento 1, Giovedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h326"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Fri1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Friday slot 1", fr = "Programme de chauffe 1, vendredi, plage horaire 1", de = "Heizprogramm 1, Freitag, Heizphase 1", nl = "Stookprogramma 1, vrijdag, verwarmingsfase 1", pl = "Program grzewczy 1, Piątek, przedział 1", it = "Programma di riscaldamento 1, Venerdì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h327"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Fri2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Friday slot 2", fr = "Programme de chauffe 1, vendredi, plage horaire 2", de = "Heizprogramm 1, Freitag, Heizphase 2", nl = "Stookprogramma 1, vrijdag, verwarmingsfase 2", pl = "Program grzewczy 1, Piątek, przedział 2", it = "Programma di riscaldamento 1, Venerdì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h328"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Fri3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Friday slot 3", fr = "Programme de chauffe 1, vendredi, plage horaire 3", de = "Heizprogramm 1, Freitag, Heizphase 3", nl = "Stookprogramma 1, vrijdag, verwarmingsfase 3", pl = "Program grzewczy 1, Piątek, przedział 3", it = "Programma di riscaldamento 1, Venerdì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h329"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Sat1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Saturday slot 1", fr = "Programme de chauffe 1, samedi, plage horaire 1", de = "Heizprogramm 1, Samstag, Heizphase 1", nl = "Stookprogramma 1, zaterdag, verwarmingsfase 1", pl = "Program grzewczy 1, Sobota, przedział 1", it = "Programma di riscaldamento 1, Sabato fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h330"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Sat2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Saturday slot 2", fr = "Programme de chauffe 1, samedi, plage horaire 2", de = "Heizprogramm 1, Samstag, Heizphase 2", nl = "Stookprogramma 1, zaterdag, verwarmingsfase 2", pl = "Program grzewczy 1, Sobota, przedział 2", it = "Programma di riscaldamento 1, Sabato fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h331"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Sat3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Saturday slot 3", fr = "Programme de chauffe 1, samedi, plage horaire 3", de = "Heizprogramm 1, Samstag, Heizphase 3", nl = "Stookprogramma 1, zaterdag, verwarmingsfase 3", pl = "Program grzewczy 1, Sobota, przedział 3", it = "Programma di riscaldamento 1, Sabato fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h332"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Sun1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Sunday slot 1", fr = "Programme de chauffe 1, dimanche, plage horaire 1", de = "Heizprogramm 1, Sonntag, Heizphase 1", nl = "Stookprogramma 1, zondag, verwarmingsfase 1", pl = "Program grzewczy 1, Niedziela, przedział 1", it = "Programma di riscaldamento 1, Domenica fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h333"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Sun2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Sunday slot 2", fr = "Programme de chauffe 1, dimanche, plage horaire 2", de = "Heizprogramm 1, Sonntag, Heizphase 2", nl = "Stookprogramma 1, zondag, verwarmingsfase 2", pl = "Program grzewczy 1, Niedziela, przedział 2", it = "Programma di riscaldamento 1, Domenica fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h334"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram1Sun3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 1, Sunday slot 3", fr = "Programme de chauffe 1, dimanche, plage horaire 3", de = "Heizprogramm 1, Sonntag, Heizphase 3", nl = "Stookprogramma 1, zondag, verwarmingsfase 3", pl = "Program grzewczy 1, Niedziela, przedział 3", it = "Programma di riscaldamento 1, Domenica fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h335"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Mon1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Monday slot 1", fr = "Programme de chauffe 2, lundi, plage horaire 1", de = "Heizprogramm 2, Montag, Heizphase 1", nl = "Stookprogramma 2, maandag, verwarmingsfase 1", pl = "Program grzewczy 2, Poniedziałek, przedział 1", it = "Programma di riscaldamento 2, Lunedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h336"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Mon2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Monday slot 2", fr = "Programme de chauffe 2, lundi, plage horaire 2", de = "Heizprogramm 2, Montag, Heizphase 2", nl = "Stookprogramma 2, maandag, verwarmingsfase 2", pl = "Program grzewczy 2, Poniedziałek, przedział 2", it = "Programma di riscaldamento 2, Lunedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h337"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Mon3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Monday slot 3", fr = "Programme de chauffe 2, lundi, plage horaire 3", de = "Heizprogramm 2, Montag, Heizphase 3", nl = "Stookprogramma 2, maandag, verwarmingsfase 3", pl = "Program grzewczy 2, Poniedziałek, przedział 3", it = "Programma di riscaldamento 2, Lunedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h338"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Tue1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Tuesday slot 1", fr = "Programme de chauffe 2, mardi, plage horaire 1", de = "Heizprogramm 2, Dienstag, Heizphase 1", nl = "Stookprogramma 2, dinsdag, verwarmingsfase 1", pl = "Program grzewczy 2, Wtorek, przedział 1", it = "Programma di riscaldamento 2, Martedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h339"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Tue2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Tuesday slot 2", fr = "Programme de chauffe 2, mardi, plage horaire 2", de = "Heizprogramm 2, Dienstag, Heizphase 2", nl = "Stookprogramma 2, dinsdag, verwarmingsfase 2", pl = "Program grzewczy 2, Wtorek, przedział 2", it = "Programma di riscaldamento 2, Martedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h340"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Tue3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Tuesday slot 3", fr = "Programme de chauffe 2, mardi, plage horaire 3", de = "Heizprogramm 2, Dienstag, Heizphase 3", nl = "Stookprogramma 2, dinsdag, verwarmingsfase 3", pl = "Program grzewczy 2, Wtorek, przedział 3", it = "Programma di riscaldamento 2, Martedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h341"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Wed1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Wednesday slot 1", fr = "Programme de chauffe 2, mercredi, plage horaire 1", de = "Heizprogramm 2, Mittwoch, Heizphase 1", nl = "Stookprogramma 2, woensdag, verwarmingsfase 1", pl = "Program grzewczy 2, Środa, przedział 1", it = "Programma di riscaldamento 2, Mercoledì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h342"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Wed2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Wednesday slot 2", fr = "Programme de chauffe 2, mercredi, plage horaire 2", de = "Heizprogramm 2, Mittwoch, Heizphase 2", nl = "Stookprogramma 2, woensdag, verwarmingsfase 2", pl = "Program grzewczy 2, Środa, przedział 2", it = "Programma di riscaldamento 2, Mercoledì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h343"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Wed3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Wednesday slot 3", fr = "Programme de chauffe 2, mercredi, plage horaire 3", de = "Heizprogramm 2, Mittwoch, Heizphase 3", nl = "Stookprogramma 2, woensdag, verwarmingsfase 3", pl = "Program grzewczy 2, Środa, przedział 3", it = "Programma di riscaldamento 2, Mercoledì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h344"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Thu1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Thursday slot 1", fr = "Programme de chauffe 2, jeudi, plage horaire 1", de = "Heizprogramm 2, Donnerstag, Heizphase 1", nl = "Stookprogramma 2, donderdag, verwarmingsfase 1", pl = "Program grzewczy 2, Czwartek, przedział 1", it = "Programma di riscaldamento 2, Giovedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h345"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Thu2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Thursday slot 2", fr = "Programme de chauffe 2, jeudi, plage horaire 2", de = "Heizprogramm 2, Donnerstag, Heizphase 2", nl = "Stookprogramma 2, donderdag, verwarmingsfase 2", pl = "Program grzewczy 2, Czwartek, przedział 2", it = "Programma di riscaldamento 2, Giovedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h346"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Thu3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Thursday slot 3", fr = "Programme de chauffe 2, jeudi, plage horaire 3", de = "Heizprogramm 2, Donnerstag, Heizphase 3", nl = "Stookprogramma 2, donderdag, verwarmingsfase 3", pl = "Program grzewczy 2, Czwartek, przedział 3", it = "Programma di riscaldamento 2, Giovedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h347"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Fri1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Friday slot 1", fr = "Programme de chauffe 2, vendredi, plage horaire 1", de = "Heizprogramm 2, Freitag, Heizphase 1", nl = "Stookprogramma 2, vrijdag, verwarmingsfase 1", pl = "Program grzewczy 2, Piątek, przedział 1", it = "Programma di riscaldamento 2, Venerdì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h348"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Fri2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Friday slot 2", fr = "Programme de chauffe 2, vendredi, plage horaire 2", de = "Heizprogramm 2, Freitag, Heizphase 2", nl = "Stookprogramma 2, vrijdag, verwarmingsfase 2", pl = "Program grzewczy 2, Piątek, przedział 2", it = "Programma di riscaldamento 2, Venerdì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h349"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Fri3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Friday slot 3", fr = "Programme de chauffe 2, vendredi, plage horaire 3", de = "Heizprogramm 2, Freitag, Heizphase 3", nl = "Stookprogramma 2, vrijdag, verwarmingsfase 3", pl = "Program grzewczy 2, Piątek, przedział 3", it = "Programma di riscaldamento 2, Venerdì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h350"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Sat1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Saturday slot 1", fr = "Programme de chauffe 2, samedi, plage horaire 1", de = "Heizprogramm 2, Samstag, Heizphase 1", nl = "Stookprogramma 2, zaterdag, verwarmingsfase 1", pl = "Program grzewczy 2, Sobota, przedział 1", it = "Programma di riscaldamento 2, Sabato fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h351"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Sat2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Saturday slot 2", fr = "Programme de chauffe 2, samedi, plage horaire 2", de = "Heizprogramm 2, Samstag, Heizphase 2", nl = "Stookprogramma 2, zaterdag, verwarmingsfase 2", pl = "Program grzewczy 2, Sobota, przedział 2", it = "Programma di riscaldamento 2, Sabato fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h352"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Sat3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Saturday slot 3", fr = "Programme de chauffe 2, samedi, plage horaire 3", de = "Heizprogramm 2, Samstag, Heizphase 3", nl = "Stookprogramma 2, zaterdag, verwarmingsfase 3", pl = "Program grzewczy 2, Sobota, przedział 3", it = "Programma di riscaldamento 2, Sabato fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h353"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Sun1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Sunday slot 1", fr = "Programme de chauffe 2, dimanche, plage horaire 1", de = "Heizprogramm 2, Sonntag, Heizphase 1", nl = "Stookprogramma 2, zondag, verwarmingsfase 1", pl = "Program grzewczy 2, Niedziela, przedział 1", it = "Programma di riscaldamento 2, Domenica fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h354"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Sun2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Sunday slot 2", fr = "Programme de chauffe 2, dimanche, plage horaire 2", de = "Heizprogramm 2, Sonntag, Heizphase 2", nl = "Stookprogramma 2, zondag, verwarmingsfase 2", pl = "Program grzewczy 2, Niedziela, przedział 2", it = "Programma di riscaldamento 2, Domenica fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h355"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram2Sun3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 2, Sunday slot 3", fr = "Programme de chauffe 2, dimanche, plage horaire 3", de = "Heizprogramm 2, Sonntag, Heizphase 3", nl = "Stookprogramma 2, zondag, verwarmingsfase 3", pl = "Program grzewczy 2, Niedziela, przedział 3", it = "Programma di riscaldamento 2, Domenica fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h356"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Mon1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Monday slot 1", fr = "Programme de chauffe 3, lundi, plage horaire 1", de = "Heizprogramm 3, Montag, Heizphase 1", nl = "Stookprogramma 3, maandag, verwarmingsfase 1", pl = "Program grzewczy 3, Poniedziałek, przedział 1", it = "Programma di riscaldamento 3, Lunedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h357"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Mon2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Monday slot 2", fr = "Programme de chauffe 3, lundi, plage horaire 2", de = "Heizprogramm 3, Montag, Heizphase 2", nl = "Stookprogramma 3, maandag, verwarmingsfase 2", pl = "Program grzewczy 3, Poniedziałek, przedział 2", it = "Programma di riscaldamento 3, Lunedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h358"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Mon3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Monday slot 3", fr = "Programme de chauffe 3, lundi, plage horaire 3", de = "Heizprogramm 3, Montag, Heizphase 3", nl = "Stookprogramma 3, maandag, verwarmingsfase 3", pl = "Program grzewczy 3, Poniedziałek, przedział 3", it = "Programma di riscaldamento 3, Lunedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h359"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Tue1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Tuesday slot 1", fr = "Programme de chauffe 3, mardi, plage horaire 1", de = "Heizprogramm 3, Dienstag, Heizphase 1", nl = "Stookprogramma 3, dinsdag, verwarmingsfase 1", pl = "Program grzewczy 3, Wtorek, przedział 1", it = "Programma di riscaldamento 3, Martedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h360"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Tue2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Tuesday slot 2", fr = "Programme de chauffe 3, mardi, plage horaire 2", de = "Heizprogramm 3, Dienstag, Heizphase 2", nl = "Stookprogramma 3, dinsdag, verwarmingsfase 2", pl = "Program grzewczy 3, Wtorek, przedział 2", it = "Programma di riscaldamento 3, Martedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h361"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Tue3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Tuesday slot 3", fr = "Programme de chauffe 3, mardi, plage horaire 3", de = "Heizprogramm 3, Dienstag, Heizphase 3", nl = "Stookprogramma 3, dinsdag, verwarmingsfase 3", pl = "Program grzewczy 3, Wtorek, przedział 3", it = "Programma di riscaldamento 3, Martedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h362"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Wed1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Wednesday slot 1", fr = "Programme de chauffe 3, mercredi, plage horaire 1", de = "Heizprogramm 3, Mittwoch, Heizphase 1", nl = "Stookprogramma 3, woensdag, verwarmingsfase 1", pl = "Program grzewczy 3, Środa, przedział 1", it = "Programma di riscaldamento 3, Mercoledì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h363"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Wed2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Wednesday slot 2", fr = "Programme de chauffe 3, mercredi, plage horaire 2", de = "Heizprogramm 3, Mittwoch, Heizphase 2", nl = "Stookprogramma 3, woensdag, verwarmingsfase 2", pl = "Program grzewczy 3, Środa, przedział 2", it = "Programma di riscaldamento 3, Mercoledì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h364"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Wed3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Wednesday slot 3", fr = "Programme de chauffe 3, mercredi, plage horaire 3", de = "Heizprogramm 3, Mittwoch, Heizphase 3", nl = "Stookprogramma 3, woensdag, verwarmingsfase 3", pl = "Program grzewczy 3, Środa, przedział 3", it = "Programma di riscaldamento 3, Mercoledì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h365"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Thu1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Thursday slot 1", fr = "Programme de chauffe 3, jeudi, plage horaire 1", de = "Heizprogramm 3, Donnerstag, Heizphase 1", nl = "Stookprogramma 3, donderdag, verwarmingsfase 1", pl = "Program grzewczy 3, Czwartek, przedział 1", it = "Programma di riscaldamento 3, Giovedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h366"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Thu2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Thursday slot 2", fr = "Programme de chauffe 3, jeudi, plage horaire 2", de = "Heizprogramm 3, Donnerstag, Heizphase 2", nl = "Stookprogramma 3, donderdag, verwarmingsfase 2", pl = "Program grzewczy 3, Czwartek, przedział 2", it = "Programma di riscaldamento 3, Giovedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h367"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Thu3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Thursday slot 3", fr = "Programme de chauffe 3, jeudi, plage horaire 3", de = "Heizprogramm 3, Donnerstag, Heizphase 3", nl = "Stookprogramma 3, donderdag, verwarmingsfase 3", pl = "Program grzewczy 3, Czwartek, przedział 3", it = "Programma di riscaldamento 3, Giovedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h368"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Fri1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Friday slot 1", fr = "Programme de chauffe 3, vendredi, plage horaire 1", de = "Heizprogramm 3, Freitag, Heizphase 1", nl = "Stookprogramma 3, vrijdag, verwarmingsfase 1", pl = "Program grzewczy 3, Piątek, przedział 1", it = "Programma di riscaldamento 3, Venerdì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h369"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Fri2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Friday slot 2", fr = "Programme de chauffe 3, vendredi, plage horaire 2", de = "Heizprogramm 3, Freitag, Heizphase 2", nl = "Stookprogramma 3, vrijdag, verwarmingsfase 2", pl = "Program grzewczy 3, Piątek, przedział 2", it = "Programma di riscaldamento 3, Venerdì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h370"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Fri3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Friday slot 3", fr = "Programme de chauffe 3, vendredi, plage horaire 3", de = "Heizprogramm 3, Freitag, Heizphase 3", nl = "Stookprogramma 3, vrijdag, verwarmingsfase 3", pl = "Program grzewczy 3, Piątek, przedział 3", it = "Programma di riscaldamento 3, Venerdì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h371"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Sat1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Saturday slot 1", fr = "Programme de chauffe 3, samedi, plage horaire 1", de = "Heizprogramm 3, Samstag, Heizphase 1", nl = "Stookprogramma 3, zaterdag, verwarmingsfase 1", pl = "Program grzewczy 3, Sobota, przedział 1", it = "Programma di riscaldamento 3, Sabato fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h372"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Sat2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Saturday slot 2", fr = "Programme de chauffe 3, samedi, plage horaire 2", de = "Heizprogramm 3, Samstag, Heizphase 2", nl = "Stookprogramma 3, zaterdag, verwarmingsfase 2", pl = "Program grzewczy 3, Sobota, przedział 2", it = "Programma di riscaldamento 3, Sabato fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h373"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Sat3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Saturday slot 3", fr = "Programme de chauffe 3, samedi, plage horaire 3", de = "Heizprogramm 3, Samstag, Heizphase 3", nl = "Stookprogramma 3, zaterdag, verwarmingsfase 3", pl = "Program grzewczy 3, Sobota, przedział 3", it = "Programma di riscaldamento 3, Sabato fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h374"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Sun1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Sunday slot 1", fr = "Programme de chauffe 3, dimanche, plage horaire 1", de = "Heizprogramm 3, Sonntag, Heizphase 1", nl = "Stookprogramma 3, zondag, verwarmingsfase 1", pl = "Program grzewczy 3, Niedziela, przedział 1", it = "Programma di riscaldamento 3, Domenica fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h375"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Sun2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Sunday slot 2", fr = "Programme de chauffe 3, dimanche, plage horaire 2", de = "Heizprogramm 3, Sonntag, Heizphase 2", nl = "Stookprogramma 3, zondag, verwarmingsfase 2", pl = "Program grzewczy 3, Niedziela, przedział 2", it = "Programma di riscaldamento 3, Domenica fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h376"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHCProgram3Sun3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program 3, Sunday slot 3", fr = "Programme de chauffe 3, dimanche, plage horaire 3", de = "Heizprogramm 3, Sonntag, Heizphase 3", nl = "Stookprogramma 3, zondag, verwarmingsfase 3", pl = "Program grzewczy 3, Niedziela, przedział 3", it = "Programma di riscaldamento 3, Domenica fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h377"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramMon1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Monday slot 1", fr = "Programme ECS enregistré, lundi, plage horaire 1", de = "Gespeichertes Warmwasserprogramm, Montag, Zeitfenster 1", nl = "Opgeslagen WW-programma, maandag, tijdvenster 1", pl = "Zapisany program CWU, Poniedziałek, przedział 1", it = "Programma ACS memorizzato, Lunedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h378"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramMon2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Monday slot 2", fr = "Programme ECS enregistré, lundi, plage horaire 2", de = "Gespeichertes Warmwasserprogramm, Montag, Zeitfenster 2", nl = "Opgeslagen WW-programma, maandag, tijdvenster 2", pl = "Zapisany program CWU, Poniedziałek, przedział 2", it = "Programma ACS memorizzato, Lunedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h379"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramMon3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Monday slot 3", fr = "Programme ECS enregistré, lundi, plage horaire 3", de = "Gespeichertes Warmwasserprogramm, Montag, Zeitfenster 3", nl = "Opgeslagen WW-programma, maandag, tijdvenster 3", pl = "Zapisany program CWU, Poniedziałek, przedział 3", it = "Programma ACS memorizzato, Lunedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h380"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramTue1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Tuesday slot 1", fr = "Programme ECS enregistré, mardi, plage horaire 1", de = "Gespeichertes Warmwasserprogramm, Dienstag, Zeitfenster 1", nl = "Opgeslagen WW-programma, dinsdag, tijdvenster 1", pl = "Zapisany program CWU, Wtorek, przedział 1", it = "Programma ACS memorizzato, Martedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h381"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramTue2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Tuesday slot 2", fr = "Programme ECS enregistré, mardi, plage horaire 2", de = "Gespeichertes Warmwasserprogramm, Dienstag, Zeitfenster 2", nl = "Opgeslagen WW-programma, dinsdag, tijdvenster 2", pl = "Zapisany program CWU, Wtorek, przedział 2", it = "Programma ACS memorizzato, Martedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h382"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramTue3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Tuesday slot 3", fr = "Programme ECS enregistré, mardi, plage horaire 3", de = "Gespeichertes Warmwasserprogramm, Dienstag, Zeitfenster 3", nl = "Opgeslagen WW-programma, dinsdag, tijdvenster 3", pl = "Zapisany program CWU, Wtorek, przedział 3", it = "Programma ACS memorizzato, Martedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h383"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramWed1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Wednesday slot 1", fr = "Programme ECS enregistré, mercredi, plage horaire 1", de = "Gespeichertes Warmwasserprogramm, Mittwoch, Zeitfenster 1", nl = "Opgeslagen WW-programma, woensdag, tijdvenster 1", pl = "Zapisany program CWU, Środa, przedział 1", it = "Programma ACS memorizzato, Mercoledì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h384"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramWed2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Wednesday slot 2", fr = "Programme ECS enregistré, mercredi, plage horaire 2", de = "Gespeichertes Warmwasserprogramm, Mittwoch, Zeitfenster 2", nl = "Opgeslagen WW-programma, woensdag, tijdvenster 2", pl = "Zapisany program CWU, Środa, przedział 2", it = "Programma ACS memorizzato, Mercoledì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h385"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramWed3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Wednesday slot 3", fr = "Programme ECS enregistré, mercredi, plage horaire 3", de = "Gespeichertes Warmwasserprogramm, Mittwoch, Zeitfenster 3", nl = "Opgeslagen WW-programma, woensdag, tijdvenster 3", pl = "Zapisany program CWU, Środa, przedział 3", it = "Programma ACS memorizzato, Mercoledì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h386"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramThu1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Thursday slot 1", fr = "Programme ECS enregistré, jeudi, plage horaire 1", de = "Gespeichertes Warmwasserprogramm, Donnerstag, Zeitfenster 1", nl = "Opgeslagen WW-programma, donderdag, tijdvenster 1", pl = "Zapisany program CWU, Czwartek, przedział 1", it = "Programma ACS memorizzato, Giovedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h387"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramThu2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Thursday slot 2", fr = "Programme ECS enregistré, jeudi, plage horaire 2", de = "Gespeichertes Warmwasserprogramm, Donnerstag, Zeitfenster 2", nl = "Opgeslagen WW-programma, donderdag, tijdvenster 2", pl = "Zapisany program CWU, Czwartek, przedział 2", it = "Programma ACS memorizzato, Giovedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h388"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramThu3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Thursday slot 3", fr = "Programme ECS enregistré, jeudi, plage horaire 3", de = "Gespeichertes Warmwasserprogramm, Donnerstag, Zeitfenster 3", nl = "Opgeslagen WW-programma, donderdag, tijdvenster 3", pl = "Zapisany program CWU, Czwartek, przedział 3", it = "Programma ACS memorizzato, Giovedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h389"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramFri1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Friday slot 1", fr = "Programme ECS enregistré, vendredi, plage horaire 1", de = "Gespeichertes Warmwasserprogramm, Freitag, Zeitfenster 1", nl = "Opgeslagen WW-programma, vrijdag, tijdvenster 1", pl = "Zapisany program CWU, Piątek, przedział 1", it = "Programma ACS memorizzato, Venerdì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h390"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramFri2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Friday slot 2", fr = "Programme ECS enregistré, vendredi, plage horaire 2", de = "Gespeichertes Warmwasserprogramm, Freitag, Zeitfenster 2", nl = "Opgeslagen WW-programma, vrijdag, tijdvenster 2", pl = "Zapisany program CWU, Piątek, przedział 2", it = "Programma ACS memorizzato, Venerdì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h391"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramFri3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Friday slot 3", fr = "Programme ECS enregistré, vendredi, plage horaire 3", de = "Gespeichertes Warmwasserprogramm, Freitag, Zeitfenster 3", nl = "Opgeslagen WW-programma, vrijdag, tijdvenster 3", pl = "Zapisany program CWU, Piątek, przedział 3", it = "Programma ACS memorizzato, Venerdì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h392"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramSat1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Saturday slot 1", fr = "Programme ECS enregistré, samedi, plage horaire 1", de = "Gespeichertes Warmwasserprogramm, Samstag, Zeitfenster 1", nl = "Opgeslagen WW-programma, zaterdag, tijdvenster 1", pl = "Zapisany program CWU, Sobota, przedział 1", it = "Programma ACS memorizzato, Sabato fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h393"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramSat2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Saturday slot 2", fr = "Programme ECS enregistré, samedi, plage horaire 2", de = "Gespeichertes Warmwasserprogramm, Samstag, Zeitfenster 2", nl = "Opgeslagen WW-programma, zaterdag, tijdvenster 2", pl = "Zapisany program CWU, Sobota, przedział 2", it = "Programma ACS memorizzato, Sabato fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h394"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramSat3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Saturday slot 3", fr = "Programme ECS enregistré, samedi, plage horaire 3", de = "Gespeichertes Warmwasserprogramm, Samstag, Zeitfenster 3", nl = "Opgeslagen WW-programma, zaterdag, tijdvenster 3", pl = "Zapisany program CWU, Sobota, przedział 3", it = "Programma ACS memorizzato, Sabato fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h395"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramSun1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Sunday slot 1", fr = "Programme ECS enregistré, dimanche, plage horaire 1", de = "Gespeichertes Warmwasserprogramm, Sonntag, Zeitfenster 1", nl = "Opgeslagen WW-programma, zondag, tijdvenster 1", pl = "Zapisany program CWU, Niedziela, przedział 1", it = "Programma ACS memorizzato, Domenica fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h396"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramSun2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Sunday slot 2", fr = "Programme ECS enregistré, dimanche, plage horaire 2", de = "Gespeichertes Warmwasserprogramm, Sonntag, Zeitfenster 2", nl = "Opgeslagen WW-programma, zondag, tijdvenster 2", pl = "Zapisany program CWU, Niedziela, przedział 2", it = "Programma ACS memorizzato, Domenica fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h397"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWProgramSun3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, Sunday slot 3", fr = "Programme ECS enregistré, dimanche, plage horaire 3", de = "Gespeichertes Warmwasserprogramm, Sonntag, Zeitfenster 3", nl = "Opgeslagen WW-programma, zondag, tijdvenster 3", pl = "Zapisany program CWU, Niedziela, przedział 3", it = "Programma ACS memorizzato, Domenica fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h398"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramMon1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Monday slot 1", fr = "Programme de circulation ECS enregistré, lundi, plage horaire 1", de = "Gespeichertes Zirkulationsprogramm, Montag, Zeitfenster 1", nl = "Opgeslagen circulatieprogramma, maandag, tijdvenster 1", pl = "Zapisany program cyrkulacji, Poniedziałek, przedział 1", it = "Programma di ricircolo memorizzato, Lunedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h399"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramMon2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Monday slot 2", fr = "Programme de circulation ECS enregistré, lundi, plage horaire 2", de = "Gespeichertes Zirkulationsprogramm, Montag, Zeitfenster 2", nl = "Opgeslagen circulatieprogramma, maandag, tijdvenster 2", pl = "Zapisany program cyrkulacji, Poniedziałek, przedział 2", it = "Programma di ricircolo memorizzato, Lunedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h400"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramMon3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Monday slot 3", fr = "Programme de circulation ECS enregistré, lundi, plage horaire 3", de = "Gespeichertes Zirkulationsprogramm, Montag, Zeitfenster 3", nl = "Opgeslagen circulatieprogramma, maandag, tijdvenster 3", pl = "Zapisany program cyrkulacji, Poniedziałek, przedział 3", it = "Programma di ricircolo memorizzato, Lunedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h401"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramTue1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Tuesday slot 1", fr = "Programme de circulation ECS enregistré, mardi, plage horaire 1", de = "Gespeichertes Zirkulationsprogramm, Dienstag, Zeitfenster 1", nl = "Opgeslagen circulatieprogramma, dinsdag, tijdvenster 1", pl = "Zapisany program cyrkulacji, Wtorek, przedział 1", it = "Programma di ricircolo memorizzato, Martedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h402"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramTue2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Tuesday slot 2", fr = "Programme de circulation ECS enregistré, mardi, plage horaire 2", de = "Gespeichertes Zirkulationsprogramm, Dienstag, Zeitfenster 2", nl = "Opgeslagen circulatieprogramma, dinsdag, tijdvenster 2", pl = "Zapisany program cyrkulacji, Wtorek, przedział 2", it = "Programma di ricircolo memorizzato, Martedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h403"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramTue3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Tuesday slot 3", fr = "Programme de circulation ECS enregistré, mardi, plage horaire 3", de = "Gespeichertes Zirkulationsprogramm, Dienstag, Zeitfenster 3", nl = "Opgeslagen circulatieprogramma, dinsdag, tijdvenster 3", pl = "Zapisany program cyrkulacji, Wtorek, przedział 3", it = "Programma di ricircolo memorizzato, Martedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h404"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramWed1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Wednesday slot 1", fr = "Programme de circulation ECS enregistré, mercredi, plage horaire 1", de = "Gespeichertes Zirkulationsprogramm, Mittwoch, Zeitfenster 1", nl = "Opgeslagen circulatieprogramma, woensdag, tijdvenster 1", pl = "Zapisany program cyrkulacji, Środa, przedział 1", it = "Programma di ricircolo memorizzato, Mercoledì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h405"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramWed2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Wednesday slot 2", fr = "Programme de circulation ECS enregistré, mercredi, plage horaire 2", de = "Gespeichertes Zirkulationsprogramm, Mittwoch, Zeitfenster 2", nl = "Opgeslagen circulatieprogramma, woensdag, tijdvenster 2", pl = "Zapisany program cyrkulacji, Środa, przedział 2", it = "Programma di ricircolo memorizzato, Mercoledì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h406"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramWed3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Wednesday slot 3", fr = "Programme de circulation ECS enregistré, mercredi, plage horaire 3", de = "Gespeichertes Zirkulationsprogramm, Mittwoch, Zeitfenster 3", nl = "Opgeslagen circulatieprogramma, woensdag, tijdvenster 3", pl = "Zapisany program cyrkulacji, Środa, przedział 3", it = "Programma di ricircolo memorizzato, Mercoledì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h407"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramThu1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Thursday slot 1", fr = "Programme de circulation ECS enregistré, jeudi, plage horaire 1", de = "Gespeichertes Zirkulationsprogramm, Donnerstag, Zeitfenster 1", nl = "Opgeslagen circulatieprogramma, donderdag, tijdvenster 1", pl = "Zapisany program cyrkulacji, Czwartek, przedział 1", it = "Programma di ricircolo memorizzato, Giovedì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h408"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramThu2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Thursday slot 2", fr = "Programme de circulation ECS enregistré, jeudi, plage horaire 2", de = "Gespeichertes Zirkulationsprogramm, Donnerstag, Zeitfenster 2", nl = "Opgeslagen circulatieprogramma, donderdag, tijdvenster 2", pl = "Zapisany program cyrkulacji, Czwartek, przedział 2", it = "Programma di ricircolo memorizzato, Giovedì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h409"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramThu3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Thursday slot 3", fr = "Programme de circulation ECS enregistré, jeudi, plage horaire 3", de = "Gespeichertes Zirkulationsprogramm, Donnerstag, Zeitfenster 3", nl = "Opgeslagen circulatieprogramma, donderdag, tijdvenster 3", pl = "Zapisany program cyrkulacji, Czwartek, przedział 3", it = "Programma di ricircolo memorizzato, Giovedì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h410"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramFri1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Friday slot 1", fr = "Programme de circulation ECS enregistré, vendredi, plage horaire 1", de = "Gespeichertes Zirkulationsprogramm, Freitag, Zeitfenster 1", nl = "Opgeslagen circulatieprogramma, vrijdag, tijdvenster 1", pl = "Zapisany program cyrkulacji, Piątek, przedział 1", it = "Programma di ricircolo memorizzato, Venerdì fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h411"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramFri2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Friday slot 2", fr = "Programme de circulation ECS enregistré, vendredi, plage horaire 2", de = "Gespeichertes Zirkulationsprogramm, Freitag, Zeitfenster 2", nl = "Opgeslagen circulatieprogramma, vrijdag, tijdvenster 2", pl = "Zapisany program cyrkulacji, Piątek, przedział 2", it = "Programma di ricircolo memorizzato, Venerdì fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h412"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramFri3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Friday slot 3", fr = "Programme de circulation ECS enregistré, vendredi, plage horaire 3", de = "Gespeichertes Zirkulationsprogramm, Freitag, Zeitfenster 3", nl = "Opgeslagen circulatieprogramma, vrijdag, tijdvenster 3", pl = "Zapisany program cyrkulacji, Piątek, przedział 3", it = "Programma di ricircolo memorizzato, Venerdì fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h413"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramSat1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Saturday slot 1", fr = "Programme de circulation ECS enregistré, samedi, plage horaire 1", de = "Gespeichertes Zirkulationsprogramm, Samstag, Zeitfenster 1", nl = "Opgeslagen circulatieprogramma, zaterdag, tijdvenster 1", pl = "Zapisany program cyrkulacji, Sobota, przedział 1", it = "Programma di ricircolo memorizzato, Sabato fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h414"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramSat2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Saturday slot 2", fr = "Programme de circulation ECS enregistré, samedi, plage horaire 2", de = "Gespeichertes Zirkulationsprogramm, Samstag, Zeitfenster 2", nl = "Opgeslagen circulatieprogramma, zaterdag, tijdvenster 2", pl = "Zapisany program cyrkulacji, Sobota, przedział 2", it = "Programma di ricircolo memorizzato, Sabato fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h415"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramSat3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Saturday slot 3", fr = "Programme de circulation ECS enregistré, samedi, plage horaire 3", de = "Gespeichertes Zirkulationsprogramm, Samstag, Zeitfenster 3", nl = "Opgeslagen circulatieprogramma, zaterdag, tijdvenster 3", pl = "Zapisany program cyrkulacji, Sobota, przedział 3", it = "Programma di ricircolo memorizzato, Sabato fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h416"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramSun1"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Sunday slot 1", fr = "Programme de circulation ECS enregistré, dimanche, plage horaire 1", de = "Gespeichertes Zirkulationsprogramm, Sonntag, Zeitfenster 1", nl = "Opgeslagen circulatieprogramma, zondag, tijdvenster 1", pl = "Zapisany program cyrkulacji, Niedziela, przedział 1", it = "Programma di ricircolo memorizzato, Domenica fascia 1" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h417"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramSun2"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Sunday slot 2", fr = "Programme de circulation ECS enregistré, dimanche, plage horaire 2", de = "Gespeichertes Zirkulationsprogramm, Sonntag, Zeitfenster 2", nl = "Opgeslagen circulatieprogramma, zondag, tijdvenster 2", pl = "Zapisany program cyrkulacji, Niedziela, przedział 2", it = "Programma di ricircolo memorizzato, Domenica fascia 2" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h418"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbCircProgramSun3"
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, Sunday slot 3", fr = "Programme de circulation ECS enregistré, dimanche, plage horaire 3", de = "Gespeichertes Zirkulationsprogramm, Sonntag, Zeitfenster 3", nl = "Opgeslagen circulatieprogramma, zondag, tijdvenster 3", pl = "Zapisany program cyrkulacji, Niedziela, przedział 3", it = "Programma di ricircolo memorizzato, Domenica fascia 3" }
+fields = "slot"
+status = "hypothesis"
+hypothesis = "h419"
+evidence = ["remote-control-registers"]
+
 # --- room units (35, 75, f5) -----------------------------------------------------------------
 
 [[entry]]
