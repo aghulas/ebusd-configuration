@@ -5478,7 +5478,7 @@ circuits = ["fs2"]
 message = "HolidayStartDay"
 kind = "setting"
 menu = "settings"
-label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Urlaubsbeginn, Tag", nl = "Begin vakantie, dag" }
+label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Urlaubsbeginn, Tag", nl = "Begin vakantie, dag", pl = "Dzień początku urlopu", it = "Giorno inizio vacanze" }
 shared_with = "fs1/{name}"
 evidence = ["holiday-dates", "room-units-shared-store"]
 
@@ -5487,7 +5487,7 @@ circuits = ["fs2"]
 message = "HolidayStartMonth"
 kind = "setting"
 menu = "settings"
-label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "Urlaubsbeginn, Monat", nl = "Begin vakantie, maand" }
+label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "Urlaubsbeginn, Monat", nl = "Begin vakantie, maand", pl = "Miesiąc początku urlopu", it = "Mese inizio vacanze" }
 shared_with = "fs1/{name}"
 evidence = ["holiday-dates", "room-units-shared-store"]
 
@@ -5497,7 +5497,7 @@ message = "HolidayStartYear"
 renamed_from = "{circuit}/HolidayStartThird"
 kind = "setting"
 menu = "settings"
-label = { en = "Holiday start year", fr = "Année de début des vacances", de = "Urlaubsbeginn, Jahr", nl = "Begin vakantie, jaar" }
+label = { en = "Holiday start year", fr = "Année de début des vacances", de = "Urlaubsbeginn, Jahr", nl = "Begin vakantie, jaar", pl = "Rok początku urlopu", it = "Anno inizio vacanze" }
 shared_with = "fs1/{name}"
 evidence = ["holiday-dates", "on-site-displays-2026-11-29", "room-units-shared-store"]
 
@@ -5506,7 +5506,7 @@ circuits = ["fs2"]
 message = "HolidayEndDay"
 kind = "setting"
 menu = "settings"
-label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubsende, Tag", nl = "Einde vakantie, dag" }
+label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubsende, Tag", nl = "Einde vakantie, dag", pl = "Dzień końca urlopu", it = "Giorno fine vacanze" }
 shared_with = "fs1/{name}"
 evidence = ["holiday-dates", "room-units-shared-store"]
 
@@ -5515,7 +5515,7 @@ circuits = ["fs2"]
 message = "HolidayEndMonth"
 kind = "setting"
 menu = "settings"
-label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlaubsende, Monat", nl = "Einde vakantie, maand" }
+label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlaubsende, Monat", nl = "Einde vakantie, maand", pl = "Miesiąc końca urlopu", it = "Mese fine vacanze" }
 shared_with = "fs1/{name}"
 evidence = ["holiday-dates", "room-units-shared-store"]
 
@@ -5525,7 +5525,7 @@ message = "HolidayEndYear"
 renamed_from = "{circuit}/HolidayEndThird"
 kind = "setting"
 menu = "settings"
-label = { en = "Holiday end year", fr = "Année de fin des vacances", de = "Urlaubsende, Jahr", nl = "Einde vakantie, jaar" }
+label = { en = "Holiday end year", fr = "Année de fin des vacances", de = "Urlaubsende, Jahr", nl = "Einde vakantie, jaar", pl = "Rok końca urlopu", it = "Anno fine vacanze" }
 shared_with = "fs1/{name}"
 evidence = ["holiday-dates", "on-site-displays-2026-11-29", "room-units-shared-store"]
 
