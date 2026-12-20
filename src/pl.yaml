@@ -442,6 +442,41 @@ S64 upper load increase with a flue gas damper, raw: S64 górne zwiększenie moc
 S34 maximum number of start attempts: S34 maksymalna liczba prób startu
 S11 minimum load, raw: S11 moc minimalna, surowa
 
+# older WTC automats 03.xx and 12.xx, RAM, hypotheses h031 to h055
+standby flag of the boiler automat, RAM 0x20; hypothesis, not established: znacznik czuwania automatu kotła, RAM 0x20; hipoteza, nieustalona
+standby flag (vendor symbol ESTANDBY): znacznik czuwania (symbol producenta ESTANDBY)
+demand bits of the boiler automat, RAM 0x21; hypothesis, not established: bity żądań automatu kotła, RAM 0x21; hipoteza, nieustalona
+winter/summer flag (vendor symbol WI_SO): znacznik zima/lato (symbol producenta WI_SO)
+flag of the vendor symbol TKKB, meaning not known: znacznik symbolu producenta TKKB, znaczenie nieznane
+release bits of the boiler automat, RAM 0x22; hypothesis, not established: bity zezwoleń automatu kotła, RAM 0x22; hipoteza, nieustalona
+flag of the vendor symbol ThFrS_HZ (heating), meaning not known: znacznik symbolu producenta ThFrS_HZ (ogrzewanie), znaczenie nieznane
+flag of the vendor symbol ThFrS_WW (hot water), meaning not known: znacznik symbolu producenta ThFrS_WW (CWU), znaczenie nieznane
+inputs of the boiler automat, RAM 0x27; hypothesis, not established: wejścia automatu kotła, RAM 0x27; hipoteza, nieustalona
+input H1: wejście H1
+input H2 (vendor symbol WW_STOP): wejście H2 (symbol producenta WW_STOP)
+flame: płomień
+pump flag of the boiler automat, RAM 0x28; hypothesis, not established: znacznik pompy automatu kotła, RAM 0x28; hipoteza, nieustalona
+flag of the vendor symbol PUWWANF, meaning not known: znacznik symbolu producenta PUWWANF, znaczenie nieznane
+outputs of the boiler automat, RAM 0x2b; hypothesis, not established: wyjścia automatu kotła, RAM 0x2b; hipoteza, nieustalona
+gas valve 1: zawór gazowy 1
+gas valve 2: zawór gazowy 2
+output MFA (vendor symbol VV): wyjście MFA (symbol producenta VV)
+output VA (vendor symbol VM): wyjście VA (symbol producenta VM)
+pump: pompa
+ignition output of the boiler automat, RAM 0x2c; hypothesis, not established: wyjście zapłonu automatu kotła, RAM 0x2c; hipoteza, nieustalona
+ignition: zapłon
+byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw; hypothesis, not established: bajt automatu kotła w RAM 0x5b, który narzędzie producenta pokazuje jako czujnik sprzęgła hydraulicznego B11, surowy; hipoteza, nieustalona
+raw byte (vendor symbol MENU_NR): bajt surowy (symbol producenta MENU_NR)
+outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established: temperatura zewnętrzna automatu kotła, RAM 0x5f; hipoteza, nieustalona
+outside temperature, sensor B1: temperatura zewnętrzna, czujnik B1
+flue gas temperature of the boiler automat, RAM 0x60; hypothesis, not established: temperatura spalin automatu kotła, RAM 0x60; hipoteza, nieustalona
+flow temperature B12 of the boiler automat, RAM 0x64; hypothesis, not established: temperatura zasilania B12 automatu kotła, RAM 0x64; hipoteza, nieustalona
+flow temperature, NTC sensor B12: temperatura zasilania, czujnik NTC B12
+buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established: temperatura bufora automatu kotła, RAM 0x66; hipoteza, nieustalona
+buffer temperature, sensor B10: temperatura bufora, czujnik B10
+flow temperature of the boiler automat, RAM 0x68; hypothesis, not established: temperatura zasilania automatu kotła, RAM 0x68; hipoteza, nieustalona
+flow temperature of the eSTB sensor: temperatura zasilania czujnika eSTB
+
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, poniedziałek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
 "heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, poniedziałek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"

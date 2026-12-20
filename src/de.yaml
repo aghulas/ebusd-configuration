@@ -4307,6 +4307,41 @@ S64 upper load increase with a flue gas damper, raw: S64 obere Leistungsanhebung
 S34 maximum number of start attempts: S34 maximale Anzahl der Startversuche
 S11 minimum load, raw: S11 Minimalleistung, roh
 
+# older WTC automats 03.xx and 12.xx, RAM, hypotheses h031 to h055
+standby flag of the boiler automat, RAM 0x20; hypothesis, not established: Standby-Kennung des Feuerungsautomaten, RAM 0x20; Hypothese, nicht belegt
+standby flag (vendor symbol ESTANDBY): Standby-Kennung (Herstellersymbol ESTANDBY)
+demand bits of the boiler automat, RAM 0x21; hypothesis, not established: Anforderungsbits des Feuerungsautomaten, RAM 0x21; Hypothese, nicht belegt
+winter/summer flag (vendor symbol WI_SO): Winter/Sommer-Kennung (Herstellersymbol WI_SO)
+flag of the vendor symbol TKKB, meaning not known: Kennung des Herstellersymbols TKKB, Bedeutung unbekannt
+release bits of the boiler automat, RAM 0x22; hypothesis, not established: Freigabebits des Feuerungsautomaten, RAM 0x22; Hypothese, nicht belegt
+flag of the vendor symbol ThFrS_HZ (heating), meaning not known: Kennung des Herstellersymbols ThFrS_HZ (Heizung), Bedeutung unbekannt
+flag of the vendor symbol ThFrS_WW (hot water), meaning not known: Kennung des Herstellersymbols ThFrS_WW (Warmwasser), Bedeutung unbekannt
+inputs of the boiler automat, RAM 0x27; hypothesis, not established: Eingänge des Feuerungsautomaten, RAM 0x27; Hypothese, nicht belegt
+input H1: Eingang H1
+input H2 (vendor symbol WW_STOP): Eingang H2 (Herstellersymbol WW_STOP)
+flame: Flamme
+pump flag of the boiler automat, RAM 0x28; hypothesis, not established: Pumpenkennung des Feuerungsautomaten, RAM 0x28; Hypothese, nicht belegt
+flag of the vendor symbol PUWWANF, meaning not known: Kennung des Herstellersymbols PUWWANF, Bedeutung unbekannt
+outputs of the boiler automat, RAM 0x2b; hypothesis, not established: Ausgänge des Feuerungsautomaten, RAM 0x2b; Hypothese, nicht belegt
+gas valve 1: Gasventil 1
+gas valve 2: Gasventil 2
+output MFA (vendor symbol VV): Ausgang MFA (Herstellersymbol VV)
+output VA (vendor symbol VM): Ausgang VA (Herstellersymbol VM)
+pump: Pumpe
+ignition output of the boiler automat, RAM 0x2c; hypothesis, not established: Zündausgang des Feuerungsautomaten, RAM 0x2c; Hypothese, nicht belegt
+ignition: Zündung
+byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw; hypothesis, not established: Byte des Feuerungsautomaten bei RAM 0x5b, vom Herstellerwerkzeug als Fühler hydraulische Weiche B11 angezeigt, roh; Hypothese, nicht belegt
+raw byte (vendor symbol MENU_NR): Rohbyte (Herstellersymbol MENU_NR)
+outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established: Außentemperatur des Feuerungsautomaten, RAM 0x5f; Hypothese, nicht belegt
+outside temperature, sensor B1: Außentemperatur, Fühler B1
+flue gas temperature of the boiler automat, RAM 0x60; hypothesis, not established: Abgastemperatur des Feuerungsautomaten, RAM 0x60; Hypothese, nicht belegt
+flow temperature B12 of the boiler automat, RAM 0x64; hypothesis, not established: Vorlauftemperatur B12 des Feuerungsautomaten, RAM 0x64; Hypothese, nicht belegt
+flow temperature, NTC sensor B12: Vorlauftemperatur, NTC-Fühler B12
+buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established: Puffertemperatur des Feuerungsautomaten, RAM 0x66; Hypothese, nicht belegt
+buffer temperature, sensor B10: Puffertemperatur, Fühler B10
+flow temperature of the boiler automat, RAM 0x68; hypothesis, not established: Vorlauftemperatur des Feuerungsautomaten, RAM 0x68; Hypothese, nicht belegt
+flow temperature of the eSTB sensor: Vorlauftemperatur des eSTB-Fühlers
+
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 1, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"
 "heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "Heizprogramm 1, Montag, Heizphase 2, nur lesbar: beobachtet als Heizphase der Fernbedienstation 1, geschrieben über 35.w.fs1"

@@ -1,6 +1,7 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
+import "./hypotheses_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -178,4 +179,60 @@ namespace ga315 {
     @maxLength(4)
     ign2: IGN;
   }
+
+  // --- RAM reads whose meaning comes from the vendor service tool's symbol file alone, never
+  // read on any bus: the automat answers 50 00 in the established reads of this file.
+  // Hypotheses at the user level NOT_YET_CONFIRMED, records of the workbench ---
+
+  /** standby flag of the boiler automat, RAM 0x20; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatStandby is Wolf.HcGa315AutomatStandby;
+
+  /** demand bits of the boiler automat, RAM 0x21; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatDemandBits is Wolf.HcGa315AutomatDemandBits;
+
+  /** release bits of the boiler automat, RAM 0x22; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatReleaseBits is Wolf.HcGa315AutomatReleaseBits;
+
+  /** inputs of the boiler automat, RAM 0x27; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatInputs is Wolf.HcGa315AutomatInputs;
+
+  /** pump flag of the boiler automat, RAM 0x28; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatPumpFlag is Wolf.HcGa315AutomatPumpFlag;
+
+  /** outputs of the boiler automat, RAM 0x2b; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatOutputs is Wolf.HcGa315AutomatOutputs;
+
+  /** ignition output of the boiler automat, RAM 0x2c; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatIgnition is Wolf.HcGa315AutomatIgnition;
+
+  /** byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatSeparatorByte is Wolf.HcGa315AutomatSeparatorByte;
+
+  /** outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatOutsideTemp is Wolf.HcGa315AutomatOutsideTemp;
+
+  /** flue gas temperature of the boiler automat, RAM 0x60; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatFlueGasTemp is Wolf.HcGa315AutomatFlueGasTemp;
+
+  /** flow temperature B12 of the boiler automat, RAM 0x64; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatSupplyTempB12 is Wolf.HcGa315AutomatSupplyTempB12;
+
+  /** buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatBufferTemp is Wolf.HcGa315AutomatBufferTemp;
+
+  /** flow temperature of the boiler automat, RAM 0x68; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatSupplyTemp is Wolf.HcGa315AutomatSupplyTemp;
 }

@@ -448,6 +448,41 @@ S64 upper load increase with a flue gas damper, raw: S64 bovenste vermogensverho
 S34 maximum number of start attempts: S34 maximaal aantal startpogingen
 S11 minimum load, raw: S11 minimaal vermogen, ruw
 
+# older WTC automats 03.xx and 12.xx, RAM, hypotheses h031 to h055
+standby flag of the boiler automat, RAM 0x20; hypothesis, not established: standby-vlag van de branderautomaat, RAM 0x20; hypothese, niet vastgesteld
+standby flag (vendor symbol ESTANDBY): standby-vlag (fabrikantsymbool ESTANDBY)
+demand bits of the boiler automat, RAM 0x21; hypothesis, not established: aanvraagbits van de branderautomaat, RAM 0x21; hypothese, niet vastgesteld
+winter/summer flag (vendor symbol WI_SO): winter/zomer-vlag (fabrikantsymbool WI_SO)
+flag of the vendor symbol TKKB, meaning not known: vlag van het fabrikantsymbool TKKB, betekenis onbekend
+release bits of the boiler automat, RAM 0x22; hypothesis, not established: vrijgavebits van de branderautomaat, RAM 0x22; hypothese, niet vastgesteld
+flag of the vendor symbol ThFrS_HZ (heating), meaning not known: vlag van het fabrikantsymbool ThFrS_HZ (verwarming), betekenis onbekend
+flag of the vendor symbol ThFrS_WW (hot water), meaning not known: vlag van het fabrikantsymbool ThFrS_WW (warm water), betekenis onbekend
+inputs of the boiler automat, RAM 0x27; hypothesis, not established: ingangen van de branderautomaat, RAM 0x27; hypothese, niet vastgesteld
+input H1: ingang H1
+input H2 (vendor symbol WW_STOP): ingang H2 (fabrikantsymbool WW_STOP)
+flame: vlam
+pump flag of the boiler automat, RAM 0x28; hypothesis, not established: pompvlag van de branderautomaat, RAM 0x28; hypothese, niet vastgesteld
+flag of the vendor symbol PUWWANF, meaning not known: vlag van het fabrikantsymbool PUWWANF, betekenis onbekend
+outputs of the boiler automat, RAM 0x2b; hypothesis, not established: uitgangen van de branderautomaat, RAM 0x2b; hypothese, niet vastgesteld
+gas valve 1: gasklep 1
+gas valve 2: gasklep 2
+output MFA (vendor symbol VV): uitgang MFA (fabrikantsymbool VV)
+output VA (vendor symbol VM): uitgang VA (fabrikantsymbool VM)
+pump: pomp
+ignition output of the boiler automat, RAM 0x2c; hypothesis, not established: ontstekingsuitgang van de branderautomaat, RAM 0x2c; hypothese, niet vastgesteld
+ignition: ontsteking
+byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw; hypothesis, not established: byte van de branderautomaat op RAM 0x5b die de fabrikanttool toont als voeler open verdeler B11, ruw; hypothese, niet vastgesteld
+raw byte (vendor symbol MENU_NR): ruwe byte (fabrikantsymbool MENU_NR)
+outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established: buitentemperatuur van de branderautomaat, RAM 0x5f; hypothese, niet vastgesteld
+outside temperature, sensor B1: buitentemperatuur, voeler B1
+flue gas temperature of the boiler automat, RAM 0x60; hypothesis, not established: rookgastemperatuur van de branderautomaat, RAM 0x60; hypothese, niet vastgesteld
+flow temperature B12 of the boiler automat, RAM 0x64; hypothesis, not established: vertrektemperatuur B12 van de branderautomaat, RAM 0x64; hypothese, niet vastgesteld
+flow temperature, NTC sensor B12: vertrektemperatuur, NTC-voeler B12
+buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established: buffertemperatuur van de branderautomaat, RAM 0x66; hypothese, niet vastgesteld
+buffer temperature, sensor B10: buffertemperatuur, voeler B10
+flow temperature of the boiler automat, RAM 0x68; hypothesis, not established: vertrektemperatuur van de branderautomaat, RAM 0x68; hypothese, niet vastgesteld
+flow temperature of the eSTB sensor: vertrektemperatuur van de eSTB-voeler
+
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, maandag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
 "heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, maandag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"

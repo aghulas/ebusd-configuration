@@ -1,6 +1,7 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
+import "./hypotheses_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -136,6 +137,58 @@ namespace ga12 {
     @unit("%")
     LoadMaxDHW: U1L;
   }
+
+  // --- RAM reads whose meaning comes from the vendor service tool's symbol file alone, never
+  // read on any bus: the automat answers 50 00 in the established reads of this file.
+  // Hypotheses at the user level NOT_YET_CONFIRMED, records of the workbench ---
+
+  /** standby flag of the boiler automat, RAM 0x20; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatStandby is Wolf.HcGa12AutomatStandby;
+
+  /** demand bits of the boiler automat, RAM 0x21; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatDemandBits is Wolf.HcGa12AutomatDemandBits;
+
+  /** release bits of the boiler automat, RAM 0x22; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatReleaseBits is Wolf.HcGa12AutomatReleaseBits;
+
+  /** inputs of the boiler automat, RAM 0x27; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatInputs is Wolf.HcGa12AutomatInputs;
+
+  /** pump flag of the boiler automat, RAM 0x28; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatPumpFlag is Wolf.HcGa12AutomatPumpFlag;
+
+  /** outputs of the boiler automat, RAM 0x2b; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatOutputs is Wolf.HcGa12AutomatOutputs;
+
+  /** ignition output of the boiler automat, RAM 0x2c; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatIgnition is Wolf.HcGa12AutomatIgnition;
+
+  /** byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatSeparatorByte is Wolf.HcGa12AutomatSeparatorByte;
+
+  /** outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatOutsideTemp is Wolf.HcGa12AutomatOutsideTemp;
+
+  /** flue gas temperature of the boiler automat, RAM 0x60; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatFlueGasTemp is Wolf.HcGa12AutomatFlueGasTemp;
+
+  /** buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatBufferTemp is Wolf.HcGa12AutomatBufferTemp;
+
+  /** flow temperature of the boiler automat, RAM 0x68; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatSupplyTemp is Wolf.HcGa12AutomatSupplyTemp;
 }
 
 // Gas type of a WTC-A automat (parameter P11): bits 4 and 5 of EEPROM 0x19 hold the index of the
