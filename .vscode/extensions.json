@@ -4,6 +4,6 @@
     "typespec.typespec-vscode",
     "ebusd.ebus-notebook",
     "redhat.vscode-yaml",
-    "lokalise.i18n-ally",
+    "lokalise.i18n-ally"
   ]
 }
