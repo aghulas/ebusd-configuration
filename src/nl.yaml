@@ -409,6 +409,45 @@ heating release from input H1: vrijgave verwarming via ingang H1
 "on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations)": "bij een WTC-GB gelijk aan Pump; bij een alleenstaande gasketel WTC 25-A of 45-A aan zolang de brander in werking is, geen circulatiepomp (gezien op twee andere installaties)"
 "storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one": "temperatuur van het opslagvat; welke voeler het is (buffervoeler B10 of B11 bij een WTC-A) is niet vastgesteld; zonder voeler niet beschikbaar"
 
+# boiler automat R5 memory, hypotheses h026 to h030
+hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established: warmwateraanvraag van de branderautomaat, RAM 0x21 bit 1; hypothese, niet vastgesteld
+heating release of the boiler automat, RAM 0x25 bit 1; hypothesis, not established: vrijgave verwarming van de branderautomaat, RAM 0x25 bit 1; hypothese, niet vastgesteld
+current fault code of the boiler automat, RAM 0x65; hypothesis, not established: actuele storingscode van de branderautomaat, RAM 0x65; hypothese, niet vastgesteld
+hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established: warmwatertemperatuur van de branderautomaat, RAM 0x6a; hypothese, niet vastgesteld
+manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established: fabrikantinstellingen van de branderautomaat (S-codes), EEPROM 0x02 tot 0x17, ruwe waarden; hypothese, niet vastgesteld
+hot-water demand: warmwateraanvraag
+heating release: vrijgave verwarming
+current fault code, 0 = none: actuele storingscode, 0 = geen
+hot-water temperature, -40 when no sensor is fitted: warmwatertemperatuur, -40 zonder voeler
+S01 restart option: S01 optie herstart
+S03 valve check option: S03 optie ventielcontrole
+S02 air pressure switch checked during the pre-purge only: S02 luchtdrukschakelaar alleen tijdens het voorspoelen gecontroleerd
+bit not named by the tool: bit zonder naam in de tool
+S42 air pressure switch option: S42 optie luchtdrukschakelaar
+S43 valve proving option: S43 optie ventieldichtheidscontrole
+S41 gas pressure switch option: S41 optie gasdrukschakelaar
+S21 pre-purge time, raw: S21 voorspoeltijd, ruw
+S24 safety time, raw: S24 veiligheidstijd, ruw
+S23 post-purge time, raw: S23 naspoeltijd, ruw
+S22 maximum stabilisation time, raw: S22 maximale stabilisatietijd, ruw
+S52 pre-purge fan speed, raw: S52 ventilatortoerental voorspoelen, ruw
+S53 post-purge fan speed, raw: S53 ventilatortoerental naspoelen, ruw
+"fan configuration byte: S55 pulses per revolution in bits 5 and 6, fan speed sampling flag in bit 7, raw": "configuratiebyte van de ventilator: S55 pulsen per omwenteling in bits 5 en 6, bemonsteringsvlag van het toerental in bit 7, ruw"
+S51 upper input limit of the maximum speed, raw: S51 bovenste ingangsgrens van het maximumtoerental, ruw
+limit of the maximum fan speed, no S code, raw: grens van het maximale ventilatortoerental, zonder S-code, ruw
+S12 cut-out temperature of the safety temperature limiter, raw: S12 uitschakeltemperatuur van de maximaalthermostaat, ruw
+S13 cut-out temperature of the temperature monitor, raw: S13 uitschakeltemperatuur van de temperatuurbewaking, ruw
+S32 ionisation threshold for flame on in operation, raw: S32 ionisatiedrempel vlam aan tijdens bedrijf, ruw
+S33 ionisation threshold for flame off in operation, raw: S33 ionisatiedrempel vlam uit tijdens bedrijf, ruw
+S31 ionisation threshold for flame on at the end of the stabilisation time, raw: S31 ionisatiedrempel vlam aan aan het einde van de stabilisatietijd, ruw
+S44 test time of the valve proving at the pre-purge, raw: S44 testtijd van de ventieldichtheidscontrole bij het voorspoelen, ruw
+S45 test time of the valve proving at the post-purge, raw: S45 testtijd van de ventieldichtheidscontrole bij het naspoelen, ruw
+"LPG byte: S62 start load in bits 0 to 3, S61 load reduction in bits 4 to 7, raw": "lpg-byte: S62 startvermogen in bits 0 tot 3, S61 vermogensreductie in bits 4 tot 7, ruw"
+S63 lower load increase in a cascade, raw: S63 onderste vermogensverhoging in cascade, ruw
+S64 upper load increase with a flue gas damper, raw: S64 bovenste vermogensverhoging met rookgasklep, ruw
+S34 maximum number of start attempts: S34 maximaal aantal startpogingen
+S11 minimum load, raw: S11 minimaal vermogen, ruw
+
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, maandag, verwarmingsfase 1, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"
 "heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "stookprogramma 1, maandag, verwarmingsfase 2, alleen leesbaar: gezien als de verwarmingsfase van afstandsbedieningseenheid 1, geschreven via 35.w.fs1"

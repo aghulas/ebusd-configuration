@@ -1,6 +1,7 @@
 import "@ebusd/ebus-typespec";
 import "../_templates.tsp";
 import "./_templates.tsp";
+import "./wtc_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -175,3 +176,137 @@ model HcSwitchOnAdvance is CrcRead<fifths>;
 /** start optimisation the room unit currently applies (vendor form, register 315) */
 @ext(0x31, 0x3b, 0x01)
 model HcCurrentStartOptimisation is CrcRead<minutes>;
+
+// --- memory of the WTC-GB automat R5 (50 00): hypotheses h026 to h030 of the workbench ---
+
+/** hot-water demand of the boiler automat, RAM 0x21 bit 1 */
+@inherit(memr)
+@ext(0x7d, 0x01, 0x21)
+model HcAutomatDHWDemand {
+  /** hot-water demand */
+  @values(_onoff)
+  DHWDemand: BI1;
+}
+
+/** heating release of the boiler automat, RAM 0x25 bit 1 */
+@inherit(memr)
+@ext(0x79, 0x01, 0x25)
+model HcAutomatHeatingRelease {
+  /** heating release */
+  @values(_onoff)
+  HeatingRelease: BI1;
+}
+
+/** current fault code of the boiler automat, RAM 0x65 */
+@inherit(memr)
+@ext(0x39, 0x01, 0x65)
+model HcAutomatFaultCode {
+  /** current fault code, 0 = none */
+  FaultCode: UCH;
+}
+
+/** hot-water temperature of the boiler automat, RAM 0x6a */
+@inherit(memr)
+@ext(0x36, 0x01, 0x6a)
+model HcAutomatDHWTemp {
+  /** hot-water temperature, -40 when no sensor is fitted */
+  DHWTemp: temp0s;
+}
+
+/** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values */
+@inherit(memr)
+@ext(0x32, 0xb2, 0x02, 0x92, 0x0e)
+model HcManufacturerSettings {
+  /** S01 restart option */
+  @values(_onoff)
+  Restart: BI0;
+
+  /** S03 valve check option */
+  @values(_onoff)
+  ValveCheck: BI1;
+
+  /** S02 air pressure switch checked during the pre-purge only */
+  @values(_onoff)
+  AirPressurePrePurgeOnly: BI2;
+
+  /** bit not named by the tool */
+  Ukn3: BI3;
+
+  /** S42 air pressure switch option */
+  @values(_onoff)
+  AirPressureSwitch: BI4;
+
+  /** S43 valve proving option */
+  @values(_onoff)
+  ValveProving: BI5;
+
+  /** S41 gas pressure switch option */
+  @values(_onoff)
+  GasPressureSwitch: BI6;
+
+  /** bit not named by the tool */
+  Ukn7: BI7;
+
+  /** S21 pre-purge time, raw */
+  PrePurgeTime: UCH;
+
+  /** S24 safety time, raw */
+  SafetyTime: UCH;
+
+  /** S23 post-purge time, raw */
+  PostPurgeTime: UCH;
+
+  /** S22 maximum stabilisation time, raw */
+  StabilisationTimeMax: UCH;
+
+  /** S52 pre-purge fan speed, raw */
+  PrePurgeSpeed: UCH;
+
+  /** S53 post-purge fan speed, raw */
+  PostPurgeSpeed: UCH;
+
+  /** fan configuration byte: S55 pulses per revolution in bits 5 and 6, fan speed sampling flag in bit 7, raw */
+  FanConfig: UCH;
+
+  /** S51 upper input limit of the maximum speed, raw */
+  MaxSpeedInputLimit: UCH;
+
+  /** limit of the maximum fan speed, no S code, raw */
+  MaxSpeedLimit: UCH;
+
+  /** S12 cut-out temperature of the safety temperature limiter, raw */
+  STBCutOutTemp: UCH;
+
+  /** S13 cut-out temperature of the temperature monitor, raw */
+  TWCutOutTemp: UCH;
+
+  /** S32 ionisation threshold for flame on in operation, raw */
+  IonisationOn: UCH;
+
+  /** S33 ionisation threshold for flame off in operation, raw */
+  IonisationOff: UCH;
+
+  /** S31 ionisation threshold for flame on at the end of the stabilisation time, raw */
+  IonisationStabilisationEnd: UCH;
+
+  /** S44 test time of the valve proving at the pre-purge, raw */
+  ValveProvingTimePrePurge: UCH;
+
+  /** S45 test time of the valve proving at the post-purge, raw */
+  ValveProvingTimePostPurge: UCH;
+
+  /** LPG byte: S62 start load in bits 0 to 3, S61 load reduction in bits 4 to 7, raw */
+  LPGLoad: UCH;
+
+  /** S63 lower load increase in a cascade, raw */
+  CascadeLoadIncrease: UCH;
+
+  /** S64 upper load increase with a flue gas damper, raw */
+  FlueGasDamperLoadIncrease: UCH;
+
+  /** S34 maximum number of start attempts */
+  StartAttemptsMax: UCH;
+
+  /** S11 minimum load, raw */
+  MinLoad: UCH;
+}

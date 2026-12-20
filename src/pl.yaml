@@ -403,6 +403,45 @@ burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 an
 on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations): w WTC-GB równy Pump; w pojedynczym kotle gazowym WTC 25-A lub 45-A zał., gdy palnik pracuje, a nie pompa cyrkulacyjna (widziane w dwóch innych instalacjach)
 storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one: temperatura zasobnika; nie ustalono, który to czujnik (bufor B10 lub B11 w WTC-A); niedostępna bez czujnika
 
+# boiler automat R5 memory, hypotheses h026 to h030
+hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established: zapotrzebowanie na CWU w automacie kotła, RAM 0x21 bit 1; hipoteza, nieustalona
+heating release of the boiler automat, RAM 0x25 bit 1; hypothesis, not established: zezwolenie na ogrzewanie w automacie kotła, RAM 0x25 bit 1; hipoteza, nieustalona
+current fault code of the boiler automat, RAM 0x65; hypothesis, not established: bieżący kod usterki automatu kotła, RAM 0x65; hipoteza, nieustalona
+hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established: temperatura CWU w automacie kotła, RAM 0x6a; hipoteza, nieustalona
+manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established: ustawienia producenta automatu kotła (kody S), EEPROM od 0x02 do 0x17, wartości surowe; hipoteza, nieustalona
+hot-water demand: zapotrzebowanie na CWU
+heating release: zezwolenie na ogrzewanie
+current fault code, 0 = none: bieżący kod usterki, 0 = brak
+hot-water temperature, -40 when no sensor is fitted: temperatura CWU, -40 bez czujnika
+S01 restart option: S01 opcja ponownego startu
+S03 valve check option: S03 opcja kontroli zaworów
+S02 air pressure switch checked during the pre-purge only: S02 presostat powietrza sprawdzany tylko podczas przewietrzania wstępnego
+bit not named by the tool: bit bez nazwy w narzędziu
+S42 air pressure switch option: S42 opcja presostatu powietrza
+S43 valve proving option: S43 opcja kontroli szczelności zaworów
+S41 gas pressure switch option: S41 opcja presostatu gazu
+S21 pre-purge time, raw: S21 czas przewietrzania wstępnego, surowy
+S24 safety time, raw: S24 czas bezpieczeństwa, surowy
+S23 post-purge time, raw: S23 czas przewietrzania końcowego, surowy
+S22 maximum stabilisation time, raw: S22 maksymalny czas stabilizacji, surowy
+S52 pre-purge fan speed, raw: S52 prędkość wentylatora przy przewietrzaniu wstępnym, surowa
+S53 post-purge fan speed, raw: S53 prędkość wentylatora przy przewietrzaniu końcowym, surowa
+"fan configuration byte: S55 pulses per revolution in bits 5 and 6, fan speed sampling flag in bit 7, raw": "bajt konfiguracji wentylatora: S55 impulsy na obrót w bitach 5 i 6, znacznik próbkowania prędkości w bicie 7, surowy"
+S51 upper input limit of the maximum speed, raw: S51 górna granica wejściowa prędkości maksymalnej, surowa
+limit of the maximum fan speed, no S code, raw: granica maksymalnej prędkości wentylatora, bez kodu S, surowa
+S12 cut-out temperature of the safety temperature limiter, raw: S12 temperatura wyłączenia ogranicznika temperatury bezpieczeństwa, surowa
+S13 cut-out temperature of the temperature monitor, raw: S13 temperatura wyłączenia czujnika nadzoru temperatury, surowa
+S32 ionisation threshold for flame on in operation, raw: S32 próg jonizacji płomień obecny podczas pracy, surowy
+S33 ionisation threshold for flame off in operation, raw: S33 próg jonizacji brak płomienia podczas pracy, surowy
+S31 ionisation threshold for flame on at the end of the stabilisation time, raw: S31 próg jonizacji płomień obecny na końcu czasu stabilizacji, surowy
+S44 test time of the valve proving at the pre-purge, raw: S44 czas testu szczelności zaworów przy przewietrzaniu wstępnym, surowy
+S45 test time of the valve proving at the post-purge, raw: S45 czas testu szczelności zaworów przy przewietrzaniu końcowym, surowy
+"LPG byte: S62 start load in bits 0 to 3, S61 load reduction in bits 4 to 7, raw": "bajt LPG: S62 moc startowa w bitach od 0 do 3, S61 redukcja mocy w bitach od 4 do 7, surowy"
+S63 lower load increase in a cascade, raw: S63 dolne zwiększenie mocy w kaskadzie, surowe
+S64 upper load increase with a flue gas damper, raw: S64 górne zwiększenie mocy z klapą spalin, surowe
+S34 maximum number of start attempts: S34 maksymalna liczba prób startu
+S11 minimum load, raw: S11 moc minimalna, surowa
+
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, poniedziałek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
 "heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, poniedziałek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"

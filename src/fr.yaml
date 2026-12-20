@@ -266,6 +266,45 @@ WCM-CUI software version (info value i45): version du logiciel WCM-CUI (valeur d
 "room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "consigne de température ambiante hors-gel, en lecture seule : vue comme la consigne de la commande à distance 1, écrite via 35.w.fs1"
 "hot water excess over its setpoint, as a temperature difference; which parameter it is is not established": "surélévation de l'ECS au-dessus de sa consigne, en différence de température ; le paramètre correspondant n'est pas établi"
 
+# boiler automat R5 memory, hypotheses h026 to h030
+hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established: demande d'eau chaude de l'automate de la chaudière, RAM 0x21 bit 1 ; hypothèse, non établie
+heating release of the boiler automat, RAM 0x25 bit 1; hypothesis, not established: libération du chauffage dans l'automate de la chaudière, RAM 0x25 bit 1 ; hypothèse, non établie
+current fault code of the boiler automat, RAM 0x65; hypothesis, not established: code de défaut en cours de l'automate de la chaudière, RAM 0x65 ; hypothèse, non établie
+hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established: température d'eau chaude de l'automate de la chaudière, RAM 0x6a ; hypothèse, non établie
+manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established: réglages constructeur de l'automate de la chaudière (codes S), EEPROM 0x02 à 0x17, valeurs brutes ; hypothèse, non établie
+hot-water demand: demande d'eau chaude
+heating release: libération du chauffage
+current fault code, 0 = none: code de défaut en cours, 0 = aucun
+hot-water temperature, -40 when no sensor is fitted: température d'eau chaude, -40 sans sonde
+S01 restart option: S01 option redémarrage
+S03 valve check option: S03 option contrôle des vannes
+S02 air pressure switch checked during the pre-purge only: S02 pressostat d'air contrôlé pendant la pré-ventilation seulement
+bit not named by the tool: bit non nommé par l'outil
+S42 air pressure switch option: S42 option pressostat d'air
+S43 valve proving option: S43 option contrôle d'étanchéité des vannes
+S41 gas pressure switch option: S41 option pressostat gaz
+S21 pre-purge time, raw: S21 durée de pré-ventilation, brute
+S24 safety time, raw: S24 temps de sécurité, brut
+S23 post-purge time, raw: S23 durée de post-ventilation, brute
+S22 maximum stabilisation time, raw: S22 temps de stabilisation maximal, brut
+S52 pre-purge fan speed, raw: S52 vitesse du ventilateur en pré-ventilation, brute
+S53 post-purge fan speed, raw: S53 vitesse du ventilateur en post-ventilation, brute
+"fan configuration byte: S55 pulses per revolution in bits 5 and 6, fan speed sampling flag in bit 7, raw": "octet de configuration du ventilateur : S55 impulsions par tour aux bits 5 et 6, indicateur d'échantillonnage de la vitesse au bit 7, brut"
+S51 upper input limit of the maximum speed, raw: S51 limite haute d'entrée de la vitesse maximale, brute
+limit of the maximum fan speed, no S code, raw: limite de la vitesse maximale du ventilateur, sans code S, brute
+S12 cut-out temperature of the safety temperature limiter, raw: S12 température de coupure du limiteur de température de sécurité, brute
+S13 cut-out temperature of the temperature monitor, raw: S13 température de coupure du contrôleur de température, brute
+S32 ionisation threshold for flame on in operation, raw: S32 seuil d'ionisation flamme présente en fonctionnement, brut
+S33 ionisation threshold for flame off in operation, raw: S33 seuil d'ionisation flamme absente en fonctionnement, brut
+S31 ionisation threshold for flame on at the end of the stabilisation time, raw: S31 seuil d'ionisation flamme présente à la fin du temps de stabilisation, brut
+S44 test time of the valve proving at the pre-purge, raw: S44 durée du contrôle d'étanchéité des vannes en pré-ventilation, brute
+S45 test time of the valve proving at the post-purge, raw: S45 durée du contrôle d'étanchéité des vannes en post-ventilation, brute
+"LPG byte: S62 start load in bits 0 to 3, S61 load reduction in bits 4 to 7, raw": "octet propane : S62 puissance de démarrage aux bits 0 à 3, S61 réduction de puissance aux bits 4 à 7, brut"
+S63 lower load increase in a cascade, raw: S63 augmentation basse de puissance en cascade, brute
+S64 upper load increase with a flue gas damper, raw: S64 augmentation haute de puissance avec clapet de fumées, brute
+S34 maximum number of start attempts: S34 nombre maximal de tentatives de démarrage
+S11 minimum load, raw: S11 puissance minimale, brute
+
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "programme de chauffe 1, lundi, plage horaire 1, en lecture seule : vue comme la plage de la commande à distance 1, écrite via 35.w.fs1"
 "heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "programme de chauffe 1, lundi, plage horaire 2, en lecture seule : vue comme la plage de la commande à distance 1, écrite via 35.w.fs1"
