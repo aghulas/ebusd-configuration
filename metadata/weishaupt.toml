@@ -591,6 +591,70 @@ fluegasdamperloadincrease = { label = { en = "S64 flue gas damper load increase"
 startattemptsmax = { label = { en = "S34 maximum start attempts", fr = "S34 nombre maximal de tentatives de démarrage", de = "S34 maximale Startversuche", nl = "S34 maximaal aantal startpogingen", pl = "S34 maks. liczba prób startu", it = "S34 numero massimo tentativi di avvio" } }
 minload = { label = { en = "S11 minimum load", fr = "S11 puissance minimale", de = "S11 Minimalleistung", nl = "S11 minimaal vermogen", pl = "S11 moc minimalna", it = "S11 potenza minima" } }
 
+# Older WTC automats 03.xx and 12.xx, RAM read as hypotheses (h031 to h055).
+
+[fields.ga_automatstandby]
+include = "memory"
+standby = { label = { en = "Standby flag (ESTANDBY)", fr = "Indicateur de veille (ESTANDBY)", de = "Standby-Kennung (ESTANDBY)", nl = "Standby-vlag (ESTANDBY)", pl = "Znacznik czuwania (ESTANDBY)", it = "Indicatore di standby (ESTANDBY)" } }
+
+[fields.ga_automatdemandbits]
+include = "memory"
+dhwdemand = { label = { en = "Hot-water demand", fr = "Demande d'eau chaude", de = "Warmwasseranforderung", nl = "Warmwateraanvraag", pl = "Zapotrzebowanie na CWU", it = "Richiesta acqua calda" } }
+wintersummer = { label = { en = "Winter/summer flag (WI_SO)", fr = "Indicateur hiver/été (WI_SO)", de = "Winter/Sommer-Kennung (WI_SO)", nl = "Winter/zomer-vlag (WI_SO)", pl = "Znacznik zima/lato (WI_SO)", it = "Indicatore inverno/estate (WI_SO)" } }
+tkkb = { label = { en = "Flag TKKB", fr = "Indicateur TKKB", de = "Kennung TKKB", nl = "Vlag TKKB", pl = "Znacznik TKKB", it = "Indicatore TKKB" } }
+
+[fields.ga_automatreleasebits]
+include = "memory"
+heatingrelease = { label = { en = "Heating release", fr = "Libération du chauffage", de = "Heizungsfreigabe", nl = "Vrijgave verwarming", pl = "Zezwolenie na ogrzewanie", it = "Abilitazione riscaldamento" } }
+thfrsheating = { label = { en = "Flag ThFrS_HZ", fr = "Indicateur ThFrS_HZ", de = "Kennung ThFrS_HZ", nl = "Vlag ThFrS_HZ", pl = "Znacznik ThFrS_HZ", it = "Indicatore ThFrS_HZ" } }
+thfrsdhw = { label = { en = "Flag ThFrS_WW", fr = "Indicateur ThFrS_WW", de = "Kennung ThFrS_WW", nl = "Vlag ThFrS_WW", pl = "Znacznik ThFrS_WW", it = "Indicatore ThFrS_WW" } }
+
+[fields.ga_automatinputs]
+include = "memory"
+inputh1 = { label = { en = "Input H1", fr = "Entrée H1", de = "Eingang H1", nl = "Ingang H1", pl = "Wejście H1", it = "Ingresso H1" } }
+inputh2 = { label = { en = "Input H2", fr = "Entrée H2", de = "Eingang H2", nl = "Ingang H2", pl = "Wejście H2", it = "Ingresso H2" } }
+flame = { label = { en = "Flame", fr = "Flamme", de = "Flamme", nl = "Vlam", pl = "Płomień", it = "Fiamma" } }
+
+[fields.ga_automatpumpflag]
+include = "memory"
+puwwanf = { label = { en = "Flag PUWWANF", fr = "Indicateur PUWWANF", de = "Kennung PUWWANF", nl = "Vlag PUWWANF", pl = "Znacznik PUWWANF", it = "Indicatore PUWWANF" } }
+
+[fields.ga_automatoutputs]
+include = "memory"
+gasvalve1 = { label = { en = "Gas valve 1", fr = "Vanne gaz 1", de = "Gasventil 1", nl = "Gasklep 1", pl = "Zawór gazowy 1", it = "Valvola gas 1" } }
+gasvalve2 = { label = { en = "Gas valve 2", fr = "Vanne gaz 2", de = "Gasventil 2", nl = "Gasklep 2", pl = "Zawór gazowy 2", it = "Valvola gas 2" } }
+outputmfa = { label = { en = "Output MFA", fr = "Sortie MFA", de = "Ausgang MFA", nl = "Uitgang MFA", pl = "Wyjście MFA", it = "Uscita MFA" } }
+outputva = { label = { en = "Output VA", fr = "Sortie VA", de = "Ausgang VA", nl = "Uitgang VA", pl = "Wyjście VA", it = "Uscita VA" } }
+pump = { label = { en = "Pump", fr = "Circulateur", de = "Pumpe", nl = "Pomp", pl = "Pompa", it = "Pompa" } }
+
+[fields.ga_automatignition]
+include = "memory"
+ignition = { label = { en = "Ignition", fr = "Allumage", de = "Zündung", nl = "Ontsteking", pl = "Zapłon", it = "Accensione" } }
+
+[fields.ga_automatseparatorbyte]
+include = "memory"
+value = { label = { en = "Hydraulic separator sensor B11 (MENU_NR)", fr = "Sonde de bouteille de découplage B11 (MENU_NR)", de = "Fühler hydraulische Weiche B11 (MENU_NR)", nl = "Voeler open verdeler B11 (MENU_NR)", pl = "Czujnik sprzęgła hydraulicznego B11 (MENU_NR)", it = "Sonda separatore idraulico B11 (MENU_NR)" } }
+
+[fields.ga_automatoutsidetemp]
+include = "memory"
+outsidetemp = { label = { en = "Outside temperature B1", fr = "Température extérieure B1", de = "Außentemperatur B1", nl = "Buitentemperatuur B1", pl = "Temperatura zewnętrzna B1", it = "Temperatura esterna B1" } }
+
+[fields.ga_automatfluegastemp]
+include = "memory"
+fluegastemp = { label = { en = "Flue gas temperature", fr = "Température des fumées", de = "Abgastemperatur", nl = "Rookgastemperatuur", pl = "Temperatura spalin", it = "Temperatura fumi" } }
+
+[fields.ga_automatsupplytempb12]
+include = "memory"
+supplytempb12 = { label = { en = "Flow temperature B12", fr = "Température de départ B12", de = "Vorlauftemperatur B12", nl = "Vertrektemperatuur B12", pl = "Temperatura zasilania B12", it = "Temperatura di mandata B12" } }
+
+[fields.ga_automatbuffertemp]
+include = "memory"
+buffertemp = { label = { en = "Buffer temperature B10", fr = "Température du ballon tampon B10", de = "Puffertemperatur B10", nl = "Buffertemperatuur B10", pl = "Temperatura bufora B10", it = "Temperatura puffer B10" } }
+
+[fields.ga_automatsupplytemp]
+include = "memory"
+supplytemp = { label = { en = "Flow temperature (eSTB)", fr = "Température de départ (eSTB)", de = "Vorlauftemperatur (eSTB)", nl = "Vertrektemperatuur (eSTB)", pl = "Temperatura zasilania (eSTB)", it = "Temperatura di mandata (eSTB)" } }
+
 # absent: the value a temperature reads when its sensor is not fitted. Boilers -40 (seen on the
 # outside, hot-water and separator registers and in RAM, evidence bc-info-values, bc-live-values);
 # system manager and heating modules -100.0 (seen on the outside temperature of the modules and on
@@ -1317,6 +1381,281 @@ fields = "manufacturersettings"
 status = "hypothesis"
 hypothesis = "h030"
 evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatStandby"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Standby flag (automat)", fr = "Indicateur de veille (automate)", de = "Standby-Kennung (Automat)", nl = "Standby-vlag (automaat)", pl = "Znacznik czuwania (automat)", it = "Indicatore di standby (centralina)" }
+fields = "ga_automatstandby"
+status = "hypothesis"
+hypothesis = "h031"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatDemandBits"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Demand bits (automat)", fr = "Bits de demande (automate)", de = "Anforderungsbits (Automat)", nl = "Aanvraagbits (automaat)", pl = "Bity żądań (automat)", it = "Bit di richiesta (centralina)" }
+fields = "ga_automatdemandbits"
+status = "hypothesis"
+hypothesis = "h032"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatReleaseBits"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Release bits (automat)", fr = "Bits de libération (automate)", de = "Freigabebits (Automat)", nl = "Vrijgavebits (automaat)", pl = "Bity zezwoleń (automat)", it = "Bit di abilitazione (centralina)" }
+fields = "ga_automatreleasebits"
+status = "hypothesis"
+hypothesis = "h033"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatInputs"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Inputs (automat)", fr = "Entrées (automate)", de = "Eingänge (Automat)", nl = "Ingangen (automaat)", pl = "Wejścia (automat)", it = "Ingressi (centralina)" }
+fields = "ga_automatinputs"
+status = "hypothesis"
+hypothesis = "h034"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatPumpFlag"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Pump flag (automat)", fr = "Indicateur de pompe (automate)", de = "Pumpenkennung (Automat)", nl = "Pompvlag (automaat)", pl = "Znacznik pompy (automat)", it = "Indicatore pompa (centralina)" }
+fields = "ga_automatpumpflag"
+status = "hypothesis"
+hypothesis = "h035"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatOutputs"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Outputs (automat)", fr = "Sorties (automate)", de = "Ausgänge (Automat)", nl = "Uitgangen (automaat)", pl = "Wyjścia (automat)", it = "Uscite (centralina)" }
+fields = "ga_automatoutputs"
+status = "hypothesis"
+hypothesis = "h036"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatIgnition"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Ignition (automat)", fr = "Allumage (automate)", de = "Zündung (Automat)", nl = "Ontsteking (automaat)", pl = "Zapłon (automat)", it = "Accensione (centralina)" }
+fields = "ga_automatignition"
+status = "hypothesis"
+hypothesis = "h037"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatSeparatorByte"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Separator sensor byte (automat)", fr = "Octet sonde de bouteille de découplage (automate)", de = "Byte Fühler hydraulische Weiche (Automat)", nl = "Byte voeler open verdeler (automaat)", pl = "Bajt czujnika sprzęgła (automat)", it = "Byte sonda separatore (centralina)" }
+fields = "ga_automatseparatorbyte"
+status = "hypothesis"
+hypothesis = "h038"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatOutsideTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Outside temperature (automat)", fr = "Température extérieure (automate)", de = "Außentemperatur (Automat)", nl = "Buitentemperatuur (automaat)", pl = "Temperatura zewnętrzna (automat)", it = "Temperatura esterna (centralina)" }
+fields = "ga_automatoutsidetemp"
+status = "hypothesis"
+hypothesis = "h039"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatFlueGasTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flue gas temperature (automat)", fr = "Température des fumées (automate)", de = "Abgastemperatur (Automat)", nl = "Rookgastemperatuur (automaat)", pl = "Temperatura spalin (automat)", it = "Temperatura fumi (centralina)" }
+fields = "ga_automatfluegastemp"
+status = "hypothesis"
+hypothesis = "h040"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatSupplyTempB12"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flow temperature B12 (automat)", fr = "Température de départ B12 (automate)", de = "Vorlauftemperatur B12 (Automat)", nl = "Vertrektemperatuur B12 (automaat)", pl = "Temperatura zasilania B12 (automat)", it = "Temperatura di mandata B12 (centralina)" }
+fields = "ga_automatsupplytempb12"
+status = "hypothesis"
+hypothesis = "h041"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatBufferTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Buffer temperature (automat)", fr = "Température du ballon tampon (automate)", de = "Puffertemperatur (Automat)", nl = "Buffertemperatuur (automaat)", pl = "Temperatura bufora (automat)", it = "Temperatura puffer (centralina)" }
+fields = "ga_automatbuffertemp"
+status = "hypothesis"
+hypothesis = "h042"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatSupplyTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flow temperature (automat)", fr = "Température de départ (automate)", de = "Vorlauftemperatur (Automat)", nl = "Vertrektemperatuur (automaat)", pl = "Temperatura zasilania (automat)", it = "Temperatura di mandata (centralina)" }
+fields = "ga_automatsupplytemp"
+status = "hypothesis"
+hypothesis = "h043"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatStandby"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Standby flag (automat)", fr = "Indicateur de veille (automate)", de = "Standby-Kennung (Automat)", nl = "Standby-vlag (automaat)", pl = "Znacznik czuwania (automat)", it = "Indicatore di standby (centralina)" }
+fields = "ga_automatstandby"
+status = "hypothesis"
+hypothesis = "h044"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatDemandBits"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Demand bits (automat)", fr = "Bits de demande (automate)", de = "Anforderungsbits (Automat)", nl = "Aanvraagbits (automaat)", pl = "Bity żądań (automat)", it = "Bit di richiesta (centralina)" }
+fields = "ga_automatdemandbits"
+status = "hypothesis"
+hypothesis = "h045"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatReleaseBits"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Release bits (automat)", fr = "Bits de libération (automate)", de = "Freigabebits (Automat)", nl = "Vrijgavebits (automaat)", pl = "Bity zezwoleń (automat)", it = "Bit di abilitazione (centralina)" }
+fields = "ga_automatreleasebits"
+status = "hypothesis"
+hypothesis = "h046"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatInputs"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Inputs (automat)", fr = "Entrées (automate)", de = "Eingänge (Automat)", nl = "Ingangen (automaat)", pl = "Wejścia (automat)", it = "Ingressi (centralina)" }
+fields = "ga_automatinputs"
+status = "hypothesis"
+hypothesis = "h047"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatPumpFlag"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Pump flag (automat)", fr = "Indicateur de pompe (automate)", de = "Pumpenkennung (Automat)", nl = "Pompvlag (automaat)", pl = "Znacznik pompy (automat)", it = "Indicatore pompa (centralina)" }
+fields = "ga_automatpumpflag"
+status = "hypothesis"
+hypothesis = "h048"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatOutputs"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Outputs (automat)", fr = "Sorties (automate)", de = "Ausgänge (Automat)", nl = "Uitgangen (automaat)", pl = "Wyjścia (automat)", it = "Uscite (centralina)" }
+fields = "ga_automatoutputs"
+status = "hypothesis"
+hypothesis = "h049"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatIgnition"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Ignition (automat)", fr = "Allumage (automate)", de = "Zündung (Automat)", nl = "Ontsteking (automaat)", pl = "Zapłon (automat)", it = "Accensione (centralina)" }
+fields = "ga_automatignition"
+status = "hypothesis"
+hypothesis = "h050"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatSeparatorByte"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Separator sensor byte (automat)", fr = "Octet sonde de bouteille de découplage (automate)", de = "Byte Fühler hydraulische Weiche (Automat)", nl = "Byte voeler open verdeler (automaat)", pl = "Bajt czujnika sprzęgła (automat)", it = "Byte sonda separatore (centralina)" }
+fields = "ga_automatseparatorbyte"
+status = "hypothesis"
+hypothesis = "h051"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatOutsideTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Outside temperature (automat)", fr = "Température extérieure (automate)", de = "Außentemperatur (Automat)", nl = "Buitentemperatuur (automaat)", pl = "Temperatura zewnętrzna (automat)", it = "Temperatura esterna (centralina)" }
+fields = "ga_automatoutsidetemp"
+status = "hypothesis"
+hypothesis = "h052"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatFlueGasTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flue gas temperature (automat)", fr = "Température des fumées (automate)", de = "Abgastemperatur (Automat)", nl = "Rookgastemperatuur (automaat)", pl = "Temperatura spalin (automat)", it = "Temperatura fumi (centralina)" }
+fields = "ga_automatfluegastemp"
+status = "hypothesis"
+hypothesis = "h053"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatBufferTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Buffer temperature (automat)", fr = "Température du ballon tampon (automate)", de = "Puffertemperatur (Automat)", nl = "Buffertemperatuur (automaat)", pl = "Temperatura bufora (automat)", it = "Temperatura puffer (centralina)" }
+fields = "ga_automatbuffertemp"
+status = "hypothesis"
+hypothesis = "h054"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatSupplyTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flow temperature (automat)", fr = "Température de départ (automate)", de = "Vorlauftemperatur (Automat)", nl = "Vertrektemperatuur (automaat)", pl = "Temperatura zasilania (automat)", it = "Temperatura di mandata (centralina)" }
+fields = "ga_automatsupplytemp"
+status = "hypothesis"
+hypothesis = "h055"
+evidence = ["wtc45a-third-party-data"]
 
 # --- boiler automats (08, 18) ----------------------------------------------------------------
 

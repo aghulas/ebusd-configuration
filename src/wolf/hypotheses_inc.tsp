@@ -310,3 +310,300 @@ model HcManufacturerSettings {
   /** S11 minimum load, raw */
   MinLoad: UCH;
 }
+
+// --- RAM of the older WTC gas automats 03.xx (board 362) and 12.xx (board 366) (50 00):
+// hypotheses h031 to h055 of the workbench, never read on a bus ---
+
+/** standby flag of the boiler automat, RAM 0x20 */
+@inherit(memr)
+@ext(0x7c, 0x01, 0x20)
+model HcGa315AutomatStandby {
+  /** standby flag (vendor symbol ESTANDBY) */
+  @values(_onoff)
+  Standby: BI1;
+}
+
+/** demand bits of the boiler automat, RAM 0x21 */
+@inherit(memr)
+@ext(0x7d, 0x01, 0x21)
+model HcGa315AutomatDemandBits {
+  /** hot-water demand */
+  @values(_onoff)
+  DHWDemand: BI1;
+
+  /** winter/summer flag (vendor symbol WI_SO) */
+  @values(_onoff)
+  WinterSummer: BI2;
+
+  /** flag of the vendor symbol TKKB, meaning not known */
+  @values(_onoff)
+  Tkkb: BI3;
+}
+
+/** release bits of the boiler automat, RAM 0x22 */
+@inherit(memr)
+@ext(0x7e, 0x01, 0x22)
+model HcGa315AutomatReleaseBits {
+  /** heating release */
+  @values(_onoff)
+  HeatingRelease: BI3;
+
+  /** flag of the vendor symbol ThFrS_HZ (heating), meaning not known */
+  @values(_onoff)
+  ThFrSHeating: BI6;
+
+  /** flag of the vendor symbol ThFrS_WW (hot water), meaning not known */
+  @values(_onoff)
+  ThFrSDHW: BI7;
+}
+
+/** inputs of the boiler automat, RAM 0x27 */
+@inherit(memr)
+@ext(0x7b, 0x01, 0x27)
+model HcGa315AutomatInputs {
+  /** input H1 */
+  @values(_onoff)
+  InputH1: BI0;
+
+  /** input H2 (vendor symbol WW_STOP) */
+  @values(_onoff)
+  InputH2: BI1;
+
+  /** flame */
+  @values(_onoff)
+  Flame: BI3;
+}
+
+/** pump flag of the boiler automat, RAM 0x28 */
+@inherit(memr)
+@ext(0x74, 0x01, 0x28)
+model HcGa315AutomatPumpFlag {
+  /** flag of the vendor symbol PUWWANF, meaning not known */
+  @values(_onoff)
+  Puwwanf: BI3;
+}
+
+/** outputs of the boiler automat, RAM 0x2b */
+@inherit(memr)
+@ext(0x77, 0x01, 0x2b)
+model HcGa315AutomatOutputs {
+  /** gas valve 1 */
+  @values(_onoff)
+  GasValve1: BI0;
+
+  /** gas valve 2 */
+  @values(_onoff)
+  GasValve2: BI1;
+
+  /** output MFA (vendor symbol VV) */
+  @values(_onoff)
+  OutputMFA: BI2;
+
+  /** output VA (vendor symbol VM) */
+  @values(_onoff)
+  OutputVA: BI3;
+
+  /** pump */
+  @values(_onoff)
+  Pump: BI6;
+}
+
+/** ignition output of the boiler automat, RAM 0x2c */
+@inherit(memr)
+@ext(0x70, 0x01, 0x2c)
+model HcGa315AutomatIgnition {
+  /** ignition */
+  @values(_onoff)
+  Ignition: BI5;
+}
+
+/** byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw */
+@inherit(memr)
+@ext(0x07, 0x01, 0x5b)
+model HcGa315AutomatSeparatorByte {
+  /** raw byte (vendor symbol MENU_NR) */
+  Value: SCH;
+}
+
+/** outside temperature of the boiler automat, RAM 0x5f */
+@inherit(memr)
+@ext(0x03, 0x01, 0x5f)
+model HcGa315AutomatOutsideTemp {
+  /** outside temperature, sensor B1 */
+  OutsideTemp: temp0s;
+}
+
+/** flue gas temperature of the boiler automat, RAM 0x60 */
+@inherit(memr)
+@ext(0x3c, 0x01, 0x60)
+model HcGa315AutomatFlueGasTemp {
+  /** flue gas temperature */
+  FlueGasTemp: temp0s;
+}
+
+/** flow temperature B12 of the boiler automat, RAM 0x64 */
+@inherit(memr)
+@ext(0x38, 0x01, 0x64)
+model HcGa315AutomatSupplyTempB12 {
+  /** flow temperature, NTC sensor B12 */
+  SupplyTempB12: temp0s;
+}
+
+/** buffer temperature of the boiler automat, RAM 0x66 */
+@inherit(memr)
+@ext(0x3a, 0x01, 0x66)
+model HcGa315AutomatBufferTemp {
+  /** buffer temperature, sensor B10 */
+  BufferTemp: temp0s;
+}
+
+/** flow temperature of the boiler automat, RAM 0x68 */
+@inherit(memr)
+@ext(0x34, 0x01, 0x68)
+model HcGa315AutomatSupplyTemp {
+  /** flow temperature of the eSTB sensor */
+  SupplyTemp: temp0s;
+}
+
+/** standby flag of the boiler automat, RAM 0x20 */
+@inherit(memr)
+@ext(0x7c, 0x01, 0x20)
+model HcGa12AutomatStandby {
+  /** standby flag (vendor symbol ESTANDBY) */
+  @values(_onoff)
+  Standby: BI1;
+}
+
+/** demand bits of the boiler automat, RAM 0x21 */
+@inherit(memr)
+@ext(0x7d, 0x01, 0x21)
+model HcGa12AutomatDemandBits {
+  /** hot-water demand */
+  @values(_onoff)
+  DHWDemand: BI1;
+
+  /** winter/summer flag (vendor symbol WI_SO) */
+  @values(_onoff)
+  WinterSummer: BI2;
+
+  /** flag of the vendor symbol TKKB, meaning not known */
+  @values(_onoff)
+  Tkkb: BI3;
+}
+
+/** release bits of the boiler automat, RAM 0x22 */
+@inherit(memr)
+@ext(0x7e, 0x01, 0x22)
+model HcGa12AutomatReleaseBits {
+  /** heating release */
+  @values(_onoff)
+  HeatingRelease: BI2;
+
+  /** flag of the vendor symbol ThFrS_HZ (heating), meaning not known */
+  @values(_onoff)
+  ThFrSHeating: BI5;
+
+  /** flag of the vendor symbol ThFrS_WW (hot water), meaning not known */
+  @values(_onoff)
+  ThFrSDHW: BI6;
+}
+
+/** inputs of the boiler automat, RAM 0x27 */
+@inherit(memr)
+@ext(0x7b, 0x01, 0x27)
+model HcGa12AutomatInputs {
+  /** input H1 */
+  @values(_onoff)
+  InputH1: BI0;
+
+  /** input H2 (vendor symbol WW_STOP) */
+  @values(_onoff)
+  InputH2: BI1;
+
+  /** flame */
+  @values(_onoff)
+  Flame: BI3;
+}
+
+/** pump flag of the boiler automat, RAM 0x28 */
+@inherit(memr)
+@ext(0x74, 0x01, 0x28)
+model HcGa12AutomatPumpFlag {
+  /** flag of the vendor symbol PUWWANF, meaning not known */
+  @values(_onoff)
+  Puwwanf: BI3;
+}
+
+/** outputs of the boiler automat, RAM 0x2b */
+@inherit(memr)
+@ext(0x77, 0x01, 0x2b)
+model HcGa12AutomatOutputs {
+  /** gas valve 1 */
+  @values(_onoff)
+  GasValve1: BI0;
+
+  /** gas valve 2 */
+  @values(_onoff)
+  GasValve2: BI1;
+
+  /** output MFA (vendor symbol VV) */
+  @values(_onoff)
+  OutputMFA: BI2;
+
+  /** output VA (vendor symbol VM) */
+  @values(_onoff)
+  OutputVA: BI3;
+
+  /** pump */
+  @values(_onoff)
+  Pump: BI6;
+}
+
+/** ignition output of the boiler automat, RAM 0x2c */
+@inherit(memr)
+@ext(0x70, 0x01, 0x2c)
+model HcGa12AutomatIgnition {
+  /** ignition */
+  @values(_onoff)
+  Ignition: BI5;
+}
+
+/** byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw */
+@inherit(memr)
+@ext(0x07, 0x01, 0x5b)
+model HcGa12AutomatSeparatorByte {
+  /** raw byte (vendor symbol MENU_NR) */
+  Value: SCH;
+}
+
+/** outside temperature of the boiler automat, RAM 0x5f */
+@inherit(memr)
+@ext(0x03, 0x01, 0x5f)
+model HcGa12AutomatOutsideTemp {
+  /** outside temperature, sensor B1 */
+  OutsideTemp: temp0s;
+}
+
+/** flue gas temperature of the boiler automat, RAM 0x60 */
+@inherit(memr)
+@ext(0x3c, 0x01, 0x60)
+model HcGa12AutomatFlueGasTemp {
+  /** flue gas temperature */
+  FlueGasTemp: temp0s;
+}
+
+/** buffer temperature of the boiler automat, RAM 0x66 */
+@inherit(memr)
+@ext(0x3a, 0x01, 0x66)
+model HcGa12AutomatBufferTemp {
+  /** buffer temperature, sensor B10 */
+  BufferTemp: temp0s;
+}
+
+/** flow temperature of the boiler automat, RAM 0x68 */
+@inherit(memr)
+@ext(0x34, 0x01, 0x68)
+model HcGa12AutomatSupplyTemp {
+  /** flow temperature of the eSTB sensor */
+  SupplyTemp: temp0s;
+}

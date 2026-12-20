@@ -305,6 +305,41 @@ S64 upper load increase with a flue gas damper, raw: S64 augmentation haute de p
 S34 maximum number of start attempts: S34 nombre maximal de tentatives de démarrage
 S11 minimum load, raw: S11 puissance minimale, brute
 
+# older WTC automats 03.xx and 12.xx, RAM, hypotheses h031 to h055
+standby flag of the boiler automat, RAM 0x20; hypothesis, not established: indicateur de veille de l'automate de la chaudière, RAM 0x20 ; hypothèse, non établie
+standby flag (vendor symbol ESTANDBY): indicateur de veille (symbole constructeur ESTANDBY)
+demand bits of the boiler automat, RAM 0x21; hypothesis, not established: bits de demande de l'automate de la chaudière, RAM 0x21 ; hypothèse, non établie
+winter/summer flag (vendor symbol WI_SO): indicateur hiver/été (symbole constructeur WI_SO)
+flag of the vendor symbol TKKB, meaning not known: indicateur du symbole constructeur TKKB, signification inconnue
+release bits of the boiler automat, RAM 0x22; hypothesis, not established: bits de libération de l'automate de la chaudière, RAM 0x22 ; hypothèse, non établie
+flag of the vendor symbol ThFrS_HZ (heating), meaning not known: indicateur du symbole constructeur ThFrS_HZ (chauffage), signification inconnue
+flag of the vendor symbol ThFrS_WW (hot water), meaning not known: indicateur du symbole constructeur ThFrS_WW (eau chaude), signification inconnue
+inputs of the boiler automat, RAM 0x27; hypothesis, not established: entrées de l'automate de la chaudière, RAM 0x27 ; hypothèse, non établie
+input H1: entrée H1
+input H2 (vendor symbol WW_STOP): entrée H2 (symbole constructeur WW_STOP)
+flame: flamme
+pump flag of the boiler automat, RAM 0x28; hypothesis, not established: indicateur de pompe de l'automate de la chaudière, RAM 0x28 ; hypothèse, non établie
+flag of the vendor symbol PUWWANF, meaning not known: indicateur du symbole constructeur PUWWANF, signification inconnue
+outputs of the boiler automat, RAM 0x2b; hypothesis, not established: sorties de l'automate de la chaudière, RAM 0x2b ; hypothèse, non établie
+gas valve 1: vanne gaz 1
+gas valve 2: vanne gaz 2
+output MFA (vendor symbol VV): sortie MFA (symbole constructeur VV)
+output VA (vendor symbol VM): sortie VA (symbole constructeur VM)
+pump: circulateur
+ignition output of the boiler automat, RAM 0x2c; hypothesis, not established: sortie d'allumage de l'automate de la chaudière, RAM 0x2c ; hypothèse, non établie
+ignition: allumage
+byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw; hypothesis, not established: octet de l'automate de la chaudière en RAM 0x5b que l'outil constructeur affiche comme sonde de bouteille de découplage B11, brut ; hypothèse, non établie
+raw byte (vendor symbol MENU_NR): octet brut (symbole constructeur MENU_NR)
+outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established: température extérieure de l'automate de la chaudière, RAM 0x5f ; hypothèse, non établie
+outside temperature, sensor B1: température extérieure, sonde B1
+flue gas temperature of the boiler automat, RAM 0x60; hypothesis, not established: température des fumées de l'automate de la chaudière, RAM 0x60 ; hypothèse, non établie
+flow temperature B12 of the boiler automat, RAM 0x64; hypothesis, not established: température de départ B12 de l'automate de la chaudière, RAM 0x64 ; hypothèse, non établie
+flow temperature, NTC sensor B12: température de départ, sonde CTN B12
+buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established: température du ballon tampon de l'automate de la chaudière, RAM 0x66 ; hypothèse, non établie
+buffer temperature, sensor B10: température du ballon tampon, sonde B10
+flow temperature of the boiler automat, RAM 0x68; hypothesis, not established: température de départ de l'automate de la chaudière, RAM 0x68 ; hypothèse, non établie
+flow temperature of the eSTB sensor: température de départ de la sonde eSTB
+
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
 "heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "programme de chauffe 1, lundi, plage horaire 1, en lecture seule : vue comme la plage de la commande à distance 1, écrite via 35.w.fs1"
 "heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "programme de chauffe 1, lundi, plage horaire 2, en lecture seule : vue comme la plage de la commande à distance 1, écrite via 35.w.fs1"
