@@ -10,7 +10,7 @@ namespace Wolf;
 
 @zz(0x75) // room unit of heating circuit #2 (FS)
 namespace fs2 {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h003, h004, h005): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h003 to h005, h024): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
@@ -25,6 +25,10 @@ namespace fs2 {
   /** screed drying function; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model ScreedDryingFunction is Wolf.HcScreedDryingFunction;
+
+  /** switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model SwitchOnAdvance is Wolf.HcSwitchOnAdvance;
 
   // Heat demand, passive: sent by this room unit (QQ 0x70, its master address) to master
   // 0xf1, whose slave address has no file of its own. 0xf1 is the cascade manager on the
