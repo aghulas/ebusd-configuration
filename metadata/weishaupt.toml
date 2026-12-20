@@ -5834,7 +5834,7 @@ message = "DHWMaxTemp"
 kind = "setting"
 menu = "dhw"
 label = { en = "Hot water maximum", fr = "ECS maximum", de = "Warmwasser maximal", nl = "Warm water maximum", pl = "Maksimum CWU", it = "Massimo ACS" }
-evidence = ["ebusd-test-session-2026-12-18"]
+evidence = ["ebusd-test-session-2026-12-18", "service-tool-pass-2026-12-20"]
 
 [[entry]]
 circuits = ["ka"]
@@ -5842,7 +5842,7 @@ message = "DHWMaxLoad"
 kind = "setting"
 menu = "dhw"
 label = { en = "Maximum load for hot water", fr = "Charge max. ECS", de = "Maximale Last Warmwasser", nl = "Maximale belasting warm water", pl = "Maksymalne obciążenie dla CWU", it = "Carico massimo per ACS" }
-evidence = ["ebusd-test-session-2026-12-18"]
+evidence = ["ebusd-test-session-2026-12-18", "service-tool-pass-2026-12-20"]
 
 [[entry]]
 circuits = ["ka"]
