@@ -1,0 +1,739 @@
+# Polish translations of the comments, same format as de.yaml: English comment as key.
+# A comment without an entry stays in English. Names, value lists and units are not translated.
+#
+# Entries for the Weishaupt / Kromschroeder files of the wolf folder (NN.w.*.tsp, wtc_inc.tsp,
+# broadcast.tsp). Written by the project in ordinary Polish heating vocabulary: no Polish
+# edition of the vendor's manuals was read and no Polish-speaking reader has checked them yet
+# (proposed). Terms: evidence/terms.md of the workbench, section "Polish terms".
+
+temperature: temperatura
+temperature difference: różnica temperatur
+outside temperature: temperatura zewnętrzna
+outside temperature, weighted over time: temperatura zewnętrzna, uśredniona w czasie
+outside temperature, -100.0 when the module has no outside sensor: temperatura zewnętrzna, -100.0, gdy moduł nie ma czujnika zewnętrznego
+room temperature in whole degrees, -100 when the room unit sends none: temperatura pomieszczenia w pełnych stopniach, -100, gdy moduł pokojowy jej nie wysyła
+outside sensor B1: czujnik zewnętrzny B1
+room temperature: temperatura pomieszczenia
+room-thermostat temperature, 0x8000 when no room thermostat is connected: temperatura termostatu pokojowego, 0x8000, gdy termostat pokojowy nie jest podłączony
+normal room temperature setpoint: normalna zadana temperatura pomieszczenia
+setback room temperature setpoint: obniżona zadana temperatura pomieszczenia
+room temperature setpoint of the frost protection: zadana temperatura pomieszczenia ochrony przed zamarzaniem
+outside temperature below which the frost protection starts; 1.0 = off: temperatura zewnętrzna, poniżej której włącza się ochrona przed zamarzaniem; 1.0 = wył.
+outside temperature of the summer / winter changeover: temperatura zewnętrzna przełączania lato / zima
+steepness of the heating curve: nachylenie krzywej grzewczej
+lead time of the optimised switch-on, in minutes (steps of 15); 0 = off: wyprzedzenie optymalizacji załączenia, w minutach (co 15); 0 = wył.
+operating mode: tryb pracy
+flow temperature of the heating circuit: temperatura zasilania obiegu grzewczego
+flow setpoint of the heating circuit: zadana temperatura zasilania obiegu grzewczego
+actual flow temperature: rzeczywista temperatura zasilania
+maximum flow temperature: maksymalna temperatura zasilania
+minimum flow temperature: minimalna temperatura zasilania
+heat demand of the heating circuit: zapotrzebowanie na ciepło obiegu grzewczego
+boiler boost offset: podwyższenie temperatury kotła
+"boiler boost offset: added to the flow setpoint for the demand to the heat source": "podwyższenie temperatury kotła: dodawane do zadanej temperatury zasilania w żądaniu do źródła ciepła"
+boiler temperature: temperatura kotła
+boiler flow temperature: temperatura zasilania kotła
+boiler flow setpoint: zadana temperatura zasilania kotła
+return temperature: temperatura powrotu
+flue gas temperature: temperatura spalin
+return, flue gas, flow and outside temperature: temperatura powrotu, spalin, zasilania i zewnętrzna
+burner load: moc palnika
+current burner load: aktualna moc palnika
+minimum burner load: minimalna moc palnika
+maximum burner load: maksymalna moc palnika
+burner load of the first boiler: moc palnika pierwszego kotła
+burner load of the second boiler: moc palnika drugiego kotła
+current burner modulation: aktualna modulacja palnika
+ionisation signal: sygnał jonizacji
+set speed of the PWM pump: zadana prędkość pompy PWM
+burner load, ionisation signal and pump speed: moc palnika, sygnał jonizacji i prędkość pompy
+actual fan speed in 1/s (info value i23 shows six times this value): rzeczywista prędkość wentylatora w 1/s (wartość informacyjna i23 pokazuje sześciokrotność tej wartości)
+maximum flow temperature (parameter P31): maksymalna temperatura zasilania (parametr P31)
+minimum flow temperature (parameter P30): minimalna temperatura zasilania (parametr P30)
+special level in heating operation (parameter P18): poziom specjalny w trybie ogrzewania (parametr P18)
+service interval, in burner hours (parameter P70): interwał serwisowy, w godzinach pracy palnika (parametr P70)
+ignition rating (parameter P35): moc zapłonu (parametr P35)
+flue gas temperature at which the burner is switched off (parameter P33): temperatura spalin, przy której palnik jest wyłączany (parametr P33)
+minimum boiler rating (parameter P36): minimalna moc kotła (parametr P36)
+maximum rating in heating operation (parameter P37): maksymalna moc w trybie ogrzewania (parametr P37)
+minimum pump rating in heating operation (parameter P44): minimalna moc pompy w trybie ogrzewania (parametr P44)
+maximum pump rating in heating operation (parameter P45): maksymalna moc pompy w trybie ogrzewania (parametr P45)
+flow to return temperature difference of the pump control (parameter P48): różnica temperatur zasilania i powrotu dla regulacji pompy (parametr P48)
+pump run-on time after heating operation (parameter P41): czas wybiegu pompy po trybie ogrzewania (parametr P41)
+flow temperature excess while the hot water is loaded (parameter P50): podwyższenie temperatury zasilania podczas ładowania CWU (parametr P50)
+maximum rating in hot-water operation (parameter P38): maksymalna moc w trybie CWU (parametr P38)
+pump rating in hot-water operation (parameter P46): moc pompy w trybie CWU (parametr P46)
+pump run-on time after hot-water operation (parameter P42): czas wybiegu pompy po trybie CWU (parametr P42)
+"address of the boiler in the cascade (parameter P12): 1 for boiler A, 2 for boiler B": "adres kotła w kaskadzie (parametr P12): 1 dla kotła A, 2 dla kotła B"
+"heating-specialist parameters: flow temperature limits, special level, service interval, ignition rating": "parametry serwisowe: granice temperatury zasilania, poziom specjalny, interwał serwisowy, moc zapłonu"
+"heating-specialist parameters: flue gas switch-off temperature, boiler and pump rating limits in heating operation": "parametry serwisowe: temperatura wyłączenia spalin, granice mocy kotła i pompy w trybie ogrzewania"
+"heating-specialist parameters: flow to return difference, pump run-on after heating, hot-water excess": "parametry serwisowe: różnica zasilanie–powrót, wybieg pompy po ogrzewaniu, podwyższenie dla CWU"
+"heating-specialist parameters: boiler and pump rating and pump run-on in hot-water operation": "parametry serwisowe: moc kotła i pompy oraz wybieg pompy w trybie CWU"
+operating phase: faza pracy
+burner operating phase: faza pracy palnika
+burner operating hours: godziny pracy palnika
+burner starts: starty palnika
+blocking time before a further boiler of the cascade is switched on: czas blokady przed załączeniem kolejnego kotła kaskady
+running time after which the boiler sequence of the cascade changes over: czas pracy, po którym zmienia się kolejność kotłów kaskady
+factor 1/P of the power controller of the cascade: współczynnik 1/P regulatora mocy kaskady
+factor I of the power controller of the cascade: współczynnik I regulatora mocy kaskady
+upper limit of the optimal operating range of the cascade: górna granica optymalnego zakresu pracy kaskady
+lower limit of the optimal operating range of the cascade: dolna granica optymalnego zakresu pracy kaskady
+control variation of the heating circuit (parameter 315): wariant regulacji obiegu grzewczego (parametr 315)
+control variation of a heating circuit: wariant regulacji obiegu grzewczego
+de-couple sensor B22 (hydraulic separator or plate exchanger, secondary side): czujnik sprzęgła B22 (sprzęgło hydrauliczne lub wymiennik płytowy, strona wtórna)
+minimum temperature at the de-couple sensor: minimalna temperatura na czujniku sprzęgła
+domestic hot water temperature: temperatura ciepłej wody użytkowej
+domestic hot water sensor B3: czujnik ciepłej wody użytkowej B3
+domestic hot water setpoint: zadana temperatura ciepłej wody użytkowej
+configured hot water setpoint: skonfigurowana zadana temperatura CWU
+priority of the hot water loading over the heating circuit: priorytet ładowania CWU względem obiegu grzewczego
+hot water loading with priority over the heating circuit, in parallel with it, or sliding: ładowanie CWU z priorytetem względem obiegu grzewczego, równolegle z nim lub przesuwnie
+hot water switching differential, below the setpoint: histereza CWU, poniżej wartości zadanej
+maximum hot water loading time: maksymalny czas ładowania CWU
+hot water setpoint of the legionella protection: zadana temperatura CWU ochrony przed legionellą
+running time of the circulation pump during legionella protection: czas pracy pompy cyrkulacyjnej podczas ochrony przed legionellą
+fault (F) or warning (W): usterka (F) lub ostrzeżenie (W)
+day of the week: dzień tygodnia
+day of the week, or off: dzień tygodnia lub wył.
+off or on: wył. lub zał.
+day of the legionella protection: dzień ochrony przed legionellą
+circulation pump during the legionella protection: pompa cyrkulacyjna podczas ochrony przed legionellą
+temperature level during a holiday period: poziom temperatury w okresie urlopu
+operating mode of a heating circuit: tryb pracy obiegu grzewczego
+date and time set for the whole installation: data i godzina ustawione dla całej instalacji
+time: godzina
+date: data
+"W57/F57: communication between the automat and its operating unit faulty": "W57/F57: błędna komunikacja między automatem a jego panelem obsługi"
+"F55: reset too often": "F55: zbyt częste odblokowania"
+"F53: supply voltage or mains frequency out of tolerance": "F53: napięcie zasilania lub częstotliwość sieci poza tolerancją"
+"F52: burner data record error": "F52: błąd zestawu danych palnika"
+"F51: boiler data record error": "F51: błąd zestawu danych kotła"
+"F49: input H2 closed while set for a condensate lifting unit": "F49: wejście H2 zamknięte, gdy jest ustawione dla pompki kondensatu"
+"W48/F48: run time of the flue gas damper exceeded": "W48/F48: przekroczony czas przestawienia klapy spalin"
+"W47: gas pressure too low": "W47: zbyt niskie ciśnienie gazu"
+"F46: pressure on the flue gas side too high": "F46: zbyt wysokie ciśnienie po stronie spalin"
+"F45: air pressure switch does not switch": "F45: presostat powietrza nie przełącza"
+"F44: fan standstill check failed": "F44: nieudana kontrola postoju wentylatora"
+"F43: fan does not reach the requested speed": "F43: wentylator nie osiąga żądanej prędkości"
+"F41: gas valve leaking": "F41: nieszczelny zawór gazowy"
+"W39: de-coupling sensor defective": "W39: uszkodzony czujnik sprzęgła"
+"F38: flue gas pressure switch does not release at the fan standstill check": "F38: presostat spalin nie zwalnia przy kontroli postoju wentylatora"
+"F37: return sensor defective": "F37: uszkodzony czujnik powrotu"
+"F36: water pressure too low": "F36: zbyt niskie ciśnienie wody"
+"F35: flow sensor defective": "F35: uszkodzony czujnik zasilania"
+"W34: hot-water sensor defective": "W34: uszkodzony czujnik CWU"
+"W33: outside sensor defective": "W33: uszkodzony czujnik zewnętrzny"
+"F32: air pressure switch not in its rest position": "F32: presostat powietrza nie jest w położeniu spoczynkowym"
+"F31: flue gas sensor defective": "F31: uszkodzony czujnik spalin"
+"F30: sensor of the safety temperature limiter defective": "F30: uszkodzony czujnik ogranicznika temperatury bezpieczeństwa"
+"W24: input H2 closed while set as a lockout input": "W24: wejście H2 zamknięte, gdy jest ustawione jako wejście blokady"
+"F23: flame signal without a flame": "F23: sygnał płomienia bez płomienia"
+"W22: flame lost during operation": "W22: zanik płomienia podczas pracy"
+"W21/F21: no flame at burner start": "W21/F21: brak płomienia przy starcie palnika"
+"W18/F18: difference between limiter and flow temperature too large": "W18/F18: zbyt duża różnica między temperaturą ogranicznika a temperaturą zasilania"
+"W16: flue gas temperature too high": "W16: zbyt wysoka temperatura spalin"
+"W15/F15: difference between flow and return temperature too large": "W15/F15: zbyt duża różnica między temperaturą zasilania a temperaturą powrotu"
+"W14: temperature at the safety limiter rises too fast": "W14: zbyt szybki wzrost temperatury na ograniczniku bezpieczeństwa"
+"W12: temperature at the safety limiter, flow or return sensor above 95 °C": "W12: temperatura na ograniczniku bezpieczeństwa, czujniku zasilania lub powrotu powyżej 95 °C"
+"F11: temperature at the safety limiter above 105 °C": "F11: temperatura na ograniczniku bezpieczeństwa powyżej 105 °C"
+switching differential of the calorifier: histereza zasobnika
+operating hours, burner hours and burner starts: godziny pracy, godziny pracy palnika i starty palnika
+heat demand of the cascade manager to the first boiler: zapotrzebowanie na ciepło menedżera kaskady do pierwszego kotła
+heat demand of the cascade manager to the second boiler: zapotrzebowanie na ciepło menedżera kaskady do drugiego kotła
+heat demand of the cascade manager to the third boiler: zapotrzebowanie na ciepło menedżera kaskady do trzeciego kotła
+heat demand of the cascade manager to the fourth boiler: zapotrzebowanie na ciepło menedżera kaskady do czwartego kotła
+flow temperature (info value i35): temperatura zasilania (wartość informacyjna i35)
+return temperature (info value i37): temperatura powrotu (wartość informacyjna i37)
+flue gas temperature (info value i31): temperatura spalin (wartość informacyjna i31)
+outside temperature (info value i33): temperatura zewnętrzna (wartość informacyjna i33)
+domestic hot water temperature (info value i34): temperatura ciepłej wody użytkowej (wartość informacyjna i34)
+hydraulic separator temperature (info value i39): temperatura sprzęgła hydraulicznego (wartość informacyjna i39)
+WCM-CPU software version (info value i44): wersja oprogramowania WCM-CPU (wartość informacyjna i44)
+WCM-CUI software version (info value i45): wersja oprogramowania WCM-CUI (wartość informacyjna i45)
+"setback room temperature setpoint, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "obniżona zadana temperatura pomieszczenia, tylko do odczytu: widziana jako wartość zadana modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "zadana temperatura pomieszczenia ochrony przed zamarzaniem, tylko do odczytu: widziana jako wartość zadana modułu pokojowego 1, zapisywana przez 35.w.fs1"
+boiler of the cascade, by its letter: kocioł kaskady, według jego litery
+boiler sequence 1, first position: kolejność kotłów 1, pierwsza pozycja
+boiler sequence 1, second position: kolejność kotłów 1, druga pozycja
+boiler sequence 2, first position: kolejność kotłów 2, pierwsza pozycja
+boiler sequence 2, second position: kolejność kotłów 2, druga pozycja
+calorifier (buffer storage) excess, to make up for the losses of the pipes (parameter 561): podwyższenie dla zasobnika (bufora), kompensujące straty na rurach (parametr 561)
+day of the end of summer time (parameter 594): dzień końca czasu letniego (parametr 594)
+day of the start of summer time (parameter 593): dzień początku czasu letniego (parametr 593)
+de-couple excess over the system setpoint (parameter 551): podwyższenie dla sprzęgła ponad wartość zadaną instalacji (parametr 551)
+de-couple maximum temperature (parameter 553): maksymalna temperatura sprzęgła (parametr 553)
+heating circuit type: typ obiegu grzewczego
+heating circuit type, read only: typ obiegu grzewczego, tylko do odczytu
+"reduced periods: frost protection or setback (parameter 501), read only": "okresy obniżone: ochrona przed zamarzaniem lub obniżenie (parametr 501), tylko do odczytu"
+building construction, heavy or light (parameter 504), read only: konstrukcja budynku, ciężka lub lekka (parametr 504), tylko do odczytu
+temperature level of the reduced periods of a heating circuit (same list as the holiday level): poziom temperatury okresów obniżonych obiegu grzewczego (ta sama lista co poziom urlopowy)
+building construction: konstrukcja budynku
+modulation differential added to the system setpoint for the modulation limit (parameter 538): różnica modulacji dodawana do wartości zadanej instalacji dla granicy modulacji (parametr 538)
+month of the end of summer time (parameter 594): miesiąc końca czasu letniego (parametr 594)
+month of the start of summer time (parameter 593): miesiąc początku czasu letniego (parametr 593)
+outside temperature, mixed: temperatura zewnętrzna, mieszana
+primary sensor B24 of the plate exchanger; -100.0 when not fitted: czujnik strony pierwotnej B24 wymiennika płytowego; -100.0, gdy nie jest zamontowany
+reduced hot-water setpoint (parameter 573): obniżona zadana temperatura CWU (parametr 573)
+start time of the legionella protection (parameter 581): godzina rozpoczęcia ochrony przed legionellą (parametr 581)
+maximum hot-water temperature: maksymalna temperatura CWU
+mixer parameter: parametr zaworu mieszającego
+reduced hot-water setpoint: obniżona zadana temperatura CWU
+running time of the circulation pump during the legionella protection: czas pracy pompy cyrkulacyjnej podczas ochrony przed legionellą
+day of the start of summer time: dzień początku czasu letniego
+month of the start of summer time: miesiąc początku czasu letniego
+day of the end of summer time: dzień końca czasu letniego
+month of the end of summer time: miesiąc końca czasu letniego
+state of the mixer-circuit pump: stan pompy obiegu z zaworem mieszającym
+"state of the H1 digital input: on while its contact is closed": "stan wejścia cyfrowego H1: zał., gdy jego styk jest zwarty"
+circulation return temperature setpoint: zadana temperatura powrotu cyrkulacji
+flow temperature (info value i30): temperatura zasilania (wartość informacyjna i30)
+return temperature (info value i36): temperatura powrotu (wartość informacyjna i36)
+building type, 0 or 1 (parameter P21): typ budynku, 0 lub 1 (parametr P21)
+burner rating of stage 1 (parameter P36): moc palnika stopnia 1 (parametr P36)
+burner rating of stage 2 (parameter P37): moc palnika stopnia 2 (parametr P37)
+"burner short-cycle lock (parameter P34): 0 where the panel shows ---": "blokada taktowania palnika (parametr P34): 0 tam, gdzie panel pokazuje ---"
+burner stage mode (parameter P38): tryb stopni palnika (parametr P38)
+circulation pump run-on time (parameter P54): czas wybiegu pompy cyrkulacyjnej (parametr P54)
+configuration, the device type (parameter P10): konfiguracja, typ urządzenia (parametr P10)
+control difference at the hydraulic separator (parameter P47): różnica regulacji na sprzęgle hydraulicznym (parametr P47)
+eBUS supply option, 0 or 1 (parameter P71): opcja zasilania eBUS, 0 lub 1 (parametr P71)
+"fan speed of stage 1 (parameter P78): 2700 + 20 x this value, in 1/min": "prędkość wentylatora stopnia 1 (parametr P78): 2700 + 20 x ta wartość, w 1/min"
+"fan speed of stage 2 (parameter P77): 3500 + 20 x this value, in 1/min": "prędkość wentylatora stopnia 2 (parametr P77): 3500 + 20 x ta wartość, w 1/min"
+flow switching difference (parameter P32): histereza temperatury zasilania (parametr P32)
+flue gas safety temperature (parameter P33): temperatura bezpieczeństwa spalin (parametr P33)
+flue-gas damper option, 0 or 1 (parameter P11): opcja klapy spalin, 0 lub 1 (parametr P11)
+function of the input H1 (parameter P16): funkcja wejścia H1 (parametr P16)
+function of the input H2 (parameter P17): funkcja wejścia H2 (parametr P17)
+function of the multi-function output MFA1 (parameter P13): funkcja wyjścia wielofunkcyjnego MFA1 (parametr P13)
+function of the multi-function output MFA2 (parameter P14): funkcja wyjścia wielofunkcyjnego MFA2 (parametr P14)
+function of the output VA1 (parameter P15): funkcja wyjścia VA1 (parametr P15)
+heating pump rating with the burner off (parameter P44): moc pompy grzewczej przy wyłączonym palniku (parametr P44)
+heating pump rating with the burner on, stage 1 (parameter P42): moc pompy grzewczej przy włączonym palniku, stopień 1 (parametr P42)
+heating pump rating with the burner on, stage 2 (parameter P43): moc pompy grzewczej przy włączonym palniku, stopień 2 (parametr P43)
+heating-specialist parameter P11, EEPROM 0x3a to 0x45: parametr serwisowy P11, EEPROM od 0x3a do 0x45
+heating-specialist parameters P10, P13 to P19, P40 and P71, EEPROM 0x46 to 0x51: parametry serwisowe P10, P13 do P19, P40 i P71, EEPROM od 0x46 do 0x51
+heating-specialist parameters P20 to P23, P30 to P32, P34, P38, P41, P46 and P49, EEPROM 0x52 to 0x5d: parametry serwisowe P20 do P23, P30 do P32, P34, P38, P41, P46 i P49, EEPROM od 0x52 do 0x5d
+heating-specialist parameters P42 to P45, P47, P48, P50 to P54 and P70, EEPROM 0x5e to 0x69: parametry serwisowe P42 do P45, P47, P48, P50 do P54 i P70, EEPROM od 0x5e do 0x69
+hot-water pump after the hydraulic separator, 0 or 1 (parameter P19): pompa CWU za sprzęgłem hydraulicznym, 0 lub 1 (parametr P19)
+hot-water pump rating (parameter P45): moc pompy CWU (parametr P45)
+"hot-water reduction in setback (parameter P53): the panel shows it negative, 15 is -15 K": "obniżenie CWU w trybie obniżonym (parametr P53): panel pokazuje je ze znakiem minus, 15 to -15 K"
+"hot-water switching difference (parameter P51): the panel shows it negative, 5 is -5 K": "histereza CWU (parametr P51): panel pokazuje ją ze znakiem minus, 5 to -5 K"
+ignition point threshold (parameter P63): próg punktu zapłonu (parametr P63)
+inertia of the pump control (parameter P49): bezwładność regulacji pompy (parametr P49)
+maximum hot-water load time (parameter P52): maksymalny czas ładowania CWU (parametr P52)
+minimum system pressure for a warning (parameter P39): minimalne ciśnienie w instalacji dla ostrzeżenia (parametr P39)
+mode of the variable-speed pump (parameter P46): tryb pompy z regulacją obrotów (parametr P46)
+outside sensor correction (parameter P20): korekta czujnika zewnętrznego (parametr P20)
+post-purge time (parameter P62): czas przewietrzania końcowego (parametr P62)
+power: moc
+pressure: ciśnienie
+pump continuous run, 0 or 1 (parameter P40): praca ciągła pompy, 0 lub 1 (parametr P40)
+steepness of the heating curve (parameter P22): nachylenie krzywej grzewczej (parametr P22)
+system frost protection temperature (parameter P23): temperatura ochrony instalacji przed zamarzaniem (parametr P23)
+burner hours (info values i42 and i43): godziny pracy palnika (wartości informacyjne i42 i i43)
+burner load (info value i11): moc palnika (wartość informacyjna i11)
+burner run time before the fault (info value i14); not available from 255 s: czas pracy palnika przed usterką (wartość informacyjna i14); niedostępny od 255 s
+burner starts (info values i40 and i41): starty palnika (wartości informacyjne i40 i i41)
+burner starts since the previous fault: starty palnika od poprzedniej usterki
+combustion air temperature (info value i37): temperatura powietrza do spalania (wartość informacyjna i37)
+combustion-chamber pressure (info value i16): ciśnienie w komorze spalania (wartość informacyjna i16)
+"diverter valve (info value i20): 0 heating, otherwise hot water": "zawór przełączający (wartość informacyjna i20): 0 ogrzewanie, w przeciwnym razie CWU"
+hot-water temperature (info value i34): temperatura CWU (wartość informacyjna i34)
+number of faults F12: liczba usterek F12
+number of warnings W12: liczba ostrzeżeń W12
+oil consumption (info values i46 and i47): zużycie oleju (wartości informacyjne i46 i i47)
+oil solenoid valves (info value i21): elektrozawory oleju (wartość informacyjna i21)
+operating phase (info value i10): faza pracy (wartość informacyjna i10)
+time since the last service (info value i45 shows it in tens of hours): czas od ostatniego serwisu (wartość informacyjna i45 pokazuje go w dziesiątkach godzin)
+warning (W) or fault (F): ostrzeżenie (W) lub usterka (F)
+operating mode of the system manager, in the list of the heating circuits; hypothesis, not established: tryb pracy menedżera systemu, na liście obiegów grzewczych; hipoteza, nieustalona
+room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established: funkcja termostatu pokojowego obiegu grzewczego, surowa wartość podzielona przez 10; hipoteza, nieustalona
+function of input H1 of the room unit; hypothesis, not established: funkcja wejścia H1 modułu pokojowego; hipoteza, nieustalona
+delay WTC of the vendor form, in seconds; hypothesis, not established: opóźnienie WTC z formularza producenta, w sekundach; hipoteza, nieustalona
+screed drying function; hypothesis, not established: funkcja suszenia jastrychu; hipoteza, nieustalona
+value in tenths: wartość w dziesiątych częściach
+function of input H1 of a room unit: funkcja wejścia H1 modułu pokojowego
+delay in seconds: opóźnienie w sekundach
+screed drying function of a heating circuit: funkcja suszenia jastrychu obiegu grzewczego
+buffer temperature at the top, -100.0 when no sensor is fitted; hypothesis, not established: temperatura bufora u góry, -100.0, gdy czujnik nie jest zamontowany; hipoteza, nieustalona
+buffer temperature at the bottom, -100.0 when no sensor is fitted; hypothesis, not established: temperatura bufora u dołu, -100.0, gdy czujnik nie jest zamontowany; hipoteza, nieustalona
+control voltage at input N1; hypothesis, not established: napięcie sterujące na wejściu N1; hipoteza, nieustalona
+control current at input N1; hypothesis, not established: prąd sterujący na wejściu N1; hipoteza, nieustalona
+state of input H1; hypothesis, not established: stan wejścia H1; hipoteza, nieustalona
+state of the multifunction output MFA 1; hypothesis, not established: stan wyjścia wielofunkcyjnego MFA 1; hipoteza, nieustalona
+state of the multifunction output MFA 2; hypothesis, not established: stan wyjścia wielofunkcyjnego MFA 2; hipoteza, nieustalona
+state of the variable output VA; hypothesis, not established: stan wyjścia zmiennego VA; hipoteza, nieustalona
+reduction of the room setpoint while there is a solar yield, 0.0 = off; hypothesis, not established: obniżenie zadanej temperatury pomieszczenia przy uzysku solarnym, 0.0 = wył.; hipoteza, nieustalona
+proportional room influence, index in the vendor form's list of 20 entries; hypothesis, not established: proporcjonalny wpływ pomieszczenia, indeks na liście 20 pozycji formularza producenta; hipoteza, nieustalona
+adaptation of the heating curve, off or on; hypothesis, not established: adaptacja krzywej grzewczej, wył. lub zał.; hipoteza, nieustalona
+correction of the outside sensor; hypothesis, not established: korekta czujnika zewnętrznego; hipoteza, nieustalona
+how the speed of the heating-circuit pump is set; hypothesis, not established: sposób ustawiania prędkości pompy obiegu grzewczego; hipoteza, nieustalona
+mixer motor opening; hypothesis, not established: silnik zaworu mieszającego otwiera; hipoteza, nieustalona
+mixer motor closing; hypothesis, not established: silnik zaworu mieszającego zamyka; hipoteza, nieustalona
+state of the module's switched output, manual or automatic, off or on; hypothesis, not established: stan wyjścia przełączanego modułu, ręcznie lub automatycznie, wył. lub zał.; hipoteza, nieustalona
+outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established: temperatura zewnętrzna na wejściu czujnika modułu, -100.0, gdy czujnik nie jest zamontowany; hipoteza, nieustalona
+fault code of the room unit, 0 when no fault is pending; hypothesis, not established: kod usterki modułu pokojowego, 0, gdy nie ma aktywnej usterki; hipoteza, nieustalona
+switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established: wcześniejsze załączenie, surowa wartość podzielona przez 5, tak jak skaluje ją formularz producenta, 0 = wył.; jednostka nie jest podana w formularzu; hipoteza, nieustalona
+start optimisation the room unit currently applies, in minutes; hypothesis, not established: optymalizacja załączenia stosowana obecnie przez moduł pokojowy, w minutach; hipoteza, nieustalona
+voltage in tenths of a volt: napięcie w dziesiątych częściach wolta
+current in tenths of a milliampere: prąd w dziesiątych częściach miliampera
+raw value divided by 5: surowa wartość podzielona przez 5
+how the speed of a heating-circuit pump is set: sposób ustawiania prędkości pompy obiegu grzewczego
+state of a switched output, manual or automatic: stan wyjścia przełączanego, ręcznie lub automatycznie
+floor-drying temperature, 0x8000 when no floor-drying sensor is connected: temperatura suszenia jastrychu, 0x8000, gdy czujnik suszenia jastrychu nie jest podłączony
+set fan speed: zadana prędkość wentylatora
+fan PWM drive: sterowanie PWM wentylatora
+fan set speed, actual speed in 1/s (info value i23) and PWM drive: zadana prędkość wentylatora, rzeczywista prędkość w 1/s (wartość informacyjna i23) i sterowanie PWM
+"heating-specialist parameters: address of the boiler in the cascade; the byte at EEPROM 0x51 (seventh data byte, not decoded) is the check byte of the block 0x1b to 0x50": "parametry serwisowe: adres kotła w kaskadzie; bajt pod EEPROM 0x51 (siódmy bajt danych, niezdekodowany) jest bajtem kontrolnym bloku od 0x1b do 0x50"
+status of the first boiler: stan pierwszego kotła
+on while the boiler has a power request of the cascade manager, from the request to its end, whatever the burner does; turns a moment after PowerRequested; on a single boiler without manager what it follows is not established: zał., gdy kocioł ma żądanie mocy od menedżera kaskady, od żądania do jego końca, niezależnie od pracy palnika; przełącza się chwilę po PowerRequested; przy pojedynczym kotle bez menedżera nie ustalono, za czym podąża
+same bit as in the boiler status; never seen set in the manager's broadcast: ten sam bit co w stanie kotła; nigdy nie widziany jako ustawiony w rozgłoszeniu menedżera
+on while the boiler has a power request of the cascade manager, from the request to its end, whatever the burner and the fan do: zał., gdy kocioł ma żądanie mocy od menedżera kaskady, od żądania do jego końca, niezależnie od pracy palnika i wentylatora
+status of the second boiler: stan drugiego kotła
+burner hours since the last service (maintenance counter i46): godziny pracy palnika od ostatniego serwisu (licznik serwisowy i46)
+fault minute: minuta usterki
+fault hour: godzina usterki
+fault day of the month: dzień miesiąca usterki
+fault month: miesiąc usterki
+fault year: rok usterki
+day of the month on which the holiday period starts: dzień miesiąca, w którym zaczyna się okres urlopu
+month in which the holiday period starts: miesiąc, w którym zaczyna się okres urlopu
+year of the start date of the holiday period, two digits; 0 = no period: rok daty początku okresu urlopu, dwie cyfry; 0 = brak okresu
+holiday start date, three registers read in one telegram, distributed to day/month/year: data początku urlopu, trzy rejestry odczytywane w jednym telegramie, rozdzielane na dzień/miesiąc/rok
+holiday end date, three registers read in one telegram, distributed to day/month/year: data końca urlopu, trzy rejestry odczytywane w jednym telegramie, rozdzielane na dzień/miesiąc/rok
+outside, flow and hot-water information temperatures, read in one telegram, distributed to their messages: informacyjne temperatury zewnętrzna, zasilania i CWU, odczytywane w jednym telegramie, rozdzielane do ich komunikatów
+day of the month on which the holiday period ends: dzień miesiąca, w którym kończy się okres urlopu
+month in which the holiday period ends: miesiąc, w którym kończy się okres urlopu
+year of the end date of the holiday period, two digits; 0 = no period: rok daty końca okresu urlopu, dwie cyfry; 0 = brak okresu
+day of the month: dzień miesiąca
+month: miesiąc
+month of the year: miesiąc roku
+year: rok
+hour: godzina
+minute: minuta
+second: sekunda
+hours: godziny
+minutes: minuty
+seconds: sekundy
+requested flow setpoint: żądana zadana temperatura zasilania
+flow temperature the heating circuit requests from the heat source: temperatura zasilania, której obieg grzewczy żąda od źródła ciepła
+maximum flow temperature limit: granica maksymalnej temperatury zasilania
+room-controller / heating-module exchange: wymiana danych regulator pokojowy / moduł obiegu grzewczego
+status byte: bajt stanu
+boiler status broadcast by the WTC: stan kotła rozgłaszany przez WTC
+configuration status: stan konfiguracji
+error status, 0 when no error is pending: stan błędu, 0, gdy nie ma aktywnego błędu
+firmware version, major part: wersja firmware, część główna
+firmware version, minor part: wersja firmware, część podrzędna
+hours with mains on: godziny pod napięciem sieci
+fault number: numer usterki
+"fault history: address of the last byte written": "pamięć błędów: adres ostatnio zapisanego bajtu"
+selected fault-log entry (0 = most recent): wybrany wpis historii usterek (0 = najnowszy)
+fault code of the selected entry: kod usterki wybranego wpisu
+fault type of the selected entry: rodzaj usterki wybranego wpisu
+device that raised the selected entry: urządzenie, które zgłosiło wybrany wpis
+percent: procent
+heat demand of the room unit, sent to master 0xf1 (the cascade manager where one is fitted): zapotrzebowanie na ciepło modułu pokojowego, wysyłane do mastera 0xf1 (menedżera kaskady, jeśli jest zamontowany)
+requested flow temperature: żądana temperatura zasilania
+modulation demand: żądanie modulacji
+"request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "stan żądania: moc żądana (0x66, 0xee) lub nie (0x55, 0x00) od menedżera kaskady; ogrzewanie zezwolone (0xbb) lub nie (0x55) od modułu pokojowego"
+second byte, meaning not established: drugi bajt, znaczenie nieustalone
+fifth and sixth byte, meaning not established: piąty i szósty bajt, znaczenie nieustalone
+ninth byte, meaning not established: dziewiąty bajt, znaczenie nieustalone
+fault counters, numbers 57 to 51: liczniki usterek, numery od 57 do 51
+fault counters, numbers 49 to 45: liczniki usterek, numery od 49 do 45
+fault counters, numbers 44 to 38: liczniki usterek, numery od 44 do 38
+fault counters, numbers 37 to 33: liczniki usterek, numery od 37 do 33
+fault counters, numbers 32 to 23: liczniki usterek, numery od 32 do 23
+fault counters, numbers 22 to 15: liczniki usterek, numery od 22 do 15
+fault counters, numbers 14 to 11: liczniki usterek, numery od 14 do 11
+"first answer byte: 0, or the number of bytes asked for when the data read 0": "pierwszy bajt odpowiedzi: 0 lub liczba żądanych bajtów, gdy odczytane dane wynoszą 0"
+hot water excess over its setpoint, as a temperature difference; which parameter it is is not established: podwyższenie CWU ponad jej wartość zadaną, jako różnica temperatur; nie ustalono, który to parametr
+room setpoint in effect: obowiązująca zadana temperatura pomieszczenia
+software version, major part: wersja oprogramowania, część główna
+software version, minor part: wersja oprogramowania, część podrzędna
+"event counters: burner hours and ignitions of the day, switch-ons, resets, shut-offs": "liczniki zdarzeń: godziny pracy palnika i zapłony z dnia, załączenia, resety, wyłączenia"
+burner hours of the current day, by the firmware symbol: godziny pracy palnika bieżącego dnia, według symbolu firmware
+ignitions of the current day, by the firmware symbol: zapłony bieżącego dnia, według symbolu firmware
+number of mains switch-ons: liczba załączeń zasilania sieciowego
+sixth to eighth byte, meaning not established: bajty od szóstego do ósmego, znaczenie nieustalone
+number of resets: liczba resetów
+number of shut-offs: liczba wyłączeń
+clock of the room unit, day of the week: zegar modułu pokojowego, dzień tygodnia
+clock of the room unit, day of the month: zegar modułu pokojowego, dzień miesiąca
+clock of the room unit, month: zegar modułu pokojowego, miesiąc
+clock of the room unit, year on two digits: zegar modułu pokojowego, rok dwucyfrowo
+clock of the room unit, hour: zegar modułu pokojowego, godzina
+clock of the room unit, minute: zegar modułu pokojowego, minuta
+manufacturer parameter A17 of the vendor tool, raw value, meaning not established: parametr producenta A17 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A23 of the vendor tool, raw value, meaning not established: parametr producenta A23 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A24 of the vendor tool, raw value, meaning not established: parametr producenta A24 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A25 of the vendor tool, raw value, meaning not established: parametr producenta A25 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A26 of the vendor tool, raw value, meaning not established: parametr producenta A26 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A27 of the vendor tool, raw value, meaning not established: parametr producenta A27 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A28 of the vendor tool, raw value, meaning not established: parametr producenta A28 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A32 of the vendor tool, raw value, meaning not established: parametr producenta A32 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A35 of the vendor tool, raw value, meaning not established: parametr producenta A35 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A36 of the vendor tool, raw value, meaning not established: parametr producenta A36 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A37 of the vendor tool, raw value, meaning not established: parametr producenta A37 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A38 of the vendor tool, raw value, meaning not established: parametr producenta A38 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A39 of the vendor tool, raw value, meaning not established: parametr producenta A39 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A41 of the vendor tool, raw value, meaning not established: parametr producenta A41 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+manufacturer parameter A43 of the vendor tool, raw value, meaning not established: parametr producenta A43 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: liczniki usterki F12 i ostrzeżenia W12, temperatura zasilania powyżej granicy, EEPROM od 0x354 do 0x357
+info values i30, i31, i36, i37, i19 and i16, XRAM 0xe316 to 0xe31c: wartości informacyjne i30, i31, i36, i37, i19 i i16, XRAM od 0xe316 do 0xe31c
+system pressure (info value i19); moves by 0.1 to 0.2 bar with the pump on or off, so a step of that size is no leak: ciśnienie w instalacji (wartość informacyjna i19); zmienia się o 0.1 do 0.2 bar przy włączonej lub wyłączonej pompie, więc skok tej wielkości nie oznacza nieszczelności
+"heating pump rating set value (info value i22), XRAM 0xe245: 0 with the pump off, the rating of parameter P44 just after the pump started with the burner off": "wartość zadana mocy pompy grzewczej (wartość informacyjna i22), XRAM 0xe245: 0 przy wyłączonej pompie, moc z parametru P44 tuż po starcie pompy przy wyłączonym palniku"
+"fault history: number (1 to 16) of the most recent entry, EEPROM 0x2bc; the entries are numbered in memory order, so entry 1 is not the most recent": "pamięć błędów: numer (od 1 do 16) najnowszego wpisu, EEPROM 0x2bc; wpisy są numerowane w kolejności w pamięci, więc wpis 1 nie jest najnowszy"
+number of failed ignitions: liczba nieudanych zapłonów
+number of flame losses, by the firmware symbol: liczba zaników płomienia, według symbolu firmware
+"operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours": "statystyka pracy, EEPROM od 0x33e do 0x349: nieudane zapłony, zaniki płomienia, licznik serwisowy, zużycie oleju, godziny pracy palnika"
+"operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons": "statystyka pracy, EEPROM od 0x34a do 0x351: starty palnika, godziny pod napięciem sieci, załączenia zasilania sieciowego"
+outside temperature, weighted over time (info value i12): temperatura zewnętrzna, uśredniona w czasie (wartość informacyjna i12)
+flow setpoint (info value i13): zadana temperatura zasilania (wartość informacyjna i13)
+"pump, 0 off and 1 on (register 466): the boiler's only pump, on in heating and while hot water is loaded (through the diverter valve), off without demand": "pompa, 0 wył. i 1 zał. (rejestr 466): jedyna pompa kotła, zał. w trybie ogrzewania i podczas ładowania CWU (przez zawór przełączający), wył. bez zapotrzebowania"
+status the oil boiler broadcasts every 30 s: stan rozgłaszany przez kocioł olejowy co 30 s
+status the system manager broadcasts every 10 s: stan rozgłaszany przez menedżera systemu co 10 s
+the manager requests power from at least one boiler: menedżer żąda mocy od co najmniej jednego kotła
+hot-water load of the manager: ładowanie CWU przez menedżera
+set during the cutoff of a warning W12 (phase 12), seen once: ustawiony podczas wyłączenia z powodu ostrzeżenia W12 (faza 12), widziany raz
+heating release from input H1: zezwolenie ogrzewania z wejścia H1
+burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge: faza pracy palnika; w kotle WTC-A (WTC 15-A do 32-A, instrukcja producenta) 7 i 8 to kontrole zaworów gazowych V1 i V2, a 9 to przewietrzanie końcowe
+on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations): w WTC-GB równy Pump; w pojedynczym kotle gazowym WTC 25-A lub 45-A zał., gdy palnik pracuje, a nie pompa cyrkulacyjna (widziane w dwóch innych instalacjach)
+storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one: temperatura zasobnika; nie ustalono, który to czujnik (bufor B10 lub B11 w WTC-A); niedostępna bez czujnika
+
+# patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
+"heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, poniedziałek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, poniedziałek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, poniedziałek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, wtorek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, wtorek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, wtorek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, środa, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, środa, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, środa, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, czwartek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, czwartek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, czwartek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, piątek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, piątek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, piątek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, sobota, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, sobota, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, sobota, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, niedziela, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, niedziela, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 1, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 1, niedziela, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, poniedziałek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, poniedziałek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, poniedziałek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, wtorek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, wtorek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, wtorek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, środa, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, środa, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, środa, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, czwartek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, czwartek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, czwartek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, piątek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, piątek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, piątek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, sobota, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, sobota, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, sobota, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, niedziela, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, niedziela, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 2, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 2, niedziela, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, poniedziałek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, poniedziałek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, poniedziałek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, wtorek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, wtorek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, wtorek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, środa, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, środa, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, środa, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, czwartek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, czwartek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, czwartek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, piątek, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, piątek, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, piątek, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, sobota, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, sobota, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, sobota, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, niedziela, faza grzewcza 1, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, niedziela, faza grzewcza 2, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+"heating program 3, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program grzewczy 3, niedziela, faza grzewcza 3, tylko do odczytu: widziana jako faza grzewcza modułu pokojowego 1, zapisywana przez 35.w.fs1"
+heating program 1, Monday slot 1: program grzewczy 1, poniedziałek, faza grzewcza 1
+heating program 1, Monday slot 2: program grzewczy 1, poniedziałek, faza grzewcza 2
+heating program 1, Monday slot 3: program grzewczy 1, poniedziałek, faza grzewcza 3
+heating program 1, Tuesday slot 1: program grzewczy 1, wtorek, faza grzewcza 1
+heating program 1, Tuesday slot 2: program grzewczy 1, wtorek, faza grzewcza 2
+heating program 1, Tuesday slot 3: program grzewczy 1, wtorek, faza grzewcza 3
+heating program 1, Wednesday slot 1: program grzewczy 1, środa, faza grzewcza 1
+heating program 1, Wednesday slot 2: program grzewczy 1, środa, faza grzewcza 2
+heating program 1, Wednesday slot 3: program grzewczy 1, środa, faza grzewcza 3
+heating program 1, Thursday slot 1: program grzewczy 1, czwartek, faza grzewcza 1
+heating program 1, Thursday slot 2: program grzewczy 1, czwartek, faza grzewcza 2
+heating program 1, Thursday slot 3: program grzewczy 1, czwartek, faza grzewcza 3
+heating program 1, Friday slot 1: program grzewczy 1, piątek, faza grzewcza 1
+heating program 1, Friday slot 2: program grzewczy 1, piątek, faza grzewcza 2
+heating program 1, Friday slot 3: program grzewczy 1, piątek, faza grzewcza 3
+heating program 1, Saturday slot 1: program grzewczy 1, sobota, faza grzewcza 1
+heating program 1, Saturday slot 2: program grzewczy 1, sobota, faza grzewcza 2
+heating program 1, Saturday slot 3: program grzewczy 1, sobota, faza grzewcza 3
+heating program 1, Sunday slot 1: program grzewczy 1, niedziela, faza grzewcza 1
+heating program 1, Sunday slot 2: program grzewczy 1, niedziela, faza grzewcza 2
+heating program 1, Sunday slot 3: program grzewczy 1, niedziela, faza grzewcza 3
+heating program 2, Monday slot 1: program grzewczy 2, poniedziałek, faza grzewcza 1
+heating program 2, Monday slot 2: program grzewczy 2, poniedziałek, faza grzewcza 2
+heating program 2, Monday slot 3: program grzewczy 2, poniedziałek, faza grzewcza 3
+heating program 2, Tuesday slot 1: program grzewczy 2, wtorek, faza grzewcza 1
+heating program 2, Tuesday slot 2: program grzewczy 2, wtorek, faza grzewcza 2
+heating program 2, Tuesday slot 3: program grzewczy 2, wtorek, faza grzewcza 3
+heating program 2, Wednesday slot 1: program grzewczy 2, środa, faza grzewcza 1
+heating program 2, Wednesday slot 2: program grzewczy 2, środa, faza grzewcza 2
+heating program 2, Wednesday slot 3: program grzewczy 2, środa, faza grzewcza 3
+heating program 2, Thursday slot 1: program grzewczy 2, czwartek, faza grzewcza 1
+heating program 2, Thursday slot 2: program grzewczy 2, czwartek, faza grzewcza 2
+heating program 2, Thursday slot 3: program grzewczy 2, czwartek, faza grzewcza 3
+heating program 2, Friday slot 1: program grzewczy 2, piątek, faza grzewcza 1
+heating program 2, Friday slot 2: program grzewczy 2, piątek, faza grzewcza 2
+heating program 2, Friday slot 3: program grzewczy 2, piątek, faza grzewcza 3
+heating program 2, Saturday slot 1: program grzewczy 2, sobota, faza grzewcza 1
+heating program 2, Saturday slot 2: program grzewczy 2, sobota, faza grzewcza 2
+heating program 2, Saturday slot 3: program grzewczy 2, sobota, faza grzewcza 3
+heating program 2, Sunday slot 1: program grzewczy 2, niedziela, faza grzewcza 1
+heating program 2, Sunday slot 2: program grzewczy 2, niedziela, faza grzewcza 2
+heating program 2, Sunday slot 3: program grzewczy 2, niedziela, faza grzewcza 3
+heating program 3, Monday slot 1: program grzewczy 3, poniedziałek, faza grzewcza 1
+heating program 3, Monday slot 2: program grzewczy 3, poniedziałek, faza grzewcza 2
+heating program 3, Monday slot 3: program grzewczy 3, poniedziałek, faza grzewcza 3
+heating program 3, Tuesday slot 1: program grzewczy 3, wtorek, faza grzewcza 1
+heating program 3, Tuesday slot 2: program grzewczy 3, wtorek, faza grzewcza 2
+heating program 3, Tuesday slot 3: program grzewczy 3, wtorek, faza grzewcza 3
+heating program 3, Wednesday slot 1: program grzewczy 3, środa, faza grzewcza 1
+heating program 3, Wednesday slot 2: program grzewczy 3, środa, faza grzewcza 2
+heating program 3, Wednesday slot 3: program grzewczy 3, środa, faza grzewcza 3
+heating program 3, Thursday slot 1: program grzewczy 3, czwartek, faza grzewcza 1
+heating program 3, Thursday slot 2: program grzewczy 3, czwartek, faza grzewcza 2
+heating program 3, Thursday slot 3: program grzewczy 3, czwartek, faza grzewcza 3
+heating program 3, Friday slot 1: program grzewczy 3, piątek, faza grzewcza 1
+heating program 3, Friday slot 2: program grzewczy 3, piątek, faza grzewcza 2
+heating program 3, Friday slot 3: program grzewczy 3, piątek, faza grzewcza 3
+heating program 3, Saturday slot 1: program grzewczy 3, sobota, faza grzewcza 1
+heating program 3, Saturday slot 2: program grzewczy 3, sobota, faza grzewcza 2
+heating program 3, Saturday slot 3: program grzewczy 3, sobota, faza grzewcza 3
+heating program 3, Sunday slot 1: program grzewczy 3, niedziela, faza grzewcza 1
+heating program 3, Sunday slot 2: program grzewczy 3, niedziela, faza grzewcza 2
+heating program 3, Sunday slot 3: program grzewczy 3, niedziela, faza grzewcza 3
+"hot-water program stored in the room unit, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, poniedziałek, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, poniedziałek, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, poniedziałek, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, wtorek, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, wtorek, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, wtorek, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, środa, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, środa, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, środa, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, czwartek, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, czwartek, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, czwartek, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, piątek, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, piątek, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, piątek, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, sobota, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, sobota, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, sobota, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, niedziela, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, niedziela, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"hot-water program stored in the room unit, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program CWU zapisany w module pokojowym, niedziela, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+hot-water program stored in the room unit, Monday slot 1: program CWU zapisany w module pokojowym, poniedziałek, przedział czasowy 1
+hot-water program stored in the room unit, Monday slot 2: program CWU zapisany w module pokojowym, poniedziałek, przedział czasowy 2
+hot-water program stored in the room unit, Monday slot 3: program CWU zapisany w module pokojowym, poniedziałek, przedział czasowy 3
+hot-water program stored in the room unit, Tuesday slot 1: program CWU zapisany w module pokojowym, wtorek, przedział czasowy 1
+hot-water program stored in the room unit, Tuesday slot 2: program CWU zapisany w module pokojowym, wtorek, przedział czasowy 2
+hot-water program stored in the room unit, Tuesday slot 3: program CWU zapisany w module pokojowym, wtorek, przedział czasowy 3
+hot-water program stored in the room unit, Wednesday slot 1: program CWU zapisany w module pokojowym, środa, przedział czasowy 1
+hot-water program stored in the room unit, Wednesday slot 2: program CWU zapisany w module pokojowym, środa, przedział czasowy 2
+hot-water program stored in the room unit, Wednesday slot 3: program CWU zapisany w module pokojowym, środa, przedział czasowy 3
+hot-water program stored in the room unit, Thursday slot 1: program CWU zapisany w module pokojowym, czwartek, przedział czasowy 1
+hot-water program stored in the room unit, Thursday slot 2: program CWU zapisany w module pokojowym, czwartek, przedział czasowy 2
+hot-water program stored in the room unit, Thursday slot 3: program CWU zapisany w module pokojowym, czwartek, przedział czasowy 3
+hot-water program stored in the room unit, Friday slot 1: program CWU zapisany w module pokojowym, piątek, przedział czasowy 1
+hot-water program stored in the room unit, Friday slot 2: program CWU zapisany w module pokojowym, piątek, przedział czasowy 2
+hot-water program stored in the room unit, Friday slot 3: program CWU zapisany w module pokojowym, piątek, przedział czasowy 3
+hot-water program stored in the room unit, Saturday slot 1: program CWU zapisany w module pokojowym, sobota, przedział czasowy 1
+hot-water program stored in the room unit, Saturday slot 2: program CWU zapisany w module pokojowym, sobota, przedział czasowy 2
+hot-water program stored in the room unit, Saturday slot 3: program CWU zapisany w module pokojowym, sobota, przedział czasowy 3
+hot-water program stored in the room unit, Sunday slot 1: program CWU zapisany w module pokojowym, niedziela, przedział czasowy 1
+hot-water program stored in the room unit, Sunday slot 2: program CWU zapisany w module pokojowym, niedziela, przedział czasowy 2
+hot-water program stored in the room unit, Sunday slot 3: program CWU zapisany w module pokojowym, niedziela, przedział czasowy 3
+"circulation program stored in the room unit, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, poniedziałek, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, poniedziałek, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, poniedziałek, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, wtorek, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, wtorek, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, wtorek, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, środa, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, środa, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, środa, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, czwartek, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, czwartek, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, czwartek, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, piątek, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, piątek, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, piątek, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, sobota, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, sobota, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, sobota, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, niedziela, przedział czasowy 1, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, niedziela, przedział czasowy 2, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+"circulation program stored in the room unit, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1": "program cyrkulacji zapisany w module pokojowym, niedziela, przedział czasowy 3, tylko do odczytu: widziany jako przedział czasowy modułu pokojowego 1, zapisywany przez 35.w.fs1"
+circulation program stored in the room unit, Monday slot 1: program cyrkulacji zapisany w module pokojowym, poniedziałek, przedział czasowy 1
+circulation program stored in the room unit, Monday slot 2: program cyrkulacji zapisany w module pokojowym, poniedziałek, przedział czasowy 2
+circulation program stored in the room unit, Monday slot 3: program cyrkulacji zapisany w module pokojowym, poniedziałek, przedział czasowy 3
+circulation program stored in the room unit, Tuesday slot 1: program cyrkulacji zapisany w module pokojowym, wtorek, przedział czasowy 1
+circulation program stored in the room unit, Tuesday slot 2: program cyrkulacji zapisany w module pokojowym, wtorek, przedział czasowy 2
+circulation program stored in the room unit, Tuesday slot 3: program cyrkulacji zapisany w module pokojowym, wtorek, przedział czasowy 3
+circulation program stored in the room unit, Wednesday slot 1: program cyrkulacji zapisany w module pokojowym, środa, przedział czasowy 1
+circulation program stored in the room unit, Wednesday slot 2: program cyrkulacji zapisany w module pokojowym, środa, przedział czasowy 2
+circulation program stored in the room unit, Wednesday slot 3: program cyrkulacji zapisany w module pokojowym, środa, przedział czasowy 3
+circulation program stored in the room unit, Thursday slot 1: program cyrkulacji zapisany w module pokojowym, czwartek, przedział czasowy 1
+circulation program stored in the room unit, Thursday slot 2: program cyrkulacji zapisany w module pokojowym, czwartek, przedział czasowy 2
+circulation program stored in the room unit, Thursday slot 3: program cyrkulacji zapisany w module pokojowym, czwartek, przedział czasowy 3
+circulation program stored in the room unit, Friday slot 1: program cyrkulacji zapisany w module pokojowym, piątek, przedział czasowy 1
+circulation program stored in the room unit, Friday slot 2: program cyrkulacji zapisany w module pokojowym, piątek, przedział czasowy 2
+circulation program stored in the room unit, Friday slot 3: program cyrkulacji zapisany w module pokojowym, piątek, przedział czasowy 3
+circulation program stored in the room unit, Saturday slot 1: program cyrkulacji zapisany w module pokojowym, sobota, przedział czasowy 1
+circulation program stored in the room unit, Saturday slot 2: program cyrkulacji zapisany w module pokojowym, sobota, przedział czasowy 2
+circulation program stored in the room unit, Saturday slot 3: program cyrkulacji zapisany w module pokojowym, sobota, przedział czasowy 3
+circulation program stored in the room unit, Sunday slot 1: program cyrkulacji zapisany w module pokojowym, niedziela, przedział czasowy 1
+circulation program stored in the room unit, Sunday slot 2: program cyrkulacji zapisany w module pokojowym, niedziela, przedział czasowy 2
+circulation program stored in the room unit, Sunday slot 3: program cyrkulacji zapisany w module pokojowym, niedziela, przedział czasowy 3
+Monday slot 1: poniedziałek, przedział czasowy 1
+Monday slot 2: poniedziałek, przedział czasowy 2
+Monday slot 3: poniedziałek, przedział czasowy 3
+Tuesday slot 1: wtorek, przedział czasowy 1
+Tuesday slot 2: wtorek, przedział czasowy 2
+Tuesday slot 3: wtorek, przedział czasowy 3
+Wednesday slot 1: środa, przedział czasowy 1
+Wednesday slot 2: środa, przedział czasowy 2
+Wednesday slot 3: środa, przedział czasowy 3
+Thursday slot 1: czwartek, przedział czasowy 1
+Thursday slot 2: czwartek, przedział czasowy 2
+Thursday slot 3: czwartek, przedział czasowy 3
+Friday slot 1: piątek, przedział czasowy 1
+Friday slot 2: piątek, przedział czasowy 2
+Friday slot 3: piątek, przedział czasowy 3
+Saturday slot 1: sobota, przedział czasowy 1
+Saturday slot 2: sobota, przedział czasowy 2
+Saturday slot 3: sobota, przedział czasowy 3
+Sunday slot 1: niedziela, przedział czasowy 1
+Sunday slot 2: niedziela, przedział czasowy 2
+Sunday slot 3: niedziela, przedział czasowy 3
+fault history slot 1: pamięć błędów, pozycja 1
+fault history slot 2: pamięć błędów, pozycja 2
+fault history slot 3: pamięć błędów, pozycja 3
+fault history slot 4: pamięć błędów, pozycja 4
+fault history slot 5: pamięć błędów, pozycja 5
+fault history slot 6: pamięć błędów, pozycja 6
+"fault history entry 1, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 1 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 2, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 2 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 3, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 3 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 4, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 4 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 5, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 5 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 6, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 6 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 7, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 7 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 8, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 8 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 9, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 9 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 10, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 10 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 11, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 11 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 12, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 12 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 13, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 13 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 14, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 14 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 15, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 15 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 16, in memory order: fault, operating phase, load and burner run time": "pamięć błędów, wpis 16 w kolejności zapisu: usterka, faza pracy, moc i czas pracy palnika"
+"fault history entry 1, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 1 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 2, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 2 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 3, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 3 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 4, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 4 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 5, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 5 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 6, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 6 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 7, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 7 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 8, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 8 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 9, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 9 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 10, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 10 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 11, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 11 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 12, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 12 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 13, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 13 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 14, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 14 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 15, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 15 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+"fault history entry 16, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 16 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
+# end of the patterned entries
+status the gas boiler broadcasts every 30 s: stan rozgłaszany przez kocioł gazowy co 30 s
+on while the burner is in operation (phase 6): zał., gdy palnik pracuje (faza 6)
+heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20: parametry serwisowe P31, P32, P41 i P42, EEPROM od 0x17 do 0x20
+heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24: parametry serwisowe P34, P11 i P43, EEPROM od 0x19 do 0x24
+heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24: parametry serwisowe P36, P37 i P38, EEPROM od 0x1c do 0x24
+burner short-cycle lock (parameter P34): blokada taktowania palnika (parametr P34)
+gas type (parameter P11): rodzaj gazu (parametr P11)
+heating-specialist parameter P31, EEPROM 0x17 to 0x1a: parametr serwisowy P31, EEPROM od 0x17 do 0x1a
+heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26: parametry serwisowe P42 i P43, EEPROM od 0x1b do 0x26
+heating-specialist parameter P41, EEPROM 0x1f: parametr serwisowy P41, EEPROM 0x1f
+heating-specialist parameters P36 and P37, EEPROM 0x1c to 0x1e: parametry serwisowe P36 i P37, EEPROM od 0x1c do 0x1e
+heating-specialist parameter P20, EEPROM 0x27 to 0x32: parametr serwisowy P20, EEPROM od 0x27 do 0x32
+heating-specialist parameter P30, EEPROM 0x33 to 0x3e: parametr serwisowy P30, EEPROM od 0x33 do 0x3e
+minimum pump rating (parameter P42): minimalna moc pompy (parametr P42)
+maximum pump rating (parameter P43): maksymalna moc pompy (parametr P43)
+"output bits: gas valves, ignition, MFA1": "bity wyjść: zawory gazowe, zapłon, MFA1"
+never seen to change, set on a running and on an idle burner: nigdy nie widziano zmiany, ustawiony przy pracującym i przy bezczynnym palniku
+"air pressure switch: closed while the fan runs at pre-purge or post-purge speed, open at the low firing speed and at rest": "presostat powietrza: zamknięty, gdy wentylator pracuje z prędkością przewietrzania wstępnego lub końcowego, otwarty przy niskiej prędkości palnika i w spoczynku"
+"flame: on from the ignition to the first step of the stop": "płomień: zał. od zapłonu do pierwszego kroku zatrzymania"
+"gas valve group, bit 0: on from the ignition to the first step of the stop, with bits 2 and 3": "grupa zaworów gazowych, bit 0: zał. od zapłonu do pierwszego kroku zatrzymania, razem z bitami 2 i 3"
+"ignition: on for a few seconds at the start of the flame": "zapłon: zał. przez kilka sekund na początku płomienia"
+"gas valve group, bit 2: on from the ignition to the first step of the stop, with bits 0 and 3": "grupa zaworów gazowych, bit 2: zał. od zapłonu do pierwszego kroku zatrzymania, razem z bitami 0 i 3"
+"gas valve group, bit 3: on from the ignition to the first step of the stop, with bits 0 and 2": "grupa zaworów gazowych, bit 3: zał. od zapłonu do pierwszego kroku zatrzymania, razem z bitami 0 i 2"
+"multi-function output MFA1: on from the start of a burner cycle to the end of its post-purge": "wyjście wielofunkcyjne MFA1: zał. od początku cyklu palnika do końca przewietrzania końcowego"
+on from the start of a burner cycle to about a minute after its post-purge, with bit 6: zał. od początku cyklu palnika do około minuty po przewietrzaniu końcowym, razem z bitem 6
+on from the start of a burner cycle to about a minute after its post-purge, with bit 5: zał. od początku cyklu palnika do około minuty po przewietrzaniu końcowym, razem z bitem 5
+on while the boiler is in standby and through every burner cycle, off in deep idle: zał., gdy kocioł jest w czuwaniu i przez cały cykl palnika, wył. w głębokim spoczynku
+"input bits: air pressure switch, flame": "bity wejść: presostat powietrza, płomień"
+set from the start of a burner cycle to the end of its post-purge, one reading after MFA1 at the start, with it at the stop: ustawiony od początku cyklu palnika do końca przewietrzania końcowego, jeden odczyt po MFA1 na starcie, razem z nim przy zatrzymaniu
+set at rest, clear during a burner cycle; bits 4 and 5 were both clear for one reading at each change: ustawiony w spoczynku, wyzerowany podczas cyklu palnika; bity 4 i 5 były oba wyzerowane przez jeden odczyt przy każdej zmianie
+clear around the start and the stop of a burner cycle, toggling in the pre-purge; set while firing and at rest: wyzerowany wokół startu i zatrzymania cyklu palnika, przełącza się podczas przewietrzania wstępnego; ustawiony podczas spalania i w spoczynku
+storage tank temperature, top (sensor TSO; on hydraulic variant 54 the WES energy store): temperatura zasobnika, góra (czujnik TSO; w wariancie hydraulicznym 54 magazyn energii WES)
+storage tank temperature, bottom (sensor TSU; on hydraulic variant 54 the WES energy store): temperatura zasobnika, dół (czujnik TSU; w wariancie hydraulicznym 54 magazyn energii WES)
+collector temperature (sensor TKO): temperatura kolektora (czujnik TKO)
+speed of the solar pump PS: prędkość pompy solarnej PS
+average speed of the solar pump PS: średnia prędkość pompy solarnej PS
+collector power: moc kolektora
+collector yield since the last reset of the partial counter: uzysk kolektora od ostatniego zerowania licznika częściowego
+collector yield since commissioning, cannot be reset: uzysk kolektora od uruchomienia, nie można wyzerować
+operating hours of the solar pump since commissioning, cannot be reset: godziny pracy pompy solarnej od uruchomienia, nie można wyzerować
+"highest collector temperature since the last reset: at midnight when the clock is set, by Reset, at power-on": "najwyższa temperatura kolektora od ostatniego zerowania: o północy, gdy zegar jest ustawiony, przez Reset, przy włączeniu zasilania"
+boiler load in whole percent, two bytes: moc kotła w pełnych procentach, dwa bajty
+control of a heating-circuit pump: sterowanie pompą obiegu grzewczego
+control of the heating-circuit pump: sterowanie pompą tego obiegu grzewczego
+function of a configurable output of the system manager: funkcja konfigurowalnego wyjścia menedżera systemu
+function of input H1 (register 65007): funkcja wejścia H1 (rejestr 65007)
+function of output MFA 1 (register 65011): funkcja wyjścia MFA 1 (rejestr 65011)
+function of output MFA 2 (register 64932): funkcja wyjścia MFA 2 (rejestr 64932)
+function of output VA (register 65009): funkcja wyjścia VA (rejestr 65009)
+function of the H1 input of the system manager: funkcja wejścia H1 menedżera systemu
+how the cascade changes the boiler sequence: sposób, w jaki kaskada zmienia kolejność kotłów
+"level outside the heating times: frost protection or setback": "poziom poza czasami ogrzewania: ochrona przed zamarzaniem lub obniżenie"
+maximum boiler load for hot water (Engineer DHW, register 5106): maksymalna moc kotła dla CWU (Engineer DHW, rejestr 5106)
+maximum hot water setpoint (Engineer DHW, register 385): maksymalna zadana temperatura CWU (Engineer DHW, rejestr 385)
+normal flow temperature setpoint: normalna zadana temperatura zasilania
+room temperature sensor of a room unit: czujnik temperatury pomieszczenia modułu pokojowego
+room temperature sensor the room unit uses: czujnik temperatury pomieszczenia używany przez moduł pokojowy
+sequence change of the cascade (register 65005): zmiana kolejności kaskady (rejestr 65005)
+setback flow temperature setpoint: obniżona zadana temperatura zasilania
+signal of the N1 analogue input (register 64962): sygnał wejścia analogowego N1 (rejestr 64962)
+"signal of the N1 analogue input: 2 to 10 V or 4 to 20 mA": "sygnał wejścia analogowego N1: od 2 do 10 V lub od 4 do 20 mA"
+use of a solar yield by a heating circuit: wykorzystanie uzysku solarnego przez obieg grzewczy
+use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego przez ten obieg grzewczy
