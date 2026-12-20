@@ -8,8 +8,9 @@ on:
       - labeled
       - review_requested
     paths:
-      - 'latest/**'
-      - 'ebusd-2.1.x/**'
+      - 'src/**'
+      - 'package.json'
+      - 'utils/**'
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -18,11 +19,23 @@ jobs:
       pull-requests: write
     env:
       image: john30/ebusd:devel
-      folder: latest
+      folder: outcsv
     steps:
       -
         name: checkout
         uses: actions/checkout@v6
+      -
+        name: setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      -
+        name: install and lint
+        run: |
+          npm install && npm run lint
+      -
+        name: compile csv
+        run: ./utils/precheck.sh
       -
         name: pull image
         run: docker pull $image

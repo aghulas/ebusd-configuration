@@ -67,18 +67,18 @@ Each `.tsp` file basically looks similar, i.e. starts with imports and uses, fol
 
 
 ## Migrating from existing CSVs
-In order to ease the move to TypeSpec,the [`csv2tsp.ts` utility](utils/src/csv2tsp.ts) utility is available for converting existing CSV files.
+In order to ease the move to TypeSpec, the migration utilities have been archived in [`archived/`](archived/) (see [`archived/package.json`](archived/package.json) and [`archived/utils/src/index.ts`](archived/utils/src/index.ts)).
 
-Converting CSV files prepared for i18n (from the "archived/" folder) can be done with the npm tasks like this:
-1. `npm run csv2tsp`: generates English tsp files in directory `outtsp` including a helper file `i18n.yml` for the combination below
-2. `npm run csv2tsp-combine`: generates German tsp files in directory `outtsp.de` including a helper file `i18n.yml` as well as i18n files `en.yaml` and `de.yaml` in `outtsp`
+Converting CSV files prepared for i18n (from the `archived/` folder) can be done with the npm tasks inside `archived/` like this:
+1. `npm run csv2tsp`: generates English tsp files in directory `outtsp` including a helper file `i18n.yaml` for the combination below
+2. `npm run csv2tsp-combine`: generates German tsp files in directory `outtsp.de` including a helper file `i18n.yaml` as well as i18n files `en.yaml` and `de.yaml` in `outtsp`
 3. `npm run maintsp`: generates the `main.tsp` file from the list of the other tsp files
 4. `npm run format`: reformats all generated tsp files
 5. `npm run lint`: checks for issues in all generated tsp files
 
-Alternatively, the `npm run csvall` performs all of these steps in addition to some pre-normalization, and also adjusts/excludes some top level items that rarely changed and emit warnings otherwise.
+Alternatively, `npm run csvall` in `archived/` performs all of these steps in addition to some pre-normalization, and also adjusts/excludes some top level items that rarely changed and emit warnings otherwise.
 
-From here, the changed declarations in `outtsp` can be compared against the current source folder in `src`, changes to it applied and reviewed beforw PR submission.
+From here, the changed declarations in `outtsp` can be compared against the current source folder in `src`, changes to it applied and reviewed before PR submission. Once in `src`, use the root scripts `npm run maintsp`, `npm run format`, `npm run lint`, and `npm run compile`.
 
 
 ## Dos and Don'ts
