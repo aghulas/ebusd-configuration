@@ -76,13 +76,45 @@ scalar sequenceChange extends UIN;
 
 @zz(0x15) // system manager (KA)
 namespace ka {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h001): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h001, h006 to h013): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
   /** operating mode of the system manager, in the list of the heating circuits; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model OperatingMode is Wolf.OperatingMode;
+
+  /** buffer temperature at the top, -100.0 when no sensor is fitted; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model BufferTopTemp is Wolf.HcBufferTopTemp;
+
+  /** buffer temperature at the bottom, -100.0 when no sensor is fitted; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model BufferBottomTemp is Wolf.HcBufferBottomTemp;
+
+  /** control voltage at input N1; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model InputN1Voltage is Wolf.HcInputN1Voltage;
+
+  /** control current at input N1; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model InputN1Current is Wolf.HcInputN1Current;
+
+  /** state of input H1; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model InputH1State is Wolf.HcInputH1State;
+
+  /** state of the multifunction output MFA 1; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model OutputMFA1State is Wolf.HcOutputMFA1State;
+
+  /** state of the multifunction output MFA 2; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model OutputMFA2State is Wolf.HcOutputMFA2State;
+
+  /** state of the variable output VA; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model OutputVAState is Wolf.HcOutputVAState;
 
   // Status each boiler sends to the cascade master (ZZ 0x10, the master address of this
   // device). ebusd loads a file for a scanned slave address only, hence these messages are here.

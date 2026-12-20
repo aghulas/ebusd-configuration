@@ -10,13 +10,49 @@ namespace Wolf;
 
 // Exchange between the room controller (QQ 0xf0) and heating module #3 (ZZ 0x52).
 namespace em3 {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h002): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h002, h014 to h022): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
   /** room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model RoomThermostatFunction is Wolf.HcRoomThermostatFunction;
+
+  /** reduction of the room setpoint while there is a solar yield, 0.0 = off; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model SolarSetpointReduction is Wolf.HcSolarSetpointReduction;
+
+  /** proportional room influence, index in the vendor form's list of 20 entries; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model RoomInfluenceP is Wolf.HcRoomInfluenceP;
+
+  /** adaptation of the heating curve, off or on; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model Adaptation is Wolf.HcAdaptation;
+
+  /** correction of the outside sensor; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model OutsideSensorCorrection is Wolf.HcOutsideSensorCorrection;
+
+  /** how the speed of the heating-circuit pump is set; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model PumpSpeedVariant is Wolf.HcPumpSpeedVariant;
+
+  /** mixer motor opening; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model MixerOpening is Wolf.HcMixerOpening;
+
+  /** mixer motor closing; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model MixerClosing is Wolf.HcMixerClosing;
+
+  /** state of the module's switched output, manual or automatic, off or on; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model VoltageOutputState is Wolf.HcVoltageOutputState;
+
+  /** outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model OutsideTemp is Wolf.HcModuleOutsideTemp;
 
   /** room-controller / heating-module exchange */
   @passive

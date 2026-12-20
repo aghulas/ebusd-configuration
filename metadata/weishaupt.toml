@@ -96,6 +96,12 @@ DryingOff = { en = "Off", fr = "Arrêt", de = "Aus", nl = "Uit", provisional = t
 FunctionalHeating = { en = "Functional heating", fr = "Chauffage fonctionnel", de = "Funktionsheizen", nl = "Functieverwarming", provisional = true }
 CuringHeating = { en = "Curing heating", fr = "Chauffage de séchage", de = "Belegreifheizen", nl = "Droogstoken", provisional = true }
 FunctionalThenCuringHeating = { en = "Functional then curing heating", fr = "Chauffage fonctionnel puis de séchage", de = "Funktions- und Belegreifheizen", nl = "Functieverwarming en droogstoken", provisional = true }
+ByOperatingLevel = { en = "By operating level", fr = "Selon le niveau de fonctionnement", de = "Nach Betriebsstufe", nl = "Volgens bedrijfsniveau", provisional = true }
+ByCurve = { en = "By curve", fr = "Selon la courbe", de = "Nach Kennlinie", nl = "Volgens curve", provisional = true }
+ManualOff = { en = "Manual off", fr = "Manuel arrêt", de = "Hand aus", nl = "Handmatig uit", provisional = true }
+ManualOn = { en = "Manual on", fr = "Manuel marche", de = "Hand ein", nl = "Handmatig aan", provisional = true }
+AutoOff = { en = "Automatic off", fr = "Automatique arrêt", de = "Automatik aus", nl = "Automatisch uit", provisional = true }
+AutoOn = { en = "Automatic on", fr = "Automatique marche", de = "Automatik ein", nl = "Automatisch aan", provisional = true }
 # burner operating phase
 BurnerOff = { en = "Burner off", fr = "Brûleur arrêté", de = "Brenner aus", nl = "Brander uit" }
 StandbyCheckFan = { en = "Standby check fan", fr = "Contrôle du ventilateur à l'arrêt", de = "Ruhestandskontrolle Gebläse", nl = "Ruststandscontrole ventilator" }
@@ -998,6 +1004,209 @@ menu = "settings"
 label = { en = "Screed drying", fr = "Séchage de chape", de = "Estrichtrocknung", nl = "Dekvloerdroging" }
 status = "hypothesis"
 hypothesis = "h005"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "BufferTopTemp"
+absent = -100.0
+kind = "live"
+menu = "process"
+label = { en = "Buffer temperature top", fr = "Température ballon tampon haut", de = "Puffertemperatur oben", nl = "Buffertemperatuur boven" }
+status = "hypothesis"
+hypothesis = "h006"
+evidence = ["ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["ka"]
+message = "BufferBottomTemp"
+absent = -100.0
+kind = "live"
+menu = "process"
+label = { en = "Buffer temperature bottom", fr = "Température ballon tampon bas", de = "Puffertemperatur unten", nl = "Buffertemperatuur onder" }
+status = "hypothesis"
+hypothesis = "h007"
+evidence = ["ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["ka"]
+message = "InputN1Voltage"
+kind = "live"
+menu = "process"
+label = { en = "Input N1 voltage", fr = "Tension entrée N1", de = "Spannung Eingang N1", nl = "Spanning ingang N1" }
+status = "hypothesis"
+hypothesis = "h008"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "InputN1Current"
+kind = "live"
+menu = "process"
+label = { en = "Input N1 current", fr = "Courant entrée N1", de = "Strom Eingang N1", nl = "Stroom ingang N1" }
+status = "hypothesis"
+hypothesis = "h009"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "InputH1State"
+kind = "state"
+menu = "process"
+label = { en = "Input H1", fr = "Entrée H1", de = "Eingang H1", nl = "Ingang H1" }
+status = "hypothesis"
+hypothesis = "h010"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "OutputMFA1State"
+kind = "state"
+menu = "process"
+label = { en = "Output MFA 1", fr = "Sortie MFA 1", de = "Ausgang MFA 1", nl = "Uitgang MFA 1" }
+status = "hypothesis"
+hypothesis = "h011"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "OutputMFA2State"
+kind = "state"
+menu = "process"
+label = { en = "Output MFA 2", fr = "Sortie MFA 2", de = "Ausgang MFA 2", nl = "Uitgang MFA 2" }
+status = "hypothesis"
+hypothesis = "h012"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["ka"]
+message = "OutputVAState"
+kind = "state"
+menu = "process"
+label = { en = "Output VA", fr = "Sortie VA", de = "Ausgang VA", nl = "Uitgang VA" }
+status = "hypothesis"
+hypothesis = "h013"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "SolarSetpointReduction"
+kind = "setting"
+menu = "settings"
+label = { en = "Setpoint reduction with solar yield", fr = "Abaissement de consigne avec apport solaire", de = "Sollwertabsenkung bei Solarertrag", nl = "Setpointverlaging bij zonne-opbrengst" }
+status = "hypothesis"
+hypothesis = "h014"
+evidence = ["ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "RoomInfluenceP"
+kind = "setting"
+menu = "settings"
+label = { en = "Room influence P", fr = "Influence ambiance P", de = "Raumeinfluss P", nl = "Ruimte-invloed P" }
+status = "hypothesis"
+hypothesis = "h015"
+evidence = ["ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "Adaptation"
+kind = "setting"
+menu = "settings"
+label = { en = "Adaptation", fr = "Adaptation", de = "Adaption", nl = "Adaptatie" }
+status = "hypothesis"
+hypothesis = "h016"
+evidence = ["ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "OutsideSensorCorrection"
+kind = "setting"
+menu = "settings"
+label = { en = "Outside sensor correction", fr = "Correction sonde extérieure", de = "Außenfühlerkorrektur", nl = "Correctie buitenvoeler" }
+status = "hypothesis"
+hypothesis = "h017"
+evidence = ["ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "PumpSpeedVariant"
+kind = "setting"
+menu = "settings"
+label = { en = "Pump speed variant", fr = "Variante vitesse circulateur", de = "Pumpendrehzahl-Variante", nl = "Variant pomptoerental" }
+status = "hypothesis"
+hypothesis = "h018"
+evidence = ["ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "MixerOpening"
+kind = "state"
+menu = "info"
+label = { en = "Mixer opening", fr = "Vanne mélangeuse ouvre", de = "Mischer auf", nl = "Mengklep open" }
+status = "hypothesis"
+hypothesis = "h019"
+evidence = ["ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "MixerClosing"
+kind = "state"
+menu = "info"
+label = { en = "Mixer closing", fr = "Vanne mélangeuse ferme", de = "Mischer zu", nl = "Mengklep dicht" }
+status = "hypothesis"
+hypothesis = "h020"
+evidence = ["ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em3"]
+message = "VoltageOutputState"
+kind = "state"
+menu = "info"
+label = { en = "Switched output", fr = "Sortie commutée", de = "Geschalteter Ausgang", nl = "Geschakelde uitgang" }
+status = "hypothesis"
+hypothesis = "h021"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["em3"]
+message = "OutsideTemp"
+absent = -100.0
+kind = "live"
+menu = "info"
+label = { en = "Outside temperature (module)", fr = "Température extérieure (module)", de = "Außentemperatur (Modul)", nl = "Buitentemperatuur (module)" }
+status = "hypothesis"
+hypothesis = "h022"
+evidence = ["ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["fs1", "fs3"]
+message = "ErrorStatus"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fault code", fr = "Code de défaut", de = "Störcode", nl = "Storingscode" }
+status = "hypothesis"
+hypothesis = "h023"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "SwitchOnAdvance"
+kind = "setting"
+menu = "settings"
+label = { en = "Switch-on advance", fr = "Avance à l'enclenchement", de = "Einschaltvorverlegung", nl = "Inschakelvervroeging" }
+status = "hypothesis"
+hypothesis = "h024"
+evidence = ["ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["fs3"]
+message = "CurrentStartOptimisation"
+kind = "live"
+menu = "info"
+label = { en = "Current start optimisation", fr = "Optimisation d'enclenchement actuelle", de = "Aktuelle Einschaltoptimierung", nl = "Actuele inschakeloptimalisatie" }
+status = "hypothesis"
+hypothesis = "h025"
 evidence = ["ebusd-test-session-2026-12-18"]
 
 # --- boiler automats (08, 18) ----------------------------------------------------------------

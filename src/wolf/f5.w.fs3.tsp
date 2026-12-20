@@ -10,7 +10,7 @@ namespace Wolf;
 
 @zz(0xf5) // room unit of heating circuit #3 (FS)
 namespace fs3 {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h003, h004, h005): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h003 to h005, h023, h025): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
@@ -25,6 +25,14 @@ namespace fs3 {
   /** screed drying function; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model ScreedDryingFunction is Wolf.HcScreedDryingFunction;
+
+  /** fault code of the room unit, 0 when no fault is pending; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ErrorStatus is Wolf.HcErrorStatus;
+
+  /** start optimisation the room unit currently applies, in minutes; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model CurrentStartOptimisation is Wolf.HcCurrentStartOptimisation;
 
   // Heat demand, passive: sent by this room unit (QQ 0xf0, its master address) to master
   // 0xf1, whose slave address has no file of its own. 0xf1 is the cascade manager on the
