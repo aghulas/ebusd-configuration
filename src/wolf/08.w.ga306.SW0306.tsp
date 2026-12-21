@@ -63,12 +63,11 @@ namespace ga306 {
     ign2: IGN;
 
     // The table masks three bits (0x07) and stores the value as minus three minus the panel
-    // value; the library's narrowest field from bit 0 has four. Bit 3 was 0 in every read; a
-    // raw value of 8 or more, which the list does not name, would show as a number.
+    // value; bits 3 to 7 are not part of it and are not read.
     /** hot-water switching difference (parameter P51), as the panel shows it */
     @values(_dhwSwitchDiffGa)
     @unit("K")
-    DHWSwitchDiff: BI0_4;
+    DHWSwitchDiff: BI0_3;
   }
 
   // Twelve bytes from 0x23. P52 at 0x27 in minutes: 60 to 55 min moved 0x3c to 0x37 and nothing
