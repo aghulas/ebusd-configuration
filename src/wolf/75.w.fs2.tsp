@@ -920,4 +920,1095 @@ namespace fs2 {
 
   /** level outside the heating times: frost protection or setback */
   model ReducedOperation is Wolf.ReducedOperation;
+
+  // Remote control WCM-FB at this address (software 26xx, hardware 0000): the hypotheses
+  // of the workbench's test channel (batch 5, evidence remote-control-registers), the registers
+  // the vendor service tool's remote-control form shows, read with the service 09 02. Each is
+  // available only where the scan answer of this address gives hardware 0000: an FS 2.0 room
+  // unit answers ff ff and does not take them. Every other message of this file serves both.
+
+  // Read with the service 09 02: target, 09 02, length 03, register low and high byte, 02
+  // bytes. The answer is the register's two bytes, as for 50 22.
+  @base(0x09, 0x02)
+  model svcr {}
+
+  /** flow temperature the heating circuit requests from the heat source; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x02, 0x00, 0x02)
+  @inherit(svcr)
+  model FbHeatDemandTemp {
+    ...fs2.HeatDemandTemp;
+  }
+
+  /** outside temperature, mixed; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x1a, 0x0a, 0x02)
+  @inherit(svcr)
+  model FbOutsideMixedTemp {
+    ...fs2.OutsideMixedTemp;
+  }
+
+  /** day of the legionella protection; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x01, 0x01, 0x02)
+  @inherit(svcr)
+  model FbDHWLegionellaDay {
+    ...fs2.DHWLegionellaDay;
+  }
+
+  /** normal room temperature setpoint; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x05, 0x00, 0x02)
+  @inherit(svcr)
+  model FbRoomNormalTemp {
+    ...fs2.RoomNormalTemp;
+  }
+
+  /** setback room temperature setpoint, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x08, 0x00, 0x02)
+  @inherit(svcr)
+  model FbRoomSetbackTemp {
+    ...fs2.RoomSetbackTemp;
+  }
+
+  /** room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x14, 0x0a, 0x02)
+  @inherit(svcr)
+  model FbRoomFrostProtectionTemp {
+    ...fs2.RoomFrostProtectionTemp;
+  }
+
+  /** steepness of the heating curve; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x0e, 0x01, 0x02)
+  @inherit(svcr)
+  model FbGradientCurve {
+    ...fs2.GradientCurve;
+  }
+
+  /** outside temperature of the summer / winter changeover; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x16, 0x01, 0x02)
+  @inherit(svcr)
+  model FbSummerWinterChangeOverTemp {
+    ...fs2.SummerWinterChangeOverTemp;
+  }
+
+  /** maximum flow temperature; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x28, 0x00, 0x02)
+  @inherit(svcr)
+  model FbSupplyMaxTemp {
+    ...fs2.SupplyMaxTemp;
+  }
+
+  /** minimum flow temperature; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x2b, 0x01, 0x02)
+  @inherit(svcr)
+  model FbSupplyMinTemp {
+    ...fs2.SupplyMinTemp;
+  }
+
+  /** configured hot water setpoint; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x13, 0x00, 0x02)
+  @inherit(svcr)
+  model FbDHWSetpoint {
+    ...fs2.DHWSetpoint;
+  }
+
+  /** day of the month on which the holiday period starts; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x1b, 0x01, 0x02)
+  @inherit(svcr)
+  model FbHolidayStartDay {
+    ...fs2.HolidayStartDay;
+  }
+
+  /** month in which the holiday period starts; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x1c, 0x01, 0x02)
+  @inherit(svcr)
+  model FbHolidayStartMonth {
+    ...fs2.HolidayStartMonth;
+  }
+
+  /** day of the month on which the holiday period ends; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x1e, 0x01, 0x02)
+  @inherit(svcr)
+  model FbHolidayEndDay {
+    ...fs2.HolidayEndDay;
+  }
+
+  /** month in which the holiday period ends; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x1f, 0x01, 0x02)
+  @inherit(svcr)
+  model FbHolidayEndMonth {
+    ...fs2.HolidayEndMonth;
+  }
+
+  /** heating program 1, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x10, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Mon1 {
+    ...fs2.HCProgram1Mon1;
+  }
+
+  /** heating program 1, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x11, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Mon2 {
+    ...fs2.HCProgram1Mon2;
+  }
+
+  /** heating program 1, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x12, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Mon3 {
+    ...fs2.HCProgram1Mon3;
+  }
+
+  /** heating program 1, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x20, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Tue1 {
+    ...fs2.HCProgram1Tue1;
+  }
+
+  /** heating program 1, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x21, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Tue2 {
+    ...fs2.HCProgram1Tue2;
+  }
+
+  /** heating program 1, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x22, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Tue3 {
+    ...fs2.HCProgram1Tue3;
+  }
+
+  /** heating program 1, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x30, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Wed1 {
+    ...fs2.HCProgram1Wed1;
+  }
+
+  /** heating program 1, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x31, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Wed2 {
+    ...fs2.HCProgram1Wed2;
+  }
+
+  /** heating program 1, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x32, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Wed3 {
+    ...fs2.HCProgram1Wed3;
+  }
+
+  /** heating program 1, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x40, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Thu1 {
+    ...fs2.HCProgram1Thu1;
+  }
+
+  /** heating program 1, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x41, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Thu2 {
+    ...fs2.HCProgram1Thu2;
+  }
+
+  /** heating program 1, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x42, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Thu3 {
+    ...fs2.HCProgram1Thu3;
+  }
+
+  /** heating program 1, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x50, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Fri1 {
+    ...fs2.HCProgram1Fri1;
+  }
+
+  /** heating program 1, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x51, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Fri2 {
+    ...fs2.HCProgram1Fri2;
+  }
+
+  /** heating program 1, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x52, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Fri3 {
+    ...fs2.HCProgram1Fri3;
+  }
+
+  /** heating program 1, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x60, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Sat1 {
+    ...fs2.HCProgram1Sat1;
+  }
+
+  /** heating program 1, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x61, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Sat2 {
+    ...fs2.HCProgram1Sat2;
+  }
+
+  /** heating program 1, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x62, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Sat3 {
+    ...fs2.HCProgram1Sat3;
+  }
+
+  /** heating program 1, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x70, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Sun1 {
+    ...fs2.HCProgram1Sun1;
+  }
+
+  /** heating program 1, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x71, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Sun2 {
+    ...fs2.HCProgram1Sun2;
+  }
+
+  /** heating program 1, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x72, 0x14, 0x02)
+  @inherit(svcr)
+  model FbHCProgram1Sun3 {
+    ...fs2.HCProgram1Sun3;
+  }
+
+  /** heating program 2, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x10, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Mon1 {
+    ...fs2.HCProgram2Mon1;
+  }
+
+  /** heating program 2, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x11, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Mon2 {
+    ...fs2.HCProgram2Mon2;
+  }
+
+  /** heating program 2, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x12, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Mon3 {
+    ...fs2.HCProgram2Mon3;
+  }
+
+  /** heating program 2, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x20, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Tue1 {
+    ...fs2.HCProgram2Tue1;
+  }
+
+  /** heating program 2, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x21, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Tue2 {
+    ...fs2.HCProgram2Tue2;
+  }
+
+  /** heating program 2, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x22, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Tue3 {
+    ...fs2.HCProgram2Tue3;
+  }
+
+  /** heating program 2, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x30, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Wed1 {
+    ...fs2.HCProgram2Wed1;
+  }
+
+  /** heating program 2, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x31, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Wed2 {
+    ...fs2.HCProgram2Wed2;
+  }
+
+  /** heating program 2, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x32, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Wed3 {
+    ...fs2.HCProgram2Wed3;
+  }
+
+  /** heating program 2, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x40, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Thu1 {
+    ...fs2.HCProgram2Thu1;
+  }
+
+  /** heating program 2, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x41, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Thu2 {
+    ...fs2.HCProgram2Thu2;
+  }
+
+  /** heating program 2, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x42, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Thu3 {
+    ...fs2.HCProgram2Thu3;
+  }
+
+  /** heating program 2, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x50, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Fri1 {
+    ...fs2.HCProgram2Fri1;
+  }
+
+  /** heating program 2, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x51, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Fri2 {
+    ...fs2.HCProgram2Fri2;
+  }
+
+  /** heating program 2, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x52, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Fri3 {
+    ...fs2.HCProgram2Fri3;
+  }
+
+  /** heating program 2, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x60, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Sat1 {
+    ...fs2.HCProgram2Sat1;
+  }
+
+  /** heating program 2, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x61, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Sat2 {
+    ...fs2.HCProgram2Sat2;
+  }
+
+  /** heating program 2, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x62, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Sat3 {
+    ...fs2.HCProgram2Sat3;
+  }
+
+  /** heating program 2, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x70, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Sun1 {
+    ...fs2.HCProgram2Sun1;
+  }
+
+  /** heating program 2, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x71, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Sun2 {
+    ...fs2.HCProgram2Sun2;
+  }
+
+  /** heating program 2, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x72, 0x15, 0x02)
+  @inherit(svcr)
+  model FbHCProgram2Sun3 {
+    ...fs2.HCProgram2Sun3;
+  }
+
+  /** heating program 3, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x10, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Mon1 {
+    ...fs2.HCProgram3Mon1;
+  }
+
+  /** heating program 3, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x11, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Mon2 {
+    ...fs2.HCProgram3Mon2;
+  }
+
+  /** heating program 3, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x12, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Mon3 {
+    ...fs2.HCProgram3Mon3;
+  }
+
+  /** heating program 3, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x20, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Tue1 {
+    ...fs2.HCProgram3Tue1;
+  }
+
+  /** heating program 3, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x21, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Tue2 {
+    ...fs2.HCProgram3Tue2;
+  }
+
+  /** heating program 3, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x22, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Tue3 {
+    ...fs2.HCProgram3Tue3;
+  }
+
+  /** heating program 3, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x30, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Wed1 {
+    ...fs2.HCProgram3Wed1;
+  }
+
+  /** heating program 3, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x31, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Wed2 {
+    ...fs2.HCProgram3Wed2;
+  }
+
+  /** heating program 3, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x32, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Wed3 {
+    ...fs2.HCProgram3Wed3;
+  }
+
+  /** heating program 3, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x40, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Thu1 {
+    ...fs2.HCProgram3Thu1;
+  }
+
+  /** heating program 3, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x41, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Thu2 {
+    ...fs2.HCProgram3Thu2;
+  }
+
+  /** heating program 3, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x42, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Thu3 {
+    ...fs2.HCProgram3Thu3;
+  }
+
+  /** heating program 3, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x50, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Fri1 {
+    ...fs2.HCProgram3Fri1;
+  }
+
+  /** heating program 3, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x51, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Fri2 {
+    ...fs2.HCProgram3Fri2;
+  }
+
+  /** heating program 3, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x52, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Fri3 {
+    ...fs2.HCProgram3Fri3;
+  }
+
+  /** heating program 3, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x60, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Sat1 {
+    ...fs2.HCProgram3Sat1;
+  }
+
+  /** heating program 3, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x61, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Sat2 {
+    ...fs2.HCProgram3Sat2;
+  }
+
+  /** heating program 3, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x62, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Sat3 {
+    ...fs2.HCProgram3Sat3;
+  }
+
+  /** heating program 3, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x70, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Sun1 {
+    ...fs2.HCProgram3Sun1;
+  }
+
+  /** heating program 3, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x71, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Sun2 {
+    ...fs2.HCProgram3Sun2;
+  }
+
+  /** heating program 3, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x72, 0x16, 0x02)
+  @inherit(svcr)
+  model FbHCProgram3Sun3 {
+    ...fs2.HCProgram3Sun3;
+  }
+
+  /** hot-water program stored in the room unit, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x10, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramMon1 {
+    ...fs2.DHWProgramMon1;
+  }
+
+  /** hot-water program stored in the room unit, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x11, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramMon2 {
+    ...fs2.DHWProgramMon2;
+  }
+
+  /** hot-water program stored in the room unit, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x12, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramMon3 {
+    ...fs2.DHWProgramMon3;
+  }
+
+  /** hot-water program stored in the room unit, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x20, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramTue1 {
+    ...fs2.DHWProgramTue1;
+  }
+
+  /** hot-water program stored in the room unit, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x21, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramTue2 {
+    ...fs2.DHWProgramTue2;
+  }
+
+  /** hot-water program stored in the room unit, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x22, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramTue3 {
+    ...fs2.DHWProgramTue3;
+  }
+
+  /** hot-water program stored in the room unit, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x30, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramWed1 {
+    ...fs2.DHWProgramWed1;
+  }
+
+  /** hot-water program stored in the room unit, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x31, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramWed2 {
+    ...fs2.DHWProgramWed2;
+  }
+
+  /** hot-water program stored in the room unit, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x32, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramWed3 {
+    ...fs2.DHWProgramWed3;
+  }
+
+  /** hot-water program stored in the room unit, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x40, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramThu1 {
+    ...fs2.DHWProgramThu1;
+  }
+
+  /** hot-water program stored in the room unit, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x41, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramThu2 {
+    ...fs2.DHWProgramThu2;
+  }
+
+  /** hot-water program stored in the room unit, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x42, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramThu3 {
+    ...fs2.DHWProgramThu3;
+  }
+
+  /** hot-water program stored in the room unit, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x50, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramFri1 {
+    ...fs2.DHWProgramFri1;
+  }
+
+  /** hot-water program stored in the room unit, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x51, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramFri2 {
+    ...fs2.DHWProgramFri2;
+  }
+
+  /** hot-water program stored in the room unit, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x52, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramFri3 {
+    ...fs2.DHWProgramFri3;
+  }
+
+  /** hot-water program stored in the room unit, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x60, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramSat1 {
+    ...fs2.DHWProgramSat1;
+  }
+
+  /** hot-water program stored in the room unit, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x61, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramSat2 {
+    ...fs2.DHWProgramSat2;
+  }
+
+  /** hot-water program stored in the room unit, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x62, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramSat3 {
+    ...fs2.DHWProgramSat3;
+  }
+
+  /** hot-water program stored in the room unit, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x70, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramSun1 {
+    ...fs2.DHWProgramSun1;
+  }
+
+  /** hot-water program stored in the room unit, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x71, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramSun2 {
+    ...fs2.DHWProgramSun2;
+  }
+
+  /** hot-water program stored in the room unit, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x72, 0x17, 0x02)
+  @inherit(svcr)
+  model FbDHWProgramSun3 {
+    ...fs2.DHWProgramSun3;
+  }
+
+  /** circulation program stored in the room unit, Monday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x10, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramMon1 {
+    ...fs2.CircProgramMon1;
+  }
+
+  /** circulation program stored in the room unit, Monday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x11, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramMon2 {
+    ...fs2.CircProgramMon2;
+  }
+
+  /** circulation program stored in the room unit, Monday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x12, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramMon3 {
+    ...fs2.CircProgramMon3;
+  }
+
+  /** circulation program stored in the room unit, Tuesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x20, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramTue1 {
+    ...fs2.CircProgramTue1;
+  }
+
+  /** circulation program stored in the room unit, Tuesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x21, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramTue2 {
+    ...fs2.CircProgramTue2;
+  }
+
+  /** circulation program stored in the room unit, Tuesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x22, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramTue3 {
+    ...fs2.CircProgramTue3;
+  }
+
+  /** circulation program stored in the room unit, Wednesday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x30, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramWed1 {
+    ...fs2.CircProgramWed1;
+  }
+
+  /** circulation program stored in the room unit, Wednesday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x31, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramWed2 {
+    ...fs2.CircProgramWed2;
+  }
+
+  /** circulation program stored in the room unit, Wednesday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x32, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramWed3 {
+    ...fs2.CircProgramWed3;
+  }
+
+  /** circulation program stored in the room unit, Thursday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x40, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramThu1 {
+    ...fs2.CircProgramThu1;
+  }
+
+  /** circulation program stored in the room unit, Thursday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x41, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramThu2 {
+    ...fs2.CircProgramThu2;
+  }
+
+  /** circulation program stored in the room unit, Thursday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x42, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramThu3 {
+    ...fs2.CircProgramThu3;
+  }
+
+  /** circulation program stored in the room unit, Friday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x50, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramFri1 {
+    ...fs2.CircProgramFri1;
+  }
+
+  /** circulation program stored in the room unit, Friday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x51, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramFri2 {
+    ...fs2.CircProgramFri2;
+  }
+
+  /** circulation program stored in the room unit, Friday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x52, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramFri3 {
+    ...fs2.CircProgramFri3;
+  }
+
+  /** circulation program stored in the room unit, Saturday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x60, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramSat1 {
+    ...fs2.CircProgramSat1;
+  }
+
+  /** circulation program stored in the room unit, Saturday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x61, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramSat2 {
+    ...fs2.CircProgramSat2;
+  }
+
+  /** circulation program stored in the room unit, Saturday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x62, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramSat3 {
+    ...fs2.CircProgramSat3;
+  }
+
+  /** circulation program stored in the room unit, Sunday slot 1, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x70, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramSun1 {
+    ...fs2.CircProgramSun1;
+  }
+
+  /** circulation program stored in the room unit, Sunday slot 2, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x71, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramSun2 {
+    ...fs2.CircProgramSun2;
+  }
+
+  /** circulation program stored in the room unit, Sunday slot 3, read only: seen to be the slot of room unit 1, written through 35.w.fs1; hypothesis, not established */
+  @condition(Id.Id.hw, "0")
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x72, 0x1a, 0x02)
+  @inherit(svcr)
+  model FbCircProgramSun3 {
+    ...fs2.CircProgramSun3;
+  }
 }

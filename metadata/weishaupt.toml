@@ -3284,7 +3284,7 @@ label = { en = "Minimum flow temperature", fr = "Température de départ minimal
 evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "31", risk = "regulation", proof = "change-observed", below = "SupplyMaxTemp" }
 
-# --- remote controls WCM-FB (35.w.fs1.HW0000, 75.w.fs2.HW0000), hypotheses ------------------
+# --- remote controls WCM-FB (35.w.fs1, 75.w.fs2 at hardware 0000), hypotheses ----------------
 # The messages of the room-unit files the remote control's vendor form shows, renamed Fb<name>,
 # read only, level NOT_YET_CONFIRMED (records h300 to h419). The label is that of the
 # room-unit message.

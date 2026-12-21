@@ -840,7 +840,7 @@ collector yield since the last reset of the partial counter: rendement du capteu
 "use of a solar yield by a heating circuit": "utilisation d'un apport solaire par un circuit de chauffage"
 "use of a solar yield by the heating circuit": "utilisation d'un apport solaire par le circuit de chauffage"
 
-# Remote controls WCM-FB (35.w.fs1.HW0000, 75.w.fs2.HW0000): hypotheses, the comments of the
+# Remote controls WCM-FB (35.w.fs1, 75.w.fs2 at hardware 0000): hypotheses, the comments of the
 # room-unit files with the hypothesis suffix.
 "flow temperature the heating circuit requests from the heat source; hypothesis, not established": "température de départ demandée par le circuit de chauffage au générateur de chaleur ; hypothèse, non établie"
 "outside temperature, mixed; hypothesis, not established": "température extérieure mélangée ; hypothèse, non établie"

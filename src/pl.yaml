@@ -812,7 +812,7 @@ signal of the N1 analogue input (register 64962): sygnał wejścia analogowego N
 use of a solar yield by a heating circuit: wykorzystanie uzysku solarnego przez obieg grzewczy
 use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego przez ten obieg grzewczy
 
-# Remote controls WCM-FB (35.w.fs1.HW0000, 75.w.fs2.HW0000): hypotheses, the comments of the
+# Remote controls WCM-FB (35.w.fs1, 75.w.fs2 at hardware 0000): hypotheses, the comments of the
 # room-unit files with the hypothesis suffix.
 "flow temperature the heating circuit requests from the heat source; hypothesis, not established": "temperatura zasilania, której obieg grzewczy żąda od źródła ciepła; hipoteza, nieustalona"
 "outside temperature, mixed; hypothesis, not established": "temperatura zewnętrzna, mieszana; hipoteza, nieustalona"

@@ -822,7 +822,7 @@ collector yield since the last reset of the partial counter: collectoropbrengst 
 "use of a solar yield by a heating circuit": "gebruik van een zonne-opbrengst door een stookkring"
 "use of a solar yield by the heating circuit": "gebruik van een zonne-opbrengst door de stookkring"
 
-# Remote controls WCM-FB (35.w.fs1.HW0000, 75.w.fs2.HW0000): hypotheses, the comments of the
+# Remote controls WCM-FB (35.w.fs1, 75.w.fs2 at hardware 0000): hypotheses, the comments of the
 # room-unit files with the hypothesis suffix.
 "flow temperature the heating circuit requests from the heat source; hypothesis, not established": "vertrektemperatuur die de stookkring bij de warmtegenerator aanvraagt; hypothese, niet vastgesteld"
 "outside temperature, mixed; hypothesis, not established": "buitentemperatuur gemengd; hypothese, niet vastgesteld"
