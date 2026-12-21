@@ -32,6 +32,14 @@ namespace ga315 {
   @qq(0xf1)
   @ext(0x50, 0x0a)
   @conditionExt(Id.Id.mf, 0x08, "80")
+  @Ebus.example(
+    "gas WTC 25-A, single boiler, burner on",
+    "50 0a 01 06 7f 52 22 52 ff ff 00 03 02 03 2d"
+  )
+  @Ebus.example(
+    "phase 19, burner starting: a phase no manual names, ebusd prints the number",
+    "50 0a 01 13 47 12 51 4a ff ff 00 03 02 03 2d"
+  )
   model Status is Wolf.GasAStatus;
 
   // --- Heating-specialist parameters in EEPROM (50 00, area 2), read only ---
@@ -62,6 +70,11 @@ namespace ga315 {
   /** heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26 */
   @inherit(memr)
   @ext(0xdf, 0xb2, 0x1b)
+  @Ebus.example(
+    "P42 60 % and P43 70 %, as on the display",
+    "50 00 df b2 1b",
+    "00 82 51 51 99 83 3c 46 60 14 ff 04 00"
+  )
   model InstallerParameters {
     @maxLength(5)
     ign1: IGN;
@@ -157,6 +170,8 @@ namespace ga315 {
   /** minimum flow temperature (parameter P30) */
   @inherit(slotr)
   @ext(0x1e)
+  @Ebus.example("P30 41 °C, as on the display", "50 03 1e", "36 29 17 1f 08 08")
+  @Ebus.example("P30 8 °C, as on the panel", "50 03 1e", "36 08 17 1f 08 08")
   model SupplyMinTemp {
     @maxLength(1)
     ign1: IGN;
@@ -170,6 +185,8 @@ namespace ga315 {
   /** outside sensor correction (parameter P20) */
   @inherit(slotr)
   @ext(0x14)
+  @Ebus.example("P20 -1 K, as on the display", "50 03 14", "37 ff 11 15 fc fc")
+  @Ebus.example("P20 0 K, as on the panel", "50 03 14", "37 00 11 15 fc fc")
   model OutsideTempCorrection {
     @maxLength(1)
     ign1: IGN;

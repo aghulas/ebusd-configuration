@@ -131,9 +131,11 @@ namespace ob {
   scalar pressure10 extends UIN;
 
   /** flow temperature (info value i30) */
+  @Ebus.example("value 63.0", "50 22 28 0d 00", "76 02")
   model SupplyTemp is Wolf.SupplyTemp;
 
   /** return temperature (info value i36) */
+  @Ebus.example("value 37.0", "50 22 24 16 00", "72 01")
   model ReturnTemp is Wolf.ReturnTemp;
 
   // --- Info values and status registers (50 22), read only ---
@@ -142,33 +144,50 @@ namespace ob {
 
   /** burner load (info value i11) */
   @ext(0xd8, 0x50, 0x10)
+  @Ebus.example(
+    "burner at stage 1; the panel read 0 after the burner stopped",
+    "50 22 d8 50 10",
+    "ff 00"
+  )
   model Load is CrcRead<power10>;
 
   /** outside temperature, weighted over time (info value i12) */
+  @Ebus.example("panel 9 (whole degrees)", "50 22 7e 0c 0a", "60 00")
   model OutsideWeightedTemp is Wolf.OutsideWeightedTemp;
 
   /** flow setpoint (info value i13) */
+  @Ebus.example("panel 49", "50 22 b8 02 00", "ea 01")
   model HeatDemandTemp is Wolf.HeatDemandTemp;
 
   /** flue gas temperature (info value i31) */
+  @Ebus.example(
+    "panel 42, read after the burner stopped",
+    "50 22 09 45 01",
+    "b8 01"
+  )
   model FlueGasTemp is Wolf.FlueGasTemp;
 
   /** outside temperature (info value i33) */
+  @Ebus.example("panel 10", "50 22 74 0c 00", "64 00")
   model OutsideTemp is Wolf.OutsideTemp;
 
   /** domestic hot water temperature (info value i34) */
+  @Ebus.example("panel 54", "50 22 cc 0e 00", "1c 02")
   model DHWTemp is Wolf.DHWTemp;
 
   /** pump, 0 off and 1 on (register 466): the boiler's only pump, on in heating and while hot water is loaded (through the diverter valve), off without demand */
   @ext(0x81, 0xd2, 0x01)
+  @Ebus.example("the boiler pump, on", "50 22 81 d2 01", "01 00")
   model PumpStatus is CrcRead<UIN>;
 
   /** error status, 0 when no error is pending */
   @ext(0x5c, 0x01, 0x00)
+  @Ebus.example("no fault pending", "50 22 5c 01 00", "00 00")
   model ErrorStatus is CrcRead<UIN>;
 
   /** maximum flow temperature (parameter P31) */
   @ext(0xf4, 0x27, 0x00)
+  @Ebus.example("panel 75", "50 22 f4 27 00", "ee 02")
   model SupplyMaxTemp is CrcRead<temp10>;
 
   // --- Info values in XRAM (50 00, area 3), read only ---
@@ -181,6 +200,11 @@ namespace ob {
   /** info values i30, i31, i36, i37, i19 and i16, XRAM 0xe316 to 0xe31c */
   @inherit(memr)
   @ext(0x4e, 0x06, 0xe3, 0x63, 0x16)
+  @Ebus.example(
+    "firstbyte 0, supplytemp 50, fluegastemp 28, returntemp 27, combustionairtemp 25, waterpressure 1.9, combustionchamberpressure 0.2",
+    "50 00 4e 06 e3 63 16",
+    "00 32 1c 1b 19 d8 13 02"
+  )
   model SensorValues {
     /** flow temperature (info value i30) */
     SupplyTemp: oilTemp;
@@ -218,6 +242,12 @@ namespace ob {
   /** heating pump rating set value (info value i22), XRAM 0xe245: 0 with the pump off, the rating of parameter P44 just after the pump started with the burner off */
   @inherit(memr)
   @ext(0xe5, 0x06, 0xe2, 0x03, 0x45)
+  @Ebus.example("17:04 local, pump off", "50 00 e5 06 e2 03 45", "00 00")
+  @Ebus.example(
+    "17:06 local, pump just started, burner off",
+    "50 00 e5 06 e2 03 45",
+    "00 23"
+  )
   model PumpLoad {
     value: percent0;
   }
@@ -241,6 +271,14 @@ namespace ob {
   @qq(0xf1)
   @ext(0x50, 0x0a)
   @conditionExt(Id.Id.mf, 0x08, "80")
+  @Ebus.example(
+    "burner off, H1 released, diverter on the radiators",
+    "50 0a 01 00 00 42 00 54 ff 6c 00 09 b3 07 33"
+  )
+  @Ebus.example(
+    "oil boiler WTC-OB, reported as burner running: phase 3 and no flame bit, time not given",
+    "50 0a 01 03 00 42 63 48 ff 6c 00 09 b3 07 33"
+  )
   model Status {
     /** status byte */
     Status1: UCH;
@@ -302,10 +340,12 @@ namespace ob {
 
   /** flue gas safety temperature (parameter P33) */
   @ext(0xf4, 0x03, 0x10)
+  @Ebus.example("value 120.0", "50 22 f4 03 10", "b0 04")
   model FlueGasSafetyTemp is CrcRead<temp10>;
 
   /** burner rating of stage 1 (parameter P36) */
   @ext(0x78, 0x33, 0x10)
+  @Ebus.example("value 25.5", "50 22 78 33 10", "ff 00")
   model BurnerLoadStage1 is CrcRead<power10>;
 
   /** burner rating of stage 2 (parameter P37) */
@@ -315,18 +355,22 @@ namespace ob {
   // Named water pressure for the same reason as the field of SensorValues.
   /** minimum system pressure for a warning (parameter P39) */
   @ext(0x68, 0x33, 0x00)
+  @Ebus.example("value 1.0", "50 22 68 33 00", "0a 00")
   model WaterPressureMin is CrcRead<pressure10>;
 
   /** post-purge time (parameter P62) */
   @ext(0x2c, 0x48, 0x0c)
+  @Ebus.example("value 30", "50 22 2c 48 0c", "1e 00")
   model PostPurgeTime is CrcRead<seconds>;
 
   /** ignition point threshold (parameter P63) */
   @ext(0x04, 0x2d, 0x10)
+  @Ebus.example("value 70", "50 22 04 2d 10", "46 00")
   model IgnitionThreshold is CrcRead<UIN>;
 
   /** fan speed of stage 2 (parameter P77): 3500 + 20 x this value, in 1/min */
   @ext(0x08, 0x36, 0x10)
+  @Ebus.example("value 176", "50 22 08 36 10", "b0 00")
   model FanSpeedStage2 is CrcRead<UIN>;
 
   /** fan speed of stage 1 (parameter P78): 2700 + 20 x this value, in 1/min */
@@ -341,6 +385,11 @@ namespace ob {
   /** heating-specialist parameter P11, EEPROM 0x3a to 0x45 */
   @inherit(memr)
   @ext(0xfe, 0xb2, 0x3a)
+  @Ebus.example(
+    "firstbyte 0, fluegasdamper 0",
+    "50 00 fe b2 3a",
+    "00 00 00 ff 00 ff 00 00 00 00 00 00 00"
+  )
   model InstallerParameters1 {
     @maxLength(11)
     ign1: IGN;
@@ -497,6 +546,11 @@ namespace ob {
   /** operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours */
   @inherit(memr)
   @ext(0x52, 0x06, 0x03, 0xb2, 0x3e)
+  @Ebus.example(
+    "firstbyte 0, failedignitions 0, flamelosses 0, servicecounter 340, oilconsumption 998, burnerhours 340",
+    "50 00 52 06 03 b2 3e",
+    "00 00 00 00 00 54 01 e6 03 00 54 01 00"
+  )
   model OperatingStatistics1 {
     /** number of failed ignitions */
     FailedIgnitions: UIN;
@@ -543,6 +597,11 @@ namespace ob {
   /** counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357 */
   @inherit(memr)
   @ext(0xc8, 0x06, 0x03, 0x32, 0x54)
+  @Ebus.example(
+    "firstbyte 0, fault 0, warning 34",
+    "50 00 c8 06 03 32 54",
+    "00 00 00 22 00"
+  )
   model FaultCounters12 {
     /** number of faults F12 */
     Fault: UIN;
@@ -559,6 +618,7 @@ namespace ob {
   /** fault history: number (1 to 16) of the most recent entry, EEPROM 0x2bc; the entries are numbered in memory order, so entry 1 is not the most recent */
   @inherit(memr)
   @ext(0x10, 0x06, 0x02, 0x02, 0xbc)
+  @Ebus.example("firstbyte 0, value 5", "50 00 10 06 02 02 bc", "00 05")
   model FaultHistoryPointer {
     value: UCH;
   }
@@ -597,10 +657,20 @@ namespace ob {
 
   /** fault history entry 5, in memory order: fault, operating phase, load and burner run time */
   @ext(0x44, 0x06, 0x01, 0x32, 0xfc)
+  @Ebus.example(
+    "firstbyte 0, number 12, kind warning, operatingphase ControlRelease, load 25.5, burnerruntime 93",
+    "50 00 44 06 01 32 fc",
+    "00 0c 07 33 5d"
+  )
   model FaultHistoryEntry5 is Wolf.OilFaultHistoryEntry;
 
   /** fault history entry 5, in memory order: pressure, valves, temperatures and burner starts */
   @ext(0xd0, 0x06, 0x02, 0xb2, 0x00)
+  @Ebus.example(
+    "firstbyte 0, combustionchamberpressure 0.6, divertervalve 1, solenoidvalves 1, supplytemp 94, fluegastemp 64, outsidetemp 15, dhwtemp 63, combustionairtemp 29, startssincelastfault 1",
+    "50 00 d0 06 02 b2 00",
+    "00 06 01 01 5e 40 0f 3f 1d 01 00 00 00"
+  )
   model FaultHistoryEntry5Values is Wolf.OilFaultHistoryValues;
 
   /** fault history entry 6, in memory order: fault, operating phase, load and burner run time */

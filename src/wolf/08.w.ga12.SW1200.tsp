@@ -34,6 +34,14 @@ namespace ga12 {
   @qq(0xf1)
   @ext(0x50, 0x0a)
   @conditionExt(Id.Id.mf, 0x08, "80")
+  @Ebus.example(
+    "gas WTC 45-A, single boiler: burner on minimum load, no flue gas sensor, no tank",
+    "50 0a 01 06 7f 42 1a 4c ff ff 00 09 de 0a 1f"
+  )
+  @Ebus.example(
+    "burner off, the pump in continuous run",
+    "50 0a 01 00 47 02 1d 48 ff ff 00 09 de 0a 1f"
+  )
   model Status is Wolf.GasAStatus;
 
   // --- Heating-specialist parameters in EEPROM (50 00, area 2), read only ---

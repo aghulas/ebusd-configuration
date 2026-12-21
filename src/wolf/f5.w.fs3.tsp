@@ -43,126 +43,166 @@ namespace fs3 {
   @passive
   @qq(0xf0)
   @zz(0xf1)
+  @Ebus.example(
+    "status 187, heatdemandtemp 25.9, modulation -, dhwsettemp -",
+    "05 07 bb ff 9e 01 00 80 ff ff ff"
+  )
   model PowerDemand is Wolf.PowerDemand;
 
   // Values of the heating circuit, read side only.
 
   /** flow temperature the heating circuit requests from the heat source */
+  @Ebus.example("value 45.8", "50 22 b8 02 00", "ca 01")
   model HeatDemandTemp is Wolf.HeatDemandTemp;
 
   /** flow setpoint of the heating circuit */
+  @Ebus.example("value 43.8", "50 22 2c 04 00", "b6 01")
   model SupplyHCSetTemp is Wolf.SupplyHCSetTemp;
 
   /** outside temperature */
+  @Ebus.example("value 15.0", "50 22 74 0c 00", "96 00")
   model OutsideTemp is Wolf.OutsideTemp;
 
   /** outside temperature, weighted over time */
+  @Ebus.example("value 13.4", "50 22 7e 0c 0a", "86 00")
   model OutsideWeightedTemp is Wolf.OutsideWeightedTemp;
 
   /** room temperature */
+  @Ebus.example("value 28.4", "50 22 ec 11 00", "1c 01")
   model RoomTemp is Wolf.RoomTemp;
 
   /** room setpoint in effect */
+  @Ebus.example("value 14.0", "50 22 08 12 00", "8c 00")
   model RoomSetpointTemp is Wolf.RoomSetpointTemp;
 
   /** outside temperature, mixed */
+  @Ebus.example("value 9.2", "50 22 5a 1a 0a", "5c 00")
   model OutsideMixedTemp is Wolf.OutsideMixedTemp;
 
   /** heating circuit type, read only */
+  @Ebus.example("value Radiator70", "50 22 19 73 09", "03 00")
   model HeatingCircuitType is Wolf.HeatingCircuitType;
 
   /** reduced periods: frost protection or setback (parameter 501), read only */
   model ReducedOperation is Wolf.ReducedOperation;
 
   /** building construction, heavy or light (parameter 504), read only */
+  @Ebus.example("value Light", "50 22 65 28 01", "01 00")
   model BuildingConstruction is Wolf.BuildingConstruction;
 
   /** operating mode */
+  @Ebus.example("value HeatingProgram1", "50 22 09 12 01", "0b 00")
   model OperatingMode is Wolf.OperatingMode;
 
   /** software version, major part */
+  @Ebus.example("value 327", "50 22 45 99 01", "47 01")
   model VersionMajor is Wolf.UnitVersionMajor;
 
   /** software version, minor part */
+  @Ebus.example("value 26", "50 22 a1 9a 01", "1a 00")
   model VersionMinor is Wolf.UnitVersionMinor;
 
   // Hot-water settings as the room unit stores them, read only; the system manager prepares
   // the hot water on this installation, its values are the ones in use.
 
   /** priority of the hot water loading over the heating circuit */
+  @Ebus.example("value Parallel", "50 22 d8 23 00", "02 00")
   model DHWLoadingPriority is Wolf.UnitDHWLoadingPriority;
 
   /** reduced hot-water setpoint */
+  @Ebus.example("value 40.0", "50 22 12 8a 02", "90 01")
   model DHWSetbackTemp is Wolf.UnitDHWSetbackTemp;
 
   /** maximum hot-water temperature */
+  @Ebus.example("value 60.0", "50 22 ad 81 01", "58 02")
   model DHWMaxTemp is Wolf.UnitDHWMaxTemp;
 
   /** day of the legionella protection */
+  @Ebus.example("value Friday", "50 22 5d 01 01", "05 00")
   model DHWLegionellaDay is Wolf.UnitDHWLegionellaDay;
 
   /** running time of the circulation pump during the legionella protection */
+  @Ebus.example("value 180", "50 22 29 b1 09", "b4 00")
   model LegionellaCirculationTime is Wolf.UnitLegionellaCirculationTime;
 
   /** hot water setpoint of the legionella protection */
+  @Ebus.example("value 60.0", "50 22 3d 87 05", "58 02")
   model LegionellaSetpoint is Wolf.UnitLegionellaSetpoint;
 
   /** day of the start of summer time */
+  @Ebus.example("value 25", "50 22 09 de fd", "19 00")
   model SummerTimeStartDay is Wolf.UnitSummerTimeStartDay;
 
   /** month of the start of summer time */
+  @Ebus.example("value March", "50 22 55 df fd", "03 00")
   model SummerTimeStartMonth is Wolf.UnitSummerTimeStartMonth;
 
   /** day of the end of summer time */
+  @Ebus.example("value 25", "50 22 49 e0 fd", "19 00")
   model SummerTimeEndDay is Wolf.UnitSummerTimeEndDay;
 
   /** month of the end of summer time */
+  @Ebus.example("value October", "50 22 15 e1 fd", "0a 00")
   model SummerTimeEndMonth is Wolf.UnitSummerTimeEndMonth;
 
   // Clock of the room unit, read only.
 
   /** clock of the room unit, day of the month */
+  @Ebus.example("value 1", "50 22 85 22 01", "01 00")
   model SystemDay is Wolf.UnitSystemDay;
 
   /** clock of the room unit, month */
+  @Ebus.example("value December", "50 22 d9 23 01", "0c 00")
   model SystemMonth is Wolf.UnitSystemMonth;
 
   /** clock of the room unit, year on two digits */
+  @Ebus.example("value 26", "50 22 11 24 01", "1a 00")
   model SystemYear is Wolf.UnitSystemYear;
 
   /** clock of the room unit, hour */
+  @Ebus.example("value 10", "50 22 4d 25 01", "0a 00")
   model SystemHour is Wolf.UnitSystemHour;
 
   /** clock of the room unit, minute */
+  @Ebus.example("value 40", "50 22 a9 26 01", "28 00")
   model SystemMinute is Wolf.UnitSystemMinute;
 
   // Fault log, read side: the entry selector is written by the vendor tool's History tab.
 
   /** selected fault-log entry (0 = most recent) */
+  @Ebus.example("value 0", "50 22 ab 9a 0b", "00 00")
   model HistorySelector is Wolf.UnitHistorySelector;
 
   /** fault code of the selected entry */
+  @Ebus.example("value 0", "50 22 f7 9b 0b", "00 00")
   model ErrorCode is Wolf.UnitErrorCode;
 
   /** fault type of the selected entry */
+  @Ebus.example("value 3", "50 22 3f 9c 0b", "03 00")
   model ErrorType is Wolf.UnitErrorType;
 
   /** device that raised the selected entry */
+  @Ebus.example("value 0", "50 22 63 9d 0b", "00 00")
   model ErrorDevice is Wolf.UnitErrorDevice;
 
   /** fault minute */
+  @Ebus.example("value 51", "50 22 db 9f 0b", "33 00")
   model ErrorMinute is Wolf.UnitErrorMinute;
 
   /** fault hour */
+  @Ebus.example("value 3", "50 22 c7 a0 0b", "03 00")
   model ErrorHour is Wolf.UnitErrorHour;
 
   /** fault day of the month */
+  @Ebus.example("value 1", "50 22 9b a1 0b", "01 00")
   model ErrorDay is Wolf.UnitErrorDay;
 
   /** fault month */
+  @Ebus.example("value September", "50 22 7f a2 0b", "09 00")
   model ErrorMonth is Wolf.UnitErrorMonth;
 
   /** fault year */
+  @Ebus.example("value 0", "50 22 23 a3 0b", "00 00")
   model ErrorYear is Wolf.UnitErrorYear;
 
   // Settings, read and written. The room unit acknowledges a write from any master but takes
@@ -171,6 +211,7 @@ namespace fs3 {
   /** normal room temperature setpoint */
   @wcrc(0x05, 0x00)
   @inherit(crcr, crcw)
+  @Ebus.example("value 20.5", "50 22 70 05 00", "cd 00")
   model RoomNormalTemp {
     @minValue(16)
     @maxValue(35)
@@ -181,6 +222,7 @@ namespace fs3 {
   /** setback room temperature setpoint */
   @wcrc(0x08, 0x00)
   @inherit(crcr, crcw)
+  @Ebus.example("value 13.5", "50 22 58 08 00", "87 00")
   model RoomSetbackTemp {
     // 10.0 to 21.5: no range here, a bound of an integer type cannot be fractional
     value: temp10;
@@ -189,6 +231,7 @@ namespace fs3 {
   /** room temperature setpoint of the frost protection */
   @wcrc(0x14, 0x0a)
   @inherit(crcr, crcw)
+  @Ebus.example("value 7.5", "50 22 96 14 0a", "4b 00")
   model RoomFrostProtectionTemp {
     @minValue(4)
     @maxValue(16)
@@ -199,6 +242,7 @@ namespace fs3 {
   /** steepness of the heating curve */
   @wcrc(0x0e, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value 20.5", "50 22 cd 0e 01", "cd 00")
   model GradientCurve {
     // 2.5 to 40.0: no range here, for the same reason
     @divisor(10)
@@ -208,6 +252,7 @@ namespace fs3 {
   /** outside temperature of the summer / winter changeover */
   @wcrc(0x16, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value 14.5", "50 22 25 16 01", "91 00")
   model SummerWinterChangeOverTemp {
     @minValue(8)
     @maxValue(30)
@@ -218,6 +263,7 @@ namespace fs3 {
   /** maximum flow temperature */
   @wcrc(0x28, 0x00)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 74.5", "50 22 64 28 00", "e9 02")
   model SupplyMaxTemp {
     @minValue(8)
     @maxValue(82)
@@ -228,6 +274,7 @@ namespace fs3 {
   /** minimum flow temperature */
   @wcrc(0x2b, 0x01)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 8.5", "50 22 81 2b 01", "55 00")
   model SupplyMinTemp {
     @minValue(8)
     @maxValue(82)
@@ -238,6 +285,7 @@ namespace fs3 {
   /** configured hot water setpoint */
   @wcrc(0x13, 0x00)
   @inherit(crcr, crcw)
+  @Ebus.example("value 49.5", "50 22 54 13 00", "ef 01")
   model DHWSetpoint {
     @minValue(40)
     @maxValue(60)
@@ -248,6 +296,7 @@ namespace fs3 {
   /** boiler boost offset: added to the flow setpoint for the demand to the heat source */
   @wcrc(0x11, 0x01)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 1.5", "50 22 ed 11 01", "0f 00")
   model BoilerMCBoostTemp {
     @minValue(0)
     @maxValue(20)
@@ -258,6 +307,7 @@ namespace fs3 {
   /** temperature level during a holiday period */
   @wcrc(0x3d, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value Setback", "50 22 a5 3d 01", "01 00")
   model HolidayTempLevel {
     value: holidayLevel;
   }
@@ -273,6 +323,7 @@ namespace fs3 {
   /** control variation of the heating circuit (parameter 315) */
   @wcrc(0x41, 0x01)
   @inherit(crcr, crcwi)
+  @Ebus.example("value ConstantFlow", "50 22 25 41 01", "00 00")
   model ControlVariation {
     value: controlVariation;
   }
@@ -284,6 +335,7 @@ namespace fs3 {
   /** day of the month on which the holiday period starts */
   @wcrc(0x1b, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value 29", "50 22 0d 1b 01", "1d 00")
   model HolidayStartDay {
     @minValue(1)
     @maxValue(31)
@@ -293,6 +345,7 @@ namespace fs3 {
   /** month in which the holiday period starts */
   @wcrc(0x1c, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value 9", "50 22 c5 1c 01", "09 00")
   model HolidayStartMonth {
     @minValue(1)
     @maxValue(12)
@@ -304,6 +357,7 @@ namespace fs3 {
   /** year of the start date of the holiday period, two digits; 0 = no period */
   @wcrc(0x1d, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value 24", "50 22 99 1d 01", "18 00")
   model HolidayStartYear {
     @minValue(0)
     @maxValue(99)
@@ -313,6 +367,11 @@ namespace fs3 {
   /** holiday start date, three registers read in one telegram, distributed to day/month/year */
   @crc(0x5c, 0x1b, 0x01, 0x1c, 0x01, 0x1d, 0x01)
   @inherit(crcr)
+  @Ebus.example(
+    "day 30, month 10, year 0",
+    "50 22 d9 1b 01 1c 01 1d 01",
+    "1e 00 0a 00 00 00"
+  )
   model HolidayStart {
     @fills(HolidayStartDay)
     day: UIN;
@@ -327,6 +386,7 @@ namespace fs3 {
   /** day of the month on which the holiday period ends */
   @wcrc(0x1e, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value 2", "50 22 7d 1e 01", "02 00")
   model HolidayEndDay {
     @minValue(1)
     @maxValue(31)
@@ -336,6 +396,7 @@ namespace fs3 {
   /** month in which the holiday period ends */
   @wcrc(0x1f, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value 10", "50 22 21 1f 01", "0a 00")
   model HolidayEndMonth {
     @minValue(1)
     @maxValue(12)
@@ -346,6 +407,7 @@ namespace fs3 {
   /** year of the end date of the holiday period, two digits; 0 = no period */
   @wcrc(0x20, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value 24", "50 22 3d 20 01", "18 00")
   model HolidayEndYear {
     @minValue(0)
     @maxValue(99)
@@ -355,6 +417,11 @@ namespace fs3 {
   /** holiday end date, three registers read in one telegram, distributed to day/month/year */
   @crc(0x5c, 0x1e, 0x01, 0x1f, 0x01, 0x20, 0x01)
   @inherit(crcr)
+  @Ebus.example(
+    "day 1, month 11, year 0",
+    "50 22 0d 1e 01 1f 01 20 01",
+    "01 00 0b 00 00 00"
+  )
   model HolidayEnd {
     @fills(HolidayEndDay)
     day: UIN;
@@ -376,6 +443,7 @@ namespace fs3 {
   /** lead time of the optimised switch-on, in minutes (steps of 15); 0 = off */
   @wcrc(0x10, 0x01)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 30", "50 22 b1 10 01", "02 00")
   model SwitchOnRuntime {
     @minValue(0)
     @maxValue(240)
@@ -392,6 +460,7 @@ namespace fs3 {
   /** outside temperature below which the frost protection starts; 1.0 = off */
   @wcrc(0xbe, 0x02)
   @inherit(crcr, crcwi)
+  @Ebus.example("value -0.5", "50 22 b2 be 02", "fb ff")
   model FrostProtectionLimitTemp {
     @in(false)
     @minValue(-20)
@@ -413,6 +482,11 @@ namespace fs3 {
 
   /** heating program 1, Monday slot 1 */
   @wcrc(0x10, 0x14)
+  @Ebus.example(
+    "totime 18:00, toenabled Enabled, fromtime 06:30, fromenabled Enabled",
+    "50 22 a4 10 14",
+    "48 1a"
+  )
   model HCProgram1Mon1 is Wolf.SwitchTimesSetting;
 
   /** heating program 1, Monday slot 2 */
@@ -425,6 +499,11 @@ namespace fs3 {
 
   /** heating program 1, Tuesday slot 1 */
   @wcrc(0x20, 0x14)
+  @Ebus.example(
+    "totime 18:00, toenabled Enabled, fromtime 06:30, fromenabled Enabled",
+    "50 22 28 20 14",
+    "48 1a"
+  )
   model HCProgram1Tue1 is Wolf.SwitchTimesSetting;
 
   /** heating program 1, Tuesday slot 2 */
@@ -437,6 +516,11 @@ namespace fs3 {
 
   /** heating program 1, Wednesday slot 1 */
   @wcrc(0x30, 0x14)
+  @Ebus.example(
+    "toenabled Disabled, fromenabled Disabled",
+    "50 22 98 30 14",
+    "80 80"
+  )
   model HCProgram1Wed1 is Wolf.SwitchTimesSetting;
 
   /** heating program 1, Wednesday slot 2 */
@@ -449,6 +533,11 @@ namespace fs3 {
 
   /** heating program 1, Thursday slot 1 */
   @wcrc(0x40, 0x14)
+  @Ebus.example(
+    "totime 18:00, toenabled Enabled, fromtime 06:30, fromenabled Enabled",
+    "50 22 6c 40 14",
+    "48 1a"
+  )
   model HCProgram1Thu1 is Wolf.SwitchTimesSetting;
 
   /** heating program 1, Thursday slot 2 */
@@ -461,6 +550,11 @@ namespace fs3 {
 
   /** heating program 1, Friday slot 1 */
   @wcrc(0x50, 0x14)
+  @Ebus.example(
+    "totime 18:00, toenabled Enabled, fromtime 06:30, fromenabled Enabled",
+    "50 22 dc 50 14",
+    "48 1a"
+  )
   model HCProgram1Fri1 is Wolf.SwitchTimesSetting;
 
   /** heating program 1, Friday slot 2 */
@@ -473,6 +567,11 @@ namespace fs3 {
 
   /** heating program 1, Saturday slot 1 */
   @wcrc(0x60, 0x14)
+  @Ebus.example(
+    "toenabled Disabled, fromenabled Disabled",
+    "50 22 50 60 14",
+    "80 80"
+  )
   model HCProgram1Sat1 is Wolf.SwitchTimesSetting;
 
   /** heating program 1, Saturday slot 2 */
@@ -485,6 +584,11 @@ namespace fs3 {
 
   /** heating program 1, Sunday slot 1 */
   @wcrc(0x70, 0x14)
+  @Ebus.example(
+    "toenabled Disabled, fromenabled Disabled",
+    "50 22 e0 70 14",
+    "80 80"
+  )
   model HCProgram1Sun1 is Wolf.SwitchTimesSetting;
 
   /** heating program 1, Sunday slot 2 */
@@ -674,6 +778,11 @@ namespace fs3 {
 
   /** hot-water program stored in the room unit, Monday slot 1 */
   @wcrc(0x10, 0x17)
+  @Ebus.example(
+    "totime 21:00, toenabled Enabled, fromtime 05:00, fromenabled Enabled",
+    "50 22 a7 10 17",
+    "54 14"
+  )
   model DHWProgramMon1 is Wolf.SwitchTimesSetting;
 
   /** hot-water program stored in the room unit, Monday slot 2 */
@@ -686,6 +795,11 @@ namespace fs3 {
 
   /** hot-water program stored in the room unit, Tuesday slot 1 */
   @wcrc(0x20, 0x17)
+  @Ebus.example(
+    "totime 21:00, toenabled Enabled, fromtime 05:00, fromenabled Enabled",
+    "50 22 2b 20 17",
+    "54 14"
+  )
   model DHWProgramTue1 is Wolf.SwitchTimesSetting;
 
   /** hot-water program stored in the room unit, Tuesday slot 2 */
@@ -698,6 +812,11 @@ namespace fs3 {
 
   /** hot-water program stored in the room unit, Wednesday slot 1 */
   @wcrc(0x30, 0x17)
+  @Ebus.example(
+    "totime 21:00, toenabled Enabled, fromtime 05:00, fromenabled Enabled",
+    "50 22 9b 30 17",
+    "54 14"
+  )
   model DHWProgramWed1 is Wolf.SwitchTimesSetting;
 
   /** hot-water program stored in the room unit, Wednesday slot 2 */
@@ -710,6 +829,11 @@ namespace fs3 {
 
   /** hot-water program stored in the room unit, Thursday slot 1 */
   @wcrc(0x40, 0x17)
+  @Ebus.example(
+    "totime 21:00, toenabled Enabled, fromtime 05:00, fromenabled Enabled",
+    "50 22 6f 40 17",
+    "54 14"
+  )
   model DHWProgramThu1 is Wolf.SwitchTimesSetting;
 
   /** hot-water program stored in the room unit, Thursday slot 2 */
@@ -722,6 +846,11 @@ namespace fs3 {
 
   /** hot-water program stored in the room unit, Friday slot 1 */
   @wcrc(0x50, 0x17)
+  @Ebus.example(
+    "totime 21:00, toenabled Enabled, fromtime 05:00, fromenabled Enabled",
+    "50 22 df 50 17",
+    "54 14"
+  )
   model DHWProgramFri1 is Wolf.SwitchTimesSetting;
 
   /** hot-water program stored in the room unit, Friday slot 2 */
@@ -734,6 +863,11 @@ namespace fs3 {
 
   /** hot-water program stored in the room unit, Saturday slot 1 */
   @wcrc(0x60, 0x17)
+  @Ebus.example(
+    "totime 22:00, toenabled Enabled, fromtime 06:00, fromenabled Enabled",
+    "50 22 53 60 17",
+    "58 18"
+  )
   model DHWProgramSat1 is Wolf.SwitchTimesSetting;
 
   /** hot-water program stored in the room unit, Saturday slot 2 */
@@ -746,6 +880,11 @@ namespace fs3 {
 
   /** hot-water program stored in the room unit, Sunday slot 1 */
   @wcrc(0x70, 0x17)
+  @Ebus.example(
+    "totime 22:00, toenabled Enabled, fromtime 06:00, fromenabled Enabled",
+    "50 22 e3 70 17",
+    "58 18"
+  )
   model DHWProgramSun1 is Wolf.SwitchTimesSetting;
 
   /** hot-water program stored in the room unit, Sunday slot 2 */
@@ -760,6 +899,11 @@ namespace fs3 {
 
   /** circulation program stored in the room unit, Monday slot 1 */
   @wcrc(0x10, 0x1a)
+  @Ebus.example(
+    "totime 07:00, toenabled Enabled, fromtime 06:00, fromenabled Enabled",
+    "50 22 aa 10 1a",
+    "1c 18"
+  )
   model CircProgramMon1 is Wolf.SwitchTimesSetting;
 
   /** circulation program stored in the room unit, Monday slot 2 */
@@ -772,6 +916,11 @@ namespace fs3 {
 
   /** circulation program stored in the room unit, Tuesday slot 1 */
   @wcrc(0x20, 0x1a)
+  @Ebus.example(
+    "totime 07:00, toenabled Enabled, fromtime 06:00, fromenabled Enabled",
+    "50 22 26 20 1a",
+    "1c 18"
+  )
   model CircProgramTue1 is Wolf.SwitchTimesSetting;
 
   /** circulation program stored in the room unit, Tuesday slot 2 */
@@ -784,6 +933,11 @@ namespace fs3 {
 
   /** circulation program stored in the room unit, Wednesday slot 1 */
   @wcrc(0x30, 0x1a)
+  @Ebus.example(
+    "totime 07:00, toenabled Enabled, fromtime 06:00, fromenabled Enabled",
+    "50 22 96 30 1a",
+    "1c 18"
+  )
   model CircProgramWed1 is Wolf.SwitchTimesSetting;
 
   /** circulation program stored in the room unit, Wednesday slot 2 */
@@ -796,6 +950,11 @@ namespace fs3 {
 
   /** circulation program stored in the room unit, Thursday slot 1 */
   @wcrc(0x40, 0x1a)
+  @Ebus.example(
+    "totime 07:00, toenabled Enabled, fromtime 06:00, fromenabled Enabled",
+    "50 22 62 40 1a",
+    "1c 18"
+  )
   model CircProgramThu1 is Wolf.SwitchTimesSetting;
 
   /** circulation program stored in the room unit, Thursday slot 2 */
@@ -808,6 +967,11 @@ namespace fs3 {
 
   /** circulation program stored in the room unit, Friday slot 1 */
   @wcrc(0x50, 0x1a)
+  @Ebus.example(
+    "totime 07:00, toenabled Enabled, fromtime 06:00, fromenabled Enabled",
+    "50 22 d2 50 1a",
+    "1c 18"
+  )
   model CircProgramFri1 is Wolf.SwitchTimesSetting;
 
   /** circulation program stored in the room unit, Friday slot 2 */
@@ -820,6 +984,11 @@ namespace fs3 {
 
   /** circulation program stored in the room unit, Saturday slot 1 */
   @wcrc(0x60, 0x1a)
+  @Ebus.example(
+    "totime 08:00, toenabled Enabled, fromtime 07:00, fromenabled Enabled",
+    "50 22 5e 60 1a",
+    "20 1c"
+  )
   model CircProgramSat1 is Wolf.SwitchTimesSetting;
 
   /** circulation program stored in the room unit, Saturday slot 2 */
@@ -832,6 +1001,11 @@ namespace fs3 {
 
   /** circulation program stored in the room unit, Sunday slot 1 */
   @wcrc(0x70, 0x1a)
+  @Ebus.example(
+    "totime 08:00, toenabled Enabled, fromtime 07:00, fromenabled Enabled",
+    "50 22 ee 70 1a",
+    "20 1c"
+  )
   model CircProgramSun1 is Wolf.SwitchTimesSetting;
 
   /** circulation program stored in the room unit, Sunday slot 2 */

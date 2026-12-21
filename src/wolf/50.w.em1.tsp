@@ -13,6 +13,11 @@ namespace em1 {
   /** room-controller / heating-module exchange */
   @passive
   @qq(0x30)
+  @Ebus.example(
+    "supplyhcsettemp 49.3, roomtemp 27, supplyhctemp -, outsidetemp 11.0",
+    "50 14 01 00 31 4d 1b 08 ff",
+    "00 00 00 80 00 0b 04 a4 10"
+  )
   model HcMode is Wolf.HcMode;
 
   // Settings of the heating circuit, read and written, taken only from source address 0xff
@@ -23,6 +28,7 @@ namespace em1 {
   /** normal room temperature setpoint */
   @wcrc(0x05, 0x00)
   @inherit(crcr, crcw)
+  @Ebus.example("value 21.0", "50 22 70 05 00", "d2 00")
   model RoomNormalTemp {
     @minValue(16)
     @maxValue(35)
@@ -33,6 +39,7 @@ namespace em1 {
   /** setback room temperature setpoint */
   @wcrc(0x08, 0x00)
   @inherit(crcr, crcw)
+  @Ebus.example("value 15.5", "50 22 58 08 00", "9b 00")
   model RoomSetbackTemp {
     // 10.0 to 21.5: no range here, a bound of an integer type cannot be fractional
     value: temp10;
@@ -41,6 +48,7 @@ namespace em1 {
   /** room temperature setpoint of the frost protection */
   @wcrc(0x14, 0x0a)
   @inherit(crcr, crcw)
+  @Ebus.example("value 9.5", "50 22 96 14 0a", "5f 00")
   model RoomFrostProtectionTemp {
     @minValue(4)
     @maxValue(16)
@@ -51,6 +59,7 @@ namespace em1 {
   /** steepness of the heating curve */
   @wcrc(0x0e, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value 9.5", "50 22 cd 0e 01", "5f 00")
   model GradientCurve {
     // 2.5 to 40.0: no range here, for the same reason
     @divisor(10)
@@ -60,6 +69,7 @@ namespace em1 {
   /** outside temperature of the summer / winter changeover */
   @wcrc(0x16, 0x01)
   @inherit(crcr, crcw)
+  @Ebus.example("value 19.5", "50 22 25 16 01", "c3 00")
   model SummerWinterChangeOverTemp {
     @minValue(8)
     @maxValue(30)
@@ -70,6 +80,7 @@ namespace em1 {
   /** maximum flow temperature */
   @wcrc(0x28, 0x00)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 81.5", "50 22 64 28 00", "2f 03")
   model SupplyMaxTemp {
     @minValue(8)
     @maxValue(82)
@@ -80,6 +91,7 @@ namespace em1 {
   /** minimum flow temperature */
   @wcrc(0x2b, 0x01)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 8.5", "50 22 81 2b 01", "55 00")
   model SupplyMinTemp {
     @minValue(8)
     @maxValue(82)
@@ -94,24 +106,29 @@ namespace em1 {
   // system manager's. ---
 
   /** boiler boost offset */
+  @Ebus.example("value 2.0", "50 22 ed 11 01", "14 00")
   model BoilerMCBoostTemp is Wolf.BoilerMCBoostTemp;
 
   // --- System clock, read side (writes are a separate lot) ---
 
   /** day of the week */
   @ext(0x61, 0x21, 0x01)
+  @Ebus.example("value Wednesday", "50 22 61 21 01", "03 00")
   model SystemWeekday is CrcRead<weekday>;
 
   /** day of the month */
   @ext(0x85, 0x22, 0x01)
+  @Ebus.example("value 18", "50 22 85 22 01", "12 00")
   model SystemDay is CrcRead<UIN>;
 
   /** month */
   @ext(0xd9, 0x23, 0x01)
+  @Ebus.example("value November", "50 22 d9 23 01", "0b 00")
   model SystemMonth is CrcRead<month>;
 
   /** year */
   @ext(0x11, 0x24, 0x01)
+  @Ebus.example("value 26", "50 22 11 24 01", "1a 00")
   model SystemYear is CrcRead<UIN>;
 
   // Hour, minute and second of the clock: values of the time of day, without the unit of a
@@ -119,14 +136,17 @@ namespace em1 {
 
   /** hour */
   @ext(0x4d, 0x25, 0x01)
+  @Ebus.example("value 15", "50 22 4d 25 01", "0f 00")
   model SystemHour is CrcRead<UIN>;
 
   /** minute */
   @ext(0xa9, 0x26, 0x01)
+  @Ebus.example("value 26", "50 22 a9 26 01", "1a 00")
   model SystemMinute is CrcRead<UIN>;
 
   /** second */
   @ext(0xf5, 0x27, 0x01)
+  @Ebus.example("value 59", "50 22 f5 27 01", "3b 00")
   model SystemSecond is CrcRead<UIN>;
 
   // --- Weekly circulation program, read and written (from the address of ebusd): three
@@ -134,6 +154,11 @@ namespace em1 {
 
   /** Monday slot 1 */
   @wcrc(0x10, 0x1a)
+  @Ebus.example(
+    "totime 00:00, toenabled Disabled, fromtime 00:00, fromenabled Disabled",
+    "50 22 aa 10 1a",
+    "80 80"
+  )
   model CircProgramMon1 is SwitchTimesSetting;
 
   /** Monday slot 2 */
@@ -146,6 +171,11 @@ namespace em1 {
 
   /** Tuesday slot 1 */
   @wcrc(0x20, 0x1a)
+  @Ebus.example(
+    "totime 00:00, toenabled Disabled, fromtime 00:00, fromenabled Disabled",
+    "50 22 26 20 1a",
+    "80 80"
+  )
   model CircProgramTue1 is SwitchTimesSetting;
 
   /** Tuesday slot 2 */
@@ -158,6 +188,11 @@ namespace em1 {
 
   /** Wednesday slot 1 */
   @wcrc(0x30, 0x1a)
+  @Ebus.example(
+    "totime 00:00, toenabled Disabled, fromtime 00:00, fromenabled Disabled",
+    "50 22 96 30 1a",
+    "80 80"
+  )
   model CircProgramWed1 is SwitchTimesSetting;
 
   /** Wednesday slot 2 */
@@ -170,6 +205,11 @@ namespace em1 {
 
   /** Thursday slot 1 */
   @wcrc(0x40, 0x1a)
+  @Ebus.example(
+    "totime 00:00, toenabled Disabled, fromtime 00:00, fromenabled Disabled",
+    "50 22 62 40 1a",
+    "80 80"
+  )
   model CircProgramThu1 is SwitchTimesSetting;
 
   /** Thursday slot 2 */
@@ -182,6 +222,11 @@ namespace em1 {
 
   /** Friday slot 1 */
   @wcrc(0x50, 0x1a)
+  @Ebus.example(
+    "totime 00:00, toenabled Disabled, fromtime 00:00, fromenabled Disabled",
+    "50 22 d2 50 1a",
+    "80 80"
+  )
   model CircProgramFri1 is SwitchTimesSetting;
 
   /** Friday slot 2 */
@@ -194,6 +239,11 @@ namespace em1 {
 
   /** Saturday slot 1 */
   @wcrc(0x60, 0x1a)
+  @Ebus.example(
+    "totime 00:00, toenabled Disabled, fromtime 00:00, fromenabled Disabled",
+    "50 22 5e 60 1a",
+    "80 80"
+  )
   model CircProgramSat1 is SwitchTimesSetting;
 
   /** Saturday slot 2 */
@@ -206,6 +256,11 @@ namespace em1 {
 
   /** Sunday slot 1 */
   @wcrc(0x70, 0x1a)
+  @Ebus.example(
+    "totime 00:00, toenabled Disabled, fromtime 00:00, fromenabled Disabled",
+    "50 22 ee 70 1a",
+    "80 80"
+  )
   model CircProgramSun1 is SwitchTimesSetting;
 
   /** Sunday slot 2 */
@@ -221,6 +276,11 @@ namespace em1 {
 
   /** Monday slot 1 */
   @wcrc(0x10, 0x17)
+  @Ebus.example(
+    "totime 16:00, toenabled Enabled, fromtime 09:00, fromenabled Enabled",
+    "50 22 a7 10 17",
+    "40 24"
+  )
   model DHWProgramMon1 is SwitchTimesSetting;
 
   /** Monday slot 2 */
@@ -233,6 +293,11 @@ namespace em1 {
 
   /** Tuesday slot 1 */
   @wcrc(0x20, 0x17)
+  @Ebus.example(
+    "totime 16:00, toenabled Enabled, fromtime 09:00, fromenabled Enabled",
+    "50 22 2b 20 17",
+    "40 24"
+  )
   model DHWProgramTue1 is SwitchTimesSetting;
 
   /** Tuesday slot 2 */
@@ -245,6 +310,11 @@ namespace em1 {
 
   /** Wednesday slot 1 */
   @wcrc(0x30, 0x17)
+  @Ebus.example(
+    "totime 00:00, toenabled Disabled, fromtime 00:00, fromenabled Disabled",
+    "50 22 9b 30 17",
+    "80 80"
+  )
   model DHWProgramWed1 is SwitchTimesSetting;
 
   /** Wednesday slot 2 */
@@ -257,6 +327,11 @@ namespace em1 {
 
   /** Thursday slot 1 */
   @wcrc(0x40, 0x17)
+  @Ebus.example(
+    "totime 16:00, toenabled Enabled, fromtime 09:00, fromenabled Enabled",
+    "50 22 6f 40 17",
+    "40 24"
+  )
   model DHWProgramThu1 is SwitchTimesSetting;
 
   /** Thursday slot 2 */
@@ -269,6 +344,11 @@ namespace em1 {
 
   /** Friday slot 1 */
   @wcrc(0x50, 0x17)
+  @Ebus.example(
+    "totime 16:00, toenabled Enabled, fromtime 09:00, fromenabled Enabled",
+    "50 22 df 50 17",
+    "40 24"
+  )
   model DHWProgramFri1 is SwitchTimesSetting;
 
   /** Friday slot 2 */
@@ -281,6 +361,11 @@ namespace em1 {
 
   /** Saturday slot 1 */
   @wcrc(0x60, 0x17)
+  @Ebus.example(
+    "totime 00:00, toenabled Disabled, fromtime 00:00, fromenabled Disabled",
+    "50 22 53 60 17",
+    "80 80"
+  )
   model DHWProgramSat1 is SwitchTimesSetting;
 
   /** Saturday slot 2 */
@@ -293,6 +378,11 @@ namespace em1 {
 
   /** Sunday slot 1 */
   @wcrc(0x70, 0x17)
+  @Ebus.example(
+    "totime 00:00, toenabled Disabled, fromtime 00:00, fromenabled Disabled",
+    "50 22 e3 70 17",
+    "80 80"
+  )
   model DHWProgramSun1 is SwitchTimesSetting;
 
   /** Sunday slot 2 */
@@ -311,37 +401,46 @@ namespace em1 {
 
   /** selected fault-log entry (0 = most recent) */
   @ext(0xab, 0x9a, 0x0b)
+  @Ebus.example("value 0", "50 22 ab 9a 0b", "00 00")
   model HistorySelector is CrcRead<UIN>;
 
   /** fault code of the selected entry */
   @ext(0xf7, 0x9b, 0x0b)
+  @Ebus.example("value 0", "50 22 f7 9b 0b", "00 00")
   model ErrorCode is CrcRead<UIN>;
 
   /** fault type of the selected entry */
   @ext(0x3f, 0x9c, 0x0b)
+  @Ebus.example("value 10", "50 22 3f 9c 0b", "0a 00")
   model ErrorType is CrcRead<UIN>;
 
   /** device that raised the selected entry */
   @ext(0x63, 0x9d, 0x0b)
+  @Ebus.example("value 1", "50 22 63 9d 0b", "01 00")
   model ErrorDevice is CrcRead<UIN>;
 
   /** fault minute */
   @ext(0xdb, 0x9f, 0x0b)
+  @Ebus.example("value 30", "50 22 db 9f 0b", "1e 00")
   model ErrorMinute is CrcRead<UIN>;
 
   /** fault hour */
   @ext(0xc7, 0xa0, 0x0b)
+  @Ebus.example("value 3", "50 22 c7 a0 0b", "03 00")
   model ErrorHour is CrcRead<UIN>;
 
   /** fault day of the month */
   @ext(0x9b, 0xa1, 0x0b)
+  @Ebus.example("value 7", "50 22 9b a1 0b", "07 00")
   model ErrorDay is CrcRead<UIN>;
 
   /** fault month */
   @ext(0x7f, 0xa2, 0x0b)
+  @Ebus.example("value November", "50 22 7f a2 0b", "0b 00")
   model ErrorMonth is CrcRead<month>;
 
   /** fault year */
   @ext(0x23, 0xa3, 0x0b)
+  @Ebus.example("value 26", "50 22 23 a3 0b", "1a 00")
   model ErrorYear is CrcRead<UIN>;
 }

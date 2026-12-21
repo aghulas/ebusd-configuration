@@ -22,6 +22,14 @@ namespace Broadcast {
   // manager's state); a WTC-OB has Status of its own file. Evidence: kastatus-manager-fields.
   /** boiler status broadcast by the WTC */
   @inherit(b)
+  @Ebus.example(
+    "oil boiler WTC-OB: burner status follows the H1 release, circulation pump the diverter valve on the radiator side",
+    "50 0a 01 00 00 42 00 54 ff 6c 00 09 b3 07 33"
+  )
+  @Ebus.example(
+    "oil boiler WTC-OB, reported as burner running: phase 3 and no flame bit, time not given",
+    "50 0a 01 03 00 42 63 48 ff 6c 00 09 b3 07 33"
+  )
   model KaStatus is Status;
 
   @inherit(b)
@@ -78,6 +86,10 @@ namespace ka {
   @qq(0xf1)
   @ext(0x50, 0x0a)
   @conditionExt(Id.Id.mf, 0x15, "80")
+  @Ebus.example(
+    "sent by the system manager: decoded as ka/Status from 3.0.0, KaStatus before",
+    "50 0a 01 00 40 00 ff 50 ff 33 00 0b cd 0c 24"
+  )
   model Status {
     /** status byte */
     Status1: UCH;

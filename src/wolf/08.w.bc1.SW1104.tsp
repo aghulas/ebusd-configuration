@@ -23,11 +23,16 @@ namespace bc1 {
   @passive
   @qq(0x10)
   @zz(0x03)
+  @Ebus.example(
+    "status 85, heatdemandtemp 49.1, modulation 0.0, dhwsettemp 8.0",
+    "05 07 55 05 12 03 00 80 00 10 ff"
+  )
   model PowerDemand is Wolf.PowerDemand;
 
   /** burner hours since the last service (maintenance counter i46) */
   @ext(0x0a, 0xbc, 0x02)
   @inherit(crcr)
+  @Ebus.example("value 440", "50 22 0a bc 02", "2c 00")
   model BurnerServiceHours {
     @factor(10)
     value: hours;
@@ -36,21 +41,27 @@ namespace bc1 {
   // --- Information values read with 50 22 (WTC display "i" codes) ---
 
   /** flow temperature (info value i35) */
+  @Ebus.example("value 50.0", "50 22 28 0d 00", "f4 01")
   model SupplyTemp is Wolf.SupplyTemp;
 
   /** return temperature (info value i37) */
+  @Ebus.example("value 57.0", "50 22 24 16 00", "3a 02")
   model ReturnTemp is Wolf.ReturnTemp;
 
   /** flue gas temperature (info value i31) */
+  @Ebus.example("value 39.0", "50 22 09 45 01", "86 01")
   model FlueGasTemp is Wolf.FlueGasTemp;
 
   /** outside temperature (info value i33) */
+  @Ebus.example("value 11.0", "50 22 74 0c 00", "6e 00")
   model OutsideTemp is Wolf.OutsideTemp;
 
   /** domestic hot water temperature (info value i34) */
+  @Ebus.example("value -40.0", "50 22 cc 0e 00", "70 fe")
   model DHWTemp is Wolf.DHWTemp;
 
   /** hydraulic separator temperature (info value i39) */
+  @Ebus.example("value -40.0", "50 22 66 86 02", "70 fe")
   model HydraulicSeparatorTemp is Wolf.HydraulicSeparatorTemp;
 
   // Composite read: three consecutive information temperatures read in one 50 22 telegram
@@ -59,6 +70,11 @@ namespace bc1 {
   /** outside, flow and hot-water information temperatures, read in one telegram, distributed to their messages */
   @crc(0x5c, 0x0c, 0x00, 0x0d, 0x00, 0x0e, 0x00)
   @inherit(crcr)
+  @Ebus.example(
+    "outside 12.0, supply 60.0, dhw -40.0",
+    "50 22 f0 0c 00 0d 00 0e 00",
+    "78 00 58 02 70 fe"
+  )
   model InfoTemperatures {
     @fills(OutsideTemp)
     outside: otemp10;
@@ -71,35 +87,77 @@ namespace bc1 {
   }
 
   /** WCM-CPU software version (info value i44) */
+  @Ebus.example("value 11 04", "50 22 45 99 01", "11 04")
   model SoftwareVersionCPU is Wolf.SoftwareVersionCPU;
 
   /** WCM-CUI software version (info value i45) */
+  @Ebus.example("value 11 04", "50 22 a1 9a 01", "11 04")
   model SoftwareVersionCUI is Wolf.SoftwareVersionCUI;
 
   /** operating hours, burner hours and burner starts */
+  @Ebus.example(
+    "firstbyte 0, operatinghours 87175, burnerhours 20196, burnerstarts 187273",
+    "50 00 26 06 01 72 e6",
+    "00 87 54 01 e4 4e 89 db 02"
+  )
   model Counters is Wolf.Counters;
 
   /** event counters: burner hours and ignitions of the day, switch-ons, resets, shut-offs */
+  @Ebus.example(
+    "firstbyte 0, burnerhourstoday 0, ignitionstoday 0, poweroncount 221, ukn6 4, resetcount 1471, shutoffcount 1",
+    "50 00 d4 06 01 d2 d8",
+    "00 00 00 dd 00 00 04 00 00 bf 05 00 01 00 00"
+  )
   model EventCounters is Wolf.EventCounters;
 
   /** return, flue gas, flow and outside temperature */
+  @Ebus.example(
+    "firstbyte 0, returntemp 60, fluegastemp 52, supplytemp 63, outsidetemp 15",
+    "50 00 40 11 62 01 68 01 6c",
+    "00 3c 34 3f 0f"
+  )
   model Temperatures is Wolf.Temperatures;
 
   /** burner load, ionisation signal and pump speed */
+  @Ebus.example(
+    "firstbyte 0, pumpspeed 0",
+    "50 00 d1 03 b2 03 d5 01 ed",
+    "00 00 00 00"
+  )
   model Operation is Wolf.Operation;
 
   /** fan set speed, actual speed in 1/s (info value i23) and PWM drive */
+  @Ebus.example(
+    "firstbyte 0, fanspeedset 0, fanspeedactual 0, fanpwm 0",
+    "50 00 56 03 de 01 77 01 7e",
+    "00 00 00 00"
+  )
   model FanOperation is Wolf.FanOperation;
 
   /** input bits: air pressure switch, flame */
+  @Ebus.example(
+    "firstbyte 0, ukn0 1, airpressureswitch off, ukn2 1, ukn3 1, ukn4 1, ukn5 0, flame on, ukn7 1",
+    "50 00 7b 01 27",
+    "00 dd"
+  )
   model Inputs is Wolf.Inputs;
 
   /** output bits: gas valves, ignition, MFA1 */
+  @Ebus.example(
+    "firstbyte 0, gasvalvesbit0 on, ignition off, gasvalvesbit2 on, gasvalvesbit3 on, mfa1 on, ukn5 1, ukn6 1, ukn7 1",
+    "50 00 77 01 2b",
+    "00 fd"
+  )
   model Outputs is Wolf.Outputs;
 
   // --- Heating-specialist parameters (P12 to P70), EEPROM 0x1b to 0x51, read only ---
 
   /** heating-specialist parameters: flow temperature limits, special level, service interval, ignition rating */
+  @Ebus.example(
+    "firstbyte 0, supplymaxtemp 80, supplymintemp 8, specialleveltemp 60, serviceinterval 4000, ignitionload 37",
+    "50 00 df b2 1b",
+    "00 50 08 44 00 0c 0a 02 3c 00 28 5c 25"
+  )
   model InstallerParameters1 is Wolf.InstallerParameters1;
 
   /** heating-specialist parameters: flue gas switch-off temperature, boiler and pump rating limits in heating operation */
@@ -117,6 +175,11 @@ namespace bc1 {
   // --- Fault counters, EEPROM 0x0196 to 0x01d7 ---
 
   /** fault counters, numbers 57 to 51 */
+  @Ebus.example(
+    "firstbyte 0, code57 20, code55 1, code53 1, code52 0, code51 0",
+    "50 00 e2 06 01 92 96",
+    "00 14 00 01 00 01 00 00 00 00 00"
+  )
   model FaultCounters1 is Wolf.FaultCounters1;
 
   /** fault counters, numbers 49 to 45 */
@@ -141,10 +204,16 @@ namespace bc1 {
 
   /** fault history: address of the last byte written */
   @ext(0x1c, 0x06, 0x02, 0x12, 0x00)
+  @Ebus.example("firstbyte 0, value 561", "50 00 1c 06 02 12 00", "00 31 02")
   model FaultHistoryPointer is Wolf.FaultHistoryPointer;
 
   /** fault history slot 1 */
   @ext(0x5a, 0x06, 0x02, 0x72, 0x02)
+  @Ebus.example(
+    "firstbyte 0, number 12, kind warning, operatingphase BurnerInOperation, load 42, pumpspeed 100, boilertemp 94, fluegastemp 47, ionisation 19.8, returntemp 39",
+    "50 00 5a 06 02 72 02",
+    "00 8c 06 2a 64 5e 2f c6 27"
+  )
   model FaultHistorySlot1 is FaultHistorySlot;
 
   /** fault history slot 2 */

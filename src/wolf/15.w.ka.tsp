@@ -133,10 +133,15 @@ namespace ka {
 
   /** status of the first boiler */
   @inherit(up1)
+  @Ebus.example(
+    "operatingphase BurnerInOperation, outsidetemp 11.0, outsideweightedtemp 11.3",
+    "50 0a 01 06 7f 62 33 7c ff ff 00 0b 4d 0b ff"
+  )
   model Boiler1Status is Wolf.Status;
 
   /** burner load of the first boiler */
   @inherit(up1)
+  @Ebus.example("currentload 54, minload 23, maxload 100", "05 04 36 17 64")
   model Boiler1Power is Power;
 
   /** status of the second boiler */
@@ -149,66 +154,81 @@ namespace ka {
 
   /** error status, 0 when no error is pending */
   @ext(0x5c, 0x01, 0x00)
+  @Ebus.example("value 0", "50 22 5c 01 00", "00 00")
   model ErrorStatus is CrcRead<UIN>;
 
   /** heat demand of the heating circuit */
   @ext(0xb8, 0x02, 0x00)
+  @Ebus.example("value 35.7", "50 22 b8 02 00", "65 01")
   model HeatDemandTemp is CrcRead<temp10>;
 
   /** domestic hot water setpoint */
   @ext(0xe4, 0x03, 0x00)
+  @Ebus.example("value 50.0", "50 22 e4 03 00", "f4 01")
   model DHWSetValue is CrcRead<otemp10>;
 
   /** outside sensor B1 */
   @ext(0x74, 0x0c, 0x00)
+  @Ebus.example("value 15.0", "50 22 74 0c 00", "96 00")
   model OutsideTemp is CrcRead<otemp10>;
 
   /** de-couple sensor B22 (hydraulic separator or plate exchanger, secondary side) */
   @ext(0x28, 0x0d, 0x00)
+  @Ebus.example("value 59.6", "50 22 28 0d 00", "54 02")
   model DeCoupleTemp is CrcRead<otemp10>;
 
   /** domestic hot water sensor B3 */
   @ext(0xcc, 0x0e, 0x00)
+  @Ebus.example("value 36.1", "50 22 cc 0e 00", "69 01")
   model DHWTemp is CrcRead<otemp10>;
 
   /** configuration status */
   @ext(0xb0, 0x10, 0x00)
+  @Ebus.example("value 76", "50 22 b0 10 00", "4c 00")
   model ConfigStatus is CrcRead<UIN>;
 
   /** outside temperature, weighted over time */
   @ext(0x7e, 0x0c, 0x0a)
+  @Ebus.example("value 13.4", "50 22 7e 0c 0a", "86 00")
   model OutsideWeightedTemp is CrcRead<otemp10>;
 
   /** firmware version, major part */
   @ext(0x45, 0x99, 0x01)
+  @Ebus.example("value 266", "50 22 45 99 01", "0a 01")
   model VersionMajor is CrcRead<UIN>;
 
   /** firmware version, minor part */
   @ext(0xa1, 0x9a, 0x01)
+  @Ebus.example("value 18", "50 22 a1 9a 01", "12 00")
   model VersionMinor is CrcRead<UIN>;
 
   // Heating-circuit and hot-water settings, read side only (writes are a separate lot).
 
   /** normal room temperature setpoint */
   @ext(0x70, 0x05, 0x00)
+  @Ebus.example("value 21.5", "50 22 70 05 00", "d7 00")
   model RoomNormalTemp is CrcRead<temp10>;
 
   /** setback room temperature setpoint */
   @ext(0x58, 0x08, 0x00)
+  @Ebus.example("value 16.0", "50 22 58 08 00", "a0 00")
   model RoomSetbackTemp is CrcRead<temp10>;
 
   /** priority of the hot water loading over the heating circuit */
   @ext(0xd8, 0x23, 0x00)
+  @Ebus.example("value Priority", "50 22 d8 23 00", "00 00")
   model DHWLoadingPriority is CrcRead<DHWOperation>;
 
   /** current burner modulation */
   @ext(0x48, 0x2c, 0x00)
+  @Ebus.example("value 8", "50 22 48 2c 00", "08 00")
   model ModulationStatus is CrcRead<percent>;
 
   // Read 10.0. A lead, one source: the KA manual's parameter 576 "hot water boost", the boiler
   // flow temperature above the hot-water setpoint while loading, 10.0 to 30.0 K (83258404 p. 98).
   /** hot water excess over its setpoint, as a temperature difference; which parameter it is is not established */
   @ext(0x14, 0x2d, 0x00)
+  @Ebus.example("value 10.0", "50 22 14 2d 00", "64 00")
   model DHWExcessTemp is CrcRead<excess10>;
 
   // Settings, read and written. The system manager acknowledges a write from any master but
@@ -217,6 +237,7 @@ namespace ka {
   /** blocking time before a further boiler of the cascade is switched on */
   @wcrc(0x25, 0x00)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 1", "50 22 4c 25 00", "01 00")
   model BlockingTime {
     @minValue(0)
     @maxValue(30)
@@ -226,6 +247,7 @@ namespace ka {
   /** running time after which the boiler sequence of the cascade changes over */
   @wcrc(0xec, 0xfd)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 50", "50 22 3d ec fd", "32 00")
   model ChangeOverTime {
     @minValue(0)
     @maxValue(250)
@@ -237,6 +259,7 @@ namespace ka {
   /** minimum temperature at the de-couple sensor */
   @wcrc(0xe7, 0xfd)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 50.5", "50 22 81 e7 fd", "f9 01")
   model DeCoupleMinTemp {
     @minValue(8)
     @maxValue(78)
@@ -249,6 +272,7 @@ namespace ka {
   /** de-couple maximum temperature (parameter 553) */
   @wcrc(0xe6, 0xfd)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 77.5", "50 22 dd e6 fd", "07 03")
   model DeCoupleMaxTemp {
     @minValue(8)
     @maxValue(78)
@@ -259,6 +283,7 @@ namespace ka {
   /** maximum flow temperature limit */
   @wcrc(0x28, 0x00)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 81.5", "50 22 64 28 00", "2f 03")
   model SupplyMaxTemp {
     @minValue(8)
     @maxValue(82)
@@ -269,6 +294,7 @@ namespace ka {
   /** configured hot water setpoint */
   @wcrc(0x13, 0x00)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 49.5", "50 22 54 13 00", "ef 01")
   model DHWSetpoint {
     @minValue(40)
     @maxValue(60)
@@ -279,6 +305,7 @@ namespace ka {
   /** day of the legionella protection */
   @wcrc(0x01, 0x01)
   @inherit(crcr, crcwi)
+  @Ebus.example("value Tuesday", "50 22 5d 01 01", "02 00")
   model DHWLegionellaDay {
     value: legionellaDay;
   }
@@ -286,6 +313,7 @@ namespace ka {
   /** circulation pump during the legionella protection */
   @wcrc(0xf3, 0x13)
   @inherit(crcr, crcwi)
+  @Ebus.example("value on", "50 22 f3 f3 13", "01 00")
   model CircWithLegionella {
     value: onoff16;
   }
@@ -295,6 +323,7 @@ namespace ka {
   /** switching differential of the calorifier */
   @wcrc(0xe2, 0xfd)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 2.0", "50 22 f1 e2 fd", "14 00")
   model CalorifierSwitchDiff {
     @minValue(1)
     @maxValue(7)
@@ -305,6 +334,7 @@ namespace ka {
   /** hot water switching differential, below the setpoint */
   @wcrc(0x40, 0x01)
   @inherit(crcr, crcwi)
+  @Ebus.example("value -5.0", "50 23 bf 40 01 ce ff")
   model DHWSwitchDiff {
     @minValue(-10)
     @maxValue(-1)
@@ -315,6 +345,7 @@ namespace ka {
   /** maximum hot water loading time */
   @wcrc(0x80, 0x01)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 0", "50 22 f1 80 01", "00 00")
   model DHWLoadTime {
     @minValue(0)
     @maxValue(180)
@@ -325,6 +356,7 @@ namespace ka {
   /** hot water setpoint of the legionella protection */
   @wcrc(0x87, 0x05)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 60.0", "50 22 3d 87 05", "58 02")
   model LegionellaSetpoint {
     @minValue(40)
     @maxValue(80)
@@ -335,6 +367,7 @@ namespace ka {
   /** running time of the circulation pump during legionella protection */
   @wcrc(0xb1, 0x09)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 600", "50 22 29 b1 09", "58 02")
   model LegionellaCirculationTime {
     @minValue(180)
     @maxValue(1200)
@@ -345,6 +378,7 @@ namespace ka {
   /** factor 1/P of the power controller of the cascade */
   @wcrc(0x9f, 0x02)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 100", "50 23 98 9f 02 64 00")
   model RegulationP {
     @minValue(10)
     @maxValue(300)
@@ -354,6 +388,7 @@ namespace ka {
   /** factor I of the power controller of the cascade */
   @wcrc(0x9e, 0x02)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 100", "50 22 8e 9e 02", "64 00")
   model RegulationI {
     @minValue(10)
     @maxValue(200)
@@ -367,6 +402,7 @@ namespace ka {
   /** upper limit of the optimal operating range of the cascade */
   @wcrc(0xea, 0xfd)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 79", "50 22 a9 ea fd", "4f 00")
   model ModulationMax {
     @minValue(30)
     @maxValue(100)
@@ -376,6 +412,7 @@ namespace ka {
   /** lower limit of the optimal operating range of the cascade */
   @wcrc(0xeb, 0xfd)
   @inherit(crcr, crcwi)
+  @Ebus.example("value 31", "50 22 f5 eb fd", "1f 00")
   model ModulationMin {
     @minValue(30)
     @maxValue(100)
@@ -388,32 +425,39 @@ namespace ka {
 
   /** modulation differential added to the system setpoint for the modulation limit (parameter 538) */
   @ext(0x4d, 0xe9, 0xfd)
+  @Ebus.example("value 10.0", "50 22 4d e9 fd", "64 00")
   model ModulationDiffTemp is CrcRead<diff10>;
 
   /** de-couple excess over the system setpoint (parameter 551) */
   @ext(0x11, 0xe8, 0xfd)
+  @Ebus.example("value 6.0", "50 22 11 e8 fd", "3c 00")
   model DeCoupleExcessTemp is CrcRead<diff10>;
 
   // The calorifier of the cascade is the buffer storage ("stock tampon", menu "Tampon" of the
   // manual, parameter 561, 0.0 to 10.0 K), not the hot-water cylinder.
   /** calorifier (buffer storage) excess, to make up for the losses of the pipes (parameter 561) */
   @ext(0xad, 0xe3, 0xfd)
+  @Ebus.example("value 1.0", "50 22 ad e3 fd", "0a 00")
   model CalorifierExcessTemp is CrcRead<diff10>;
 
   /** day of the start of summer time (parameter 593) */
   @ext(0x09, 0xde, 0xfd)
+  @Ebus.example("value 29", "50 22 09 de fd", "1d 00")
   model SummerTimeStartDay is CrcRead<UIN>;
 
   /** month of the start of summer time (parameter 593) */
   @ext(0x55, 0xdf, 0xfd)
+  @Ebus.example("value March", "50 22 55 df fd", "03 00")
   model SummerTimeStartMonth is CrcRead<month>;
 
   /** day of the end of summer time (parameter 594) */
   @ext(0x49, 0xe0, 0xfd)
+  @Ebus.example("value 25", "50 22 49 e0 fd", "19 00")
   model SummerTimeEndDay is CrcRead<UIN>;
 
   /** month of the end of summer time (parameter 594) */
   @ext(0x15, 0xe1, 0xfd)
+  @Ebus.example("value October", "50 22 15 e1 fd", "0a 00")
   model SummerTimeEndMonth is CrcRead<month>;
 
   // Boiler sequences of the cascade (parameters 533, 534), read only: each position holds the
@@ -421,10 +465,12 @@ namespace ka {
 
   /** boiler sequence 1, first position */
   @ext(0x95, 0xca, 0xfd)
+  @Ebus.example("value A", "50 22 95 ca fd", "00 00")
   model BoilerSequence1First is CrcRead<cascadeBoiler>;
 
   /** boiler sequence 1, second position */
   @ext(0xc9, 0xcb, 0xfd)
+  @Ebus.example("value B", "50 22 c9 cb fd", "01 00")
   model BoilerSequence1Second is CrcRead<cascadeBoiler>;
 
   /** boiler sequence 2, first position */
@@ -437,12 +483,14 @@ namespace ka {
 
   /** reduced hot-water setpoint (parameter 573) */
   @ext(0x12, 0x8a, 0x02)
+  @Ebus.example("value 8.0", "50 22 12 8a 02", "50 00")
   model DHWSetbackTemp is CrcRead<temp10>;
 
   // Quarter hours since midnight in the low byte (34 is 08:30), the high byte 0: a time of day.
   /** start time of the legionella protection (parameter 581) */
   @ext(0xd5, 0xf4, 0xfd)
   @inherit(crcr)
+  @Ebus.example("value 08:30", "50 22 d5 f4 fd", "22 00")
   model LegionellaStartTime {
     value: TTQ;
     @maxLength(1) ign: IGN;
@@ -450,6 +498,7 @@ namespace ka {
 
   /** primary sensor B24 of the plate exchanger; -100.0 when not fitted */
   @ext(0x72, 0x40, 0x0a)
+  @Ebus.example("value 59.3", "50 22 72 40 0a", "51 02")
   model PlateExchangerPrimaryTemp is CrcRead<otemp10>;
 
   // Read only, from the vendor service tool's screens (evidence ebusd-test-session-2026-12-18):
@@ -457,6 +506,7 @@ namespace ka {
 
   /** maximum hot water setpoint (Engineer DHW, register 385) */
   @ext(0xad, 0x81, 0x01)
+  @Ebus.example("value 60.0", "50 22 ad 81 01", "58 02")
   model DHWMaxTemp is CrcRead<temp10>;
 
   /** maximum boiler load for hot water (Engineer DHW, register 5106) */
