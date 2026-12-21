@@ -23,6 +23,8 @@ namespace ga306 {
   // Message names: InstallerParameters6 and 7, since the metadata gives one meaning to a name
   // across the WTC-A files, and InstallerParameters / InstallerParameters2 read other parameters
   // in 08.w.ga315.
+  // Each read carries the answers on record as examples: PB SB and the data of the request, the
+  // data of the answer, without the length bytes, each beside what the panel showed.
 
   // --- Heating-specialist parameters in EEPROM (50 00, area 2), read only ---
   // The block runs from 0x17 to 0x3b with its check byte at 0x3c, as the vendor tool's table
@@ -36,6 +38,16 @@ namespace ga306 {
   @inherit(memr)
   @zz(0xf6)
   @ext(0xd3, 0xb2, 0x17)
+  @Ebus.example(
+    "P31 35 °C and P51 -5 K, as on the panel",
+    "50 00 d3 b2 17",
+    "00 23 02 ef 6e 82 54 54 54 43 1e 3c 62"
+  )
+  @Ebus.example(
+    "P31 changed to 36 °C on the panel",
+    "50 00 d3 b2 17",
+    "00 24 02 ef 6e 82 54 54 54 43 1e 3c 62"
+  )
   model InstallerParameters6 {
     /** maximum flow temperature (parameter P31) */
     SupplyMaxTemp: temp0;
@@ -67,6 +79,16 @@ namespace ga306 {
   @inherit(memr)
   @zz(0xf6)
   @ext(0xe7, 0xb2, 0x23)
+  @Ebus.example(
+    "P52 changed to 55 min on the panel",
+    "50 00 e7 b2 23",
+    "00 0f 7f 04 00 37 50 51 34 0f 8f 09 01"
+  )
+  @Ebus.example(
+    "P52 back to 60 min",
+    "50 00 e7 b2 23",
+    "00 0f 7f 04 00 3c 50 51 34 0f 8f 09 01"
+  )
   model InstallerParameters7 {
     @maxLength(4)
     ign1: IGN;
@@ -90,6 +112,16 @@ namespace ga306 {
   @inherit(memr)
   @zz(0xf6)
   @ext(0x68, 0xb3, 0xf0)
+  @Ebus.example(
+    "I40 699 and I41 237 h, as on the panel",
+    "50 00 68 b3 f0",
+    "00 03 ff 35 03 02 bb ed 28 3c 00 ff 00"
+  )
+  @Ebus.example(
+    "I40 700 and I41 238 h, as on the panel",
+    "50 00 68 b3 f0",
+    "00 03 ff 35 03 02 bc ee 30 3c 00 ff 00"
+  )
   model Counters {
     @maxLength(4)
     ign1: IGN;
