@@ -232,11 +232,13 @@ pump continuous run, 0 or 1 (parameter P40): praca ciągła pompy, 0 lub 1 (para
 steepness of the heating curve (parameter P22): nachylenie krzywej grzewczej (parametr P22)
 system frost protection temperature (parameter P23): temperatura ochrony instalacji przed zamarzaniem (parametr P23)
 burner hours (info values i42 and i43): godziny pracy palnika (wartości informacyjne i42 i i43)
+"burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; hypothesis, not established": "godziny pracy palnika w jednym odczycie rejestrów 0x0c7e i 0x0c7f, licznik jest sumą obu pól; hipoteza, nieustalona"
 burner hours, the part below 1000 (info value i43); with BurnerHoursThousands, OperatingStatistics1 BurnerHours: godziny pracy palnika, część poniżej 1000 (wartość informacyjna i43); z BurnerHoursThousands, OperatingStatistics1 BurnerHours
 burner hours, the thousands (info value i42); with BurnerHoursRemainder, OperatingStatistics1 BurnerHours: godziny pracy palnika, tysiące (wartość informacyjna i42); z BurnerHoursRemainder, OperatingStatistics1 BurnerHours
 burner load (info value i11): moc palnika (wartość informacyjna i11)
 burner run time before the fault (info value i14); not available from 255 s: czas pracy palnika przed usterką (wartość informacyjna i14); niedostępny od 255 s
 burner starts (info values i40 and i41): starty palnika (wartości informacyjne i40 i i41)
+"burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; hypothesis, not established": "starty palnika w jednym odczycie rejestrów 0x0c7c i 0x0c7d, licznik jest sumą obu pól; hipoteza, nieustalona"
 burner starts, the part below 1000 (info value i41); with BurnerStartsThousands, OperatingStatistics2 BurnerStarts: starty palnika, część poniżej 1000 (wartość informacyjna i41); z BurnerStartsThousands, OperatingStatistics2 BurnerStarts
 burner starts, the thousands (info value i40); with BurnerStartsRemainder, OperatingStatistics2 BurnerStarts: starty palnika, tysiące (wartość informacyjna i40); z BurnerStartsRemainder, OperatingStatistics2 BurnerStarts
 burner starts since the previous fault: starty palnika od poprzedniej usterki
@@ -247,12 +249,19 @@ hot-water temperature (info value i34): temperatura CWU (wartość informacyjna 
 number of faults F12: liczba usterek F12
 number of warnings W12: liczba ostrzeżeń W12
 oil consumption (info values i46 and i47): zużycie oleju (wartości informacyjne i46 i i47)
+"oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; hypothesis, not established": "zużycie oleju w jednym odczycie rejestrów 0x0ed0 i 0x0ed1, licznik jest sumą obu pól; hipoteza, nieustalona"
 oil consumption, the part below 1000 (info value i47); with OilConsumptionThousands, OperatingStatistics1 OilConsumption: zużycie oleju, część poniżej 1000 (wartość informacyjna i47); z OilConsumptionThousands, OperatingStatistics1 OilConsumption
 oil consumption, the thousands (info value i46); with OilConsumptionRemainder, OperatingStatistics1 OilConsumption: zużycie oleju, tysiące (wartość informacyjna i46); z OilConsumptionRemainder, OperatingStatistics1 OilConsumption
 oil solenoid valves (info value i21): elektrozawory oleju (wartość informacyjna i21)
 operating phase (info value i10): faza pracy (wartość informacyjna i10)
 time since the last service (info value i45 shows it in tens of hours): czas od ostatniego serwisu (wartość informacyjna i45 pokazuje go w dziesiątkach godzin)
 time since the last service (info value i45), in steps of 10 h; OperatingStatistics1 ServiceCounter to the hour: czas od ostatniego serwisu (wartość informacyjna i45), w krokach co 10 h; OperatingStatistics1 ServiceCounter z dokładnością do godziny
+part below 1000 (info value i41): część poniżej 1000 (wartość informacyjna i41)
+part below 1000 (info value i43): część poniżej 1000 (wartość informacyjna i43)
+part below 1000 (info value i47): część poniżej 1000 (wartość informacyjna i47)
+thousands (info value i40): tysiące (wartość informacyjna i40)
+thousands (info value i42): tysiące (wartość informacyjna i42)
+thousands (info value i46): tysiące (wartość informacyjna i46)
 warning (W) or fault (F): ostrzeżenie (W) lub usterka (F)
 operating mode of the system manager, in the list of the heating circuits; hypothesis, not established: tryb pracy menedżera systemu, na liście obiegów grzewczych; hipoteza, nieustalona
 room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established: funkcja termostatu pokojowego obiegu grzewczego, surowa wartość podzielona przez 10; hipoteza, nieustalona

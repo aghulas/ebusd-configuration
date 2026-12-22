@@ -730,11 +730,13 @@ return temperature (info value i36): température retour (valeur d'information i
 
 # oil boiler WTC-OB (08.w.ob.HW5103), statistics, fault counters and fault history: proposed 2026-12-14, accepted by the owner the same day
 burner hours (info values i42 and i43): heures de fonctionnement du brûleur (valeurs d'information i42 et i43)
+"burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; hypothesis, not established": "heures de fonctionnement du brûleur en une lecture des registres 0x0c7e et 0x0c7f, le compteur étant la somme des deux champs ; hypothèse, non établie"
 burner hours, the part below 1000 (info value i43); with BurnerHoursThousands, OperatingStatistics1 BurnerHours: heures de fonctionnement du brûleur, la partie sous 1000 (valeur d'information i43) ; avec BurnerHoursThousands, OperatingStatistics1 BurnerHours
 burner hours, the thousands (info value i42); with BurnerHoursRemainder, OperatingStatistics1 BurnerHours: heures de fonctionnement du brûleur, les milliers (valeur d'information i42) ; avec BurnerHoursRemainder, OperatingStatistics1 BurnerHours
 burner load (info value i11): puissance du brûleur (valeur d'information i11)
 burner run time before the fault (info value i14); not available from 255 s: durée de fonctionnement du brûleur avant le défaut (valeur d'information i14) ; non disponible à partir de 255 s
 burner starts (info values i40 and i41): démarrages brûleur (valeurs d'information i40 et i41)
+"burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; hypothesis, not established": "démarrages brûleur en une lecture des registres 0x0c7c et 0x0c7d, le compteur étant la somme des deux champs ; hypothèse, non établie"
 burner starts, the part below 1000 (info value i41); with BurnerStartsThousands, OperatingStatistics2 BurnerStarts: démarrages brûleur, la partie sous 1000 (valeur d'information i41) ; avec BurnerStartsThousands, OperatingStatistics2 BurnerStarts
 burner starts, the thousands (info value i40); with BurnerStartsRemainder, OperatingStatistics2 BurnerStarts: démarrages brûleur, les milliers (valeur d'information i40) ; avec BurnerStartsRemainder, OperatingStatistics2 BurnerStarts
 burner starts since the previous fault: démarrages brûleur depuis le défaut précédent
@@ -752,6 +754,7 @@ number of faults F12: nombre de défauts F12
 number of flame losses, by the firmware symbol: nombre de pertes de flamme, selon le symbole du micrologiciel
 number of warnings W12: nombre d'alarmes W12
 oil consumption (info values i46 and i47): consommation de fioul (valeurs d'information i46 et i47)
+"oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; hypothesis, not established": "consommation de fioul en une lecture des registres 0x0ed0 et 0x0ed1, le compteur étant la somme des deux champs ; hypothèse, non établie"
 oil consumption, the part below 1000 (info value i47); with OilConsumptionThousands, OperatingStatistics1 OilConsumption: consommation de fioul, la partie sous 1000 (valeur d'information i47) ; avec OilConsumptionThousands, OperatingStatistics1 OilConsumption
 oil consumption, the thousands (info value i46); with OilConsumptionRemainder, OperatingStatistics1 OilConsumption: consommation de fioul, les milliers (valeur d'information i46) ; avec OilConsumptionRemainder, OperatingStatistics1 OilConsumption
 oil solenoid valves (info value i21): électrovannes fioul (valeur d'information i21)
@@ -760,6 +763,12 @@ operating phase (info value i10): phase de fonctionnement (valeur d'information 
 "operating statistics, EEPROM 0x34a to 0x351: burner starts, hours with mains on, mains switch-ons": "statistiques de fonctionnement, EEPROM 0x34a à 0x351 : démarrages brûleur, heures sous tension, mises sous tension"
 time since the last service (info value i45 shows it in tens of hours): temps depuis le dernier entretien (la valeur d'information i45 l'affiche en dizaines d'heures)
 time since the last service (info value i45), in steps of 10 h; OperatingStatistics1 ServiceCounter to the hour: temps depuis le dernier entretien (valeur d'information i45), par pas de 10 h ; OperatingStatistics1 ServiceCounter à l'heure près
+part below 1000 (info value i41): partie sous 1000 (valeur d'information i41)
+part below 1000 (info value i43): partie sous 1000 (valeur d'information i43)
+part below 1000 (info value i47): partie sous 1000 (valeur d'information i47)
+thousands (info value i40): milliers (valeur d'information i40)
+thousands (info value i42): milliers (valeur d'information i42)
+thousands (info value i46): milliers (valeur d'information i46)
 warning (W) or fault (F): alarme (W) ou défaut (F)
 
 # oil boiler WTC-OB (08.w.ob.HW5103), info values and status registers: proposed 2026-12-15, accepted by the owner the same day

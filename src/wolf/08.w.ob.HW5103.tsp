@@ -902,4 +902,52 @@ namespace ob {
     @factor(10)
     value: hours;
   }
+
+  // --- The same counters, both registers of a pair in one grouped read (50 22), read only:
+  // hypotheses h436 to h438 of the workbench, at the user level NOT_YET_CONFIRMED ---
+  // The grouped form of the service the automat answers above: a check byte over the register
+  // addresses, then the addresses, answered with their values in request order (the form the WCM
+  // modules and room units answered in the register survey). No boiler automat has been asked it;
+  // each register on its own is proven (the messages above).
+
+  /** burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x0c, 0x7c, 0x0c, 0x7d, 0x0c)
+  @inherit(crcr)
+  model BurnerStartsPair {
+    /** part below 1000 (info value i41) */
+    Remainder: UIN;
+
+    /** thousands (info value i40) */
+    @factor(1000)
+    Thousands: UIN;
+  }
+
+  /** burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0xa4, 0x7e, 0x0c, 0x7f, 0x0c)
+  @inherit(crcr)
+  model BurnerHoursPair {
+    /** part below 1000 (info value i43) */
+    Remainder: hours;
+
+    /** thousands (info value i42) */
+    @factor(1000)
+    Thousands: hours;
+  }
+
+  /** oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x82, 0xd0, 0x0e, 0xd1, 0x0e)
+  @inherit(crcr)
+  model OilConsumptionPair {
+    /** thousands (info value i46) */
+    @unit("l")
+    @factor(1000)
+    Thousands: UIN;
+
+    /** part below 1000 (info value i47) */
+    @unit("l")
+    Remainder: UIN;
+  }
 }

@@ -938,6 +938,10 @@ burnerstarts = { label = { en = "Burner starts (i40, i41)", fr = "Démarrages br
 operatinghours = { label = { en = "Hours with mains on", fr = "Heures sous tension", de = "Stunden unter Netzspannung", nl = "Uren onder netspanning", pl = "Godziny pod napięciem sieci", it = "Ore con rete inserita" } }
 poweroncount = { label = { en = "Mains switch-ons", fr = "Mises sous tension", de = "Netz-Einschaltungen", nl = "Inschakelingen van de netspanning", pl = "Załączenia zasilania sieciowego", it = "Inserimenti rete" } }
 
+[fields.ob_counter_pair]
+remainder = { label = { en = "Part below 1000", fr = "Partie sous 1000", de = "Teil unter 1000", nl = "Deel onder 1000", pl = "Część poniżej 1000", it = "Parte sotto 1000" } }
+thousands = { label = { en = "Thousands", fr = "Milliers", de = "Tausender", nl = "Duizendtallen", pl = "Tysiące", it = "Migliaia" } }
+
 [fields.ob_faultcounters12]
 include = "memory"
 fault = { label = { en = "Fault F12 counter", fr = "Compteur du défaut F12", de = "Zähler des Fehlers F12", nl = "Teller van fout F12", pl = "Licznik usterki F12", it = "Contatore guasto F12" } }
@@ -4836,6 +4840,39 @@ label = { en = "Presence", fr = "Présence", de = "Anwesenheit", nl = "Aanwezigh
 status = "hypothesis"
 hypothesis = "h435"
 evidence = ["register-survey-findings"]
+
+[[entry]]
+circuits = ["ob"]
+message = "BurnerStartsPair"
+kind = "counter"
+menu = "statistics"
+label = { en = "Burner starts, one grouped read", fr = "Démarrages brûleur, une lecture groupée", de = "Brennerstarts, ein gruppierter Lesezugriff", nl = "Branderstarts, één gegroepeerde lezing", pl = "Starty palnika, jeden odczyt grupowy", it = "Avviamenti bruciatore, una lettura raggruppata" }
+fields = "ob_counter_pair"
+status = "hypothesis"
+hypothesis = "h436"
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "BurnerHoursPair"
+kind = "counter"
+menu = "statistics"
+label = { en = "Burner hours, one grouped read", fr = "Heures brûleur, une lecture groupée", de = "Brennerstunden, ein gruppierter Lesezugriff", nl = "Branderuren, één gegroepeerde lezing", pl = "Godziny palnika, jeden odczyt grupowy", it = "Ore bruciatore, una lettura raggruppata" }
+fields = "ob_counter_pair"
+status = "hypothesis"
+hypothesis = "h437"
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "OilConsumptionPair"
+kind = "counter"
+menu = "statistics"
+label = { en = "Oil consumption, one grouped read", fr = "Consommation de fioul, une lecture groupée", de = "Ölverbrauch, ein gruppierter Lesezugriff", nl = "Stookolieverbruik, één gegroepeerde lezing", pl = "Zużycie oleju, jeden odczyt grupowy", it = "Consumo di gasolio, una lettura raggruppata" }
+fields = "ob_counter_pair"
+status = "hypothesis"
+hypothesis = "h438"
+evidence = ["wtc-ob-18b-owner-reads"]
 
 
 # --- room units (35, 75, f5) -----------------------------------------------------------------
