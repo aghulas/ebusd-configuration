@@ -541,7 +541,9 @@ namespace ob {
   // --- Operating statistics, fault counters and fault history (50 00, EEPROM), read only ---
   // Addresses of the vendor tool's oil table WH04370, confirmed on the tested 05.20 automat for
   // the reads below: each counter with a panel value matched it, and history entry 5 matched
-  // the panel's fault memory byte for byte. Code 0x06 sets the high byte of the address.
+  // the panel's fault memory byte for byte. A WTC-OB 18-B with software 05.10 gave the same
+  // layout: its service counter, oil consumption, burner hours and burner starts matched the
+  // panel's i40 to i47. Code 0x06 sets the high byte of the address.
 
   /** operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours */
   @inherit(memr)
@@ -562,12 +564,13 @@ namespace ob {
 
     // EEA_H_WART_BON: read 340 with the burner hours at 340, where the panel showed i45 = 34
     // (the manual gives i45 in h x 10); no service since the installation of that boiler. A
-    // second WTC-OB (05.20) read 903 against 3661 burner hours: a counter of its own. Its panel
-    // value was not compared.
+    // second WTC-OB (05.20) read 903 against 3661 burner hours: a counter of its own. A third
+    // (05.10) read 9504 against 15251 burner hours, with i45 = 950 on its panel.
     /** time since the last service (info value i45 shows it in tens of hours) */
     @unit("h")
     ServiceCounter: UIN;
 
+    // Read 19993 where the panel showed i46 = 19 (thousands) and i47 = 993 (05.10).
     /** oil consumption (info values i46 and i47) */
     @unit("l")
     OilConsumption: U3N;
