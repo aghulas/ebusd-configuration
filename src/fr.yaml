@@ -1118,3 +1118,45 @@ operating phase (info value i10); Status OperatingPhase: phase de fonctionnement
 flame signal (info value i32); Status Flame: signal de flamme (valeur d'information i32) ; Status Flame
 flow temperature (info value i30) by register 0x0c1d; SupplyTemp: température de départ (valeur d'information i30) par le registre 0x0c1d ; SupplyTemp
 burner hours (info value i43) by register 0x022a; Counters BurnerHours: heures brûleur (valeur d'information i43) par le registre 0x022a ; Counters BurnerHours
+hot-water program, Monday slot 1; em1 DHWProgramMon1: programme ECS, lundi, plage horaire 1; em1 DHWProgramMon1
+hot-water program, Monday slot 2; em1 DHWProgramMon2: programme ECS, lundi, plage horaire 2; em1 DHWProgramMon2
+hot-water program, Monday slot 3; em1 DHWProgramMon3: programme ECS, lundi, plage horaire 3; em1 DHWProgramMon3
+hot-water program, Tuesday slot 1; em1 DHWProgramTue1: programme ECS, mardi, plage horaire 1; em1 DHWProgramTue1
+hot-water program, Tuesday slot 2; em1 DHWProgramTue2: programme ECS, mardi, plage horaire 2; em1 DHWProgramTue2
+hot-water program, Tuesday slot 3; em1 DHWProgramTue3: programme ECS, mardi, plage horaire 3; em1 DHWProgramTue3
+hot-water program, Wednesday slot 1; em1 DHWProgramWed1: programme ECS, mercredi, plage horaire 1; em1 DHWProgramWed1
+hot-water program, Wednesday slot 2; em1 DHWProgramWed2: programme ECS, mercredi, plage horaire 2; em1 DHWProgramWed2
+hot-water program, Wednesday slot 3; em1 DHWProgramWed3: programme ECS, mercredi, plage horaire 3; em1 DHWProgramWed3
+hot-water program, Thursday slot 1; em1 DHWProgramThu1: programme ECS, jeudi, plage horaire 1; em1 DHWProgramThu1
+hot-water program, Thursday slot 2; em1 DHWProgramThu2: programme ECS, jeudi, plage horaire 2; em1 DHWProgramThu2
+hot-water program, Thursday slot 3; em1 DHWProgramThu3: programme ECS, jeudi, plage horaire 3; em1 DHWProgramThu3
+hot-water program, Friday slot 1; em1 DHWProgramFri1: programme ECS, vendredi, plage horaire 1; em1 DHWProgramFri1
+hot-water program, Friday slot 2; em1 DHWProgramFri2: programme ECS, vendredi, plage horaire 2; em1 DHWProgramFri2
+hot-water program, Friday slot 3; em1 DHWProgramFri3: programme ECS, vendredi, plage horaire 3; em1 DHWProgramFri3
+hot-water program, Saturday slot 1; em1 DHWProgramSat1: programme ECS, samedi, plage horaire 1; em1 DHWProgramSat1
+hot-water program, Saturday slot 2; em1 DHWProgramSat2: programme ECS, samedi, plage horaire 2; em1 DHWProgramSat2
+hot-water program, Saturday slot 3; em1 DHWProgramSat3: programme ECS, samedi, plage horaire 3; em1 DHWProgramSat3
+hot-water program, Sunday slot 1; em1 DHWProgramSun1: programme ECS, dimanche, plage horaire 1; em1 DHWProgramSun1
+hot-water program, Sunday slot 2; em1 DHWProgramSun2: programme ECS, dimanche, plage horaire 2; em1 DHWProgramSun2
+hot-water program, Sunday slot 3; em1 DHWProgramSun3: programme ECS, dimanche, plage horaire 3; em1 DHWProgramSun3
+circulation program, Monday slot 1; em1 CircProgramMon1: programme de circulation ECS, lundi, plage horaire 1; em1 CircProgramMon1
+circulation program, Monday slot 2; em1 CircProgramMon2: programme de circulation ECS, lundi, plage horaire 2; em1 CircProgramMon2
+circulation program, Monday slot 3; em1 CircProgramMon3: programme de circulation ECS, lundi, plage horaire 3; em1 CircProgramMon3
+circulation program, Tuesday slot 1; em1 CircProgramTue1: programme de circulation ECS, mardi, plage horaire 1; em1 CircProgramTue1
+circulation program, Tuesday slot 2; em1 CircProgramTue2: programme de circulation ECS, mardi, plage horaire 2; em1 CircProgramTue2
+circulation program, Tuesday slot 3; em1 CircProgramTue3: programme de circulation ECS, mardi, plage horaire 3; em1 CircProgramTue3
+circulation program, Wednesday slot 1; em1 CircProgramWed1: programme de circulation ECS, mercredi, plage horaire 1; em1 CircProgramWed1
+circulation program, Wednesday slot 2; em1 CircProgramWed2: programme de circulation ECS, mercredi, plage horaire 2; em1 CircProgramWed2
+circulation program, Wednesday slot 3; em1 CircProgramWed3: programme de circulation ECS, mercredi, plage horaire 3; em1 CircProgramWed3
+circulation program, Thursday slot 1; em1 CircProgramThu1: programme de circulation ECS, jeudi, plage horaire 1; em1 CircProgramThu1
+circulation program, Thursday slot 2; em1 CircProgramThu2: programme de circulation ECS, jeudi, plage horaire 2; em1 CircProgramThu2
+circulation program, Thursday slot 3; em1 CircProgramThu3: programme de circulation ECS, jeudi, plage horaire 3; em1 CircProgramThu3
+circulation program, Friday slot 1; em1 CircProgramFri1: programme de circulation ECS, vendredi, plage horaire 1; em1 CircProgramFri1
+circulation program, Friday slot 2; em1 CircProgramFri2: programme de circulation ECS, vendredi, plage horaire 2; em1 CircProgramFri2
+circulation program, Friday slot 3; em1 CircProgramFri3: programme de circulation ECS, vendredi, plage horaire 3; em1 CircProgramFri3
+circulation program, Saturday slot 1; em1 CircProgramSat1: programme de circulation ECS, samedi, plage horaire 1; em1 CircProgramSat1
+circulation program, Saturday slot 2; em1 CircProgramSat2: programme de circulation ECS, samedi, plage horaire 2; em1 CircProgramSat2
+circulation program, Saturday slot 3; em1 CircProgramSat3: programme de circulation ECS, samedi, plage horaire 3; em1 CircProgramSat3
+circulation program, Sunday slot 1; em1 CircProgramSun1: programme de circulation ECS, dimanche, plage horaire 1; em1 CircProgramSun1
+circulation program, Sunday slot 2; em1 CircProgramSun2: programme de circulation ECS, dimanche, plage horaire 2; em1 CircProgramSun2
+circulation program, Sunday slot 3; em1 CircProgramSun3: programme de circulation ECS, dimanche, plage horaire 3; em1 CircProgramSun3

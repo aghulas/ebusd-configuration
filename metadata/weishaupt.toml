@@ -3194,6 +3194,33 @@ fields = "slot"
 evidence = ["em1-clock-program", "choice-date-program-writes"]
 write = { source = "31", risk = "comfort", proof = "family", proof_slot = "CircProgramSun3" }
 
+# The same two programs read at the system manager (15.w.ka): alternate paths at the level
+# service, twins in em1 (the circuit of the same device at 50), 42 of 42 slots identical
+# (evidence/modules-programs.md). Read only; em1 stays the public path and the one written.
+[[entry]]
+circuits = ["ka"]
+pattern = "DHWProgram(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
+count = 21
+kind = "program_slot"
+menu = "programs"
+label = { en = "Hot water program, {day} slot {slot} (system manager)", fr = "Programme ECS, {day}, plage horaire {slot} (manager de cascade)", de = "Warmwasserprogramm, {day}, Zeitfenster {slot} (Kaskadenmanager)", nl = "WW-programma, {day}, tijdvenster {slot} (cascademanager)", pl = "Program CWU, {day}, przedział {slot} (menedżer systemu)", it = "Programma ACS, {day} fascia {slot} (gestore di sistema)" }
+fields = "slot"
+poll = "on_demand"
+alternate = { circuit = "em1", message = "DHWProgram{day}{slot}", part = "whole" }
+evidence = ["modules-programs"]
+
+[[entry]]
+circuits = ["ka"]
+pattern = "CircProgram(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
+count = 21
+kind = "program_slot"
+menu = "programs"
+label = { en = "Circulation program, {day} slot {slot} (system manager)", fr = "Programme de circulation ECS, {day}, plage horaire {slot} (manager de cascade)", de = "Zirkulationsprogramm, {day}, Zeitfenster {slot} (Kaskadenmanager)", nl = "Circulatieprogramma, {day}, tijdvenster {slot} (cascademanager)", pl = "Program cyrkulacji, {day}, przedział {slot} (menedżer systemu)", it = "Programma di ricircolo, {day} fascia {slot} (gestore di sistema)" }
+fields = "slot"
+poll = "on_demand"
+alternate = { circuit = "em1", message = "CircProgram{day}{slot}", part = "whole" }
+evidence = ["modules-programs"]
+
 # --- heating modules (51, 52) ----------------------------------------------------------------
 
 [[entry]]

@@ -1090,3 +1090,45 @@ operating phase (info value i10); Status OperatingPhase: fase di funzionamento (
 flame signal (info value i32); Status Flame: segnale di fiamma (valore info i32); Status Flame
 flow temperature (info value i30) by register 0x0c1d; SupplyTemp: temperatura di mandata (valore info i30) dal registro 0x0c1d; SupplyTemp
 burner hours (info value i43) by register 0x022a; Counters BurnerHours: ore bruciatore (valore info i43) dal registro 0x022a; Counters BurnerHours
+hot-water program, Monday slot 1; em1 DHWProgramMon1: programma ACS, lunedì, fascia oraria 1; em1 DHWProgramMon1
+hot-water program, Monday slot 2; em1 DHWProgramMon2: programma ACS, lunedì, fascia oraria 2; em1 DHWProgramMon2
+hot-water program, Monday slot 3; em1 DHWProgramMon3: programma ACS, lunedì, fascia oraria 3; em1 DHWProgramMon3
+hot-water program, Tuesday slot 1; em1 DHWProgramTue1: programma ACS, martedì, fascia oraria 1; em1 DHWProgramTue1
+hot-water program, Tuesday slot 2; em1 DHWProgramTue2: programma ACS, martedì, fascia oraria 2; em1 DHWProgramTue2
+hot-water program, Tuesday slot 3; em1 DHWProgramTue3: programma ACS, martedì, fascia oraria 3; em1 DHWProgramTue3
+hot-water program, Wednesday slot 1; em1 DHWProgramWed1: programma ACS, mercoledì, fascia oraria 1; em1 DHWProgramWed1
+hot-water program, Wednesday slot 2; em1 DHWProgramWed2: programma ACS, mercoledì, fascia oraria 2; em1 DHWProgramWed2
+hot-water program, Wednesday slot 3; em1 DHWProgramWed3: programma ACS, mercoledì, fascia oraria 3; em1 DHWProgramWed3
+hot-water program, Thursday slot 1; em1 DHWProgramThu1: programma ACS, giovedì, fascia oraria 1; em1 DHWProgramThu1
+hot-water program, Thursday slot 2; em1 DHWProgramThu2: programma ACS, giovedì, fascia oraria 2; em1 DHWProgramThu2
+hot-water program, Thursday slot 3; em1 DHWProgramThu3: programma ACS, giovedì, fascia oraria 3; em1 DHWProgramThu3
+hot-water program, Friday slot 1; em1 DHWProgramFri1: programma ACS, venerdì, fascia oraria 1; em1 DHWProgramFri1
+hot-water program, Friday slot 2; em1 DHWProgramFri2: programma ACS, venerdì, fascia oraria 2; em1 DHWProgramFri2
+hot-water program, Friday slot 3; em1 DHWProgramFri3: programma ACS, venerdì, fascia oraria 3; em1 DHWProgramFri3
+hot-water program, Saturday slot 1; em1 DHWProgramSat1: programma ACS, sabato, fascia oraria 1; em1 DHWProgramSat1
+hot-water program, Saturday slot 2; em1 DHWProgramSat2: programma ACS, sabato, fascia oraria 2; em1 DHWProgramSat2
+hot-water program, Saturday slot 3; em1 DHWProgramSat3: programma ACS, sabato, fascia oraria 3; em1 DHWProgramSat3
+hot-water program, Sunday slot 1; em1 DHWProgramSun1: programma ACS, domenica, fascia oraria 1; em1 DHWProgramSun1
+hot-water program, Sunday slot 2; em1 DHWProgramSun2: programma ACS, domenica, fascia oraria 2; em1 DHWProgramSun2
+hot-water program, Sunday slot 3; em1 DHWProgramSun3: programma ACS, domenica, fascia oraria 3; em1 DHWProgramSun3
+circulation program, Monday slot 1; em1 CircProgramMon1: programma di ricircolo, lunedì, fascia oraria 1; em1 CircProgramMon1
+circulation program, Monday slot 2; em1 CircProgramMon2: programma di ricircolo, lunedì, fascia oraria 2; em1 CircProgramMon2
+circulation program, Monday slot 3; em1 CircProgramMon3: programma di ricircolo, lunedì, fascia oraria 3; em1 CircProgramMon3
+circulation program, Tuesday slot 1; em1 CircProgramTue1: programma di ricircolo, martedì, fascia oraria 1; em1 CircProgramTue1
+circulation program, Tuesday slot 2; em1 CircProgramTue2: programma di ricircolo, martedì, fascia oraria 2; em1 CircProgramTue2
+circulation program, Tuesday slot 3; em1 CircProgramTue3: programma di ricircolo, martedì, fascia oraria 3; em1 CircProgramTue3
+circulation program, Wednesday slot 1; em1 CircProgramWed1: programma di ricircolo, mercoledì, fascia oraria 1; em1 CircProgramWed1
+circulation program, Wednesday slot 2; em1 CircProgramWed2: programma di ricircolo, mercoledì, fascia oraria 2; em1 CircProgramWed2
+circulation program, Wednesday slot 3; em1 CircProgramWed3: programma di ricircolo, mercoledì, fascia oraria 3; em1 CircProgramWed3
+circulation program, Thursday slot 1; em1 CircProgramThu1: programma di ricircolo, giovedì, fascia oraria 1; em1 CircProgramThu1
+circulation program, Thursday slot 2; em1 CircProgramThu2: programma di ricircolo, giovedì, fascia oraria 2; em1 CircProgramThu2
+circulation program, Thursday slot 3; em1 CircProgramThu3: programma di ricircolo, giovedì, fascia oraria 3; em1 CircProgramThu3
+circulation program, Friday slot 1; em1 CircProgramFri1: programma di ricircolo, venerdì, fascia oraria 1; em1 CircProgramFri1
+circulation program, Friday slot 2; em1 CircProgramFri2: programma di ricircolo, venerdì, fascia oraria 2; em1 CircProgramFri2
+circulation program, Friday slot 3; em1 CircProgramFri3: programma di ricircolo, venerdì, fascia oraria 3; em1 CircProgramFri3
+circulation program, Saturday slot 1; em1 CircProgramSat1: programma di ricircolo, sabato, fascia oraria 1; em1 CircProgramSat1
+circulation program, Saturday slot 2; em1 CircProgramSat2: programma di ricircolo, sabato, fascia oraria 2; em1 CircProgramSat2
+circulation program, Saturday slot 3; em1 CircProgramSat3: programma di ricircolo, sabato, fascia oraria 3; em1 CircProgramSat3
+circulation program, Sunday slot 1; em1 CircProgramSun1: programma di ricircolo, domenica, fascia oraria 1; em1 CircProgramSun1
+circulation program, Sunday slot 2; em1 CircProgramSun2: programma di ricircolo, domenica, fascia oraria 2; em1 CircProgramSun2
+circulation program, Sunday slot 3; em1 CircProgramSun3: programma di ricircolo, domenica, fascia oraria 3; em1 CircProgramSun3

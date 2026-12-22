@@ -536,4 +536,222 @@ namespace ka {
   /** sequence change of the cascade (register 65005) */
   @ext(0x61, 0xed, 0xfd)
   model SequenceChange is CrcRead<sequenceChange>;
+
+  // --- Weekly hot-water and circulation programs, read only, at the user level "service" ---
+  // A second path to the programs the device at 50 holds (em1 DHWProgram… and CircProgram…, read
+  // and written there): the system manager answers the same registers with the same bytes, 42 of
+  // 42 slots (evidence modules-programs). Every line carries the ebusd user level "service", so
+  // that only a client granted it sees these messages; the slots of em1 stay the public path, and
+  // the only one written. Register: the weekday in the high nibble, the slot in the low nibble,
+  // then the program (0x17 hot water, 0x1a circulation).
+
+  /** hot-water program, Monday slot 1; em1 DHWProgramMon1 */
+  @auth("service")
+  @ext(0xa7, 0x10, 0x17)
+  model DHWProgramMon1 is Wolf.SwitchTimes;
+
+  /** hot-water program, Monday slot 2; em1 DHWProgramMon2 */
+  @auth("service")
+  @ext(0xfb, 0x11, 0x17)
+  model DHWProgramMon2 is Wolf.SwitchTimes;
+
+  /** hot-water program, Monday slot 3; em1 DHWProgramMon3 */
+  @auth("service")
+  @ext(0x1f, 0x12, 0x17)
+  model DHWProgramMon3 is Wolf.SwitchTimes;
+
+  /** hot-water program, Tuesday slot 1; em1 DHWProgramTue1 */
+  @auth("service")
+  @ext(0x2b, 0x20, 0x17)
+  model DHWProgramTue1 is Wolf.SwitchTimes;
+
+  /** hot-water program, Tuesday slot 2; em1 DHWProgramTue2 */
+  @auth("service")
+  @ext(0x77, 0x21, 0x17)
+  model DHWProgramTue2 is Wolf.SwitchTimes;
+
+  /** hot-water program, Tuesday slot 3; em1 DHWProgramTue3 */
+  @auth("service")
+  @ext(0x93, 0x22, 0x17)
+  model DHWProgramTue3 is Wolf.SwitchTimes;
+
+  /** hot-water program, Wednesday slot 1; em1 DHWProgramWed1 */
+  @auth("service")
+  @ext(0x9b, 0x30, 0x17)
+  model DHWProgramWed1 is Wolf.SwitchTimes;
+
+  /** hot-water program, Wednesday slot 2; em1 DHWProgramWed2 */
+  @auth("service")
+  @ext(0xc7, 0x31, 0x17)
+  model DHWProgramWed2 is Wolf.SwitchTimes;
+
+  /** hot-water program, Wednesday slot 3; em1 DHWProgramWed3 */
+  @auth("service")
+  @ext(0x23, 0x32, 0x17)
+  model DHWProgramWed3 is Wolf.SwitchTimes;
+
+  /** hot-water program, Thursday slot 1; em1 DHWProgramThu1 */
+  @auth("service")
+  @ext(0x6f, 0x40, 0x17)
+  model DHWProgramThu1 is Wolf.SwitchTimes;
+
+  /** hot-water program, Thursday slot 2; em1 DHWProgramThu2 */
+  @auth("service")
+  @ext(0x33, 0x41, 0x17)
+  model DHWProgramThu2 is Wolf.SwitchTimes;
+
+  /** hot-water program, Thursday slot 3; em1 DHWProgramThu3 */
+  @auth("service")
+  @ext(0xd7, 0x42, 0x17)
+  model DHWProgramThu3 is Wolf.SwitchTimes;
+
+  /** hot-water program, Friday slot 1; em1 DHWProgramFri1 */
+  @auth("service")
+  @ext(0xdf, 0x50, 0x17)
+  model DHWProgramFri1 is Wolf.SwitchTimes;
+
+  /** hot-water program, Friday slot 2; em1 DHWProgramFri2 */
+  @auth("service")
+  @ext(0x83, 0x51, 0x17)
+  model DHWProgramFri2 is Wolf.SwitchTimes;
+
+  /** hot-water program, Friday slot 3; em1 DHWProgramFri3 */
+  @auth("service")
+  @ext(0x67, 0x52, 0x17)
+  model DHWProgramFri3 is Wolf.SwitchTimes;
+
+  /** hot-water program, Saturday slot 1; em1 DHWProgramSat1 */
+  @auth("service")
+  @ext(0x53, 0x60, 0x17)
+  model DHWProgramSat1 is Wolf.SwitchTimes;
+
+  /** hot-water program, Saturday slot 2; em1 DHWProgramSat2 */
+  @auth("service")
+  @ext(0x0f, 0x61, 0x17)
+  model DHWProgramSat2 is Wolf.SwitchTimes;
+
+  /** hot-water program, Saturday slot 3; em1 DHWProgramSat3 */
+  @auth("service")
+  @ext(0xeb, 0x62, 0x17)
+  model DHWProgramSat3 is Wolf.SwitchTimes;
+
+  /** hot-water program, Sunday slot 1; em1 DHWProgramSun1 */
+  @auth("service")
+  @ext(0xe3, 0x70, 0x17)
+  model DHWProgramSun1 is Wolf.SwitchTimes;
+
+  /** hot-water program, Sunday slot 2; em1 DHWProgramSun2 */
+  @auth("service")
+  @ext(0xbf, 0x71, 0x17)
+  model DHWProgramSun2 is Wolf.SwitchTimes;
+
+  /** hot-water program, Sunday slot 3; em1 DHWProgramSun3 */
+  @auth("service")
+  @ext(0x5b, 0x72, 0x17)
+  model DHWProgramSun3 is Wolf.SwitchTimes;
+
+  /** circulation program, Monday slot 1; em1 CircProgramMon1 */
+  @auth("service")
+  @ext(0xaa, 0x10, 0x1a)
+  model CircProgramMon1 is Wolf.SwitchTimes;
+
+  /** circulation program, Monday slot 2; em1 CircProgramMon2 */
+  @auth("service")
+  @ext(0xf6, 0x11, 0x1a)
+  model CircProgramMon2 is Wolf.SwitchTimes;
+
+  /** circulation program, Monday slot 3; em1 CircProgramMon3 */
+  @auth("service")
+  @ext(0x12, 0x12, 0x1a)
+  model CircProgramMon3 is Wolf.SwitchTimes;
+
+  /** circulation program, Tuesday slot 1; em1 CircProgramTue1 */
+  @auth("service")
+  @ext(0x26, 0x20, 0x1a)
+  model CircProgramTue1 is Wolf.SwitchTimes;
+
+  /** circulation program, Tuesday slot 2; em1 CircProgramTue2 */
+  @auth("service")
+  @ext(0x7a, 0x21, 0x1a)
+  model CircProgramTue2 is Wolf.SwitchTimes;
+
+  /** circulation program, Tuesday slot 3; em1 CircProgramTue3 */
+  @auth("service")
+  @ext(0x9e, 0x22, 0x1a)
+  model CircProgramTue3 is Wolf.SwitchTimes;
+
+  /** circulation program, Wednesday slot 1; em1 CircProgramWed1 */
+  @auth("service")
+  @ext(0x96, 0x30, 0x1a)
+  model CircProgramWed1 is Wolf.SwitchTimes;
+
+  /** circulation program, Wednesday slot 2; em1 CircProgramWed2 */
+  @auth("service")
+  @ext(0xca, 0x31, 0x1a)
+  model CircProgramWed2 is Wolf.SwitchTimes;
+
+  /** circulation program, Wednesday slot 3; em1 CircProgramWed3 */
+  @auth("service")
+  @ext(0x2e, 0x32, 0x1a)
+  model CircProgramWed3 is Wolf.SwitchTimes;
+
+  /** circulation program, Thursday slot 1; em1 CircProgramThu1 */
+  @auth("service")
+  @ext(0x62, 0x40, 0x1a)
+  model CircProgramThu1 is Wolf.SwitchTimes;
+
+  /** circulation program, Thursday slot 2; em1 CircProgramThu2 */
+  @auth("service")
+  @ext(0x3e, 0x41, 0x1a)
+  model CircProgramThu2 is Wolf.SwitchTimes;
+
+  /** circulation program, Thursday slot 3; em1 CircProgramThu3 */
+  @auth("service")
+  @ext(0xda, 0x42, 0x1a)
+  model CircProgramThu3 is Wolf.SwitchTimes;
+
+  /** circulation program, Friday slot 1; em1 CircProgramFri1 */
+  @auth("service")
+  @ext(0xd2, 0x50, 0x1a)
+  model CircProgramFri1 is Wolf.SwitchTimes;
+
+  /** circulation program, Friday slot 2; em1 CircProgramFri2 */
+  @auth("service")
+  @ext(0x8e, 0x51, 0x1a)
+  model CircProgramFri2 is Wolf.SwitchTimes;
+
+  /** circulation program, Friday slot 3; em1 CircProgramFri3 */
+  @auth("service")
+  @ext(0x6a, 0x52, 0x1a)
+  model CircProgramFri3 is Wolf.SwitchTimes;
+
+  /** circulation program, Saturday slot 1; em1 CircProgramSat1 */
+  @auth("service")
+  @ext(0x5e, 0x60, 0x1a)
+  model CircProgramSat1 is Wolf.SwitchTimes;
+
+  /** circulation program, Saturday slot 2; em1 CircProgramSat2 */
+  @auth("service")
+  @ext(0x02, 0x61, 0x1a)
+  model CircProgramSat2 is Wolf.SwitchTimes;
+
+  /** circulation program, Saturday slot 3; em1 CircProgramSat3 */
+  @auth("service")
+  @ext(0xe6, 0x62, 0x1a)
+  model CircProgramSat3 is Wolf.SwitchTimes;
+
+  /** circulation program, Sunday slot 1; em1 CircProgramSun1 */
+  @auth("service")
+  @ext(0xee, 0x70, 0x1a)
+  model CircProgramSun1 is Wolf.SwitchTimes;
+
+  /** circulation program, Sunday slot 2; em1 CircProgramSun2 */
+  @auth("service")
+  @ext(0xb2, 0x71, 0x1a)
+  model CircProgramSun2 is Wolf.SwitchTimes;
+
+  /** circulation program, Sunday slot 3; em1 CircProgramSun3 */
+  @auth("service")
+  @ext(0x56, 0x72, 0x1a)
+  model CircProgramSun3 is Wolf.SwitchTimes;
 }
