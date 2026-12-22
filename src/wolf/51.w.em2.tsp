@@ -10,9 +10,53 @@ namespace Wolf;
 
 // Exchange between the room controller (QQ 0x70) and heating module #2 (ZZ 0x51).
 namespace em2 {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h002, h014 to h020): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h002, h014 to h022, h420 to h435): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
+
+  /** state of the module's switched output, manual or automatic, off or on; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model VoltageOutputState is Wolf.HcVoltageOutputState;
+
+  /** outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model OutsideTemp is Wolf.HcModuleOutsideTemp;
+
+  /** hot-water switching differential (P602), below the setpoint; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model DHWSwitchDiff is Wolf.HcDHWSwitchDiff;
+
+  /** frost protection temperature of the heating circuit (P466 / P426); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FrostProtectionTemp is Wolf.HcFrostProtectionTemp;
+
+  /** maximum speed of the heating-circuit pump, in %; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model PumpSpeedMax is Wolf.HcPumpSpeedMax;
+
+  /** minimum speed of the heating-circuit pump, in %; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model PumpSpeedMin is Wolf.HcPumpSpeedMin;
+
+  /** maximum hot-water charging time, in minutes, 0 = off; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model MaxDHWChargingTime is Wolf.HcMaxDHWChargingTime;
+
+  /** circulation temperature of the mixer circuit, -100.0 when no sensor is fitted; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model CirculationTemp is Wolf.HcCirculationTemp;
+
+  /** hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model DHWTemp is Wolf.HcModuleDHWTemp;
+
+  /** function of input H1 of the module; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model InputH1Function is Wolf.HcModuleInputH1Function;
+
+  /** current day of the screed drying program, 0 to 7; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedDryingDay is Wolf.HcScreedDryingDay;
 
   /** room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")

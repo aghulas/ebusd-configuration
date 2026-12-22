@@ -5,6 +5,8 @@ import "./wtc_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
+using Ebus.Str;
+using Ebus.Dtm;
 
 namespace Wolf;
 
@@ -606,4 +608,109 @@ model HcGa12AutomatBufferTemp {
 model HcGa12AutomatSupplyTemp {
   /** flow temperature of the eSTB sensor */
   SupplyTemp: temp0s;
+}
+
+// Batch 6 (h420 to h435): read-only registers the WCM-COM register list and the vendor tool's forms
+// name, answered in the register survey of 2026-11-19 (evidence/register-survey/).
+
+/** percent in tenths */
+@unit("%")
+@divisor(10)
+scalar percent10 extends UIN;
+
+enum _moduleInputH1Function {
+  StandbyFrostProtection: 0,
+  HeatSourceLock: 1,
+  CirculationRequest: 2,
+}
+
+/** function of input H1 of a heating module */
+@values(_moduleInputH1Function)
+scalar moduleInputH1Function extends UIN;
+
+enum _presenceOverride {
+  Present: 0,
+  Absent: 1,
+}
+
+/** presence override of a room unit */
+@values(_presenceOverride)
+scalar presenceOverride extends UIN;
+
+/** flow temperature differential of the boiler automat (P32, register 34) */
+@ext(0x84, 0x22, 0x00)
+model HcFlowDifferential is CrcRead<diff10>;
+
+/** short-cycle lock of the boiler automat (P34, register 323) */
+@ext(0x9d, 0x43, 0x01)
+model HcShortCycleLock is CrcRead<minutes>;
+
+/** maximum hot-water load of the boiler automat (P38, register 345) */
+@ext(0xcd, 0x59, 0x01)
+model HcMaxDHWLoad is CrcRead<percent10>;
+
+/** hot-water switching differential of a room unit or module (P602, register 320) */
+@ext(0x79, 0x40, 0x01)
+model HcDHWSwitchDiff is CrcRead<diff10>;
+
+/** frost protection temperature of a module (P466 / P426, register 2560) */
+@ext(0x0a, 0x00, 0x0a)
+model HcFrostProtectionTemp is CrcRead<otemp10>;
+
+/** maximum pump speed of a module (register 303) */
+@ext(0xad, 0x2f, 0x01)
+model HcPumpSpeedMax is CrcRead<percent>;
+
+/** minimum pump speed of a module (register 304) */
+@ext(0x8d, 0x30, 0x01)
+model HcPumpSpeedMin is CrcRead<percent>;
+
+/** maximum hot-water charging time of a module (P604, register 384) */
+@ext(0xf1, 0x80, 0x01)
+model HcMaxDHWChargingTime is CrcRead<minutes>;
+
+/** circulation temperature of a module (register 1257) */
+@ext(0xb4, 0xe9, 0x04)
+model HcCirculationTemp is CrcRead<otemp10>;
+
+/** hot-water temperature at a module's sensor input (register 14) */
+@ext(0xcc, 0x0e, 0x00)
+model HcModuleDHWTemp is CrcRead<otemp10>;
+
+/** function of input H1 of a module (P402, register 2661) */
+@ext(0x3e, 0x65, 0x0a)
+model HcModuleInputH1Function is CrcRead<moduleInputH1Function>;
+
+/** screed drying day of a module (register 2578) */
+@ext(0x02, 0x12, 0x0a)
+model HcScreedDryingDay is CrcRead<UIN>;
+
+/** enables the hot-water setpoints of a room unit (register 2585) */
+@ext(0xbe, 0x19, 0x0a)
+model HcDHWSetpointEnable is CrcRead<onoff16>;
+
+/** presence override of a room unit (register 109) */
+@ext(0x6c, 0x6d, 0x00)
+model HcPresence is CrcRead<presenceOverride>;
+
+/** register 104 of a room unit, bit 0x40 only: the circuit is a hot-water circuit */
+@ext(0x1c, 0x68, 0x00)
+@inherit(crcr)
+model HcCircuitFlags {
+  /** the circuit is a hot-water circuit */
+  @values(_onoff)
+  DHWCircuit: BI6;
+
+  @maxLength(1)
+  ign: IGN;
+}
+
+/** start time of the legionella protection of a room unit (P607, register 65012), quarter hours since midnight */
+@ext(0xd5, 0xf4, 0xfd)
+@inherit(crcr)
+model HcLegionellaStartTime {
+  value: TTQ;
+
+  @maxLength(1)
+  ign: IGN;
 }

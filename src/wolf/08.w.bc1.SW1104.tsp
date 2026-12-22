@@ -259,4 +259,19 @@ namespace bc1 {
   /** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model ManufacturerSettings is Wolf.HcManufacturerSettings;
+
+  // --- register reads of the WCM-COM list (evidence wcm-com), answered in the register survey of
+  // 2026-11-19 on both test boilers: hypotheses h420 to h422 of the workbench ---
+
+  /** flow temperature differential of the boiler automat (P32), in K; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FlowDifferential is Wolf.HcFlowDifferential;
+
+  /** short-cycle lock of the boiler automat (P34), in minutes; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ShortCycleLock is Wolf.HcShortCycleLock;
+
+  /** maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model MaxDHWLoad is Wolf.HcMaxDHWLoad;
 }

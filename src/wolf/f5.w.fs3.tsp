@@ -10,9 +10,29 @@ namespace Wolf;
 
 @zz(0xf5) // room unit of heating circuit #3 (FS)
 namespace fs3 {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h003 to h005, h023, h025): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h003 to h005, h023, h025, h420 to h435): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
+
+  /** hot-water switching differential (P602), below the setpoint; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model DHWSwitchDiff is Wolf.HcDHWSwitchDiff;
+
+  /** enables the hot-water setpoints, off or on; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model DHWSetpointEnable is Wolf.HcDHWSetpointEnable;
+
+  /** set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model DHWCircuit is Wolf.HcCircuitFlags;
+
+  /** start time of the legionella protection (P607), in quarter hours since midnight; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model LegionellaStartTime is Wolf.HcLegionellaStartTime;
+
+  /** presence override of the room unit, present or absent; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model Presence is Wolf.HcPresence;
 
   /** function of input H1 of the room unit; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
