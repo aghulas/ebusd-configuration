@@ -321,20 +321,22 @@ type = "module"
 circuits = ["em8"]
 label = { en = "Heating module 8", fr = "Module d'extension 8", de = "Erweiterungsmodul 8", nl = "Uitbreidingsmodule 8", pl = "Moduł rozszerzający 8", it = "Modulo di espansione 8" }
 
+# The room-unit devices are named by heating circuit: one WCM-FS 2.0 answers at 35 and 75 for
+# circuits 1 and 2, so "Room unit 1 / 2" read as two units (evidence report-issue-9, 2026-12-22).
 [devices.room1]
 type = "room"
 circuits = ["fs1"]
-label = { en = "Room unit 1", fr = "Commande à distance 1", de = "Fernbedienstation 1", nl = "Afstandsbedieningseenheid 1", pl = "Moduł pokojowy 1", it = "Unità ambiente 1" }
+label = { en = "Room unit – heating circuit 1", fr = "Commande à distance – circuit de chauffage 1", de = "Fernbedienstation – Heizkreis 1", nl = "Afstandsbedieningseenheid – stookkring 1", pl = "Moduł pokojowy – obieg grzewczy 1", it = "Unità ambiente – circuito di riscaldamento 1" }
 
 [devices.room2]
 type = "room"
 circuits = ["fs2"]
-label = { en = "Room unit 2", fr = "Commande à distance 2", de = "Fernbedienstation 2", nl = "Afstandsbedieningseenheid 2", pl = "Moduł pokojowy 2", it = "Unità ambiente 2" }
+label = { en = "Room unit – heating circuit 2", fr = "Commande à distance – circuit de chauffage 2", de = "Fernbedienstation – Heizkreis 2", nl = "Afstandsbedieningseenheid – stookkring 2", pl = "Moduł pokojowy – obieg grzewczy 2", it = "Unità ambiente – circuito di riscaldamento 2" }
 
 [devices.room3]
 type = "room"
 circuits = ["fs3"]
-label = { en = "Room unit 3", fr = "Commande à distance 3", de = "Fernbedienstation 3", nl = "Afstandsbedieningseenheid 3", pl = "Moduł pokojowy 3", it = "Unità ambiente 3" }
+label = { en = "Room unit – heating circuit 3", fr = "Commande à distance – circuit de chauffage 3", de = "Fernbedienstation – Heizkreis 3", nl = "Afstandsbedieningseenheid – stookkring 3", pl = "Moduł pokojowy – obieg grzewczy 3", it = "Unità ambiente – circuito di riscaldamento 3" }
 
 # WRSol 2.0 solar controller (tem/15..wrsol.SW2522, manufacturer TEM; from 3.4.0): its own type.
 # Circuit wrsol from 3.7.0, sol up to 3.6.x (every entry below names its sol message in
