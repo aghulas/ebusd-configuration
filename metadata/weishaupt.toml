@@ -2328,6 +2328,81 @@ fields = "ob_statistics2"
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
 
+# --- alternate paths, level service (docs/test-channel.md of the workbench, "Alternate paths") --
+# Proven register reads of counters that OperatingStatistics1 and 2 read from EEPROM; every line
+# at the ebusd user level service. `alternate` names the public message, its field and the part
+# read. The metadata file publishes them under `alternates`, not `messages`.
+
+[[entry]]
+circuits = ["ob"]
+message = "BurnerStartsRemainder"
+kind = "counter"
+menu = "statistics"
+label = { en = "Burner starts below 1000 (i41)", fr = "Démarrages brûleur sous 1000 (i41)", de = "Brennerstarts unter 1000 (i41)", nl = "Branderstarts onder 1000 (i41)", pl = "Starty palnika poniżej 1000 (i41)", it = "Avviamenti bruciatore sotto 1000 (i41)" }
+poll = "on_demand"
+alternate = { message = "OperatingStatistics2", field = "burnerstarts", part = "remainder" }
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "BurnerStartsThousands"
+kind = "counter"
+menu = "statistics"
+label = { en = "Burner starts, thousands (i40)", fr = "Démarrages brûleur, milliers (i40)", de = "Brennerstarts, Tausender (i40)", nl = "Branderstarts, duizendtallen (i40)", pl = "Starty palnika, tysiące (i40)", it = "Avviamenti bruciatore, migliaia (i40)" }
+poll = "on_demand"
+alternate = { message = "OperatingStatistics2", field = "burnerstarts", part = "thousands" }
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "BurnerHoursRemainder"
+kind = "counter"
+menu = "statistics"
+label = { en = "Burner hours below 1000 (i43)", fr = "Heures brûleur sous 1000 (i43)", de = "Brennerstunden unter 1000 (i43)", nl = "Branderuren onder 1000 (i43)", pl = "Godziny palnika poniżej 1000 (i43)", it = "Ore bruciatore sotto 1000 (i43)" }
+poll = "on_demand"
+alternate = { message = "OperatingStatistics1", field = "burnerhours", part = "remainder" }
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "BurnerHoursThousands"
+kind = "counter"
+menu = "statistics"
+label = { en = "Burner hours, thousands (i42)", fr = "Heures brûleur, milliers (i42)", de = "Brennerstunden, Tausender (i42)", nl = "Branderuren, duizendtallen (i42)", pl = "Godziny palnika, tysiące (i42)", it = "Ore bruciatore, migliaia (i42)" }
+poll = "on_demand"
+alternate = { message = "OperatingStatistics1", field = "burnerhours", part = "thousands" }
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "OilConsumptionThousands"
+kind = "counter"
+menu = "statistics"
+label = { en = "Oil consumption, thousands (i46)", fr = "Consommation de fioul, milliers (i46)", de = "Ölverbrauch, Tausender (i46)", nl = "Stookolieverbruik, duizendtallen (i46)", pl = "Zużycie oleju, tysiące (i46)", it = "Consumo di gasolio, migliaia (i46)" }
+poll = "on_demand"
+alternate = { message = "OperatingStatistics1", field = "oilconsumption", part = "thousands" }
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "OilConsumptionRemainder"
+kind = "counter"
+menu = "statistics"
+label = { en = "Oil consumption below 1000 (i47)", fr = "Consommation de fioul sous 1000 (i47)", de = "Ölverbrauch unter 1000 (i47)", nl = "Stookolieverbruik onder 1000 (i47)", pl = "Zużycie oleju poniżej 1000 (i47)", it = "Consumo di gasolio sotto 1000 (i47)" }
+poll = "on_demand"
+alternate = { message = "OperatingStatistics1", field = "oilconsumption", part = "remainder" }
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "BurnerServiceHours"
+kind = "counter"
+menu = "statistics"
+label = { en = "Time since service, steps of 10 h (i45)", fr = "Temps depuis l'entretien, pas de 10 h (i45)", de = "Zeit seit Wartung, Schritte von 10 h (i45)", nl = "Tijd sinds onderhoud, stappen van 10 h (i45)", pl = "Czas od serwisu, kroki co 10 h (i45)", it = "Tempo dalla manutenzione, passi di 10 h (i45)" }
+poll = "on_demand"
+alternate = { message = "OperatingStatistics1", field = "servicecounter", part = "tens" }
+evidence = ["wtc-ob-18b-owner-reads"]
+
 [[entry]]
 circuits = ["ob"]
 message = "FaultCounters12"

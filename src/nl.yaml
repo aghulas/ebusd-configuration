@@ -234,9 +234,13 @@ pressure: druk
 steepness of the heating curve (parameter P22): steilheid van de stookcurve (parameter P22)
 system frost protection temperature (parameter P23): installatievorstbeveiliging (parameter P23)
 burner hours (info values i42 and i43): werkingsuren brander (installatiewaarden i42 en i43)
+burner hours, the part below 1000 (info value i43); with BurnerHoursThousands, OperatingStatistics1 BurnerHours: werkingsuren brander, het deel onder 1000 (installatiewaarde i43); met BurnerHoursThousands, OperatingStatistics1 BurnerHours
+burner hours, the thousands (info value i42); with BurnerHoursRemainder, OperatingStatistics1 BurnerHours: werkingsuren brander, de duizendtallen (installatiewaarde i42); met BurnerHoursRemainder, OperatingStatistics1 BurnerHours
 burner load (info value i11): vermogen (installatiewaarde i11)
 burner run time before the fault (info value i14); not available from 255 s: branderlooptijd tot de storing (installatiewaarde i14); vanaf 255 s niet beschikbaar
 burner starts (info values i40 and i41): branderstarts (installatiewaarden i40 en i41)
+burner starts, the part below 1000 (info value i41); with BurnerStartsThousands, OperatingStatistics2 BurnerStarts: branderstarts, het deel onder 1000 (installatiewaarde i41); met BurnerStartsThousands, OperatingStatistics2 BurnerStarts
+burner starts, the thousands (info value i40); with BurnerStartsRemainder, OperatingStatistics2 BurnerStarts: branderstarts, de duizendtallen (installatiewaarde i40); met BurnerStartsRemainder, OperatingStatistics2 BurnerStarts
 burner starts since the previous fault: branderstarts sinds de laatste fout
 combustion air temperature (info value i37): verbrandingsluchttemperatuur (installatiewaarde i37)
 combustion-chamber pressure (info value i16): vuurhaarddruk (installatiewaarde i16)
@@ -245,9 +249,12 @@ hot-water temperature (info value i34): warmwatertemperatuur (installatiewaarde 
 number of faults F12: aantal fouten F12
 number of warnings W12: aantal waarschuwingen W12
 oil consumption (info values i46 and i47): stookolieteller (installatiewaarden i46 en i47)
+oil consumption, the part below 1000 (info value i47); with OilConsumptionThousands, OperatingStatistics1 OilConsumption: stookolieteller, het deel onder 1000 (installatiewaarde i47); met OilConsumptionThousands, OperatingStatistics1 OilConsumption
+oil consumption, the thousands (info value i46); with OilConsumptionRemainder, OperatingStatistics1 OilConsumption: stookolieteller, de duizendtallen (installatiewaarde i46); met OilConsumptionRemainder, OperatingStatistics1 OilConsumption
 oil solenoid valves (info value i21): stookoliemagneetventielen (installatiewaarde i21)
 operating phase (info value i10): bedrijfsfase (installatiewaarde i10)
 time since the last service (info value i45 shows it in tens of hours): tijd sinds het laatste onderhoud (installatiewaarde i45 toont ze in tientallen uren)
+time since the last service (info value i45), in steps of 10 h; OperatingStatistics1 ServiceCounter to the hour: tijd sinds het laatste onderhoud (installatiewaarde i45), in stappen van 10 h; OperatingStatistics1 ServiceCounter op het uur
 warning (W) or fault (F): waarschuwing (W) of fout (F)
 
 # hypotheses (level NOT_YET_CONFIRMED, records of the workbench): provisional terms

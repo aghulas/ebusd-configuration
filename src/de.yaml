@@ -4174,6 +4174,8 @@ month of the start of summer time (parameter 593): Monat des Beginns der Sommerz
 # oil boiler WTC-OB (08.w.ob.HW5103): no German WTC-OB manual at hand, all provisional; proposed 2026-12-14, pending the owner's acceptance
 building type, 0 or 1 (parameter P21): Gebäudeart, 0 oder 1 (Parameter P21)
 burner hours (info values i42 and i43): Brennerstunden (Anlagenwerte i42 und i43)
+burner hours, the part below 1000 (info value i43); with BurnerHoursThousands, OperatingStatistics1 BurnerHours: Brennerstunden, der Teil unter 1000 (Anlagenwert i43); mit BurnerHoursThousands, OperatingStatistics1 BurnerHours
+burner hours, the thousands (info value i42); with BurnerHoursRemainder, OperatingStatistics1 BurnerHours: Brennerstunden, die Tausender (Anlagenwert i42); mit BurnerHoursRemainder, OperatingStatistics1 BurnerHours
 burner load (info value i11): Brennerleistung (Anlagenwert i11)
 burner rating of stage 1 (parameter P36): Brennerleistung Stufe 1 (Parameter P36)
 burner rating of stage 2 (parameter P37): Brennerleistung Stufe 2 (Parameter P37)
@@ -4181,6 +4183,8 @@ burner run time before the fault (info value i14); not available from 255 s: Bre
 "burner short-cycle lock (parameter P34): 0 where the panel shows ---": "Brenner-Taktsperre (Parameter P34): 0, wo die Anzeige --- zeigt"
 burner stage mode (parameter P38): Betriebsart der Brennerstufen (Parameter P38)
 burner starts (info values i40 and i41): Brennerstarts (Anlagenwerte i40 und i41)
+burner starts, the part below 1000 (info value i41); with BurnerStartsThousands, OperatingStatistics2 BurnerStarts: Brennerstarts, der Teil unter 1000 (Anlagenwert i41); mit BurnerStartsThousands, OperatingStatistics2 BurnerStarts
+burner starts, the thousands (info value i40); with BurnerStartsRemainder, OperatingStatistics2 BurnerStarts: Brennerstarts, die Tausender (Anlagenwert i40); mit BurnerStartsRemainder, OperatingStatistics2 BurnerStarts
 burner starts since the previous fault: Brennerstarts seit dem vorherigen Fehler
 circulation pump run-on time (parameter P54): Nachlaufzeit der Zirkulationspumpe (Parameter P54)
 combustion air temperature (info value i37): Verbrennungslufttemperatur (Anlagenwert i37)
@@ -4242,6 +4246,8 @@ number of faults F12: Anzahl der Fehler F12
 number of flame losses, by the firmware symbol: Anzahl der Flammenausfälle, nach dem Firmware-Symbol
 number of warnings W12: Anzahl der Warnungen W12
 oil consumption (info values i46 and i47): Ölverbrauch (Anlagenwerte i46 und i47)
+oil consumption, the part below 1000 (info value i47); with OilConsumptionThousands, OperatingStatistics1 OilConsumption: Ölverbrauch, der Teil unter 1000 (Anlagenwert i47); mit OilConsumptionThousands, OperatingStatistics1 OilConsumption
+oil consumption, the thousands (info value i46); with OilConsumptionRemainder, OperatingStatistics1 OilConsumption: Ölverbrauch, die Tausender (Anlagenwert i46); mit OilConsumptionRemainder, OperatingStatistics1 OilConsumption
 oil solenoid valves (info value i21): Öl-Magnetventile (Anlagenwert i21)
 operating phase (info value i10): Betriebsphase (Anlagenwert i10)
 "operating statistics, EEPROM 0x33e to 0x349: failed ignitions, flame losses, service counter, oil consumption, burner hours": "Betriebsstatistik, EEPROM 0x33e bis 0x349: Fehlzündungen, Flammenausfälle, Wartungszähler, Ölverbrauch, Brennerstunden"
@@ -4254,6 +4260,7 @@ return temperature (info value i36): Rücklauftemperatur (Anlagenwert i36)
 steepness of the heating curve (parameter P22): Steilheit der Heizkennlinie (Parameter P22)
 system frost protection temperature (parameter P23): Frostschutztemperatur der Anlage (Parameter P23)
 time since the last service (info value i45 shows it in tens of hours): Zeit seit der letzten Wartung (Anlagenwert i45 zeigt sie in Zehnerstunden)
+time since the last service (info value i45), in steps of 10 h; OperatingStatistics1 ServiceCounter to the hour: Zeit seit der letzten Wartung (Anlagenwert i45), in Schritten von 10 h; OperatingStatistics1 ServiceCounter auf die Stunde genau
 warning (W) or fault (F): Warnung (W) oder Fehler (F)
 outside temperature, weighted over time (info value i12): gedämpfte Außentemperatur (Anlagenwert i12)
 flow setpoint (info value i13): Vorlaufsolltemperatur (Anlagenwert i13)

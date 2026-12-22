@@ -827,4 +827,79 @@ namespace ob {
   /** manufacturer parameter A43 of the vendor tool, raw value, meaning not established */
   @ext(0xf8, 0x4f, 0x10)
   model ParameterA43 is CrcRead<UIN>;
+
+  // --- Operating statistics as registers (50 22), read only, at the user level "service" ---
+  // A second path to counters that OperatingStatistics1 and OperatingStatistics2 above read from
+  // EEPROM: the registers the panel's info values i40 to i47 show, each matched against the panel
+  // of a WTC-OB 18-B with software 05.10 (evidence wtc-ob-18b-owner-reads). Every line carries the
+  // ebusd user level "service", so that only a client granted it sees these messages; the EEPROM
+  // reads stay the public path. A counter is two registers, the remainder below 1000 and the
+  // thousands; ebusd reads each as a message of its own and cannot add them: the counter is the
+  // sum of the two values (the thousands are scaled by 1000 here). Whether the automat answers
+  // both registers of a pair in one telegram is not on record.
+
+  /** burner starts, the part below 1000 (info value i41); with BurnerStartsThousands, OperatingStatistics2 BurnerStarts */
+  @auth("service")
+  @ext(0x8c, 0x7c, 0x0c)
+  @Ebus.example("panel i41 117", "50 22 8c 7c 0c", "75 00")
+  model BurnerStartsRemainder is CrcRead<UIN>;
+
+  /** burner starts, the thousands (info value i40); with BurnerStartsRemainder, OperatingStatistics2 BurnerStarts */
+  @auth("service")
+  @ext(0xd0, 0x7d, 0x0c)
+  @inherit(crcr)
+  @Ebus.example("panel i40 104", "50 22 d0 7d 0c", "68 00")
+  model BurnerStartsThousands {
+    @factor(1000)
+    value: UIN;
+  }
+
+  /** burner hours, the part below 1000 (info value i43); with BurnerHoursThousands, OperatingStatistics1 BurnerHours */
+  @auth("service")
+  @ext(0x34, 0x7e, 0x0c)
+  @Ebus.example("panel i43 251", "50 22 34 7e 0c", "fb 00")
+  model BurnerHoursRemainder is CrcRead<hours>;
+
+  /** burner hours, the thousands (info value i42); with BurnerHoursRemainder, OperatingStatistics1 BurnerHours */
+  @auth("service")
+  @ext(0x68, 0x7f, 0x0c)
+  @inherit(crcr)
+  @Ebus.example("panel i42 15", "50 22 68 7f 0c", "0f 00")
+  model BurnerHoursThousands {
+    @factor(1000)
+    value: hours;
+  }
+
+  /** oil consumption, the thousands (info value i46); with OilConsumptionRemainder, OperatingStatistics1 OilConsumption */
+  @auth("service")
+  @ext(0x36, 0xd0, 0x0e)
+  @inherit(crcr)
+  @Ebus.example("panel i46 19", "50 22 36 d0 0e", "13 00")
+  model OilConsumptionThousands {
+    @unit("l")
+    @factor(1000)
+    value: UIN;
+  }
+
+  /** oil consumption, the part below 1000 (info value i47); with OilConsumptionThousands, OperatingStatistics1 OilConsumption */
+  @auth("service")
+  @ext(0x6a, 0xd1, 0x0e)
+  @inherit(crcr)
+  @Ebus.example("panel i47 993", "50 22 6a d1 0e", "e1 03")
+  model OilConsumptionRemainder {
+    @unit("l")
+    value: UIN;
+  }
+
+  // The register of BurnerServiceHours of the gas automats, in tens of hours: 950 where
+  // ServiceCounter of OperatingStatistics1 read 9504 h.
+  /** time since the last service (info value i45), in steps of 10 h; OperatingStatistics1 ServiceCounter to the hour */
+  @auth("service")
+  @ext(0x0a, 0xbc, 0x02)
+  @inherit(crcr)
+  @Ebus.example("panel i45 950", "50 22 0a bc 02", "b6 03")
+  model BurnerServiceHours {
+    @factor(10)
+    value: hours;
+  }
 }

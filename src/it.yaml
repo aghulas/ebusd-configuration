@@ -232,9 +232,13 @@ pump continuous run, 0 or 1 (parameter P40): pompa in funzionamento continuo, 0 
 steepness of the heating curve (parameter P22): pendenza della curva climatica (parametro P22)
 system frost protection temperature (parameter P23): temperatura di protezione antigelo impianto (parametro P23)
 burner hours (info values i42 and i43): ore bruciatore (valori info i42 e i43)
+burner hours, the part below 1000 (info value i43); with BurnerHoursThousands, OperatingStatistics1 BurnerHours: ore bruciatore, la parte sotto 1000 (valore info i43); con BurnerHoursThousands, OperatingStatistics1 BurnerHours
+burner hours, the thousands (info value i42); with BurnerHoursRemainder, OperatingStatistics1 BurnerHours: ore bruciatore, le migliaia (valore info i42); con BurnerHoursRemainder, OperatingStatistics1 BurnerHours
 burner load (info value i11): potenza bruciatore (valore info i11)
 burner run time before the fault (info value i14); not available from 255 s: tempo di funzionamento del bruciatore prima del guasto (valore info i14); non disponibile da 255 s
 burner starts (info values i40 and i41): avviamenti bruciatore (valori info i40 e i41)
+burner starts, the part below 1000 (info value i41); with BurnerStartsThousands, OperatingStatistics2 BurnerStarts: avviamenti bruciatore, la parte sotto 1000 (valore info i41); con BurnerStartsThousands, OperatingStatistics2 BurnerStarts
+burner starts, the thousands (info value i40); with BurnerStartsRemainder, OperatingStatistics2 BurnerStarts: avviamenti bruciatore, le migliaia (valore info i40); con BurnerStartsRemainder, OperatingStatistics2 BurnerStarts
 burner starts since the previous fault: avviamenti bruciatore dal guasto precedente
 combustion air temperature (info value i37): temperatura aria comburente (valore info i37)
 combustion-chamber pressure (info value i16): pressione camera di combustione (valore info i16)
@@ -243,9 +247,12 @@ hot-water temperature (info value i34): temperatura ACS (valore info i34)
 number of faults F12: numero di guasti F12
 number of warnings W12: numero di avvisi W12
 oil consumption (info values i46 and i47): consumo di gasolio (valori info i46 e i47)
+oil consumption, the part below 1000 (info value i47); with OilConsumptionThousands, OperatingStatistics1 OilConsumption: consumo di gasolio, la parte sotto 1000 (valore info i47); con OilConsumptionThousands, OperatingStatistics1 OilConsumption
+oil consumption, the thousands (info value i46); with OilConsumptionRemainder, OperatingStatistics1 OilConsumption: consumo di gasolio, le migliaia (valore info i46); con OilConsumptionRemainder, OperatingStatistics1 OilConsumption
 oil solenoid valves (info value i21): elettrovalvole gasolio (valore info i21)
 operating phase (info value i10): fase di funzionamento (valore info i10)
 time since the last service (info value i45 shows it in tens of hours): tempo dall'ultima manutenzione (il valore info i45 lo mostra in decine di ore)
+time since the last service (info value i45), in steps of 10 h; OperatingStatistics1 ServiceCounter to the hour: tempo dall'ultima manutenzione (valore info i45), a passi di 10 h; OperatingStatistics1 ServiceCounter all'ora esatta
 warning (W) or fault (F): avviso (W) o guasto (F)
 operating mode of the system manager, in the list of the heating circuits; hypothesis, not established: modalità di funzionamento del gestore di sistema, nella lista dei circuiti di riscaldamento; ipotesi, non accertata
 room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established: funzione termostato ambiente del circuito di riscaldamento, valore grezzo diviso per 10; ipotesi, non accertata
