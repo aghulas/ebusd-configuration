@@ -269,4 +269,15 @@ namespace bc2 {
   /** maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model MaxDHWLoad is Wolf.HcMaxDHWLoad;
+
+  // --- Burner hours as a register (50 22), read only, at the user level "service" ---
+  // A second path to the burner hours Counters reads from EEPROM (0x1e9): register 0x022a, the
+  // panel's i43, answered the same bytes as the EEPROM on the first test boiler (register survey
+  // of 2026-11-19, evidence register-survey-findings and automat-statistics-inventory). Only a
+  // client granted the level sees it; Counters stays the public path.
+  /** burner hours (info value i43) by register 0x022a; Counters BurnerHours */
+  @auth("service")
+  @ext(0xde, 0x2a, 0x02)
+  @Ebus.example("value 20067", "50 22 de 2a 02", "63 4e")
+  model BurnerHoursRegister is CrcRead<hours>;
 }

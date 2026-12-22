@@ -1832,6 +1832,16 @@ poll = "on_demand"
 evidence = ["bc-counters", "larger-cascades"]
 
 [[entry]]
+circuits = ["bc1", "bc2"]
+message = "BurnerHoursRegister"
+kind = "counter"
+menu = "statistics"
+label = { en = "Burner hours, register (i43)", fr = "Heures brûleur, registre (i43)", de = "Brennerstunden, Register (i43)", nl = "Werkingsuren brander, register (i43)", pl = "Godziny pracy palnika, rejestr (i43)", it = "Ore bruciatore, registro (i43)" }
+poll = "on_demand"
+alternate = { message = "Counters", field = "burnerhours", part = "whole" }
+evidence = ["register-survey-findings", "automat-statistics-inventory"]
+
+[[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]
 message = "EventCounters"
 kind = "counter"
@@ -2405,6 +2415,36 @@ menu = "statistics"
 label = { en = "Time since service, steps of 10 h (i45)", fr = "Temps depuis l'entretien, pas de 10 h (i45)", de = "Zeit seit Wartung, Schritte von 10 h (i45)", nl = "Tijd sinds onderhoud, stappen van 10 h (i45)", pl = "Czas od serwisu, kroki co 10 h (i45)", it = "Tempo dalla manutenzione, passi di 10 h (i45)" }
 poll = "on_demand"
 alternate = { message = "OperatingStatistics1", field = "servicecounter", part = "tens" }
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "OperatingPhaseRegister"
+kind = "state"
+menu = "info"
+label = { en = "Operating phase, register (i10)", fr = "Phase de fonctionnement, registre (i10)", de = "Betriebsphase, Register (i10)", nl = "Bedrijfsfase, register (i10)", pl = "Faza pracy, rejestr (i10)", it = "Fase di funzionamento, registro (i10)" }
+poll = "on_demand"
+alternate = { message = "Status", field = "operatingphase", part = "whole" }
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FlameSignal"
+kind = "state"
+menu = "info"
+label = { en = "Flame signal (i32)", fr = "Signal de flamme (i32)", de = "Flammensignal (i32)", nl = "Vlamsignaal (i32)", pl = "Sygnał płomienia (i32)", it = "Segnale di fiamma (i32)" }
+poll = "on_demand"
+alternate = { message = "Status", field = "flame", part = "whole" }
+evidence = ["wtc-ob-18b-owner-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "SupplyTempRegister"
+kind = "live"
+menu = "info_sensors"
+label = { en = "Flow temperature, register 0x0c1d (i30)", fr = "Température de départ, registre 0x0c1d (i30)", de = "Vorlauftemperatur, Register 0x0c1d (i30)", nl = "Vertrektemperatuur, register 0x0c1d (i30)", pl = "Temperatura zasilania, rejestr 0x0c1d (i30)", it = "Temperatura di mandata, registro 0x0c1d (i30)" }
+poll = "on_demand"
+alternate = { message = "SupplyTemp", field = "value", part = "whole" }
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]

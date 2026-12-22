@@ -1096,3 +1096,7 @@ collector yield since the last reset of the partial counter: collectoropbrengst 
 "function of input H1 of a heating module": "functie van ingang H1 van een verwarmingsmodule"
 "presence override of a room unit": "aanwezigheidsinstelling van een ruimte-eenheid"
 "the circuit is a hot-water circuit": "het circuit is een warmwatercircuit"
+operating phase (info value i10); Status OperatingPhase: bedrijfsfase (installatiewaarde i10); Status OperatingPhase
+flame signal (info value i32); Status Flame: vlamsignaal (installatiewaarde i32); Status Flame
+flow temperature (info value i30) by register 0x0c1d; SupplyTemp: vertrektemperatuur (installatiewaarde i30) via register 0x0c1d; SupplyTemp
+burner hours (info value i43) by register 0x022a; Counters BurnerHours: werkingsuren brander (installatiewaarde i43) via register 0x022a; Counters BurnerHours

@@ -1086,3 +1086,7 @@ use of a solar yield by the heating circuit: utilizzo di un apporto solare da pa
 "function of input H1 of a heating module": "funzione dell'ingresso H1 di un modulo di riscaldamento"
 "presence override of a room unit": "forzatura di presenza di un'unità ambiente"
 "the circuit is a hot-water circuit": "il circuito è un circuito dell'acqua calda"
+operating phase (info value i10); Status OperatingPhase: fase di funzionamento (valore info i10); Status OperatingPhase
+flame signal (info value i32); Status Flame: segnale di fiamma (valore info i32); Status Flame
+flow temperature (info value i30) by register 0x0c1d; SupplyTemp: temperatura di mandata (valore info i30) dal registro 0x0c1d; SupplyTemp
+burner hours (info value i43) by register 0x022a; Counters BurnerHours: ore bruciatore (valore info i43) dal registro 0x022a; Counters BurnerHours

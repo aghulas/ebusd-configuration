@@ -903,6 +903,44 @@ namespace ob {
     value: hours;
   }
 
+  // --- Live values as registers (50 22), read only, at the user level "service" ---
+  // Second paths to values the Status broadcast and SupplyTemp above carry, each matched against
+  // the panel of the same WTC-OB 18-B (evidence wtc-ob-18b-owner-reads). Status is a broadcast
+  // ebusd receives and cannot ask for: these registers are the one path a client can poll for
+  // the phase and the flame. Where a system manager answers the scan, the broadcast fills
+  // ka/Status and Status here stays empty; the registers are read from the automat all the same.
+
+  // Register 0x0175: answered 0, 3, 5, 7 across a burner start as the panel's i10 stepped.
+  /** operating phase (info value i10); Status OperatingPhase */
+  @auth("service")
+  @ext(0x85, 0x75, 0x01)
+  @inherit(crcr)
+  @Ebus.example("panel i10 7", "50 22 85 75 01", "07 00")
+  model OperatingPhaseRegister {
+    @values(Wolf._oilOperatingPhase)
+    value: UIN;
+  }
+
+  // Register 0x0051: 0 before the start, 1 from the safety time (phase 4) on, as the panel's
+  // i32 (manual 83314005 p. 46: flame signal, 0 no flame, 1 flame).
+  /** flame signal (info value i32); Status Flame */
+  @auth("service")
+  @ext(0x94, 0x51, 0x00)
+  @inherit(crcr)
+  @Ebus.example("panel i32 1", "50 22 94 51 00", "01 00")
+  model FlameSignal {
+    @values(Wolf._onoff)
+    value: UIN;
+  }
+
+  // Register 0x0c1d: the same answer bytes as SupplyTemp (register 0x000d) seconds apart, and
+  // the same rise after a burner start, both to the degree of the panel's i30.
+  /** flow temperature (info value i30) by register 0x0c1d; SupplyTemp */
+  @auth("service")
+  @ext(0x94, 0x1d, 0x0c)
+  @Ebus.example("panel i30 33", "50 22 94 1d 0c", "4a 01")
+  model SupplyTempRegister is CrcRead<otemp10>;
+
   // --- The same counters, both registers of a pair in one grouped read (50 22), read only:
   // hypotheses h436 to h438 of the workbench, at the user level NOT_YET_CONFIRMED ---
   // The grouped form of the service the automat answers above: a check byte over the register

@@ -1086,3 +1086,7 @@ use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego prze
 "function of input H1 of a heating module": "funkcja wejścia H1 modułu grzewczego"
 "presence override of a room unit": "wymuszenie obecności modułu pokojowego"
 "the circuit is a hot-water circuit": "obieg jest obiegiem CWU"
+operating phase (info value i10); Status OperatingPhase: faza pracy (wartość informacyjna i10); Status OperatingPhase
+flame signal (info value i32); Status Flame: sygnał płomienia (wartość informacyjna i32); Status Flame
+flow temperature (info value i30) by register 0x0c1d; SupplyTemp: temperatura zasilania (wartość informacyjna i30) z rejestru 0x0c1d; SupplyTemp
+burner hours (info value i43) by register 0x022a; Counters BurnerHours: godziny pracy palnika (wartość informacyjna i43) z rejestru 0x022a; Counters BurnerHours

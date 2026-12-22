@@ -4955,3 +4955,7 @@ collector yield since the last reset of the partial counter: Kollektorertrag sei
 "function of input H1 of a heating module": "Funktion des Eingangs H1 eines Heizmoduls"
 "presence override of a room unit": "Anwesenheitsvorgabe eines Raumgeräts"
 "the circuit is a hot-water circuit": "der Kreis ist ein Warmwasserkreis"
+operating phase (info value i10); Status OperatingPhase: Betriebsphase (Anlagenwert i10); Status OperatingPhase
+flame signal (info value i32); Status Flame: Flammensignal (Anlagenwert i32); Status Flame
+flow temperature (info value i30) by register 0x0c1d; SupplyTemp: Vorlauftemperatur (Anlagenwert i30) über Register 0x0c1d; SupplyTemp
+burner hours (info value i43) by register 0x022a; Counters BurnerHours: Brennerstunden (Anlagenwert i43) über Register 0x022a; Counters BurnerHours

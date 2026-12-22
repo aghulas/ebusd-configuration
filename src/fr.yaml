@@ -1114,3 +1114,7 @@ collector yield since the last reset of the partial counter: rendement du capteu
 "function of input H1 of a heating module": "fonction de l'entrée H1 d'un module de chauffage"
 "presence override of a room unit": "forçage de présence d'une commande à distance"
 "the circuit is a hot-water circuit": "le circuit est un circuit d'eau chaude"
+operating phase (info value i10); Status OperatingPhase: phase de fonctionnement (valeur d'information i10) ; Status OperatingPhase
+flame signal (info value i32); Status Flame: signal de flamme (valeur d'information i32) ; Status Flame
+flow temperature (info value i30) by register 0x0c1d; SupplyTemp: température de départ (valeur d'information i30) par le registre 0x0c1d ; SupplyTemp
+burner hours (info value i43) by register 0x022a; Counters BurnerHours: heures brûleur (valeur d'information i43) par le registre 0x022a ; Counters BurnerHours
