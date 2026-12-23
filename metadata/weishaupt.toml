@@ -904,18 +904,26 @@ outsidetempcorrection = { label = { en = "Outside sensor correction (P20, EEPROM
 include = "memory"
 supplymintemp = { label = { en = "Minimum flow temperature (P30, EEPROM)", fr = "Température de départ minimale (P30, EEPROM)", de = "Minimale Vorlauftemperatur (P30, EEPROM)", nl = "Minimale vertrektemperatuur (P30, EEPROM)", pl = "Minimalna temperatura zasilania (P30, EEPROM)", it = "Temperatura di mandata minima (P30, EEPROM)" } }
 
-# WTC 15-A with automat software 03.06, read at f6 (08.w.ga306.SW0306, from 4.0.0): P31, P41, P51
-# and P52 take the labels accepted for the same parameters of 08.w.ga12 / 08.w.ga315 and 08.w.ob.
+# WTC 15-A with automat software 03.06, read at f6 (08.w.ga306.SW0306, from 4.0.0).
+# Both existing blocks expose the additional installer settings without extra requests.
 # I40 / I41 count since a reset (I40 from 0 to 999): labels proposed 2026-12-20, not yet accepted
 # by the owner. The values of P51 are the names of the list _dhwSwitchDiffGa, labelled as numbers.
 [fields.ga306_installerparameters6]
 include = "memory"
+supplyswitchdiff = { label = { en = "Flow switching difference (P32)", fr = "Différentiel de départ (P32)", de = "Schaltdifferenz Vorlauftemperatur (P32)", nl = "Schakeldifferentieel vertrektemperatuur (P32)", pl = "Histereza temperatury zasilania (P32)", it = "Differenziale di commutazione mandata (P32)" } }
+burnerblockingtime = { label = { en = "Burner short-cycle lock (P34)", fr = "Blocage anti-court-cycle du brûleur (P34)", de = "Brennertaktsperre (P34)", nl = "Uitstel van de branderstart (P34)", pl = "Blokada taktowania palnika (P34)", it = "Blocco cicli brevi bruciatore (P34)" } }
+loadmin = { label = { en = "Minimum boiler rating (P36)", fr = "Puissance minimale chaudière (P36)", de = "Minimale Leistung (P36)", nl = "Minimaal vermogen (P36)", pl = "Minimalna moc kotła (P36)", it = "Potenza minima caldaia (P36)" } }
+loadmaxheating = { label = { en = "Maximum rating, heating (P37)", fr = "Puissance maximale, chauffage (P37)", de = "Maximale Leistung Heizbetrieb (P37)", nl = "Maximaal vermogen verwarming (P37)", pl = "Maksymalna moc, ogrzewanie (P37)", it = "Potenza massima, riscaldamento (P37)" } }
 supplymaxtemp = { label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)", de = "Maximale Vorlauftemperatur (P31)", nl = "Maximale vertrektemperatuur (P31)", pl = "Maksymalna temperatura zasilania (P31)", it = "Temperatura di mandata massima (P31)" } }
 pumprunonheating = { label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)", pl = "Wybieg pompy, ogrzewanie (P41)", it = "Postcircolazione pompa, riscaldamento (P41)" } }
 dhwswitchdiff = { label = { en = "Hot-water switching difference (P51)", fr = "Différentiel ECS (P51)", de = "Schaltdifferenz Warmwasser (P51)", nl = "Schakeldifferentieel warm water (P51)", pl = "Histereza CWU (P51)", it = "Differenziale di commutazione ACS (P51)" } }
 
 [fields.ga306_installerparameters7]
 include = "memory"
+dhwboosttemp = { label = { en = "Hot-water excess (P50)", fr = "Surélévation ECS (P50)", de = "Vorlaufüberhöhung bei Warmwasserladung (P50)", nl = "Temperatuurverhoging vertrek bij warmwaterlading (P50)", pl = "Podwyższenie zasilania przy ładowaniu CWU (P50)", it = "Sovratemperatura acqua calda sanitaria (P50)" } }
+loadmaxdhw = { label = { en = "Maximum rating, hot water (P38)", fr = "Puissance maximale, ECS (P38)", de = "Maximale Leistung Warmwasserbetrieb (P38)", nl = "Maximaal vermogen warm water (P38)", pl = "Maksymalna moc, CWU (P38)", it = "Potenza massima, acqua calda sanitaria (P38)" } }
+dhwsetbackreduction = { label = { en = "Hot-water setback reduction (P53)", fr = "Abaissement ECS en réduit (P53)", de = "Abzugswert Warmwasser im Absenkbetrieb (P53)", nl = "Verlaging warm water in verlaagde werking (P53)", pl = "Obniżenie CWU w trybie obniżonym (P53)", it = "Riduzione ACS in funzionamento ridotto (P53)" } }
+outsidetempcorrection = { label = { en = "Outside sensor correction (P20)", fr = "Correction de la sonde extérieure (P20)", de = "Außenfühler-Korrektur (P20)", nl = "Buitenvoeler-correctie (P20)", pl = "Korekta czujnika zewnętrznego (P20)", it = "Correzione sonda esterna (P20)" } }
 dhwloadtimemax = { label = { en = "Maximum hot-water load time (P52)", fr = "Durée maximale de charge ECS (P52)", de = "Maximale Warmwasser-Ladezeit (P52)", nl = "Maximale warmwater-laadtijd (P52)", pl = "Maksymalny czas ładowania CWU (P52)", it = "Tempo massimo di carica ACS (P52)" } }
 
 [fields.ga306_counters]
@@ -2599,7 +2607,7 @@ circuits = ["ga306"]
 message = "InstallerParameters7"
 kind = "setting"
 menu = "specialist"
-label = { en = "Maximum hot-water load time (P52)", fr = "Durée maximale de charge ECS (P52)", de = "Maximale Warmwasser-Ladezeit (P52)", nl = "Maximale warmwater-laadtijd (P52)", pl = "Maksymalny czas ładowania CWU (P52)", it = "Tempo massimo di carica ACS (P52)" }
+label = { en = "Hot water and outside sensor", fr = "ECS et sonde extérieure", de = "Warmwasser und Außenfühler", nl = "Warm water en buitenvoeler", pl = "CWU i czujnik zewnętrzny", it = "ACS e sonda esterna" }
 fields = "ga306_installerparameters7"
 evidence = ["wtc15a-sw0306-third-party-reads", "third-party-forum-and-repositories"]
 
