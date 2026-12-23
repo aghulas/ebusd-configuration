@@ -32,7 +32,7 @@ namespace ga306 {
   // at 0x17 followed a change on the panel (35, 36, 35 °C); P41 in the low six bits of 0x1f
   // (3 to 4 min moved 0x43 to 0x44); P51 in the low bits of 0x22 (-5 to -6 K moved 0x62 to 0x63).
   // Table 0003362 places P34 at RAM 0x82 (EEPROM 0x19), mask 0x0f.
-  // E5, E6 and EF matched 5, 6 and 15 minutes. Disabled was not observed.
+  // E5, E6 and EF matched 5, 6 and 15 minutes. Disabling P34 on the panel moved EF to E0 and back on restoration.
   // The byte between P36 and P37 is independent.
   // P53 stores the absolute value of a negative setback (5 to 20 K).
   enum _storageSetbackGa {
@@ -67,6 +67,11 @@ namespace ga306 {
     "P31 changed to 36 °C on the panel",
     "50 00 d3 b2 17",
     "00 24 02 ef 6e 82 54 54 54 43 1e 3c 62"
+  )
+  @Ebus.example(
+    "P34 disabled on the panel (---), 0 minutes",
+    "50 00 d3 b2 17",
+    "00 23 02 e0 6e 82 54 54 54 43 1e 3c 62"
   )
   model InstallerParameters6 {
     /** maximum flow temperature (parameter P31) */
