@@ -1060,9 +1060,9 @@ use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego prze
 
 # gas boiler automat software 03.06 (08.w.ga306.SW0306): proposed 2026-12-20, not yet accepted
 # by the owner (evidence/terms.md of the workbench)
-"heating-specialist parameters P31, P41 and P51, EEPROM 0x17 to 0x22": "parametry serwisowe P31, P41 i P51, EEPROM od 0x17 do 0x22"
+"heating-specialist parameters P31, P32, P34, P36, P37, P41 and P51, EEPROM 0x17 to 0x22": "parametry serwisowe P31, P32, P34, P36, P37, P41 i P51, EEPROM od 0x17 do 0x22"
 "hot-water switching difference (parameter P51), as the panel shows it": "histereza CWU (parametr P51), tak jak pokazuje ją panel"
-"heating-specialist parameter P52, EEPROM 0x23 to 0x2e": "parametr serwisowy P52, EEPROM od 0x23 do 0x2e"
+"heating-specialist parameters P20, P38, P50, P52 and P53, EEPROM 0x23 to 0x2e": "parametry serwisowe P20, P38, P50, P52 i P53, EEPROM od 0x23 do 0x2e"
 "burner starts and hours since reset (info values I40 and I41), area 3 from 0xf0": "starty i godziny pracy palnika od resetu (wartości informacyjne I40 i I41), obszar 3 od 0xf0"
 "burner starts since reset (info value I40)": "starty palnika od resetu (wartość informacyjna I40)"
 "burner operating hours since reset (info value I41)": "godziny pracy palnika od resetu (wartość informacyjna I41)"

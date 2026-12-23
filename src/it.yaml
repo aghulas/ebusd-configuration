@@ -1060,9 +1060,9 @@ use of a solar yield by the heating circuit: utilizzo di un apporto solare da pa
 
 # gas boiler automat software 03.06 (08.w.ga306.SW0306): proposed 2026-12-20, not yet accepted
 # by the owner (evidence/terms.md of the workbench)
-"heating-specialist parameters P31, P41 and P51, EEPROM 0x17 to 0x22": "parametri del tecnico P31, P41 e P51, EEPROM da 0x17 a 0x22"
+"heating-specialist parameters P31, P32, P34, P36, P37, P41 and P51, EEPROM 0x17 to 0x22": "parametri del tecnico P31, P32, P34, P36, P37, P41 e P51, EEPROM da 0x17 a 0x22"
 "hot-water switching difference (parameter P51), as the panel shows it": "differenziale di commutazione ACS (parametro P51), come lo mostra il pannello"
-"heating-specialist parameter P52, EEPROM 0x23 to 0x2e": "parametro del tecnico P52, EEPROM da 0x23 a 0x2e"
+"heating-specialist parameters P20, P38, P50, P52 and P53, EEPROM 0x23 to 0x2e": "parametri del tecnico P20, P38, P50, P52 e P53, EEPROM da 0x23 a 0x2e"
 "burner starts and hours since reset (info values I40 and I41), area 3 from 0xf0": "avviamenti e ore del bruciatore dall'azzeramento (valori info I40 e I41), area 3 da 0xf0"
 "burner starts since reset (info value I40)": "avviamenti bruciatore dall'azzeramento (valore info I40)"
 "burner operating hours since reset (info value I41)": "ore di funzionamento bruciatore dall'azzeramento (valore info I41)"

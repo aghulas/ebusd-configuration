@@ -1070,9 +1070,9 @@ collector yield since the last reset of the partial counter: collectoropbrengst 
 
 # gas boiler automat software 03.06 (08.w.ga306.SW0306): proposed 2026-12-20, not yet accepted
 # by the owner (evidence/terms.md of the workbench)
-"heating-specialist parameters P31, P41 and P51, EEPROM 0x17 to 0x22": "parameters van het vakmanmenu P31, P41 en P51, EEPROM 0x17 tot 0x22"
+"heating-specialist parameters P31, P32, P34, P36, P37, P41 and P51, EEPROM 0x17 to 0x22": "parameters van het vakmanmenu P31, P32, P34, P36, P37, P41 en P51, EEPROM 0x17 tot 0x22"
 "hot-water switching difference (parameter P51), as the panel shows it": "schakeldifferentieel warm water (parameter P51), zoals het display het toont"
-"heating-specialist parameter P52, EEPROM 0x23 to 0x2e": "parameter van het vakmanmenu P52, EEPROM 0x23 tot 0x2e"
+"heating-specialist parameters P20, P38, P50, P52 and P53, EEPROM 0x23 to 0x2e": "parameters van het vakmanmenu P20, P38, P50, P52 en P53, EEPROM 0x23 tot 0x2e"
 "burner starts and hours since reset (info values I40 and I41), area 3 from 0xf0": "branderstarts en -uren sinds reset (installatiewaarden I40 en I41), gebied 3 vanaf 0xf0"
 "burner starts since reset (info value I40)": "branderstarts sinds reset (installatiewaarde I40)"
 "burner operating hours since reset (info value I41)": "werkingsuren brander sinds reset (installatiewaarde I41)"
