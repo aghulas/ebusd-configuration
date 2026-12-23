@@ -4037,9 +4037,9 @@ screed drying function of a heating circuit: Estrichtrocknungsfunktion eines Hei
 "control voltage at input N1; hypothesis, not established": "Steuerspannung am Eingang N1; Hypothese, nicht belegt"
 "control current at input N1; hypothesis, not established": "Steuerstrom am Eingang N1; Hypothese, nicht belegt"
 "state of input H1; hypothesis, not established": "Zustand des Eingangs H1; Hypothese, nicht belegt"
-"state of the multifunction output MFA 1; hypothesis, not established": "Zustand des Multifunktionsausgangs MFA 1; Hypothese, nicht belegt"
+"state of the multifunction output MFA 1": "Zustand des Multifunktionsausgangs MFA 1"
 "state of the multifunction output MFA 2; hypothesis, not established": "Zustand des Multifunktionsausgangs MFA 2; Hypothese, nicht belegt"
-"state of the variable output VA; hypothesis, not established": "Zustand des variablen Ausgangs VA; Hypothese, nicht belegt"
+"state of the variable output VA": "Zustand des variablen Ausgangs VA"
 "reduction of the room setpoint while there is a solar yield, 0.0 = off; hypothesis, not established": "Absenkung des Raumsollwerts bei Solarertrag, 0,0 = aus; Hypothese, nicht belegt"
 "proportional room influence, index in the vendor form's list of 20 entries; hypothesis, not established": "proportionaler Raumeinfluss, Index in der Liste von 20 Einträgen des Herstellerformulars; Hypothese, nicht belegt"
 "adaptation of the heating curve, off or on; hypothesis, not established": "Adaption der Heizkurve, aus oder ein; Hypothese, nicht belegt"
@@ -4052,7 +4052,7 @@ screed drying function of a heating circuit: Estrichtrocknungsfunktion eines Hei
 "state of the circulation pump at the module; hypothesis, not established": "Zustand der Zirkulationspumpe am Modul; Hypothese, nicht belegt"
 "state of the module's switched output, manual or automatic, off or on; hypothesis, not established": "Zustand des geschalteten Ausgangs des Moduls, Hand oder Automatik, aus oder ein; Hypothese, nicht belegt"
 "outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "Außentemperatur am Fühlereingang des Moduls, -100,0 ohne Fühler; Hypothese, nicht belegt"
-"fault code of the room unit, 0 when no fault is pending; hypothesis, not established": "Störcode des Raumgeräts, 0 ohne Störung; Hypothese, nicht belegt"
+"fault code of the room unit, 0 when no fault is pending": "Störcode des Raumgeräts, 0 ohne Störung"
 "switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established": "Einschaltvorverlegung, Rohwert geteilt durch 5 wie im Herstellerformular, 0 = aus; Einheit nicht im Formular; Hypothese, nicht belegt"
 "start optimisation the room unit currently applies, in minutes": "aktuelle Einschaltoptimierung des Raumgeräts, in Minuten"
 "voltage in tenths of a volt": "Spannung in Zehntel Volt"
@@ -4129,7 +4129,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: angeforderte Vorlauftemperatur
 modulation demand: Modulationsanforderung
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "Anforderungsstatus: Leistung angefordert (0x66, 0xee) oder nicht (0x55, 0x00) vom Kaskadenmanager; Heizbetrieb freigegeben (0xbb) oder nicht (0x55) von einer Fernbedienstation"
-second byte, meaning not established: zweites Byte, Bedeutung nicht ermittelt
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 a second one off / on; not sent by a room unit": "zweites Byte: vom Kaskadenmanager zwei Befehle im Wechsel, 5 / 6 Heizbetrieb seines direkten Kreises aus / ein, 3 / 4 ein zweiter aus / ein; von einem Raumgerät nicht gesendet"
 fifth and sixth byte, meaning not established: fünftes und sechstes Byte, Bedeutung nicht ermittelt
 ninth byte, meaning not established: neuntes Byte, Bedeutung nicht ermittelt
 sixth to eighth byte, meaning not established: sechstes bis achtes Byte, Bedeutung nicht ermittelt
@@ -4283,7 +4283,7 @@ the manager requests power from at least one boiler: der Manager fordert von min
 hot-water load of the manager: Warmwasserladung des Managers
 "set during the cutoff of a warning W12 (phase 12), seen once": "gesetzt während der Abschaltung einer Warnung W12 (Phase 12), einmal gesehen"
 heating release from input H1: Heizungsfreigabe über den Eingang H1
-"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge": "Betriebsphase des Brenners; bei einem Kessel der Reihe WTC-A (WTC 15-A bis 32-A, Herstelleranleitung) sind 7 und 8 die Prüfungen der Gasventile V1 und V2 und 9 die Nachbelüftung"
+"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge; while the error bit is set, the number of the fault or warning (36 and 80 seen)": "Betriebsphase des Brenners; bei einem Kessel der Reihe WTC-A (WTC 15-A bis 32-A, Herstelleranleitung) sind 7 und 8 die Prüfungen der Gasventile V1 und V2 und 9 die Nachbelüftung; solange das Störungsbit gesetzt ist, die Nummer der Störung oder Warnung (36 und 80 gesehen)"
 "on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations)": "bei einem WTC-GB gleich Pump; bei einem einzelnen Gaskessel WTC 25-A oder 45-A ein, solange der Brenner in Betrieb ist, keine Zirkulationspumpe (auf zwei anderen Anlagen gesehen)"
 "storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one": "Speichertemperatur; welcher Fühler es ist (Pufferfühler B10 oder B11 bei einem WTC-A), ist nicht ermittelt; ohne Fühler nicht verfügbar"
 

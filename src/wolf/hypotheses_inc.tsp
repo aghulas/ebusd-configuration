@@ -119,17 +119,9 @@ model HcInputN1Current is CrcRead<milliamp10>;
 @ext(0x6e, 0x28, 0x0a)
 model HcInputH1State is CrcRead<onoff16>;
 
-/** state of the multifunction output MFA 1 (vendor form, register 65010) */
-@ext(0x41, 0xf2, 0xfd)
-model HcOutputMFA1State is CrcRead<onoff16>;
-
 /** state of the multifunction output MFA 2 (vendor form, register 2702) */
 @ext(0x36, 0x8e, 0x0a)
 model HcOutputMFA2State is CrcRead<onoff16>;
-
-/** state of the variable output VA (vendor form, register 65008) */
-@ext(0xf9, 0xf0, 0xfd)
-model HcOutputVAState is CrcRead<onoff16>;
 
 /** reduction of the room setpoint while there is a solar yield (vendor form, register 129) */
 @ext(0xac, 0x81, 0x00)
@@ -166,10 +158,6 @@ model HcVoltageOutputState is CrcRead<voltageOutputState>;
 /** outside temperature at the module's sensor input (vendor form, register 12) */
 @ext(0x74, 0x0c, 0x00)
 model HcModuleOutsideTemp is CrcRead<otemp10>;
-
-/** fault code of the room unit (vendor form, register 1) */
-@ext(0x5c, 0x01, 0x00)
-model HcErrorStatus is CrcRead<UIN>;
 
 /** switch-on advance (vendor form, register 2418) */
 @ext(0x45, 0x72, 0x09)

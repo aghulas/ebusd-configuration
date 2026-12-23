@@ -190,9 +190,9 @@ delay in seconds: temporisation en secondes
 "control voltage at input N1; hypothesis, not established": "tension de commande à l'entrée N1 ; hypothèse, non établie"
 "control current at input N1; hypothesis, not established": "courant de commande à l'entrée N1 ; hypothèse, non établie"
 "state of input H1; hypothesis, not established": "état de l'entrée H1 ; hypothèse, non établie"
-"state of the multifunction output MFA 1; hypothesis, not established": "état de la sortie multifonction MFA 1 ; hypothèse, non établie"
+"state of the multifunction output MFA 1": "état de la sortie multifonction MFA 1"
 "state of the multifunction output MFA 2; hypothesis, not established": "état de la sortie multifonction MFA 2 ; hypothèse, non établie"
-"state of the variable output VA; hypothesis, not established": "état de la sortie variable VA ; hypothèse, non établie"
+"state of the variable output VA": "état de la sortie variable VA"
 "reduction of the room setpoint while there is a solar yield, 0.0 = off; hypothesis, not established": "abaissement de la consigne d'ambiance pendant un apport solaire, 0,0 = arrêt ; hypothèse, non établie"
 "proportional room influence, index in the vendor form's list of 20 entries; hypothesis, not established": "influence proportionnelle de la température ambiante, rang dans la liste de 20 du formulaire du fabricant ; hypothèse, non établie"
 "adaptation of the heating curve, off or on; hypothesis, not established": "adaptation de la courbe de chauffe, arrêt ou marche ; hypothèse, non établie"
@@ -205,7 +205,7 @@ delay in seconds: temporisation en secondes
 "state of the circulation pump at the module; hypothesis, not established": "état de la pompe de circulation au module ; hypothèse, non établie"
 "state of the module's switched output, manual or automatic, off or on; hypothesis, not established": "état de la sortie commutée du module, manuel ou automatique, arrêt ou marche ; hypothèse, non établie"
 "outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "température extérieure à l'entrée de sonde du module, -100,0 sans sonde ; hypothèse, non établie"
-"fault code of the room unit, 0 when no fault is pending; hypothesis, not established": "code de défaut de la commande à distance, 0 sans défaut ; hypothèse, non établie"
+"fault code of the room unit, 0 when no fault is pending": "code de défaut de la commande à distance, 0 sans défaut"
 "switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established": "avance à l'enclenchement, valeur brute divisée par 5 comme le formulaire du fabricant, 0 = arrêt ; unité absente du formulaire ; hypothèse, non établie"
 "start optimisation the room unit currently applies, in minutes": "optimisation d'enclenchement actuellement appliquée par la commande à distance, en minutes"
 "voltage in tenths of a volt": "tension en dixièmes de volt"
@@ -243,7 +243,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: température de départ demandée
 modulation demand: demande de modulation
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "état de la demande : puissance demandée (0x66, 0xee) ou non (0x55, 0x00) par le manager de cascade ; chauffage libéré (0xbb) ou non (0x55) pour une commande à distance"
-"second byte, meaning not established": "deuxième octet, signification non établie"
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 a second one off / on; not sent by a room unit": "deuxième octet : du gestionnaire de cascade, deux commandes en alternance, 5 / 6 chauffage de son circuit direct arrêt / marche, 3 / 4 une seconde arrêt / marche ; non envoyé par une commande à distance"
 "fifth and sixth byte, meaning not established": "cinquième et sixième octets, signification non établie"
 "ninth byte, meaning not established": "neuvième octet, signification non établie"
 
@@ -788,7 +788,7 @@ hot-water load of the manager: charge ECS du manager
 heating release from input H1: libération chauffage par l'entrée H1
 
 # boiler status broadcast, WTC-A series: proposed 2026-12-16 (3.0.2)
-"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge": "phase de fonctionnement du brûleur ; sur une chaudière de la série WTC-A (WTC 15-A à 32-A, notice du fabricant), 7 et 8 sont les contrôles des vannes gaz V1 et V2 et 9 la post-ventilation"
+"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge; while the error bit is set, the number of the fault or warning (36 and 80 seen)": "phase de fonctionnement du brûleur ; sur une chaudière de la série WTC-A (WTC 15-A à 32-A, notice du fabricant), 7 et 8 sont les contrôles des vannes gaz V1 et V2 et 9 la post-ventilation; tant que le bit de défaut est actif, le numéro du défaut ou de l'avertissement (36 et 80 observés)"
 "on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations)": "sur une WTC-GB, égal à Pump ; sur une chaudière gaz seule WTC 25-A ou 45-A, actif pendant que le brûleur fonctionne, pas une pompe de circulation (vu sur deux autres installations)"
 "storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one": "température du réservoir de stockage ; la sonde (stock tampon B10 ou B11 sur une WTC-A) n'est pas établie ; non disponible sans sonde"
 

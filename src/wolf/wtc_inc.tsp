@@ -348,6 +348,18 @@ model CurrentStartOptimisation is CrcRead<minutes>;
 @ext(0x84, 0x22, 0x00)
 model FlowDifferential is CrcRead<diff10>;
 
+/** state of the multifunction output MFA 1 (register 65010) */
+@ext(0x41, 0xf2, 0xfd)
+model OutputMFA1State is CrcRead<onoff16>;
+
+/** state of the variable output VA (register 65008) */
+@ext(0xf9, 0xf0, 0xfd)
+model OutputVAState is CrcRead<onoff16>;
+
+/** fault code of the room unit, 0 when no fault is pending (register 1) */
+@ext(0x5c, 0x01, 0x00)
+model RoomUnitErrorStatus is CrcRead<UIN>;
+
 /** outside temperature below which the frost protection starts */
 @ext(0xb2, 0xbe, 0x02)
 model FrostProtectionLimitTemp is CrcRead<otemp10>;
@@ -1952,7 +1964,12 @@ model PowerDemand {
   /** request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit */
   Status: UCH;
 
-  /** second byte, meaning not established */
+  // The manager alternates two pairs. 5 / 6 follows the heating flag of HcMode of circuit 1, the
+  // manager's direct circuit (address 50), in 99.97 % of 632 155 telegrams (March to July 2026).
+  // 4 lasts ten minutes, once a week right after the anti-legionella charge of the hot water;
+  // output MFA 2 (circulation pump there) read on in both windows where it was read. What 3 / 4
+  // commands on another installation is not established. Evidence: outputs-and-faults-history.
+  /** second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 a second one off / on; not sent by a room unit */
   Ukn2: UCH;
 
   // From a room unit, the heat demand of its heating circuit. From the cascade manager, its
@@ -1997,7 +2014,10 @@ model Status {
   // valves went off and 30 s before phase 0, and the owner of that boiler names it the check of
   // gas valve V2: third-party data, no bus read of this project. The names of the value list
   // stay those of the WTC-GB. Evidence: broadcast-kastatus, wtc45a-third-party-data.
-  /** burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge */
+  // Fault numbers: a boiler with F36 sent 36 while register 1 of the manager and of the room
+  // units read 36. A fault of the manager itself (181) sets the error bit of the broadcast and
+  // leaves the phase alone. Evidence: outputs-and-faults-history.
+  /** burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge; while the error bit is set, the number of the fault or warning (36 and 80 seen) */
   OperatingPhase: operatingPhase;
 
   Ukn2_1: BI0;

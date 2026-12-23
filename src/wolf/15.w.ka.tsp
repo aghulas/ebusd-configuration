@@ -76,7 +76,7 @@ scalar sequenceChange extends UIN;
 
 @zz(0x15) // system manager (KA)
 namespace ka {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h001, h006 to h013): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h001, h006 to h010, h012): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
@@ -104,17 +104,9 @@ namespace ka {
   @auth("NOT_YET_CONFIRMED")
   model InputH1State is Wolf.HcInputH1State;
 
-  /** state of the multifunction output MFA 1; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model OutputMFA1State is Wolf.HcOutputMFA1State;
-
   /** state of the multifunction output MFA 2; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model OutputMFA2State is Wolf.HcOutputMFA2State;
-
-  /** state of the variable output VA; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model OutputVAState is Wolf.HcOutputVAState;
 
   // Status each boiler sends to the cascade master (ZZ 0x10, the master address of this
   // device). ebusd loads a file for a scanned slave address only, hence these messages are here.
@@ -156,6 +148,12 @@ namespace ka {
   @ext(0x5c, 0x01, 0x00)
   @Ebus.example("value 0", "50 22 5c 01 00", "00 00")
   model ErrorStatus is CrcRead<UIN>;
+
+  /** state of the multifunction output MFA 1 */
+  model OutputMFA1State is Wolf.OutputMFA1State;
+
+  /** state of the variable output VA */
+  model OutputVAState is Wolf.OutputVAState;
 
   /** heat demand of the heating circuit */
   @ext(0xb8, 0x02, 0x00)

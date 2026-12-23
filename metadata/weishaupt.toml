@@ -1208,32 +1208,12 @@ evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
 circuits = ["ka"]
-message = "OutputMFA1State"
-kind = "state"
-menu = "process"
-label = { en = "Output MFA 1", fr = "Sortie MFA 1", de = "Ausgang MFA 1", nl = "Uitgang MFA 1", pl = "Wyjście MFA 1", it = "Uscita MFA 1" }
-status = "hypothesis"
-hypothesis = "h011"
-evidence = ["ebusd-test-session-2026-12-18"]
-
-[[entry]]
-circuits = ["ka"]
 message = "OutputMFA2State"
 kind = "state"
 menu = "process"
 label = { en = "Output MFA 2", fr = "Sortie MFA 2", de = "Ausgang MFA 2", nl = "Uitgang MFA 2", pl = "Wyjście MFA 2", it = "Uscita MFA 2" }
 status = "hypothesis"
 hypothesis = "h012"
-evidence = ["ebusd-test-session-2026-12-18"]
-
-[[entry]]
-circuits = ["ka"]
-message = "OutputVAState"
-kind = "state"
-menu = "process"
-label = { en = "Output VA", fr = "Sortie VA", de = "Ausgang VA", nl = "Uitgang VA", pl = "Wyjście VA", it = "Uscita VA" }
-status = "hypothesis"
-hypothesis = "h013"
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
@@ -1326,16 +1306,6 @@ label = { en = "Outside temperature (module)", fr = "Température extérieure (m
 status = "hypothesis"
 hypothesis = "h022"
 evidence = ["ebusd-test-session-2026-12-19"]
-
-[[entry]]
-circuits = ["fs1", "fs2", "fs3"]
-message = "ErrorStatus"
-kind = "diagnostic"
-menu = "info"
-label = { en = "Fault code", fr = "Code de défaut", de = "Störcode", nl = "Storingscode", pl = "Kod usterki", it = "Codice guasto" }
-status = "hypothesis"
-hypothesis = "h023"
-evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
 circuits = ["fs1", "fs2"]
@@ -2683,6 +2653,22 @@ menu = "process"
 label = { en = "Fault code", fr = "Code défaut", de = "Fehlercode", nl = "Foutcode", pl = "Kod usterki", it = "Codice guasto" }
 poll = "cyclic"
 evidence = ["ka-reads"]
+
+[[entry]]
+circuits = ["ka"]
+message = "OutputMFA1State"
+kind = "state"
+menu = "process"
+label = { en = "Output MFA 1", fr = "Sortie MFA 1", de = "Ausgang MFA 1", nl = "Uitgang MFA 1", pl = "Wyjście MFA 1", it = "Uscita MFA 1" }
+evidence = ["outputs-and-faults-history"]
+
+[[entry]]
+circuits = ["ka"]
+message = "OutputVAState"
+kind = "state"
+menu = "process"
+label = { en = "Output VA", fr = "Sortie VA", de = "Ausgang VA", nl = "Uitgang VA", pl = "Wyjście VA", it = "Uscita VA" }
+evidence = ["outputs-and-faults-history"]
 
 [[entry]]
 circuits = ["ka"]
@@ -5574,6 +5560,14 @@ label = { en = "Current start optimisation", fr = "Optimisation d'enclenchement 
 evidence = ["start-optimisation-and-p32"]
 
 [[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "ErrorStatus"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fault code", fr = "Code de défaut", de = "Störcode", nl = "Storingscode", pl = "Kod usterki", it = "Codice guasto" }
+evidence = ["outputs-and-faults-history"]
+
+[[entry]]
 circuits = ["fs1"]
 message = "FrostProtectionLimitTemp"
 kind = "setting"
@@ -7930,7 +7924,7 @@ lists = ["wtc-gb-faults", "wcm-faults"]
 evidence = "vendor-codes"
 
 [[vendor_code_list_use]]
-circuits = ["ka"]
+circuits = ["ka", "fs1", "fs2", "fs3"]
 messages = ["ErrorStatus"]
 field = "value"
 lists = ["wtc-gb-faults", "wcm-faults"]

@@ -277,9 +277,9 @@ buffer temperature at the bottom, -100.0 when no sensor is fitted; hypothesis, n
 control voltage at input N1; hypothesis, not established: tensione di comando all'ingresso N1; ipotesi, non accertata
 control current at input N1; hypothesis, not established: corrente di comando all'ingresso N1; ipotesi, non accertata
 state of input H1; hypothesis, not established: stato dell'ingresso H1; ipotesi, non accertata
-state of the multifunction output MFA 1; hypothesis, not established: stato dell'uscita multifunzione MFA 1; ipotesi, non accertata
+state of the multifunction output MFA 1: stato dell'uscita multifunzione MFA 1
 state of the multifunction output MFA 2; hypothesis, not established: stato dell'uscita multifunzione MFA 2; ipotesi, non accertata
-state of the variable output VA; hypothesis, not established: stato dell'uscita variabile VA; ipotesi, non accertata
+state of the variable output VA: stato dell'uscita variabile VA
 reduction of the room setpoint while there is a solar yield, 0.0 = off; hypothesis, not established: riduzione del setpoint ambiente in presenza di apporto solare, 0.0 = spento; ipotesi, non accertata
 proportional room influence, index in the vendor form's list of 20 entries; hypothesis, not established: influenza ambiente proporzionale, indice nella lista di 20 voci del modulo del costruttore; ipotesi, non accertata
 adaptation of the heating curve, off or on; hypothesis, not established: adattamento della curva climatica, spento o acceso; ipotesi, non accertata
@@ -292,7 +292,7 @@ mixer motor closing; hypothesis, not established: motore della miscelatrice in c
 "state of the circulation pump at the module; hypothesis, not established": "stato della pompa di ricircolo sul modulo; ipotesi, non accertata"
 state of the module's switched output, manual or automatic, off or on; hypothesis, not established: stato dell'uscita commutata del modulo, manuale o automatico, spento o acceso; ipotesi, non accertata
 outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established: temperatura esterna all'ingresso sonda del modulo, -100.0 quando nessuna sonda è installata; ipotesi, non accertata
-fault code of the room unit, 0 when no fault is pending; hypothesis, not established: codice guasto dell'unità ambiente, 0 quando nessun guasto è presente; ipotesi, non accertata
+fault code of the room unit, 0 when no fault is pending: codice guasto dell'unità ambiente, 0 quando nessun guasto è presente
 switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established: anticipo di accensione, valore grezzo diviso per 5 come lo scala il modulo del costruttore, 0 = spento; unità non indicata nel modulo; ipotesi, non accertata
 start optimisation the room unit currently applies, in minutes: ottimizzazione di accensione applicata attualmente dall'unità ambiente, in minuti
 voltage in tenths of a volt: tensione in decimi di volt
@@ -357,7 +357,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: temperatura di mandata richiesta
 modulation demand: richiesta di modulazione
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "stato della richiesta: potenza richiesta (0x66, 0xee) o no (0x55, 0x00) dal gestore di cascata; riscaldamento abilitato (0xbb) o no (0x55) da un'unità ambiente"
-second byte, meaning not established: secondo byte, significato non accertato
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 a second one off / on; not sent by a room unit": "secondo byte: dal gestore di cascata due comandi alternati, 5 / 6 riscaldamento del suo circuito diretto spento / acceso, 3 / 4 un secondo spento / acceso; non inviato da un'unità ambiente"
 fifth and sixth byte, meaning not established: quinto e sesto byte, significato non accertato
 ninth byte, meaning not established: nono byte, significato non accertato
 fault counters, numbers 57 to 51: contatori guasti, numeri da 57 a 51
@@ -418,7 +418,7 @@ the manager requests power from at least one boiler: il gestore richiede potenza
 hot-water load of the manager: carica ACS del gestore
 set during the cutoff of a warning W12 (phase 12), seen once: attivo durante lo spegnimento di un avviso W12 (fase 12), visto una volta
 heating release from input H1: abilitazione riscaldamento dall'ingresso H1
-burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge: fase di funzionamento del bruciatore; su una caldaia WTC-A (da WTC 15-A a 32-A, manuale del costruttore) 7 e 8 sono i controlli delle valvole gas V1 e V2 e 9 la postventilazione
+"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge; while the error bit is set, the number of the fault or warning (36 and 80 seen)": "fase di funzionamento del bruciatore; su una caldaia WTC-A (da WTC 15-A a 32-A, manuale del costruttore) 7 e 8 sono i controlli delle valvole gas V1 e V2 e 9 la postventilazione; finché il bit di guasto è attivo, il numero del guasto o dell'avviso (osservati 36 e 80)"
 on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations): su una WTC-GB uguale a Pump; su una singola caldaia a gas WTC 25-A o 45-A acceso mentre il bruciatore è in funzione, non una pompa di ricircolo (visto su altri due impianti)
 storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one: temperatura del bollitore; non è accertato di quale sonda si tratti (accumulo B10 o B11 su una WTC-A); non disponibile in sua assenza
 

@@ -277,9 +277,9 @@ buffer temperature at the bottom, -100.0 when no sensor is fitted; hypothesis, n
 control voltage at input N1; hypothesis, not established: napięcie sterujące na wejściu N1; hipoteza, nieustalona
 control current at input N1; hypothesis, not established: prąd sterujący na wejściu N1; hipoteza, nieustalona
 state of input H1; hypothesis, not established: stan wejścia H1; hipoteza, nieustalona
-state of the multifunction output MFA 1; hypothesis, not established: stan wyjścia wielofunkcyjnego MFA 1; hipoteza, nieustalona
+state of the multifunction output MFA 1: stan wyjścia wielofunkcyjnego MFA 1
 state of the multifunction output MFA 2; hypothesis, not established: stan wyjścia wielofunkcyjnego MFA 2; hipoteza, nieustalona
-state of the variable output VA; hypothesis, not established: stan wyjścia zmiennego VA; hipoteza, nieustalona
+state of the variable output VA: stan wyjścia zmiennego VA
 reduction of the room setpoint while there is a solar yield, 0.0 = off; hypothesis, not established: obniżenie zadanej temperatury pomieszczenia przy uzysku solarnym, 0.0 = wył.; hipoteza, nieustalona
 proportional room influence, index in the vendor form's list of 20 entries; hypothesis, not established: proporcjonalny wpływ pomieszczenia, indeks na liście 20 pozycji formularza producenta; hipoteza, nieustalona
 adaptation of the heating curve, off or on; hypothesis, not established: adaptacja krzywej grzewczej, wył. lub zał.; hipoteza, nieustalona
@@ -292,7 +292,7 @@ mixer motor closing; hypothesis, not established: silnik zaworu mieszającego za
 "state of the circulation pump at the module; hypothesis, not established": "stan pompy cyrkulacyjnej na module; hipoteza, nieustalona"
 state of the module's switched output, manual or automatic, off or on; hypothesis, not established: stan wyjścia przełączanego modułu, ręcznie lub automatycznie, wył. lub zał.; hipoteza, nieustalona
 outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established: temperatura zewnętrzna na wejściu czujnika modułu, -100.0, gdy czujnik nie jest zamontowany; hipoteza, nieustalona
-fault code of the room unit, 0 when no fault is pending; hypothesis, not established: kod usterki modułu pokojowego, 0, gdy nie ma aktywnej usterki; hipoteza, nieustalona
+fault code of the room unit, 0 when no fault is pending: kod usterki modułu pokojowego, 0, gdy nie ma aktywnej usterki
 switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established: wcześniejsze załączenie, surowa wartość podzielona przez 5, tak jak skaluje ją formularz producenta, 0 = wył.; jednostka nie jest podana w formularzu; hipoteza, nieustalona
 start optimisation the room unit currently applies, in minutes: optymalizacja załączenia stosowana obecnie przez moduł pokojowy, w minutach
 voltage in tenths of a volt: napięcie w dziesiątych częściach wolta
@@ -357,7 +357,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: żądana temperatura zasilania
 modulation demand: żądanie modulacji
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "stan żądania: moc żądana (0x66, 0xee) lub nie (0x55, 0x00) od menedżera kaskady; ogrzewanie zezwolone (0xbb) lub nie (0x55) od modułu pokojowego"
-second byte, meaning not established: drugi bajt, znaczenie nieustalone
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 a second one off / on; not sent by a room unit": "drugi bajt: od menedżera kaskady dwa polecenia na przemian, 5 / 6 ogrzewanie jego obiegu bezpośredniego wył. / wł., 3 / 4 drugie wył. / wł.; moduł pokojowy go nie wysyła"
 fifth and sixth byte, meaning not established: piąty i szósty bajt, znaczenie nieustalone
 ninth byte, meaning not established: dziewiąty bajt, znaczenie nieustalone
 fault counters, numbers 57 to 51: liczniki usterek, numery od 57 do 51
@@ -418,7 +418,7 @@ the manager requests power from at least one boiler: menedżer żąda mocy od co
 hot-water load of the manager: ładowanie CWU przez menedżera
 set during the cutoff of a warning W12 (phase 12), seen once: ustawiony podczas wyłączenia z powodu ostrzeżenia W12 (faza 12), widziany raz
 heating release from input H1: zezwolenie ogrzewania z wejścia H1
-burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge: faza pracy palnika; w kotle WTC-A (WTC 15-A do 32-A, instrukcja producenta) 7 i 8 to kontrole zaworów gazowych V1 i V2, a 9 to przewietrzanie końcowe
+"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge; while the error bit is set, the number of the fault or warning (36 and 80 seen)": "faza pracy palnika; w kotle WTC-A (WTC 15-A do 32-A, instrukcja producenta) 7 i 8 to kontrole zaworów gazowych V1 i V2, a 9 to przewietrzanie końcowe; gdy bit usterki jest ustawiony, numer usterki lub ostrzeżenia (zaobserwowano 36 i 80)"
 on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations): w WTC-GB równy Pump; w pojedynczym kotle gazowym WTC 25-A lub 45-A zał., gdy palnik pracuje, a nie pompa cyrkulacyjna (widziane w dwóch innych instalacjach)
 storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one: temperatura zasobnika; nie ustalono, który to czujnik (bufor B10 lub B11 w WTC-A); niedostępna bez czujnika
 

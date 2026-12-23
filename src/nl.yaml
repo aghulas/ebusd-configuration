@@ -281,9 +281,9 @@ screed drying function of a heating circuit: dekvloerdroogfunctie van een stookk
 "control voltage at input N1; hypothesis, not established": "stuurspanning op ingang N1; hypothese, niet bevestigd"
 "control current at input N1; hypothesis, not established": "stuurstroom op ingang N1; hypothese, niet bevestigd"
 "state of input H1; hypothesis, not established": "toestand van ingang H1; hypothese, niet bevestigd"
-"state of the multifunction output MFA 1; hypothesis, not established": "toestand van de multifunctionele uitgang MFA 1; hypothese, niet bevestigd"
+"state of the multifunction output MFA 1": "toestand van de multifunctionele uitgang MFA 1"
 "state of the multifunction output MFA 2; hypothesis, not established": "toestand van de multifunctionele uitgang MFA 2; hypothese, niet bevestigd"
-"state of the variable output VA; hypothesis, not established": "toestand van de variabele uitgang VA; hypothese, niet bevestigd"
+"state of the variable output VA": "toestand van de variabele uitgang VA"
 "reduction of the room setpoint while there is a solar yield, 0.0 = off; hypothesis, not established": "verlaging van het ruimtesetpoint bij zonne-opbrengst, 0,0 = uit; hypothese, niet bevestigd"
 "proportional room influence, index in the vendor form's list of 20 entries; hypothesis, not established": "proportionele ruimte-invloed, index in de lijst van 20 items van het formulier van de fabrikant; hypothese, niet bevestigd"
 "adaptation of the heating curve, off or on; hypothesis, not established": "adaptatie van de stooklijn, uit of aan; hypothese, niet bevestigd"
@@ -296,7 +296,7 @@ screed drying function of a heating circuit: dekvloerdroogfunctie van een stookk
 "state of the circulation pump at the module; hypothesis, not established": "toestand van de circulatiepomp op de module; hypothese, niet bevestigd"
 "state of the module's switched output, manual or automatic, off or on; hypothesis, not established": "toestand van de geschakelde uitgang van de module, handmatig of automatisch, uit of aan; hypothese, niet bevestigd"
 "outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "buitentemperatuur op de voeleringang van de module, -100,0 zonder voeler; hypothese, niet bevestigd"
-"fault code of the room unit, 0 when no fault is pending; hypothesis, not established": "storingscode van de ruimte-eenheid, 0 zonder storing; hypothese, niet bevestigd"
+"fault code of the room unit, 0 when no fault is pending": "storingscode van de ruimte-eenheid, 0 zonder storing"
 "switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established": "inschakelvervroeging, ruwe waarde gedeeld door 5 zoals het formulier van de fabrikant, 0 = uit; eenheid niet op het formulier; hypothese, niet bevestigd"
 "start optimisation the room unit currently applies, in minutes": "actuele inschakeloptimalisatie van de ruimte-eenheid, in minuten"
 "voltage in tenths of a volt": "spanning in tienden van een volt"
@@ -363,7 +363,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: gevraagde vertrektemperatuur
 modulation demand: modulatievraag
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "aanvraagstatus: vermogen aangevraagd (0x66, 0xee) of niet (0x55, 0x00) door de cascademanager; verwarming vrijgegeven (0xbb) of niet (0x55) door een afstandsbedieningseenheid"
-second byte, meaning not established: tweede byte, betekenis niet vastgesteld
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 a second one off / on; not sent by a room unit": "tweede byte: van de cascademanager twee opdrachten om beurten, 5 / 6 verwarming van zijn directe kring uit / aan, 3 / 4 een tweede uit / aan; niet verzonden door een ruimte-eenheid"
 fifth and sixth byte, meaning not established: vijfde en zesde byte, betekenis niet vastgesteld
 ninth byte, meaning not established: negende byte, betekenis niet vastgesteld
 fault counters, numbers 57 to 51: foutentellers, nummers 57 tot 51
@@ -424,7 +424,7 @@ the manager requests power from at least one boiler: de manager vraagt vermogen 
 hot-water load of the manager: warmwaterlading van de manager
 "set during the cutoff of a warning W12 (phase 12), seen once": "gezet tijdens de uitschakeling bij een waarschuwing W12 (fase 12), één keer gezien"
 heating release from input H1: vrijgave verwarming via ingang H1
-"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge": "bedrijfsfase van de brander; bij een ketel van de reeks WTC-A (WTC 15-A tot 32-A, handleiding van de fabrikant) zijn 7 en 8 de controles van de gasventielen V1 en V2 en 9 de naventilatie"
+"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge; while the error bit is set, the number of the fault or warning (36 and 80 seen)": "bedrijfsfase van de brander; bij een ketel van de reeks WTC-A (WTC 15-A tot 32-A, handleiding van de fabrikant) zijn 7 en 8 de controles van de gasventielen V1 en V2 en 9 de naventilatie; zolang de storingsbit gezet is, het nummer van de storing of waarschuwing (36 en 80 gezien)"
 "on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations)": "bij een WTC-GB gelijk aan Pump; bij een alleenstaande gasketel WTC 25-A of 45-A aan zolang de brander in werking is, geen circulatiepomp (gezien op twee andere installaties)"
 "storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one": "temperatuur van het opslagvat; welke voeler het is (buffervoeler B10 of B11 bij een WTC-A) is niet vastgesteld; zonder voeler niet beschikbaar"
 
