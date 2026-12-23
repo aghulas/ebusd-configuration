@@ -232,13 +232,13 @@ pump continuous run, 0 or 1 (parameter P40): praca ciągła pompy, 0 lub 1 (para
 steepness of the heating curve (parameter P22): nachylenie krzywej grzewczej (parametr P22)
 system frost protection temperature (parameter P23): temperatura ochrony instalacji przed zamarzaniem (parametr P23)
 burner hours (info values i42 and i43): godziny pracy palnika (wartości informacyjne i42 i i43)
-"burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; hypothesis, not established": "godziny pracy palnika w jednym odczycie rejestrów 0x0c7e i 0x0c7f, licznik jest sumą obu pól; hipoteza, nieustalona"
+"burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; OperatingStatistics1 BurnerHours": "godziny pracy palnika w jednym odczycie rejestrów 0x0c7e i 0x0c7f, licznik jest sumą obu pól; OperatingStatistics1 BurnerHours"
 burner hours, the part below 1000 (info value i43); with BurnerHoursThousands, OperatingStatistics1 BurnerHours: godziny pracy palnika, część poniżej 1000 (wartość informacyjna i43); z BurnerHoursThousands, OperatingStatistics1 BurnerHours
 burner hours, the thousands (info value i42); with BurnerHoursRemainder, OperatingStatistics1 BurnerHours: godziny pracy palnika, tysiące (wartość informacyjna i42); z BurnerHoursRemainder, OperatingStatistics1 BurnerHours
 burner load (info value i11): moc palnika (wartość informacyjna i11)
 burner run time before the fault (info value i14); not available from 255 s: czas pracy palnika przed usterką (wartość informacyjna i14); niedostępny od 255 s
 burner starts (info values i40 and i41): starty palnika (wartości informacyjne i40 i i41)
-"burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; hypothesis, not established": "starty palnika w jednym odczycie rejestrów 0x0c7c i 0x0c7d, licznik jest sumą obu pól; hipoteza, nieustalona"
+"burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; OperatingStatistics2 BurnerStarts": "starty palnika w jednym odczycie rejestrów 0x0c7c i 0x0c7d, licznik jest sumą obu pól; OperatingStatistics2 BurnerStarts"
 burner starts, the part below 1000 (info value i41); with BurnerStartsThousands, OperatingStatistics2 BurnerStarts: starty palnika, część poniżej 1000 (wartość informacyjna i41); z BurnerStartsThousands, OperatingStatistics2 BurnerStarts
 burner starts, the thousands (info value i40); with BurnerStartsRemainder, OperatingStatistics2 BurnerStarts: starty palnika, tysiące (wartość informacyjna i40); z BurnerStartsRemainder, OperatingStatistics2 BurnerStarts
 burner starts since the previous fault: starty palnika od poprzedniej usterki
@@ -249,7 +249,7 @@ hot-water temperature (info value i34): temperatura CWU (wartość informacyjna 
 number of faults F12: liczba usterek F12
 number of warnings W12: liczba ostrzeżeń W12
 oil consumption (info values i46 and i47): zużycie oleju (wartości informacyjne i46 i i47)
-"oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; hypothesis, not established": "zużycie oleju w jednym odczycie rejestrów 0x0ed0 i 0x0ed1, licznik jest sumą obu pól; hipoteza, nieustalona"
+"oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; OperatingStatistics1 OilConsumption": "zużycie oleju w jednym odczycie rejestrów 0x0ed0 i 0x0ed1, licznik jest sumą obu pól; OperatingStatistics1 OilConsumption"
 oil consumption, the part below 1000 (info value i47); with OilConsumptionThousands, OperatingStatistics1 OilConsumption: zużycie oleju, część poniżej 1000 (wartość informacyjna i47); z OilConsumptionThousands, OperatingStatistics1 OilConsumption
 oil consumption, the thousands (info value i46); with OilConsumptionRemainder, OperatingStatistics1 OilConsumption: zużycie oleju, tysiące (wartość informacyjna i46); z OilConsumptionRemainder, OperatingStatistics1 OilConsumption
 oil solenoid valves (info value i21): elektrozawory oleju (wartość informacyjna i21)
@@ -354,7 +354,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: żądana temperatura zasilania
 modulation demand: żądanie modulacji
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "stan żądania: moc żądana (0x66, 0xee) lub nie (0x55, 0x00) od menedżera kaskady; ogrzewanie zezwolone (0xbb) lub nie (0x55) od modułu pokojowego"
-"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; not sent by a room unit": "drugi bajt: od menedżera kaskady dwa polecenia na przemian, 5 / 6 ogrzewanie jego obiegu bezpośredniego wył. / wł., 3 / 4 cyrkulacja ochrony przed legionellą wył. / wł.; moduł pokojowy go nie wysyła"
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or 3 / 4 seen where no cascade manager is fitted": "drugi bajt: od menedżera kaskady dwa polecenia na przemian, 5 / 6 ogrzewanie jego obiegu bezpośredniego wył. / wł., 3 / 4 cyrkulacja ochrony przed legionellą wył. / wł.; moduł pokojowy wysyła 0xff albo 3 / 4, tak widziane bez menedżera kaskady"
 fifth and sixth byte, meaning not established: piąty i szósty bajt, znaczenie nieustalone
 ninth byte, meaning not established: dziewiąty bajt, znaczenie nieustalone
 fault counters, numbers 57 to 51: liczniki usterek, numery od 57 do 51

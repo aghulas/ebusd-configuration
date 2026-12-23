@@ -4126,7 +4126,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: angeforderte Vorlauftemperatur
 modulation demand: Modulationsanforderung
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "Anforderungsstatus: Leistung angefordert (0x66, 0xee) oder nicht (0x55, 0x00) vom Kaskadenmanager; Heizbetrieb freigegeben (0xbb) oder nicht (0x55) von einer Fernbedienstation"
-"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; not sent by a room unit": "zweites Byte: vom Kaskadenmanager zwei Befehle im Wechsel, 5 / 6 Heizbetrieb seines direkten Kreises aus / ein, 3 / 4 Zirkulation der Legionellenschutzfunktion aus / ein; von einem Raumgerät nicht gesendet"
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or 3 / 4 seen where no cascade manager is fitted": "zweites Byte: vom Kaskadenmanager zwei Befehle im Wechsel, 5 / 6 Heizbetrieb seines direkten Kreises aus / ein, 3 / 4 Zirkulation der Legionellenschutzfunktion aus / ein; ein Raumgerät sendet 0xff, oder 3 / 4, so gesehen ohne Kaskadenmanager"
 fifth and sixth byte, meaning not established: fünftes und sechstes Byte, Bedeutung nicht ermittelt
 ninth byte, meaning not established: neuntes Byte, Bedeutung nicht ermittelt
 sixth to eighth byte, meaning not established: sechstes bis achtes Byte, Bedeutung nicht ermittelt
@@ -4174,7 +4174,7 @@ month of the start of summer time (parameter 593): Monat des Beginns der Sommerz
 # oil boiler WTC-OB (08.w.ob.HW5103): no German WTC-OB manual at hand, all provisional; proposed 2026-12-14, pending the owner's acceptance
 building type, 0 or 1 (parameter P21): Gebäudeart, 0 oder 1 (Parameter P21)
 burner hours (info values i42 and i43): Brennerstunden (Anlagenwerte i42 und i43)
-"burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; hypothesis, not established": "Brennerstunden in einem Lesezugriff auf die Register 0x0c7e und 0x0c7f, der Zähler ist die Summe der beiden Felder; Hypothese, nicht belegt"
+"burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; OperatingStatistics1 BurnerHours": "Brennerstunden in einem Lesezugriff auf die Register 0x0c7e und 0x0c7f, der Zähler ist die Summe der beiden Felder; OperatingStatistics1 BurnerHours"
 burner hours, the part below 1000 (info value i43); with BurnerHoursThousands, OperatingStatistics1 BurnerHours: Brennerstunden, der Teil unter 1000 (Anlagenwert i43); mit BurnerHoursThousands, OperatingStatistics1 BurnerHours
 burner hours, the thousands (info value i42); with BurnerHoursRemainder, OperatingStatistics1 BurnerHours: Brennerstunden, die Tausender (Anlagenwert i42); mit BurnerHoursRemainder, OperatingStatistics1 BurnerHours
 burner load (info value i11): Brennerleistung (Anlagenwert i11)
@@ -4184,7 +4184,7 @@ burner run time before the fault (info value i14); not available from 255 s: Bre
 "burner short-cycle lock (parameter P34): 0 where the panel shows ---": "Brenner-Taktsperre (Parameter P34): 0, wo die Anzeige --- zeigt"
 burner stage mode (parameter P38): Betriebsart der Brennerstufen (Parameter P38)
 burner starts (info values i40 and i41): Brennerstarts (Anlagenwerte i40 und i41)
-"burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; hypothesis, not established": "Brennerstarts in einem Lesezugriff auf die Register 0x0c7c und 0x0c7d, der Zähler ist die Summe der beiden Felder; Hypothese, nicht belegt"
+"burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; OperatingStatistics2 BurnerStarts": "Brennerstarts in einem Lesezugriff auf die Register 0x0c7c und 0x0c7d, der Zähler ist die Summe der beiden Felder; OperatingStatistics2 BurnerStarts"
 burner starts, the part below 1000 (info value i41); with BurnerStartsThousands, OperatingStatistics2 BurnerStarts: Brennerstarts, der Teil unter 1000 (Anlagenwert i41); mit BurnerStartsThousands, OperatingStatistics2 BurnerStarts
 burner starts, the thousands (info value i40); with BurnerStartsRemainder, OperatingStatistics2 BurnerStarts: Brennerstarts, die Tausender (Anlagenwert i40); mit BurnerStartsRemainder, OperatingStatistics2 BurnerStarts
 burner starts since the previous fault: Brennerstarts seit dem vorherigen Fehler
@@ -4248,7 +4248,7 @@ number of faults F12: Anzahl der Fehler F12
 number of flame losses, by the firmware symbol: Anzahl der Flammenausfälle, nach dem Firmware-Symbol
 number of warnings W12: Anzahl der Warnungen W12
 oil consumption (info values i46 and i47): Ölverbrauch (Anlagenwerte i46 und i47)
-"oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; hypothesis, not established": "Ölverbrauch in einem Lesezugriff auf die Register 0x0ed0 und 0x0ed1, der Zähler ist die Summe der beiden Felder; Hypothese, nicht belegt"
+"oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; OperatingStatistics1 OilConsumption": "Ölverbrauch in einem Lesezugriff auf die Register 0x0ed0 und 0x0ed1, der Zähler ist die Summe der beiden Felder; OperatingStatistics1 OilConsumption"
 oil consumption, the part below 1000 (info value i47); with OilConsumptionThousands, OperatingStatistics1 OilConsumption: Ölverbrauch, der Teil unter 1000 (Anlagenwert i47); mit OilConsumptionThousands, OperatingStatistics1 OilConsumption
 oil consumption, the thousands (info value i46); with OilConsumptionRemainder, OperatingStatistics1 OilConsumption: Ölverbrauch, die Tausender (Anlagenwert i46); mit OilConsumptionRemainder, OperatingStatistics1 OilConsumption
 oil solenoid valves (info value i21): Öl-Magnetventile (Anlagenwert i21)

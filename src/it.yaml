@@ -232,13 +232,13 @@ pump continuous run, 0 or 1 (parameter P40): pompa in funzionamento continuo, 0 
 steepness of the heating curve (parameter P22): pendenza della curva climatica (parametro P22)
 system frost protection temperature (parameter P23): temperatura di protezione antigelo impianto (parametro P23)
 burner hours (info values i42 and i43): ore bruciatore (valori info i42 e i43)
-"burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; hypothesis, not established": "ore bruciatore in una lettura dei registri 0x0c7e e 0x0c7f, il contatore è la somma dei due campi; ipotesi, non accertata"
+"burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; OperatingStatistics1 BurnerHours": "ore bruciatore in una lettura dei registri 0x0c7e e 0x0c7f, il contatore è la somma dei due campi; OperatingStatistics1 BurnerHours"
 burner hours, the part below 1000 (info value i43); with BurnerHoursThousands, OperatingStatistics1 BurnerHours: ore bruciatore, la parte sotto 1000 (valore info i43); con BurnerHoursThousands, OperatingStatistics1 BurnerHours
 burner hours, the thousands (info value i42); with BurnerHoursRemainder, OperatingStatistics1 BurnerHours: ore bruciatore, le migliaia (valore info i42); con BurnerHoursRemainder, OperatingStatistics1 BurnerHours
 burner load (info value i11): potenza bruciatore (valore info i11)
 burner run time before the fault (info value i14); not available from 255 s: tempo di funzionamento del bruciatore prima del guasto (valore info i14); non disponibile da 255 s
 burner starts (info values i40 and i41): avviamenti bruciatore (valori info i40 e i41)
-"burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; hypothesis, not established": "avviamenti bruciatore in una lettura dei registri 0x0c7c e 0x0c7d, il contatore è la somma dei due campi; ipotesi, non accertata"
+"burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; OperatingStatistics2 BurnerStarts": "avviamenti bruciatore in una lettura dei registri 0x0c7c e 0x0c7d, il contatore è la somma dei due campi; OperatingStatistics2 BurnerStarts"
 burner starts, the part below 1000 (info value i41); with BurnerStartsThousands, OperatingStatistics2 BurnerStarts: avviamenti bruciatore, la parte sotto 1000 (valore info i41); con BurnerStartsThousands, OperatingStatistics2 BurnerStarts
 burner starts, the thousands (info value i40); with BurnerStartsRemainder, OperatingStatistics2 BurnerStarts: avviamenti bruciatore, le migliaia (valore info i40); con BurnerStartsRemainder, OperatingStatistics2 BurnerStarts
 burner starts since the previous fault: avviamenti bruciatore dal guasto precedente
@@ -249,7 +249,7 @@ hot-water temperature (info value i34): temperatura ACS (valore info i34)
 number of faults F12: numero di guasti F12
 number of warnings W12: numero di avvisi W12
 oil consumption (info values i46 and i47): consumo di gasolio (valori info i46 e i47)
-"oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; hypothesis, not established": "consumo di gasolio in una lettura dei registri 0x0ed0 e 0x0ed1, il contatore è la somma dei due campi; ipotesi, non accertata"
+"oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; OperatingStatistics1 OilConsumption": "consumo di gasolio in una lettura dei registri 0x0ed0 e 0x0ed1, il contatore è la somma dei due campi; OperatingStatistics1 OilConsumption"
 oil consumption, the part below 1000 (info value i47); with OilConsumptionThousands, OperatingStatistics1 OilConsumption: consumo di gasolio, la parte sotto 1000 (valore info i47); con OilConsumptionThousands, OperatingStatistics1 OilConsumption
 oil consumption, the thousands (info value i46); with OilConsumptionRemainder, OperatingStatistics1 OilConsumption: consumo di gasolio, le migliaia (valore info i46); con OilConsumptionRemainder, OperatingStatistics1 OilConsumption
 oil solenoid valves (info value i21): elettrovalvole gasolio (valore info i21)
@@ -354,7 +354,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: temperatura di mandata richiesta
 modulation demand: richiesta di modulazione
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "stato della richiesta: potenza richiesta (0x66, 0xee) o no (0x55, 0x00) dal gestore di cascata; riscaldamento abilitato (0xbb) o no (0x55) da un'unità ambiente"
-"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; not sent by a room unit": "secondo byte: dal gestore di cascata due comandi alternati, 5 / 6 riscaldamento del suo circuito diretto spento / acceso, 3 / 4 ricircolo della protezione antilegionella spento / acceso; non inviato da un'unità ambiente"
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or 3 / 4 seen where no cascade manager is fitted": "secondo byte: dal gestore di cascata due comandi alternati, 5 / 6 riscaldamento del suo circuito diretto spento / acceso, 3 / 4 ricircolo della protezione antilegionella spento / acceso; un'unità ambiente invia 0xff, oppure 3 / 4, visti senza gestore di cascata"
 fifth and sixth byte, meaning not established: quinto e sesto byte, significato non accertato
 ninth byte, meaning not established: nono byte, significato non accertato
 fault counters, numbers 57 to 51: contatori guasti, numeri da 57 a 51

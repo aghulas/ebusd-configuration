@@ -234,13 +234,13 @@ pressure: druk
 steepness of the heating curve (parameter P22): steilheid van de stookcurve (parameter P22)
 system frost protection temperature (parameter P23): installatievorstbeveiliging (parameter P23)
 burner hours (info values i42 and i43): werkingsuren brander (installatiewaarden i42 en i43)
-"burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; hypothesis, not established": "werkingsuren brander in één lezing van de registers 0x0c7e en 0x0c7f, de teller is de som van de twee velden; hypothese, niet vastgesteld"
+"burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; OperatingStatistics1 BurnerHours": "werkingsuren brander in één lezing van de registers 0x0c7e en 0x0c7f, de teller is de som van de twee velden; OperatingStatistics1 BurnerHours"
 burner hours, the part below 1000 (info value i43); with BurnerHoursThousands, OperatingStatistics1 BurnerHours: werkingsuren brander, het deel onder 1000 (installatiewaarde i43); met BurnerHoursThousands, OperatingStatistics1 BurnerHours
 burner hours, the thousands (info value i42); with BurnerHoursRemainder, OperatingStatistics1 BurnerHours: werkingsuren brander, de duizendtallen (installatiewaarde i42); met BurnerHoursRemainder, OperatingStatistics1 BurnerHours
 burner load (info value i11): vermogen (installatiewaarde i11)
 burner run time before the fault (info value i14); not available from 255 s: branderlooptijd tot de storing (installatiewaarde i14); vanaf 255 s niet beschikbaar
 burner starts (info values i40 and i41): branderstarts (installatiewaarden i40 en i41)
-"burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; hypothesis, not established": "branderstarts in één lezing van de registers 0x0c7c en 0x0c7d, de teller is de som van de twee velden; hypothese, niet vastgesteld"
+"burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; OperatingStatistics2 BurnerStarts": "branderstarts in één lezing van de registers 0x0c7c en 0x0c7d, de teller is de som van de twee velden; OperatingStatistics2 BurnerStarts"
 burner starts, the part below 1000 (info value i41); with BurnerStartsThousands, OperatingStatistics2 BurnerStarts: branderstarts, het deel onder 1000 (installatiewaarde i41); met BurnerStartsThousands, OperatingStatistics2 BurnerStarts
 burner starts, the thousands (info value i40); with BurnerStartsRemainder, OperatingStatistics2 BurnerStarts: branderstarts, de duizendtallen (installatiewaarde i40); met BurnerStartsRemainder, OperatingStatistics2 BurnerStarts
 burner starts since the previous fault: branderstarts sinds de laatste fout
@@ -251,7 +251,7 @@ hot-water temperature (info value i34): warmwatertemperatuur (installatiewaarde 
 number of faults F12: aantal fouten F12
 number of warnings W12: aantal waarschuwingen W12
 oil consumption (info values i46 and i47): stookolieteller (installatiewaarden i46 en i47)
-"oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; hypothesis, not established": "stookolieteller in één lezing van de registers 0x0ed0 en 0x0ed1, de teller is de som van de twee velden; hypothese, niet vastgesteld"
+"oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; OperatingStatistics1 OilConsumption": "stookolieteller in één lezing van de registers 0x0ed0 en 0x0ed1, de teller is de som van de twee velden; OperatingStatistics1 OilConsumption"
 oil consumption, the part below 1000 (info value i47); with OilConsumptionThousands, OperatingStatistics1 OilConsumption: stookolieteller, het deel onder 1000 (installatiewaarde i47); met OilConsumptionThousands, OperatingStatistics1 OilConsumption
 oil consumption, the thousands (info value i46); with OilConsumptionRemainder, OperatingStatistics1 OilConsumption: stookolieteller, de duizendtallen (installatiewaarde i46); met OilConsumptionRemainder, OperatingStatistics1 OilConsumption
 oil solenoid valves (info value i21): stookoliemagneetventielen (installatiewaarde i21)
@@ -360,7 +360,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: gevraagde vertrektemperatuur
 modulation demand: modulatievraag
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "aanvraagstatus: vermogen aangevraagd (0x66, 0xee) of niet (0x55, 0x00) door de cascademanager; verwarming vrijgegeven (0xbb) of niet (0x55) door een afstandsbedieningseenheid"
-"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; not sent by a room unit": "tweede byte: van de cascademanager twee opdrachten om beurten, 5 / 6 verwarming van zijn directe kring uit / aan, 3 / 4 circulatie van de legionellenbeschermingsfunctie uit / aan; niet verzonden door een ruimte-eenheid"
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or 3 / 4 seen where no cascade manager is fitted": "tweede byte: van de cascademanager twee opdrachten om beurten, 5 / 6 verwarming van zijn directe kring uit / aan, 3 / 4 circulatie van de legionellenbeschermingsfunctie uit / aan; een ruimte-eenheid stuurt 0xff, of 3 / 4, zo gezien zonder cascademanager"
 fifth and sixth byte, meaning not established: vijfde en zesde byte, betekenis niet vastgesteld
 ninth byte, meaning not established: negende byte, betekenis niet vastgesteld
 fault counters, numbers 57 to 51: foutentellers, nummers 57 tot 51

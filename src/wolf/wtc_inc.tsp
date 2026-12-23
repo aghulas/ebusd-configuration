@@ -2058,7 +2058,7 @@ model PowerDemand {
   // 583), once a week right after that charge of the hot water; output MFA 2 (circulation pump
   // there) read on in both windows where it was read. Seen on one installation; whether 4 also
   // comes with the daily circulation program is not known. Evidence: outputs-and-faults-history.
-  /** second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; not sent by a room unit */
+  /** second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or 3 / 4 seen where no cascade manager is fitted */
   Ukn2: UCH;
 
   // From a room unit, the heat demand of its heating circuit. From the cascade manager, its

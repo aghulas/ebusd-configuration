@@ -941,17 +941,19 @@ namespace ob {
   @Ebus.example("panel i30 33", "50 22 94 1d 0c", "4a 01")
   model SupplyTempRegister is CrcRead<otemp10>;
 
-  // --- The same counters, both registers of a pair in one grouped read (50 22), read only:
-  // hypotheses h436 to h438 of the workbench, at the user level NOT_YET_CONFIRMED ---
+  // --- The same counters, both registers of a pair in one grouped read (50 22), read only, at the
+  // user level "service" ---
   // The grouped form of the service the automat answers above: a check byte over the register
-  // addresses, then the addresses, answered with their values in request order (the form the WCM
-  // modules and room units answered in the register survey). No boiler automat has been asked it;
-  // each register on its own is proven (the messages above).
+  // addresses, then the addresses, answered with their values in request order. Read on a WTC-OB
+  // 18-B (software 05.10): each pair answered the bytes of the two single reads made just before
+  // it (evidence wtc-ob-18b-owner-reads). Both halves of a counter come from the same moment, so
+  // the sum is right even while the thousands step.
 
-  /** burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
+  /** burner starts in one read of registers 0x0c7c and 0x0c7d, the counter being the sum of the two fields; OperatingStatistics2 BurnerStarts */
+  @auth("service")
   @ext(0x0c, 0x7c, 0x0c, 0x7d, 0x0c)
   @inherit(crcr)
+  @Ebus.example("starts 104159", "50 22 0c 7c 0c 7d 0c", "9f 00 68 00")
   model BurnerStartsPair {
     /** part below 1000 (info value i41) */
     Remainder: UIN;
@@ -961,10 +963,11 @@ namespace ob {
     Thousands: UIN;
   }
 
-  /** burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
+  /** burner hours in one read of registers 0x0c7e and 0x0c7f, the counter being the sum of the two fields; OperatingStatistics1 BurnerHours */
+  @auth("service")
   @ext(0xa4, 0x7e, 0x0c, 0x7f, 0x0c)
   @inherit(crcr)
+  @Ebus.example("hours 15266", "50 22 a4 7e 0c 7f 0c", "0a 01 0f 00")
   model BurnerHoursPair {
     /** part below 1000 (info value i43) */
     Remainder: hours;
@@ -974,10 +977,11 @@ namespace ob {
     Thousands: hours;
   }
 
-  /** oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
+  /** oil consumption in one read of registers 0x0ed0 and 0x0ed1, the counter being the sum of the two fields; OperatingStatistics1 OilConsumption */
+  @auth("service")
   @ext(0x82, 0xd0, 0x0e, 0xd1, 0x0e)
   @inherit(crcr)
+  @Ebus.example("oil 20011 l", "50 22 82 d0 0e d1 0e", "14 00 0b 00")
   model OilConsumptionPair {
     /** thousands (info value i46) */
     @unit("l")

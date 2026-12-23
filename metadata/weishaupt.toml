@@ -4861,8 +4861,8 @@ kind = "counter"
 menu = "statistics"
 label = { en = "Burner starts, one grouped read", fr = "Démarrages brûleur, une lecture groupée", de = "Brennerstarts, ein gruppierter Lesezugriff", nl = "Branderstarts, één gegroepeerde lezing", pl = "Starty palnika, jeden odczyt grupowy", it = "Avviamenti bruciatore, una lettura raggruppata" }
 fields = "ob_counter_pair"
-status = "hypothesis"
-hypothesis = "h436"
+poll = "on_demand"
+alternate = { message = "OperatingStatistics2", field = "burnerstarts", part = "whole" }
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
@@ -4872,8 +4872,8 @@ kind = "counter"
 menu = "statistics"
 label = { en = "Burner hours, one grouped read", fr = "Heures brûleur, une lecture groupée", de = "Brennerstunden, ein gruppierter Lesezugriff", nl = "Branderuren, één gegroepeerde lezing", pl = "Godziny palnika, jeden odczyt grupowy", it = "Ore bruciatore, una lettura raggruppata" }
 fields = "ob_counter_pair"
-status = "hypothesis"
-hypothesis = "h437"
+poll = "on_demand"
+alternate = { message = "OperatingStatistics1", field = "burnerhours", part = "whole" }
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
@@ -4883,8 +4883,8 @@ kind = "counter"
 menu = "statistics"
 label = { en = "Oil consumption, one grouped read", fr = "Consommation de fioul, une lecture groupée", de = "Ölverbrauch, ein gruppierter Lesezugriff", nl = "Stookolieverbruik, één gegroepeerde lezing", pl = "Zużycie oleju, jeden odczyt grupowy", it = "Consumo di gasolio, una lettura raggruppata" }
 fields = "ob_counter_pair"
-status = "hypothesis"
-hypothesis = "h438"
+poll = "on_demand"
+alternate = { message = "OperatingStatistics1", field = "oilconsumption", part = "whole" }
 evidence = ["wtc-ob-18b-owner-reads"]
 
 
