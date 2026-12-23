@@ -1966,10 +1966,11 @@ model PowerDemand {
 
   // The manager alternates two pairs. 5 / 6 follows the heating flag of HcMode of circuit 1, the
   // manager's direct circuit (address 50), in 99.97 % of 632 155 telegrams (March to July 2026).
-  // 4 lasts ten minutes, once a week right after the anti-legionella charge of the hot water;
-  // output MFA 2 (circulation pump there) read on in both windows where it was read. What 3 / 4
-  // commands on another installation is not established. Evidence: outputs-and-faults-history.
-  /** second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 a second one off / on; not sent by a room unit */
+  // 4 lasts 600 s, the manager's own circulation time of the legionella protection (parameter
+  // 583), once a week right after that charge of the hot water; output MFA 2 (circulation pump
+  // there) read on in both windows where it was read. Seen on one installation; whether 4 also
+  // comes with the daily circulation program is not known. Evidence: outputs-and-faults-history.
+  /** second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; not sent by a room unit */
   Ukn2: UCH;
 
   // From a room unit, the heat demand of its heating circuit. From the cascade manager, its

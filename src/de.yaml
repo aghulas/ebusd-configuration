@@ -4129,7 +4129,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: angeforderte Vorlauftemperatur
 modulation demand: Modulationsanforderung
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "Anforderungsstatus: Leistung angefordert (0x66, 0xee) oder nicht (0x55, 0x00) vom Kaskadenmanager; Heizbetrieb freigegeben (0xbb) oder nicht (0x55) von einer Fernbedienstation"
-"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 a second one off / on; not sent by a room unit": "zweites Byte: vom Kaskadenmanager zwei Befehle im Wechsel, 5 / 6 Heizbetrieb seines direkten Kreises aus / ein, 3 / 4 ein zweiter aus / ein; von einem Raumgerät nicht gesendet"
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; not sent by a room unit": "zweites Byte: vom Kaskadenmanager zwei Befehle im Wechsel, 5 / 6 Heizbetrieb seines direkten Kreises aus / ein, 3 / 4 Zirkulation der Legionellenschutzfunktion aus / ein; von einem Raumgerät nicht gesendet"
 fifth and sixth byte, meaning not established: fünftes und sechstes Byte, Bedeutung nicht ermittelt
 ninth byte, meaning not established: neuntes Byte, Bedeutung nicht ermittelt
 sixth to eighth byte, meaning not established: sechstes bis achtes Byte, Bedeutung nicht ermittelt
