@@ -4871,6 +4871,36 @@ hypothesis = "h431"
 evidence = ["register-survey-findings"]
 
 [[entry]]
+circuits = ["em2", "em3"]
+message = "MixerPumpPWM"
+kind = "state"
+menu = "info"
+label = { en = "Mixer circuit pump speed", fr = "Vitesse de la pompe du circuit mélangé", de = "Drehzahl Mischer-Heizkreispumpe", nl = "Toerental mengkraan-stookkringpomp", pl = "Prędkość pompy obiegu z zaworem mieszającym", it = "Velocità pompa circuito miscelato" }
+status = "hypothesis"
+hypothesis = "h439"
+evidence = ["register-survey-findings"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "ChargingPump"
+kind = "state"
+menu = "info"
+label = { en = "Hot water charging pump", fr = "Pompe de charge ECS", de = "Warmwasser-Ladepumpe", nl = "Warmwater-laadpomp", pl = "Pompa ładująca CWU", it = "Pompa di carica ACS" }
+status = "hypothesis"
+hypothesis = "h440"
+evidence = ["register-survey-findings"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "CirculationPump"
+kind = "state"
+menu = "info"
+label = { en = "Circulation pump", fr = "Pompe de bouclage ECS", de = "Zirkulationspumpe", nl = "Circulatiepomp", pl = "Pompa cyrkulacyjna", it = "Pompa di ricircolo" }
+status = "hypothesis"
+hypothesis = "h441"
+evidence = ["register-survey-findings"]
+
+[[entry]]
 circuits = ["fs1", "fs2", "fs3"]
 message = "DHWSetpointEnable"
 kind = "state"

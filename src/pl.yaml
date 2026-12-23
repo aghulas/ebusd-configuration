@@ -287,6 +287,9 @@ correction of the outside sensor; hypothesis, not established: korekta czujnika 
 how the speed of the heating-circuit pump is set; hypothesis, not established: sposób ustawiania prędkości pompy obiegu grzewczego; hipoteza, nieustalona
 mixer motor opening; hypothesis, not established: silnik zaworu mieszającego otwiera; hipoteza, nieustalona
 mixer motor closing; hypothesis, not established: silnik zaworu mieszającego zamyka; hipoteza, nieustalona
+"speed of the mixer-circuit pump (PWM signal), in %; hypothesis, not established": "prędkość pompy obiegu z zaworem mieszającym (sygnał PWM), w %; hipoteza, nieustalona"
+"state of the hot-water charging pump at the module; hypothesis, not established": "stan pompy ładującej CWU na module; hipoteza, nieustalona"
+"state of the circulation pump at the module; hypothesis, not established": "stan pompy cyrkulacyjnej na module; hipoteza, nieustalona"
 state of the module's switched output, manual or automatic, off or on; hypothesis, not established: stan wyjścia przełączanego modułu, ręcznie lub automatycznie, wył. lub zał.; hipoteza, nieustalona
 outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established: temperatura zewnętrzna na wejściu czujnika modułu, -100.0, gdy czujnik nie jest zamontowany; hipoteza, nieustalona
 fault code of the room unit, 0 when no fault is pending; hypothesis, not established: kod usterki modułu pokojowego, 0, gdy nie ma aktywnej usterki; hipoteza, nieustalona

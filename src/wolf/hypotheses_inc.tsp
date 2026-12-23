@@ -685,6 +685,18 @@ model HcModuleInputH1Function is CrcRead<moduleInputH1Function>;
 @ext(0x02, 0x12, 0x0a)
 model HcScreedDryingDay is CrcRead<UIN>;
 
+/** speed of a module's mixer-circuit pump, in % (vendor form, register 645) */
+@ext(0x82, 0x85, 0x02)
+model HcMixerPumpPWM is CrcRead<percent>;
+
+/** state of the hot-water charging pump of a module (vendor form, register 83) */
+@ext(0x2c, 0x53, 0x00)
+model HcChargingPump is CrcRead<onoff16>;
+
+/** state of the circulation pump of a module (vendor form, register 100) */
+@ext(0x68, 0x64, 0x00)
+model HcCirculationPump is CrcRead<onoff16>;
+
 /** enables the hot-water setpoints of a room unit (register 2585) */
 @ext(0xbe, 0x19, 0x0a)
 model HcDHWSetpointEnable is CrcRead<onoff16>;

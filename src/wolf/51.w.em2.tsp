@@ -10,7 +10,7 @@ namespace Wolf;
 
 // Exchange between the room controller (QQ 0x70) and heating module #2 (ZZ 0x51).
 namespace em2 {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h002, h014 to h022, h420 to h435): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h002, h014 to h022, h420 to h431, h439 to h441): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
@@ -89,6 +89,18 @@ namespace em2 {
   /** mixer motor closing; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model MixerClosing is Wolf.HcMixerClosing;
+
+  /** speed of the mixer-circuit pump (PWM signal), in %; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model MixerPumpPWM is Wolf.HcMixerPumpPWM;
+
+  /** state of the hot-water charging pump at the module; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ChargingPump is Wolf.HcChargingPump;
+
+  /** state of the circulation pump at the module; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model CirculationPump is Wolf.HcCirculationPump;
 
   /** room-controller / heating-module exchange */
   @passive

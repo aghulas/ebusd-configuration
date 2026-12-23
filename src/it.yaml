@@ -287,6 +287,9 @@ correction of the outside sensor; hypothesis, not established: correzione della 
 how the speed of the heating-circuit pump is set; hypothesis, not established: come viene impostata la velocità della pompa del circuito di riscaldamento; ipotesi, non accertata
 mixer motor opening; hypothesis, not established: motore della miscelatrice in apertura; ipotesi, non accertata
 mixer motor closing; hypothesis, not established: motore della miscelatrice in chiusura; ipotesi, non accertata
+"speed of the mixer-circuit pump (PWM signal), in %; hypothesis, not established": "velocità della pompa del circuito miscelato (segnale PWM), in %; ipotesi, non accertata"
+"state of the hot-water charging pump at the module; hypothesis, not established": "stato della pompa di carica dell'acqua calda sul modulo; ipotesi, non accertata"
+"state of the circulation pump at the module; hypothesis, not established": "stato della pompa di ricircolo sul modulo; ipotesi, non accertata"
 state of the module's switched output, manual or automatic, off or on; hypothesis, not established: stato dell'uscita commutata del modulo, manuale o automatico, spento o acceso; ipotesi, non accertata
 outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established: temperatura esterna all'ingresso sonda del modulo, -100.0 quando nessuna sonda è installata; ipotesi, non accertata
 fault code of the room unit, 0 when no fault is pending; hypothesis, not established: codice guasto dell'unità ambiente, 0 quando nessun guasto è presente; ipotesi, non accertata
