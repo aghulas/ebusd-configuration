@@ -10,7 +10,7 @@ namespace Wolf;
 
 // Exchange between the room controller (QQ 0x70) and heating module #2 (ZZ 0x51).
 namespace em2 {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h002, h014 to h022, h420 to h431, h439 to h441): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h019 to h022, h423, h427 to h430, h439 to h441): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
@@ -25,18 +25,6 @@ namespace em2 {
   /** hot-water switching differential (P602), below the setpoint; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model DHWSwitchDiff is Wolf.HcDHWSwitchDiff;
-
-  /** frost protection temperature of the heating circuit (P466 / P426); hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model FrostProtectionTemp is Wolf.HcFrostProtectionTemp;
-
-  /** maximum speed of the heating-circuit pump, in %; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model PumpSpeedMax is Wolf.HcPumpSpeedMax;
-
-  /** minimum speed of the heating-circuit pump, in %; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model PumpSpeedMin is Wolf.HcPumpSpeedMin;
 
   /** maximum hot-water charging time, in minutes, 0 = off; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -53,34 +41,6 @@ namespace em2 {
   /** function of input H1 of the module; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model InputH1Function is Wolf.HcModuleInputH1Function;
-
-  /** current day of the screed drying program, 0 to 7; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model ScreedDryingDay is Wolf.HcScreedDryingDay;
-
-  /** room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model RoomThermostatFunction is Wolf.HcRoomThermostatFunction;
-
-  /** reduction of the room setpoint while there is a solar yield, 0.0 = off; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model SolarSetpointReduction is Wolf.HcSolarSetpointReduction;
-
-  /** proportional room influence, index in the vendor form's list of 20 entries; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model RoomInfluenceP is Wolf.HcRoomInfluenceP;
-
-  /** adaptation of the heating curve, off or on; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model Adaptation is Wolf.HcAdaptation;
-
-  /** correction of the outside sensor; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model OutsideSensorCorrection is Wolf.HcOutsideSensorCorrection;
-
-  /** how the speed of the heating-circuit pump is set; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model PumpSpeedVariant is Wolf.HcPumpSpeedVariant;
 
   /** mixer motor opening; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -149,6 +109,36 @@ namespace em2 {
   /** room-thermostat temperature, 0x8000 when no room thermostat is connected */
   @Ebus.example("value -", "50 22 92 1d 0a", "00 80")
   model RoomThermostatTemp is Wolf.RoomThermostatTemp;
+
+  /** frost protection temperature of the heating circuit (P466 / P426) */
+  model FrostProtectionTemp is Wolf.FrostProtectionTemp;
+
+  /** maximum speed of the heating-circuit pump, in % */
+  model PumpSpeedMax is Wolf.PumpSpeedMax;
+
+  /** minimum speed of the heating-circuit pump, in % */
+  model PumpSpeedMin is Wolf.PumpSpeedMin;
+
+  /** current day of the screed drying program */
+  model ScreedDryingDay is Wolf.ScreedDryingDay;
+
+  /** room thermostat function of the heating circuit, 1.0 to 3.0 K, 0.0 = day off, -1.0 = off */
+  model RoomThermostatFunction is Wolf.RoomThermostatFunction;
+
+  /** reduction of the room setpoint while there is a solar yield, 0.0 = off */
+  model SolarSetpointReduction is Wolf.SolarSetpointReduction;
+
+  /** proportional room influence, 1 to 20 */
+  model RoomInfluenceP is Wolf.RoomInfluenceP;
+
+  /** adaptation of the heating curve, off or on */
+  model Adaptation is Wolf.Adaptation;
+
+  /** correction of the outside sensor */
+  model OutsideSensorCorrection is Wolf.OutsideSensorCorrection;
+
+  /** how the speed of the heating-circuit pump is set */
+  model PumpSpeedVariant is Wolf.PumpSpeedVariant;
 
   /** circulation return temperature setpoint */
   @Ebus.example("value 30.0", "50 22 cc a9 04", "2c 01")

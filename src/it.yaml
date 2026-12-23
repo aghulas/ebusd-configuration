@@ -264,13 +264,11 @@ thousands (info value i42): migliaia (valore info i42)
 thousands (info value i46): migliaia (valore info i46)
 warning (W) or fault (F): avviso (W) o guasto (F)
 operating mode of the system manager, in the list of the heating circuits; hypothesis, not established: modalità di funzionamento del gestore di sistema, nella lista dei circuiti di riscaldamento; ipotesi, non accertata
-room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established: funzione termostato ambiente del circuito di riscaldamento, valore grezzo diviso per 10; ipotesi, non accertata
-function of input H1 of the room unit; hypothesis, not established: funzione dell'ingresso H1 dell'unità ambiente; ipotesi, non accertata
-delay WTC of the vendor form, in seconds; hypothesis, not established: ritardo WTC del modulo del costruttore, in secondi; ipotesi, non accertata
-screed drying function; hypothesis, not established: funzione di asciugatura massetto; ipotesi, non accertata
-value in tenths: valore in decimi
+"room thermostat function of the heating circuit, 1.0 to 3.0 K, 0.0 = day off, -1.0 = off": "funzione termostato ambiente del circuito di riscaldamento, da 1,0 a 3,0 K, 0,0 = giorno spento, -1,0 = spento"
+"function of input H1 of the room unit": "funzione dell'ingresso H1 dell'unità ambiente"
+"delay WTC, in seconds": "ritardo WTC, in secondi"
+"screed drying function": "funzione di asciugatura massetto"
 function of input H1 of a room unit: funzione dell'ingresso H1 di un'unità ambiente
-delay in seconds: ritardo in secondi
 screed drying function of a heating circuit: funzione di asciugatura massetto di un circuito di riscaldamento
 buffer temperature at the top, -100.0 when no sensor is fitted; hypothesis, not established: temperatura dell'accumulo in alto, -100.0 quando nessuna sonda è installata; ipotesi, non accertata
 buffer temperature at the bottom, -100.0 when no sensor is fitted; hypothesis, not established: temperatura dell'accumulo in basso, -100.0 quando nessuna sonda è installata; ipotesi, non accertata
@@ -280,11 +278,11 @@ state of input H1; hypothesis, not established: stato dell'ingresso H1; ipotesi,
 state of the multifunction output MFA 1: stato dell'uscita multifunzione MFA 1
 state of the multifunction output MFA 2; hypothesis, not established: stato dell'uscita multifunzione MFA 2; ipotesi, non accertata
 state of the variable output VA: stato dell'uscita variabile VA
-reduction of the room setpoint while there is a solar yield, 0.0 = off; hypothesis, not established: riduzione del setpoint ambiente in presenza di apporto solare, 0.0 = spento; ipotesi, non accertata
-proportional room influence, index in the vendor form's list of 20 entries; hypothesis, not established: influenza ambiente proporzionale, indice nella lista di 20 voci del modulo del costruttore; ipotesi, non accertata
-adaptation of the heating curve, off or on; hypothesis, not established: adattamento della curva climatica, spento o acceso; ipotesi, non accertata
-correction of the outside sensor; hypothesis, not established: correzione della sonda esterna; ipotesi, non accertata
-how the speed of the heating-circuit pump is set; hypothesis, not established: come viene impostata la velocità della pompa del circuito di riscaldamento; ipotesi, non accertata
+"reduction of the room setpoint while there is a solar yield, 0.0 = off": "riduzione del setpoint ambiente in presenza di apporto solare, 0.0 = spento"
+"proportional room influence, 1 to 20": "influenza ambiente proporzionale, da 1 a 20"
+"adaptation of the heating curve, off or on": "adattamento della curva climatica, spento o acceso"
+"correction of the outside sensor": "correzione della sonda esterna"
+"how the speed of the heating-circuit pump is set": "come viene impostata la velocità della pompa del circuito di riscaldamento"
 mixer motor opening; hypothesis, not established: motore della miscelatrice in apertura; ipotesi, non accertata
 mixer motor closing; hypothesis, not established: motore della miscelatrice in chiusura; ipotesi, non accertata
 "speed of the mixer-circuit pump (PWM signal), in %; hypothesis, not established": "velocità della pompa del circuito miscelato (segnale PWM), in %; ipotesi, non accertata"
@@ -293,11 +291,10 @@ mixer motor closing; hypothesis, not established: motore della miscelatrice in c
 state of the module's switched output, manual or automatic, off or on; hypothesis, not established: stato dell'uscita commutata del modulo, manuale o automatico, spento o acceso; ipotesi, non accertata
 outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established: temperatura esterna all'ingresso sonda del modulo, -100.0 quando nessuna sonda è installata; ipotesi, non accertata
 fault code of the room unit, 0 when no fault is pending: codice guasto dell'unità ambiente, 0 quando nessun guasto è presente
-switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established: anticipo di accensione, valore grezzo diviso per 5 come lo scala il modulo del costruttore, 0 = spento; unità non indicata nel modulo; ipotesi, non accertata
+"switch-on advance, in minutes, 0 = off": "anticipo di accensione, in minuti, 0 = spento"
 start optimisation the room unit currently applies, in minutes: ottimizzazione di accensione applicata attualmente dall'unità ambiente, in minuti
 voltage in tenths of a volt: tensione in decimi di volt
 current in tenths of a milliampere: corrente in decimi di milliampere
-raw value divided by 5: valore grezzo diviso per 5
 how the speed of a heating-circuit pump is set: come viene impostata la velocità di una pompa del circuito di riscaldamento
 state of a switched output, manual or automatic: stato di un'uscita commutata, manuale o automatico
 floor-drying temperature, 0x8000 when no floor-drying sensor is connected: temperatura di asciugatura massetto, 0x8000 quando nessuna sonda di asciugatura massetto è collegata
@@ -1073,14 +1070,14 @@ use of a solar yield by the heating circuit: utilizzo di un apporto solare da pa
 "short-cycle lock of the boiler automat (P34), in minutes; hypothesis, not established": "blocco dei cicli brevi dell'automa caldaia (P34), in minuti; ipotesi, non accertata"
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "carico massimo per l'acqua calda dell'automa caldaia (P38), in %; ipotesi, non accertata"
 "hot-water switching differential (P602), below the setpoint; hypothesis, not established": "differenziale di commutazione dell'acqua calda (P602), sotto il setpoint; ipotesi, non accertata"
-"frost protection temperature of the heating circuit (P466 / P426); hypothesis, not established": "temperatura antigelo del circuito di riscaldamento (P466 / P426); ipotesi, non accertata"
-"maximum speed of the heating-circuit pump, in %; hypothesis, not established": "velocità massima della pompa del circuito di riscaldamento, in %; ipotesi, non accertata"
-"minimum speed of the heating-circuit pump, in %; hypothesis, not established": "velocità minima della pompa del circuito di riscaldamento, in %; ipotesi, non accertata"
+"frost protection temperature of the heating circuit (P466 / P426)": "temperatura antigelo del circuito di riscaldamento (P466 / P426)"
+"maximum speed of the heating-circuit pump, in %": "velocità massima della pompa del circuito di riscaldamento, in %"
+"minimum speed of the heating-circuit pump, in %": "velocità minima della pompa del circuito di riscaldamento, in %"
 "maximum hot-water charging time, in minutes, 0 = off; hypothesis, not established": "durata massima di carica dell'acqua calda, in minuti, 0 = spento; ipotesi, non accertata"
 "circulation temperature of the mixer circuit, -100.0 when no sensor is fitted; hypothesis, not established": "temperatura di ricircolo del circuito miscelato, -100.0 senza sonda collegata; ipotesi, non accertata"
 "hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "temperatura dell'acqua calda all'ingresso sonda del modulo, -100.0 senza sonda collegata; ipotesi, non accertata"
 "function of input H1 of the module; hypothesis, not established": "funzione dell'ingresso H1 del modulo; ipotesi, non accertata"
-"current day of the screed drying program, 0 to 7; hypothesis, not established": "giorno corrente del programma di asciugatura del massetto, da 0 a 7; ipotesi, non accertata"
+"current day of the screed drying program": "giorno corrente del programma di asciugatura del massetto"
 "enables the hot-water setpoints, off or on; hypothesis, not established": "abilita i setpoint dell'acqua calda, spento o acceso; ipotesi, non accertata"
 "set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established": "impostato quando il circuito è un circuito dell'acqua calda (bit 0x40 del registro 104); ipotesi, non accertata"
 "start time of the legionella protection (P607), in quarter hours since midnight; hypothesis, not established": "ora di inizio della protezione antilegionella (P607), in quarti d'ora dalla mezzanotte; ipotesi, non accertata"

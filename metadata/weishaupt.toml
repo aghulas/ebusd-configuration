@@ -1115,46 +1115,6 @@ hypothesis = "h001"
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["em2", "em3"]
-message = "RoomThermostatFunction"
-kind = "setting"
-menu = "settings"
-label = { en = "Room thermostat function", fr = "Fonction thermostat d'ambiance", de = "Raumthermostatfunktion", nl = "Ruimtethermostaatfunctie", pl = "Funkcja termostatu pokojowego", it = "Funzione termostato ambiente" }
-status = "hypothesis"
-hypothesis = "h002"
-evidence = ["ebusd-test-session-2026-12-18"]
-
-[[entry]]
-circuits = ["fs1", "fs2", "fs3"]
-message = "InputH1Function"
-kind = "setting"
-menu = "settings"
-label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion Eingang H1", nl = "Functie ingang H1", pl = "Funkcja wejścia H1", it = "Funzione ingresso H1" }
-status = "hypothesis"
-hypothesis = "h003"
-evidence = ["ebusd-test-session-2026-12-18"]
-
-[[entry]]
-circuits = ["fs1", "fs2", "fs3"]
-message = "WTCDelay"
-kind = "setting"
-menu = "settings"
-label = { en = "Boiler delay", fr = "Temporisation chaudière", de = "Verzögerung Kessel", nl = "Vertraging ketel", pl = "Opóźnienie kotła", it = "Ritardo caldaia" }
-status = "hypothesis"
-hypothesis = "h004"
-evidence = ["ebusd-test-session-2026-12-18"]
-
-[[entry]]
-circuits = ["fs1", "fs2", "fs3"]
-message = "ScreedDryingFunction"
-kind = "setting"
-menu = "settings"
-label = { en = "Screed drying", fr = "Séchage de chape", de = "Estrichtrocknung", nl = "Dekvloerdroging", pl = "Suszenie jastrychu", it = "Asciugatura massetto" }
-status = "hypothesis"
-hypothesis = "h005"
-evidence = ["ebusd-test-session-2026-12-18"]
-
-[[entry]]
 circuits = ["ka"]
 message = "BufferTopTemp"
 absent = -100.0
@@ -1218,56 +1178,6 @@ evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
 circuits = ["em2", "em3"]
-message = "SolarSetpointReduction"
-kind = "setting"
-menu = "settings"
-label = { en = "Setpoint reduction with solar yield", fr = "Abaissement de consigne avec apport solaire", de = "Sollwertabsenkung bei Solarertrag", nl = "Setpointverlaging bij zonne-opbrengst", pl = "Obniżenie wartości zadanej przy uzysku solarnym", it = "Riduzione del setpoint con apporto solare" }
-status = "hypothesis"
-hypothesis = "h014"
-evidence = ["ebusd-test-session-2026-12-19"]
-
-[[entry]]
-circuits = ["em2", "em3"]
-message = "RoomInfluenceP"
-kind = "setting"
-menu = "settings"
-label = { en = "Room influence P", fr = "Influence ambiance P", de = "Raumeinfluss P", nl = "Ruimte-invloed P", pl = "Wpływ pomieszczenia P", it = "Influenza ambiente P" }
-status = "hypothesis"
-hypothesis = "h015"
-evidence = ["ebusd-test-session-2026-12-19"]
-
-[[entry]]
-circuits = ["em2", "em3"]
-message = "Adaptation"
-kind = "setting"
-menu = "settings"
-label = { en = "Adaptation", fr = "Adaptation", de = "Adaption", nl = "Adaptatie", pl = "Adaptacja", it = "Adattamento" }
-status = "hypothesis"
-hypothesis = "h016"
-evidence = ["ebusd-test-session-2026-12-19"]
-
-[[entry]]
-circuits = ["em2", "em3"]
-message = "OutsideSensorCorrection"
-kind = "setting"
-menu = "settings"
-label = { en = "Outside sensor correction", fr = "Correction sonde extérieure", de = "Außenfühlerkorrektur", nl = "Correctie buitenvoeler", pl = "Korekta czujnika zewnętrznego", it = "Correzione sonda esterna" }
-status = "hypothesis"
-hypothesis = "h017"
-evidence = ["ebusd-test-session-2026-12-19"]
-
-[[entry]]
-circuits = ["em2", "em3"]
-message = "PumpSpeedVariant"
-kind = "setting"
-menu = "settings"
-label = { en = "Pump speed variant", fr = "Variante vitesse circulateur", de = "Pumpendrehzahl-Variante", nl = "Variant pomptoerental", pl = "Wariant prędkości pompy", it = "Variante velocità pompa" }
-status = "hypothesis"
-hypothesis = "h018"
-evidence = ["ebusd-test-session-2026-12-19"]
-
-[[entry]]
-circuits = ["em2", "em3"]
 message = "MixerOpening"
 kind = "state"
 menu = "info"
@@ -1306,16 +1216,6 @@ label = { en = "Outside temperature (module)", fr = "Température extérieure (m
 status = "hypothesis"
 hypothesis = "h022"
 evidence = ["ebusd-test-session-2026-12-19"]
-
-[[entry]]
-circuits = ["fs1", "fs2"]
-message = "SwitchOnAdvance"
-kind = "setting"
-menu = "settings"
-label = { en = "Switch-on advance", fr = "Avance à l'enclenchement", de = "Einschaltvorverlegung", nl = "Inschakelvervroeging", pl = "Wcześniejsze załączenie", it = "Anticipo di accensione" }
-status = "hypothesis"
-hypothesis = "h024"
-evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]
@@ -3420,6 +3320,86 @@ label = { en = "Minimum flow temperature", fr = "Température de départ minimal
 evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "31", risk = "regulation", proof = "change-observed", below = "SupplyMaxTemp" }
 
+[[entry]]
+circuits = ["em2", "em3"]
+message = "FrostProtectionTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Frost protection temperature", fr = "Température de protection hors-gel", de = "Frostschutztemperatur", nl = "Vorstbeveiligingstemperatuur", pl = "Temperatura ochrony przed zamarzaniem", it = "Temperatura antigelo" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "register-survey-findings"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "PumpSpeedMax"
+kind = "setting"
+menu = "settings"
+label = { en = "Maximum pump speed", fr = "Vitesse maximale de la pompe", de = "Maximale Pumpendrehzahl", nl = "Maximaal pomptoerental", pl = "Maksymalna prędkość pompy", it = "Velocità massima della pompa" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "register-survey-findings"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "PumpSpeedMin"
+kind = "setting"
+menu = "settings"
+label = { en = "Minimum pump speed", fr = "Vitesse minimale de la pompe", de = "Minimale Pumpendrehzahl", nl = "Minimaal pomptoerental", pl = "Minimalna prędkość pompy", it = "Velocità minima della pompa" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "register-survey-findings"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "ScreedDryingDay"
+kind = "state"
+menu = "info"
+label = { en = "Screed drying day", fr = "Jour de séchage de chape", de = "Estrichtrocknungstag", nl = "Dekvloerdroogdag", pl = "Dzień osuszania jastrychu", it = "Giorno di asciugatura massetto" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "register-survey-findings"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "RoomThermostatFunction"
+kind = "setting"
+menu = "settings"
+label = { en = "Room thermostat function", fr = "Fonction thermostat d'ambiance", de = "Raumthermostatfunktion", nl = "Ruimtethermostaatfunctie", pl = "Funkcja termostatu pokojowego", it = "Funzione termostato ambiente" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "SolarSetpointReduction"
+kind = "setting"
+menu = "settings"
+label = { en = "Setpoint reduction with solar yield", fr = "Abaissement de consigne avec apport solaire", de = "Sollwertabsenkung bei Solarertrag", nl = "Setpointverlaging bij zonne-opbrengst", pl = "Obniżenie wartości zadanej przy uzysku solarnym", it = "Riduzione del setpoint con apporto solare" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "RoomInfluenceP"
+kind = "setting"
+menu = "settings"
+label = { en = "Room influence P", fr = "Influence ambiance P", de = "Raumeinfluss P", nl = "Ruimte-invloed P", pl = "Wpływ pomieszczenia P", it = "Influenza ambiente P" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "Adaptation"
+kind = "setting"
+menu = "settings"
+label = { en = "Adaptation", fr = "Adaptation", de = "Adaption", nl = "Adaptatie", pl = "Adaptacja", it = "Adattamento" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "OutsideSensorCorrection"
+kind = "setting"
+menu = "settings"
+label = { en = "Outside sensor correction", fr = "Correction sonde extérieure", de = "Außenfühlerkorrektur", nl = "Correctie buitenvoeler", pl = "Korekta czujnika zewnętrznego", it = "Correzione sonda esterna" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19"]
+
+[[entry]]
+circuits = ["em2", "em3"]
+message = "PumpSpeedVariant"
+kind = "setting"
+menu = "settings"
+label = { en = "Pump speed variant", fr = "Variante vitesse circulateur", de = "Pumpendrehzahl-Variante", nl = "Variant pomptoerental", pl = "Wariant prędkości pompy", it = "Variante velocità pompa" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19"]
+
 # --- remote controls WCM-FB (35.w.fs1, 75.w.fs2 at hardware 0000), hypotheses ----------------
 # The messages of the room-unit files the remote control's vendor form shows, renamed Fb<name>,
 # read only, level NOT_YET_CONFIRMED (records h300 to h419). The label is that of the
@@ -4764,36 +4744,6 @@ evidence = ["register-survey-findings"]
 
 [[entry]]
 circuits = ["em2", "em3"]
-message = "FrostProtectionTemp"
-kind = "setting"
-menu = "settings"
-label = { en = "Frost protection temperature", fr = "Température de protection hors-gel", de = "Frostschutztemperatur", nl = "Vorstbeveiligingstemperatuur", pl = "Temperatura ochrony przed zamarzaniem", it = "Temperatura antigelo" }
-status = "hypothesis"
-hypothesis = "h424"
-evidence = ["register-survey-findings"]
-
-[[entry]]
-circuits = ["em2", "em3"]
-message = "PumpSpeedMax"
-kind = "setting"
-menu = "settings"
-label = { en = "Maximum pump speed", fr = "Vitesse maximale de la pompe", de = "Maximale Pumpendrehzahl", nl = "Maximaal pomptoerental", pl = "Maksymalna prędkość pompy", it = "Velocità massima della pompa" }
-status = "hypothesis"
-hypothesis = "h425"
-evidence = ["register-survey-findings"]
-
-[[entry]]
-circuits = ["em2", "em3"]
-message = "PumpSpeedMin"
-kind = "setting"
-menu = "settings"
-label = { en = "Minimum pump speed", fr = "Vitesse minimale de la pompe", de = "Minimale Pumpendrehzahl", nl = "Minimaal pomptoerental", pl = "Minimalna prędkość pompy", it = "Velocità minima della pompa" }
-status = "hypothesis"
-hypothesis = "h426"
-evidence = ["register-survey-findings"]
-
-[[entry]]
-circuits = ["em2", "em3"]
 message = "MaxDHWChargingTime"
 kind = "setting"
 menu = "settings"
@@ -4832,16 +4782,6 @@ menu = "settings"
 label = { en = "Input H1 function (module)", fr = "Fonction entrée H1 (module)", de = "Funktion Eingang H1 (Modul)", nl = "Functie ingang H1 (module)", pl = "Funkcja wejścia H1 (moduł)", it = "Funzione ingresso H1 (modulo)" }
 status = "hypothesis"
 hypothesis = "h430"
-evidence = ["register-survey-findings"]
-
-[[entry]]
-circuits = ["em2", "em3"]
-message = "ScreedDryingDay"
-kind = "state"
-menu = "info"
-label = { en = "Screed drying day", fr = "Jour de séchage de chape", de = "Estrichtrocknungstag", nl = "Dekvloerdroogdag", pl = "Dzień osuszania jastrychu", it = "Giorno di asciugatura massetto" }
-status = "hypothesis"
-hypothesis = "h431"
 evidence = ["register-survey-findings"]
 
 [[entry]]
@@ -5550,6 +5490,38 @@ menu = "control"
 label = { en = "Optimised switch-on lead time", fr = "Durée d'anticipation de l'optimisation au démarrage", de = "Vorverlegung der Einschaltoptimierung", nl = "Voorprogrammering van de aanschakeloptimalisatie", pl = "Wyprzedzenie optymalizacji załączenia", it = "Anticipo ottimizzato di accensione" }
 evidence = ["settings-writes", "room-units-reads", "switchonruntime-quarter-hours", "service-tool-pass-2026-11-29"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "InputH1Function"
+kind = "setting"
+menu = "settings"
+label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion Eingang H1", nl = "Functie ingang H1", pl = "Funkcja wejścia H1", it = "Funzione ingresso H1" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "WTCDelay"
+kind = "setting"
+menu = "settings"
+label = { en = "Boiler delay", fr = "Temporisation chaudière", de = "Verzögerung Kessel", nl = "Vertraging ketel", pl = "Opóźnienie kotła", it = "Ritardo caldaia" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "ScreedDryingFunction"
+kind = "setting"
+menu = "settings"
+label = { en = "Screed drying", fr = "Séchage de chape", de = "Estrichtrocknung", nl = "Dekvloerdroging", pl = "Suszenie jastrychu", it = "Asciugatura massetto" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "SwitchOnAdvance"
+kind = "setting"
+menu = "settings"
+label = { en = "Switch-on advance", fr = "Avance à l'enclenchement", de = "Einschaltvorverlegung", nl = "Inschakelvervroeging", pl = "Wcześniejsze załączenie", it = "Anticipo di accensione" }
+evidence = ["boiler-room-readings-2026-12-23", "ebusd-test-session-2026-12-18"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
@@ -7554,6 +7526,46 @@ code = "P423"
 scheme = "wcm-fs-2"
 source = "room unit display (software 327.26), read 2026-11-29, unit for circuit 3, screen 423 Service ECS; room unit and module manual 83277504, p. 37"
 evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "InputH1Function"
+code = "P401"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29 on both units, screen 401 H1-fct chauf; service tool form, register 2651"
+evidence = "boiler-room-readings-2026-12-23"
+
+[[vendor_code]]
+circuits = ["fs1"]
+message = "WTCDelay"
+code = "P430"
+scheme = "wcm-fs-2"
+source = "service tool form, register 1556 numbered 430 for the unit's own circuit; the screen 430 was read on the unit for circuit 3"
+evidence = "boiler-room-readings-2026-12-23"
+
+[[vendor_code]]
+circuits = ["fs3"]
+message = "WTCDelay"
+code = "P430"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29 and 2026-12-23, unit for circuit 3, screen 430 Décalage WTC; service tool form, register 1556"
+evidence = "boiler-room-readings-2026-12-23"
+
+[[vendor_code]]
+circuits = ["fs2"]
+message = "WTCDelay"
+code = "P470"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-11-29, unit for circuits 1 and 2, screen 470 Décalage WTC of Réglage #2; service tool form, register 1556"
+evidence = "boiler-room-readings-2026-12-23"
+
+[[vendor_code]]
+circuits = ["fs2"]
+message = "SwitchOnAdvance"
+code = "P161"
+scheme = "wcm-fs-2"
+source = "room unit display (software 327.26), read 2026-12-23, unit for circuits 1 and 2, screen 161 Anticipation #2; service tool form, register 2418"
+evidence = "boiler-room-readings-2026-12-23"
 
 [[vendor_code]]
 circuits = ["fs3", "em3"]

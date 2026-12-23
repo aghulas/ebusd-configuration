@@ -344,6 +344,94 @@ model SwitchOnRuntime is CrcRead<minutes>;
 @ext(0x31, 0x3b, 0x01)
 model CurrentStartOptimisation is CrcRead<minutes>;
 
+enum _roomUnitInputH1Function {
+  StandbyFrostProtection: 0,
+  SetbackLevel: 1,
+  NormalLevel: 2,
+}
+
+/** function of input H1 of a room unit */
+@values(_roomUnitInputH1Function)
+scalar roomUnitInputH1Function extends UIN;
+
+enum _screedDrying {
+  DryingOff: 0,
+  FunctionalHeating: 1,
+  CuringHeating: 2,
+  FunctionalThenCuringHeating: 3,
+}
+
+/** screed drying function of a heating circuit */
+@values(_screedDrying)
+scalar screedDrying extends UIN;
+
+enum _pumpSpeedVariant {
+  ByOperatingLevel: 0,
+  ByCurve: 1,
+}
+
+/** how the speed of a heating-circuit pump is set */
+@values(_pumpSpeedVariant)
+scalar pumpSpeedVariant extends UIN;
+
+/** function of input H1 (register 2651) */
+@ext(0x7e, 0x5b, 0x0a)
+model RoomUnitInputH1Function is CrcRead<roomUnitInputH1Function>;
+
+/** delay WTC (register 1556) */
+@ext(0x9a, 0x14, 0x06)
+model WTCDelay is CrcRead<seconds>;
+
+/** screed drying function (register 282) */
+@ext(0x51, 0x1a, 0x01)
+model ScreedDryingFunction is CrcRead<screedDrying>;
+
+// Minutes: raw 20 is 20 min on the display (161). The vendor form divides by 5 to index a list.
+/** switch-on advance (register 2418) */
+@ext(0x45, 0x72, 0x09)
+model SwitchOnAdvance is CrcRead<minutes>;
+
+/** frost protection temperature of a module (P466 / P426, register 2560) */
+@ext(0x0a, 0x00, 0x0a)
+model FrostProtectionTemp is CrcRead<otemp10>;
+
+/** maximum pump speed of a module (register 303) */
+@ext(0xad, 0x2f, 0x01)
+model PumpSpeedMax is CrcRead<percent>;
+
+/** minimum pump speed of a module (register 304) */
+@ext(0x8d, 0x30, 0x01)
+model PumpSpeedMin is CrcRead<percent>;
+
+/** screed drying day of a module (register 2578) */
+@ext(0x02, 0x12, 0x0a)
+model ScreedDryingDay is CrcRead<UIN>;
+
+// Tenths of a kelvin: 1.0, 2.0 and 3.0 K; 0 is "day off", -1.0 (f6 ff) is "off".
+/** room thermostat function of a heating circuit (register 2588) */
+@ext(0xce, 0x1c, 0x0a)
+model RoomThermostatFunction is CrcRead<diff10>;
+
+/** reduction of the room setpoint while there is a solar yield (register 129) */
+@ext(0xac, 0x81, 0x00)
+model SolarSetpointReduction is CrcRead<excess10>;
+
+/** proportional room influence (register 271) */
+@ext(0x91, 0x0f, 0x01)
+model RoomInfluenceP is CrcRead<UIN>;
+
+/** adaptation of the heating curve (register 277) */
+@ext(0xc1, 0x15, 0x01)
+model Adaptation is CrcRead<onoff16>;
+
+/** correction of the outside sensor (register 3103) */
+@ext(0x2c, 0x1f, 0x0c)
+model OutsideSensorCorrection is CrcRead<diff10>;
+
+/** how the speed of the heating-circuit pump is set (register 3105) */
+@ext(0x6c, 0x21, 0x0c)
+model PumpSpeedVariant is CrcRead<pumpSpeedVariant>;
+
 /** flow temperature differential of the boiler automat (P32, register 34) */
 @ext(0x84, 0x22, 0x00)
 model FlowDifferential is CrcRead<diff10>;

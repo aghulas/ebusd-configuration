@@ -264,13 +264,11 @@ thousands (info value i42): tysiące (wartość informacyjna i42)
 thousands (info value i46): tysiące (wartość informacyjna i46)
 warning (W) or fault (F): ostrzeżenie (W) lub usterka (F)
 operating mode of the system manager, in the list of the heating circuits; hypothesis, not established: tryb pracy menedżera systemu, na liście obiegów grzewczych; hipoteza, nieustalona
-room thermostat function of the heating circuit, raw value divided by 10; hypothesis, not established: funkcja termostatu pokojowego obiegu grzewczego, surowa wartość podzielona przez 10; hipoteza, nieustalona
-function of input H1 of the room unit; hypothesis, not established: funkcja wejścia H1 modułu pokojowego; hipoteza, nieustalona
-delay WTC of the vendor form, in seconds; hypothesis, not established: opóźnienie WTC z formularza producenta, w sekundach; hipoteza, nieustalona
-screed drying function; hypothesis, not established: funkcja suszenia jastrychu; hipoteza, nieustalona
-value in tenths: wartość w dziesiątych częściach
+"room thermostat function of the heating circuit, 1.0 to 3.0 K, 0.0 = day off, -1.0 = off": "funkcja termostatu pokojowego obiegu grzewczego, od 1,0 do 3,0 K, 0,0 = dzień wył., -1,0 = wył."
+"function of input H1 of the room unit": "funkcja wejścia H1 modułu pokojowego"
+"delay WTC, in seconds": "opóźnienie WTC, w sekundach"
+"screed drying function": "funkcja suszenia jastrychu"
 function of input H1 of a room unit: funkcja wejścia H1 modułu pokojowego
-delay in seconds: opóźnienie w sekundach
 screed drying function of a heating circuit: funkcja suszenia jastrychu obiegu grzewczego
 buffer temperature at the top, -100.0 when no sensor is fitted; hypothesis, not established: temperatura bufora u góry, -100.0, gdy czujnik nie jest zamontowany; hipoteza, nieustalona
 buffer temperature at the bottom, -100.0 when no sensor is fitted; hypothesis, not established: temperatura bufora u dołu, -100.0, gdy czujnik nie jest zamontowany; hipoteza, nieustalona
@@ -280,11 +278,11 @@ state of input H1; hypothesis, not established: stan wejścia H1; hipoteza, nieu
 state of the multifunction output MFA 1: stan wyjścia wielofunkcyjnego MFA 1
 state of the multifunction output MFA 2; hypothesis, not established: stan wyjścia wielofunkcyjnego MFA 2; hipoteza, nieustalona
 state of the variable output VA: stan wyjścia zmiennego VA
-reduction of the room setpoint while there is a solar yield, 0.0 = off; hypothesis, not established: obniżenie zadanej temperatury pomieszczenia przy uzysku solarnym, 0.0 = wył.; hipoteza, nieustalona
-proportional room influence, index in the vendor form's list of 20 entries; hypothesis, not established: proporcjonalny wpływ pomieszczenia, indeks na liście 20 pozycji formularza producenta; hipoteza, nieustalona
-adaptation of the heating curve, off or on; hypothesis, not established: adaptacja krzywej grzewczej, wył. lub zał.; hipoteza, nieustalona
-correction of the outside sensor; hypothesis, not established: korekta czujnika zewnętrznego; hipoteza, nieustalona
-how the speed of the heating-circuit pump is set; hypothesis, not established: sposób ustawiania prędkości pompy obiegu grzewczego; hipoteza, nieustalona
+"reduction of the room setpoint while there is a solar yield, 0.0 = off": "obniżenie zadanej temperatury pomieszczenia przy uzysku solarnym, 0.0 = wył."
+"proportional room influence, 1 to 20": "proporcjonalny wpływ pomieszczenia, od 1 do 20"
+"adaptation of the heating curve, off or on": "adaptacja krzywej grzewczej, wył. lub zał."
+"correction of the outside sensor": "korekta czujnika zewnętrznego"
+"how the speed of the heating-circuit pump is set": "sposób ustawiania prędkości pompy obiegu grzewczego"
 mixer motor opening; hypothesis, not established: silnik zaworu mieszającego otwiera; hipoteza, nieustalona
 mixer motor closing; hypothesis, not established: silnik zaworu mieszającego zamyka; hipoteza, nieustalona
 "speed of the mixer-circuit pump (PWM signal), in %; hypothesis, not established": "prędkość pompy obiegu z zaworem mieszającym (sygnał PWM), w %; hipoteza, nieustalona"
@@ -293,11 +291,10 @@ mixer motor closing; hypothesis, not established: silnik zaworu mieszającego za
 state of the module's switched output, manual or automatic, off or on; hypothesis, not established: stan wyjścia przełączanego modułu, ręcznie lub automatycznie, wył. lub zał.; hipoteza, nieustalona
 outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established: temperatura zewnętrzna na wejściu czujnika modułu, -100.0, gdy czujnik nie jest zamontowany; hipoteza, nieustalona
 fault code of the room unit, 0 when no fault is pending: kod usterki modułu pokojowego, 0, gdy nie ma aktywnej usterki
-switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established: wcześniejsze załączenie, surowa wartość podzielona przez 5, tak jak skaluje ją formularz producenta, 0 = wył.; jednostka nie jest podana w formularzu; hipoteza, nieustalona
+"switch-on advance, in minutes, 0 = off": "wcześniejsze załączenie, w minutach, 0 = wył."
 start optimisation the room unit currently applies, in minutes: optymalizacja załączenia stosowana obecnie przez moduł pokojowy, w minutach
 voltage in tenths of a volt: napięcie w dziesiątych częściach wolta
 current in tenths of a milliampere: prąd w dziesiątych częściach miliampera
-raw value divided by 5: surowa wartość podzielona przez 5
 how the speed of a heating-circuit pump is set: sposób ustawiania prędkości pompy obiegu grzewczego
 state of a switched output, manual or automatic: stan wyjścia przełączanego, ręcznie lub automatycznie
 floor-drying temperature, 0x8000 when no floor-drying sensor is connected: temperatura suszenia jastrychu, 0x8000, gdy czujnik suszenia jastrychu nie jest podłączony
@@ -1073,14 +1070,14 @@ use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego prze
 "short-cycle lock of the boiler automat (P34), in minutes; hypothesis, not established": "blokada krótkich cykli automatu kotła (P34), w minutach; hipoteza, nieustalona"
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "maksymalne obciążenie CWU automatu kotła (P38), w %; hipoteza, nieustalona"
 "hot-water switching differential (P602), below the setpoint; hypothesis, not established": "histereza CWU (P602), poniżej wartości zadanej; hipoteza, nieustalona"
-"frost protection temperature of the heating circuit (P466 / P426); hypothesis, not established": "temperatura ochrony przed zamarzaniem obiegu grzewczego (P466 / P426); hipoteza, nieustalona"
-"maximum speed of the heating-circuit pump, in %; hypothesis, not established": "maksymalna prędkość pompy obiegu grzewczego, w %; hipoteza, nieustalona"
-"minimum speed of the heating-circuit pump, in %; hypothesis, not established": "minimalna prędkość pompy obiegu grzewczego, w %; hipoteza, nieustalona"
+"frost protection temperature of the heating circuit (P466 / P426)": "temperatura ochrony przed zamarzaniem obiegu grzewczego (P466 / P426)"
+"maximum speed of the heating-circuit pump, in %": "maksymalna prędkość pompy obiegu grzewczego, w %"
+"minimum speed of the heating-circuit pump, in %": "minimalna prędkość pompy obiegu grzewczego, w %"
 "maximum hot-water charging time, in minutes, 0 = off; hypothesis, not established": "maksymalny czas ładowania CWU, w minutach, 0 = wył.; hipoteza, nieustalona"
 "circulation temperature of the mixer circuit, -100.0 when no sensor is fitted; hypothesis, not established": "temperatura cyrkulacji obiegu mieszacza, -100.0 gdy nie podłączono czujnika; hipoteza, nieustalona"
 "hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "temperatura CWU na wejściu czujnika modułu, -100.0 gdy nie podłączono czujnika; hipoteza, nieustalona"
 "function of input H1 of the module; hypothesis, not established": "funkcja wejścia H1 modułu; hipoteza, nieustalona"
-"current day of the screed drying program, 0 to 7; hypothesis, not established": "bieżący dzień programu osuszania jastrychu, od 0 do 7; hipoteza, nieustalona"
+"current day of the screed drying program": "bieżący dzień programu osuszania jastrychu"
 "enables the hot-water setpoints, off or on; hypothesis, not established": "włącza nastawy CWU, wył. lub wł.; hipoteza, nieustalona"
 "set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established": "ustawiony, gdy obieg jest obiegiem CWU (bit 0x40 rejestru 104); hipoteza, nieustalona"
 "start time of the legionella protection (P607), in quarter hours since midnight; hypothesis, not established": "godzina rozpoczęcia ochrony przed legionellą (P607), w kwadransach od północy; hipoteza, nieustalona"

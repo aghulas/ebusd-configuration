@@ -10,7 +10,7 @@ namespace Wolf;
 
 @zz(0x35) // room unit of heating circuit #1 (FS)
 namespace fs1 {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h003 to h005, h024, h420 to h435): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h423, h432 to h435): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
@@ -33,22 +33,6 @@ namespace fs1 {
   /** presence override of the room unit, present or absent; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model Presence is Wolf.HcPresence;
-
-  /** function of input H1 of the room unit; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model InputH1Function is Wolf.HcInputH1Function;
-
-  /** delay WTC of the vendor form, in seconds; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model WTCDelay is Wolf.HcWTCDelay;
-
-  /** screed drying function; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model ScreedDryingFunction is Wolf.HcScreedDryingFunction;
-
-  /** switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model SwitchOnAdvance is Wolf.HcSwitchOnAdvance;
 
   // Heat demand, passive: sent by this room unit (QQ 0x30, its master address) to master
   // 0xf1, whose slave address has no file of its own. 0xf1 is the cascade manager on the
@@ -486,6 +470,18 @@ namespace fs1 {
   /** fault code of the room unit, 0 when no fault is pending */
   @Ebus.example("value 0", "50 22 5c 01 00", "00 00")
   model ErrorStatus is Wolf.RoomUnitErrorStatus;
+
+  /** function of input H1 of the room unit */
+  model InputH1Function is Wolf.RoomUnitInputH1Function;
+
+  /** delay WTC, in seconds */
+  model WTCDelay is Wolf.WTCDelay;
+
+  /** screed drying function */
+  model ScreedDryingFunction is Wolf.ScreedDryingFunction;
+
+  /** switch-on advance, in minutes, 0 = off */
+  model SwitchOnAdvance is Wolf.SwitchOnAdvance;
 
   // The vendor service tool lists "off" below 0 and stores it as +1.0 (raw 0a 00): its write of
   // "off" sent be 02 0a 00 and nothing else (simulator write test, 2026-12-19, W2). A reading of

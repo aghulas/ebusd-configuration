@@ -17,52 +17,7 @@ namespace Wolf;
 // confirmed one moves to wtc_inc.tsp with an evidence record and loses the level; a refuted one
 // is removed.
 
-/** value in tenths */
-@divisor(10)
-scalar tenths extends SIN;
-
-/** delay in seconds */
-@unit("s")
-scalar delaySeconds extends UIN;
-
-/** room thermostat function of a heating circuit (vendor form, register 2588) */
-@ext(0xce, 0x1c, 0x0a)
-model HcRoomThermostatFunction is CrcRead<tenths>;
-
-enum _hcInputH1Function {
-  StandbyFrostProtection: 0,
-  SetbackLevel: 1,
-  NormalLevel: 2,
-}
-
-/** function of input H1 of a room unit */
-@values(_hcInputH1Function)
-scalar hcInputH1Function extends UIN;
-
-/** function of input H1 (vendor form, register 2651) */
-@ext(0x7e, 0x5b, 0x0a)
-model HcInputH1Function is CrcRead<hcInputH1Function>;
-
-/** delay WTC (vendor form, register 1556) */
-@ext(0x9a, 0x14, 0x06)
-model HcWTCDelay is CrcRead<delaySeconds>;
-
-enum _hcScreedDrying {
-  DryingOff: 0,
-  FunctionalHeating: 1,
-  CuringHeating: 2,
-  FunctionalThenCuringHeating: 3,
-}
-
-/** screed drying function of a heating circuit */
-@values(_hcScreedDrying)
-scalar hcScreedDrying extends UIN;
-
-/** screed drying function (vendor form, register 282) */
-@ext(0x51, 0x1a, 0x01)
-model HcScreedDryingFunction is CrcRead<hcScreedDrying>;
-
-// Batch 2 (h006 to h025): registers the vendor tool asks for, read through ebusd on
+// Batch 2 (h006 to h025, those still open): registers the vendor tool asks for, read through ebusd on
 // 2026-12-18 and 2026-12-19 (09 02) with an answer, whose meaning only the tool's forms give.
 
 /** voltage in tenths of a volt */
@@ -74,19 +29,6 @@ scalar volt10 extends UIN;
 @unit("mA")
 @divisor(10)
 scalar milliamp10 extends UIN;
-
-/** raw value divided by 5 */
-@divisor(5)
-scalar fifths extends UIN;
-
-enum _pumpSpeedVariant {
-  ByOperatingLevel: 0,
-  ByCurve: 1,
-}
-
-/** how the speed of a heating-circuit pump is set */
-@values(_pumpSpeedVariant)
-scalar pumpSpeedVariant extends UIN;
 
 enum _voltageOutputState {
   ManualOff: 0,
@@ -123,26 +65,6 @@ model HcInputH1State is CrcRead<onoff16>;
 @ext(0x36, 0x8e, 0x0a)
 model HcOutputMFA2State is CrcRead<onoff16>;
 
-/** reduction of the room setpoint while there is a solar yield (vendor form, register 129) */
-@ext(0xac, 0x81, 0x00)
-model HcSolarSetpointReduction is CrcRead<excess10>;
-
-/** proportional room influence (vendor form, register 271) */
-@ext(0x91, 0x0f, 0x01)
-model HcRoomInfluenceP is CrcRead<UIN>;
-
-/** adaptation of the heating curve (vendor form, register 277) */
-@ext(0xc1, 0x15, 0x01)
-model HcAdaptation is CrcRead<onoff16>;
-
-/** correction of the outside sensor (vendor form, register 3103) */
-@ext(0x2c, 0x1f, 0x0c)
-model HcOutsideSensorCorrection is CrcRead<diff10>;
-
-/** how the speed of the heating-circuit pump is set (vendor form, register 3105) */
-@ext(0x6c, 0x21, 0x0c)
-model HcPumpSpeedVariant is CrcRead<pumpSpeedVariant>;
-
 /** mixer motor opening (vendor form, register 86) */
 @ext(0x5c, 0x56, 0x00)
 model HcMixerOpening is CrcRead<onoff16>;
@@ -158,10 +80,6 @@ model HcVoltageOutputState is CrcRead<voltageOutputState>;
 /** outside temperature at the module's sensor input (vendor form, register 12) */
 @ext(0x74, 0x0c, 0x00)
 model HcModuleOutsideTemp is CrcRead<otemp10>;
-
-/** switch-on advance (vendor form, register 2418) */
-@ext(0x45, 0x72, 0x09)
-model HcSwitchOnAdvance is CrcRead<fifths>;
 
 // --- memory of the WTC-GB automat R5 (50 00): hypotheses h026 to h030 of the workbench ---
 
@@ -633,18 +551,6 @@ model HcMaxDHWLoad is CrcRead<percent10>;
 @ext(0x79, 0x40, 0x01)
 model HcDHWSwitchDiff is CrcRead<diff10>;
 
-/** frost protection temperature of a module (P466 / P426, register 2560) */
-@ext(0x0a, 0x00, 0x0a)
-model HcFrostProtectionTemp is CrcRead<otemp10>;
-
-/** maximum pump speed of a module (register 303) */
-@ext(0xad, 0x2f, 0x01)
-model HcPumpSpeedMax is CrcRead<percent>;
-
-/** minimum pump speed of a module (register 304) */
-@ext(0x8d, 0x30, 0x01)
-model HcPumpSpeedMin is CrcRead<percent>;
-
 /** maximum hot-water charging time of a module (P604, register 384) */
 @ext(0xf1, 0x80, 0x01)
 model HcMaxDHWChargingTime is CrcRead<minutes>;
@@ -660,10 +566,6 @@ model HcModuleDHWTemp is CrcRead<otemp10>;
 /** function of input H1 of a module (P402, register 2661) */
 @ext(0x3e, 0x65, 0x0a)
 model HcModuleInputH1Function is CrcRead<moduleInputH1Function>;
-
-/** screed drying day of a module (register 2578) */
-@ext(0x02, 0x12, 0x0a)
-model HcScreedDryingDay is CrcRead<UIN>;
 
 /** speed of a module's mixer-circuit pump, in % (vendor form, register 645) */
 @ext(0x82, 0x85, 0x02)
