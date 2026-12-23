@@ -31,8 +31,9 @@ namespace ga306 {
   // 0003362 gives for hardware 03.01 (shared with software 03.15). Twelve bytes from 0x17. P31
   // at 0x17 followed a change on the panel (35, 36, 35 °C); P41 in the low six bits of 0x1f
   // (3 to 4 min moved 0x43 to 0x44); P51 in the low bits of 0x22 (-5 to -6 K moved 0x62 to 0x63).
-  // P34 uses the low nibble as on ga12. The observed E5, E6 and EF don't distinguish
-  // a four-bit from a five-bit field. The byte between P36 and P37 is independent.
+  // Table 0003362 places P34 at RAM 0x82 (EEPROM 0x19), mask 0x0f.
+  // E5, E6 and EF matched 5, 6 and 15 minutes. Disabled was not observed.
+  // The byte between P36 and P37 is independent.
   // P53 stores the absolute value of a negative setback (5 to 20 K).
   enum _storageSetbackGa {
     `-5`: 5,
