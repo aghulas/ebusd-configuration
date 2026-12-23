@@ -4023,7 +4023,7 @@ state of the mixer-circuit pump: Zustand der Mischer-Heizkreispumpe
 circulation return temperature setpoint: Rücklauftemperatur Zirkulation (Sollwert)
 calorifier (buffer storage) excess, to make up for the losses of the pipes (parameter 561): Pufferüberhöhung, zum Ausgleich der Leitungsverluste (Parameter 561)
 # hypotheses (level NOT_YET_CONFIRMED, records of the workbench): provisional terms
-"operating mode of the system manager, in the list of the heating circuits; hypothesis, not established": "Betriebsart des Kaskadenmanagers, in der Liste der Heizkreise; Hypothese, nicht belegt"
+"operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode": "Betriebsart des Kaskadenmanagers, in der Liste der Heizkreise: 11 (HeatingProgram1) ist sein Automatikbetrieb"
 "room thermostat function of the heating circuit, 1.0 to 3.0 K, 0.0 = day off, -1.0 = off": "Raumthermostatfunktion des Heizkreises, 1,0 bis 3,0 K, 0,0 = Tag aus, -1,0 = aus"
 "function of input H1 of the room unit": "Funktion des Eingangs H1 der Fernbedienstation"
 "delay WTC, in seconds": "Verzögerung WTC, in Sekunden"

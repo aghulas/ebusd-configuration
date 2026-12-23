@@ -2368,9 +2368,10 @@ model HcMode {
 
   // Byte 6. From a WCM-FS without a system manager (nothing answers at 50): twice the hot-water
   // setpoint in force, 5a by day and 3c at night for 45 and 30 °C, switching at the edges of its
-  // time program. Where 50 answers (heating module, system manager) it is ff. Not a named field:
-  // no telegram ebusd can decode shows another value than ff, since an unanswered 50 14 is
-  // refused, and clients read the fields of this message by position.
+  // time program. The room unit of a WTC-60 sent its module 64 (50 °C), the byte its own heat
+  // demand carries as hot-water setpoint, and the unit of another circuit ff in both. On the test
+  // installation it is ff. Not a named field yet: clients read the fields of this message by
+  // position, and a name here would move those of the answer.
   @out @maxLength(1) ign2: IGN;
 
   /** operating mode */

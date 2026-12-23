@@ -267,7 +267,7 @@ thousands (info value i46): duizendtallen (installatiewaarde i46)
 warning (W) or fault (F): waarschuwing (W) of fout (F)
 
 # hypotheses (level NOT_YET_CONFIRMED, records of the workbench): provisional terms
-"operating mode of the system manager, in the list of the heating circuits; hypothesis, not established": "werkingsstand van de cascademanager, in de lijst van de stookkringen; hypothese, niet vastgesteld"
+"operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode": "werkingsstand van de cascademanager, in de lijst van de stookkringen: 11 (HeatingProgram1) is de automatische stand"
 "room thermostat function of the heating circuit, 1.0 to 3.0 K, 0.0 = day off, -1.0 = off": "ruimtethermostaatfunctie van de stookkring, 1,0 tot 3,0 K, 0,0 = dag uit, -1,0 = uit"
 "function of input H1 of the room unit": "functie van ingang H1 van de afstandsbedieningseenheid"
 "delay WTC, in seconds": "vertraging WTC, in seconden"

@@ -176,7 +176,7 @@ seconds: secondes
 "F11: temperature at the safety limiter above 105 °C": "F11 : température au thermostat de sécurité supérieure à 105 °C"
 
 # hypotheses (level NOT_YET_CONFIRMED, records of the workbench): provisional terms
-"operating mode of the system manager, in the list of the heating circuits; hypothesis, not established": "mode de fonctionnement du manager de cascade, dans la liste des circuits de chauffage ; hypothèse, non établie"
+"operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode": "mode de fonctionnement du manager de cascade, dans la liste des circuits de chauffage : 11 (HeatingProgram1) est son mode automatique"
 "room thermostat function of the heating circuit, 1.0 to 3.0 K, 0.0 = day off, -1.0 = off": "fonction thermostat d'ambiance du circuit de chauffage, 1,0 à 3,0 K, 0,0 = arrêt journalier, -1,0 = arrêt"
 "function of input H1 of the room unit": "fonction de l'entrée H1 de la commande à distance"
 "delay WTC, in seconds": "temporisation WTC, en secondes"

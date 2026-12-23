@@ -76,12 +76,14 @@ scalar sequenceChange extends UIN;
 
 @zz(0x15) // system manager (KA)
 namespace ka {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h001, h006 to h010, h012): read-only messages
+  // Hypotheses (hypotheses/records.toml of the workbench, h006 to h010, h012): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
-  /** operating mode of the system manager, in the list of the heating circuits; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
+  // Raw 11 is shown as "Automatic" by the vendor's service tool on this device, and 0, 1, 5, 11
+  // and 20 as service, standby, summer, automatic and standby WTC on its simulator. Read only.
+  /** operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode */
+  @Ebus.example("value HeatingProgram1", "50 22 09 12 01", "0b 00")
   model OperatingMode is Wolf.OperatingMode;
 
   /** buffer temperature at the top, -100.0 when no sensor is fitted; hypothesis, not established */

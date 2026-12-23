@@ -263,7 +263,7 @@ thousands (info value i40): tysiące (wartość informacyjna i40)
 thousands (info value i42): tysiące (wartość informacyjna i42)
 thousands (info value i46): tysiące (wartość informacyjna i46)
 warning (W) or fault (F): ostrzeżenie (W) lub usterka (F)
-operating mode of the system manager, in the list of the heating circuits; hypothesis, not established: tryb pracy menedżera systemu, na liście obiegów grzewczych; hipoteza, nieustalona
+"operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode": "tryb pracy menedżera systemu, na liście obiegów grzewczych: 11 (HeatingProgram1) to jego tryb automatyczny"
 "room thermostat function of the heating circuit, 1.0 to 3.0 K, 0.0 = day off, -1.0 = off": "funkcja termostatu pokojowego obiegu grzewczego, od 1,0 do 3,0 K, 0,0 = dzień wył., -1,0 = wył."
 "function of input H1 of the room unit": "funkcja wejścia H1 modułu pokojowego"
 "delay WTC, in seconds": "opóźnienie WTC, w sekundach"
