@@ -175,10 +175,6 @@ model HcErrorStatus is CrcRead<UIN>;
 @ext(0x45, 0x72, 0x09)
 model HcSwitchOnAdvance is CrcRead<fifths>;
 
-/** start optimisation the room unit currently applies (vendor form, register 315) */
-@ext(0x31, 0x3b, 0x01)
-model HcCurrentStartOptimisation is CrcRead<minutes>;
-
 // --- memory of the WTC-GB automat R5 (50 00): hypotheses h026 to h030 of the workbench ---
 
 /** hot-water demand of the boiler automat, RAM 0x21 bit 1 */
@@ -636,10 +632,6 @@ enum _presenceOverride {
 /** presence override of a room unit */
 @values(_presenceOverride)
 scalar presenceOverride extends UIN;
-
-/** flow temperature differential of the boiler automat (P32, register 34) */
-@ext(0x84, 0x22, 0x00)
-model HcFlowDifferential is CrcRead<diff10>;
 
 /** short-cycle lock of the boiler automat (P34, register 323) */
 @ext(0x9d, 0x43, 0x01)

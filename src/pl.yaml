@@ -294,7 +294,7 @@ state of the module's switched output, manual or automatic, off or on; hypothesi
 outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established: temperatura zewnętrzna na wejściu czujnika modułu, -100.0, gdy czujnik nie jest zamontowany; hipoteza, nieustalona
 fault code of the room unit, 0 when no fault is pending; hypothesis, not established: kod usterki modułu pokojowego, 0, gdy nie ma aktywnej usterki; hipoteza, nieustalona
 switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established: wcześniejsze załączenie, surowa wartość podzielona przez 5, tak jak skaluje ją formularz producenta, 0 = wył.; jednostka nie jest podana w formularzu; hipoteza, nieustalona
-start optimisation the room unit currently applies, in minutes; hypothesis, not established: optymalizacja załączenia stosowana obecnie przez moduł pokojowy, w minutach; hipoteza, nieustalona
+start optimisation the room unit currently applies, in minutes: optymalizacja załączenia stosowana obecnie przez moduł pokojowy, w minutach
 voltage in tenths of a volt: napięcie w dziesiątych częściach wolta
 current in tenths of a milliampere: prąd w dziesiątych częściach miliampera
 raw value divided by 5: surowa wartość podzielona przez 5
@@ -1069,7 +1069,7 @@ use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego prze
 "burner starts and hours since reset (info values I40 and I41), area 3 from 0xf0": "starty i godziny pracy palnika od resetu (wartości informacyjne I40 i I41), obszar 3 od 0xf0"
 "burner starts since reset (info value I40)": "starty palnika od resetu (wartość informacyjna I40)"
 "burner operating hours since reset (info value I41)": "godziny pracy palnika od resetu (wartość informacyjna I41)"
-"flow temperature differential of the boiler automat (P32), in K; hypothesis, not established": "różnica temperatury zasilania automatu kotła (P32), w K; hipoteza, nieustalona"
+"flow temperature differential of the boiler automat (P32), in K": "różnica temperatury zasilania automatu kotła (P32), w K"
 "short-cycle lock of the boiler automat (P34), in minutes; hypothesis, not established": "blokada krótkich cykli automatu kotła (P34), w minutach; hipoteza, nieustalona"
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "maksymalne obciążenie CWU automatu kotła (P38), w %; hipoteza, nieustalona"
 "hot-water switching differential (P602), below the setpoint; hypothesis, not established": "histereza CWU (P602), poniżej wartości zadanej; hipoteza, nieustalona"

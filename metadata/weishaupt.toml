@@ -1348,16 +1348,6 @@ hypothesis = "h024"
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
-message = "CurrentStartOptimisation"
-kind = "live"
-menu = "info"
-label = { en = "Current start optimisation", fr = "Optimisation d'enclenchement actuelle", de = "Aktuelle Einschaltoptimierung", nl = "Actuele inschakeloptimalisatie", pl = "Aktualna optymalizacja załączenia", it = "Ottimizzazione di accensione attuale" }
-status = "hypothesis"
-hypothesis = "h025"
-evidence = ["ebusd-test-session-2026-12-18"]
-
-[[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]
 message = "AutomatDHWDemand"
 kind = "diagnostic"
@@ -1748,6 +1738,14 @@ kind = "live"
 menu = "info_sensors"
 label = { en = "Hydraulic separator temperature (i39)", fr = "Température de la bouteille casse-pression (i39)", de = "Weichentemperatur (i39)", nl = "Evenwichtsflestemperatuur (i39)", pl = "Temperatura sprzęgła hydraulicznego (i39)", it = "Temperatura separatore idraulico (i39)" }
 evidence = ["bc-info-values", "larger-cascades"]
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "FlowDifferential"
+kind = "setting"
+menu = "specialist"
+label = { en = "Flow temperature differential", fr = "Différentiel de température de départ", de = "Vorlauftemperaturdifferenz", nl = "Aanvoertemperatuurverschil", pl = "Różnica temperatury zasilania", it = "Differenziale temperatura di mandata" }
+evidence = ["start-optimisation-and-p32"]
 
 [[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]
@@ -4750,16 +4748,6 @@ evidence = ["remote-control-registers"]
 
 [[entry]]
 circuits = ["bc1", "bc2"]
-message = "FlowDifferential"
-kind = "setting"
-menu = "specialist"
-label = { en = "Flow temperature differential", fr = "Différentiel de température de départ", de = "Vorlauftemperaturdifferenz", nl = "Aanvoertemperatuurverschil", pl = "Różnica temperatury zasilania", it = "Differenziale temperatura di mandata" }
-status = "hypothesis"
-hypothesis = "h420"
-evidence = ["register-survey-findings"]
-
-[[entry]]
-circuits = ["bc1", "bc2"]
 message = "ShortCycleLock"
 kind = "setting"
 menu = "specialist"
@@ -5576,6 +5564,14 @@ menu = "control"
 label = { en = "Optimised switch-on lead time", fr = "Durée d'anticipation de l'optimisation au démarrage", de = "Vorverlegung der Einschaltoptimierung", nl = "Voorprogrammering van de aanschakeloptimalisatie", pl = "Wyprzedzenie optymalizacji załączenia", it = "Anticipo ottimizzato di accensione" }
 evidence = ["settings-writes", "room-units-reads", "switchonruntime-quarter-hours", "service-tool-pass-2026-11-29"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "CurrentStartOptimisation"
+kind = "live"
+menu = "info"
+label = { en = "Current start optimisation", fr = "Optimisation d'enclenchement actuelle", de = "Aktuelle Einschaltoptimierung", nl = "Actuele inschakeloptimalisatie", pl = "Aktualna optymalizacja załączenia", it = "Ottimizzazione di accensione attuale" }
+evidence = ["start-optimisation-and-p32"]
 
 [[entry]]
 circuits = ["fs1"]
@@ -6879,6 +6875,14 @@ code = "i39"
 scheme = "wtc-gb"
 source = "boiler manual 83251704, p. 47, menu Info"
 evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["bc1", "bc2"]
+message = "FlowDifferential"
+code = "P32"
+scheme = "wtc-gb"
+source = "boiler manual 83251704, p. 47, menu Paramètres; WCM-COM register list, register 34"
+evidence = "start-optimisation-and-p32"
 
 [[vendor_code]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]

@@ -10,17 +10,13 @@ namespace Wolf;
 
 @zz(0x75) // room unit of heating circuit #2 (FS)
 namespace fs2 {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h003 to h005, h023 to h025, h420 to h435): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h003 to h005, h023, h024, h420 to h435): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
   /** fault code of the room unit, 0 when no fault is pending; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model ErrorStatus is Wolf.HcErrorStatus;
-
-  /** start optimisation the room unit currently applies, in minutes; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model CurrentStartOptimisation is Wolf.HcCurrentStartOptimisation;
 
   /** hot-water switching differential (P602), below the setpoint; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -474,6 +470,9 @@ namespace fs2 {
     @factor(15)
     value: minutes;
   }
+
+  /** start optimisation the room unit currently applies, in minutes */
+  model CurrentStartOptimisation is Wolf.CurrentStartOptimisation;
 
   // The vendor service tool lists "off" below 0 and stores it as +1.0 (raw 0a 00): its write of
   // "off" sent be 02 0a 00 and nothing else (simulator write test, 2026-12-19, W2). A reading of

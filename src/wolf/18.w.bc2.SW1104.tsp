@@ -64,6 +64,10 @@ namespace bc2 {
   @Ebus.example("value -40.0", "50 22 66 86 02", "70 fe")
   model HydraulicSeparatorTemp is Wolf.HydraulicSeparatorTemp;
 
+  /** flow temperature differential of the boiler automat (P32), in K */
+  @Ebus.example("value 4.0", "50 22 84 22 00", "28 00")
+  model FlowDifferential is Wolf.FlowDifferential;
+
   // Composite read: three consecutive information temperatures read in one 50 22 telegram
   // (7-byte ID, compatible with stock ebusd); each field fills its single-register message.
 
@@ -256,11 +260,7 @@ namespace bc2 {
   model ManufacturerSettings is Wolf.HcManufacturerSettings;
 
   // --- register reads of the WCM-COM list (evidence wcm-com), answered in the register survey of
-  // 2026-11-19 on both test boilers: hypotheses h420 to h422 of the workbench ---
-
-  /** flow temperature differential of the boiler automat (P32), in K; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model FlowDifferential is Wolf.HcFlowDifferential;
+  // 2026-11-19 on both test boilers: hypotheses h421 and h422 of the workbench ---
 
   /** short-cycle lock of the boiler automat (P34), in minutes; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")

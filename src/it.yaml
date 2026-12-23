@@ -294,7 +294,7 @@ state of the module's switched output, manual or automatic, off or on; hypothesi
 outside temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established: temperatura esterna all'ingresso sonda del modulo, -100.0 quando nessuna sonda è installata; ipotesi, non accertata
 fault code of the room unit, 0 when no fault is pending; hypothesis, not established: codice guasto dell'unità ambiente, 0 quando nessun guasto è presente; ipotesi, non accertata
 switch-on advance, raw value divided by 5 as the vendor form scales it, 0 = off; unit not on the form; hypothesis, not established: anticipo di accensione, valore grezzo diviso per 5 come lo scala il modulo del costruttore, 0 = spento; unità non indicata nel modulo; ipotesi, non accertata
-start optimisation the room unit currently applies, in minutes; hypothesis, not established: ottimizzazione di accensione applicata attualmente dall'unità ambiente, in minuti; ipotesi, non accertata
+start optimisation the room unit currently applies, in minutes: ottimizzazione di accensione applicata attualmente dall'unità ambiente, in minuti
 voltage in tenths of a volt: tensione in decimi di volt
 current in tenths of a milliampere: corrente in decimi di milliampere
 raw value divided by 5: valore grezzo diviso per 5
@@ -1069,7 +1069,7 @@ use of a solar yield by the heating circuit: utilizzo di un apporto solare da pa
 "burner starts and hours since reset (info values I40 and I41), area 3 from 0xf0": "avviamenti e ore del bruciatore dall'azzeramento (valori info I40 e I41), area 3 da 0xf0"
 "burner starts since reset (info value I40)": "avviamenti bruciatore dall'azzeramento (valore info I40)"
 "burner operating hours since reset (info value I41)": "ore di funzionamento bruciatore dall'azzeramento (valore info I41)"
-"flow temperature differential of the boiler automat (P32), in K; hypothesis, not established": "differenziale della temperatura di mandata dell'automa caldaia (P32), in K; ipotesi, non accertata"
+"flow temperature differential of the boiler automat (P32), in K": "differenziale della temperatura di mandata dell'automa caldaia (P32), in K"
 "short-cycle lock of the boiler automat (P34), in minutes; hypothesis, not established": "blocco dei cicli brevi dell'automa caldaia (P34), in minuti; ipotesi, non accertata"
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "carico massimo per l'acqua calda dell'automa caldaia (P38), in %; ipotesi, non accertata"
 "hot-water switching differential (P602), below the setpoint; hypothesis, not established": "differenziale di commutazione dell'acqua calda (P602), sotto il setpoint; ipotesi, non accertata"

@@ -340,6 +340,14 @@ model SupplyMinTemp is CrcRead<temp10>;
 @ext(0xb1, 0x10, 0x01)
 model SwitchOnRuntime is CrcRead<minutes>;
 
+/** start optimisation the room unit currently applies (register 315) */
+@ext(0x31, 0x3b, 0x01)
+model CurrentStartOptimisation is CrcRead<minutes>;
+
+/** flow temperature differential of the boiler automat (P32, register 34) */
+@ext(0x84, 0x22, 0x00)
+model FlowDifferential is CrcRead<diff10>;
+
 /** outside temperature below which the frost protection starts */
 @ext(0xb2, 0xbe, 0x02)
 model FrostProtectionLimitTemp is CrcRead<otemp10>;
