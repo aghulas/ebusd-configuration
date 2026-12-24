@@ -1144,3 +1144,5 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: programma di ricircolo,
 "eBUS supply (parameter P71)": "alimentazione eBUS (parametro P71)"
 "flue gas damper (parameter P11)": "serranda fumi (parametro P11)"
 "function of the output MFA1 (parameter P13)": "funzione dell'uscita MFA1 (parametro P13)"
+collector power raw value: Potenza collettore (grezza)
+solar controller error bits: Bit di errore regolatore solare
