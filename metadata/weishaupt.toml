@@ -994,7 +994,7 @@ functionmfa = { label = { en = "Function of MFA (P13)", fr = "Fonction de MFA (P
 functionva = { label = { en = "Function of VA (P14)", fr = "Fonction de VA (P14)", de = "Funktion variabler Ausgang VA (P14)", nl = "Functie variabele uitgang VA (P14)", pl = "Funkcja VA (P14)", it = "Funzione di VA (P14)" } }
 
 # The other stored settings of the WTC-A 03.15 (after 4.5.0), here and at the end of the blocks above:
-# the labels of ga12 and ga306. The labels of the seven entries proposed 2026-12-24, not accepted yet.
+# the labels of ga12 and ga306. The labels of the seven entries: accepted by the owner on 2026-12-24.
 [fields.ga315_installerparameters15]
 include = "memory"
 dhwloadtimemax = { label = { en = "Maximum hot-water load time (P52)", fr = "Durée maximale de charge ECS (P52)", de = "Maximale Warmwasser-Ladezeit (P52)", nl = "Maximale warmwater-laadtijd (P52)", pl = "Maksymalny czas ładowania CWU (P52)", it = "Tempo massimo di carica ACS (P52)" } }
