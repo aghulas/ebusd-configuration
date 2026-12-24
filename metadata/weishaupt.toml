@@ -732,7 +732,7 @@ fanspeedactual = { label = { en = "Fan actual speed", fr = "Vitesse réelle du v
 include = "memory"
 fanpwm = { label = { en = "Fan PWM signal", fr = "Signal PWM du ventilateur", de = "PWM-Signal Gebläse", nl = "PWM-signaal ventilator", pl = "Sygnał PWM wentylatora", it = "Segnale PWM ventilatore" } }
 
-# Batch 11: h458 to h497, and two counters. Labels provisional: not yet read by the owner.
+# Batch 11: h458 to h497, and two counters. Labels accepted by the owner on 2026-12-24.
 
 [fields.ga_automateventcounters]
 include = "memory"
