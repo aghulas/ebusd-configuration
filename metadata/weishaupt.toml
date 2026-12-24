@@ -94,7 +94,7 @@ Sun = { en = "Sunday", fr = "dimanche", de = "Sonntag", nl = "zondag", pl = "Nie
 [values]
 # Hypotheses (level NOT_YET_CONFIRMED, docs/test-channel.md of the workbench): entries of the value
 # lists of hypothesis messages, as the vendor service tool's forms name them; provisional
-StandbyFrostProtection = { en = "Standby with frost protection", fr = "Veille avec protection hors-gel", de = "Standby mit Frostschutz", nl = "Stand-by met vorstbeveiliging", pl = "Czuwanie z ochroną przed zamarzaniem", it = "Standby con protezione antigelo", provisional = true }
+StandbyFrostProtection = { en = "Standby with frost protection", fr = "Veille avec protection hors-gel", de = "Standby mit Frostschutz", nl = "Stand-by met vorstbeveiliging", pl = "Czuwanie z ochroną przed zamarzaniem", it = "Standby con protezione antigelo" }
 SetbackLevel = { en = "Setback level", fr = "Niveau réduit", de = "Absenkniveau", nl = "Verlaagd niveau", pl = "Poziom obniżony", it = "Livello ridotto", provisional = true }
 HeatSourceLock = { en = "Heat source lock", fr = "Blocage du générateur", de = "Wärmeerzeugersperre", nl = "Blokkering warmteopwekker", pl = "Blokada źródła ciepła", it = "Blocco del generatore di calore", provisional = true }
 CirculationRequest = { en = "Circulation request", fr = "Demande de bouclage", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo", provisional = true }
@@ -242,6 +242,16 @@ HeatingPump = { en = "Heating pump", fr = "Circulateur de chauffage", de = "Heiz
 CirculationPumpByRoomUnit = { en = "Circulation pump by the room unit", fr = "Circulateur de bouclage ECS via WCM-FS", de = "Zirkulationspumpe über WCM-FS", nl = "Circulatiepomp via WCM-FS", pl = "Pompa cyrkulacyjna przez WCM-FS", it = "Pompa di ricircolo tramite WCM-FS" }
 HeatingPumpByRoomUnit = { en = "Heating pump by the room unit", fr = "Circulateur de chauffage via WCM-FS", de = "Heizkreispumpe über WCM-FS", nl = "Verwarmingspomp via WCM-FS", pl = "Pompa obiegu grzewczego przez WCM-FS", it = "Pompa riscaldamento tramite WCM-FS" }
 ContinuousVoltage = { en = "Continuous voltage", fr = "Tension continue", de = "Dauerspannung", nl = "Continue spanning", pl = "Napięcie ciągłe", it = "Tensione continua" }
+
+# Settings of a WTC-GB found on a simulated bus: function of the input H1 (P16) and mode of the
+# pump control (P43), from the boiler manual; labels accepted by the owner on 2026-12-24.
+# BurnerLock (P17) accepted by the owner on 2026-12-24.
+BurnerLock = { en = "Burner lock", fr = "Verrouillage brûleur", de = "Brennersperre", nl = "Brandervergrendeling", pl = "Blokada palnika", it = "Blocco bruciatore" }
+HeatingReducedNormal = { en = "Heating reduced / normal", fr = "Chauffage réduit / normal", de = "Heizung Absenk / Normal", nl = "Verwarming verlaagd / normaal", pl = "Ogrzewanie obniżone / normalne", it = "Riscaldamento ridotto / normale" }
+BurnerRating = { en = "By burner rating", fr = "Selon la puissance du brûleur", de = "Nach Brennerleistung", nl = "Volgens brandervermogen", pl = "Według mocy palnika", it = "Secondo la potenza del bruciatore" }
+FlowReturnDifference = { en = "By flow / return difference", fr = "Selon l'écart départ / retour", de = "Nach Spreizung Vorlauf / Rücklauf", nl = "Volgens verschil vertrek / retour", pl = "Według różnicy zasilanie / powrót", it = "Secondo la differenza mandata / ritorno" }
+LowLossHeader = { en = "By low-loss header", fr = "Selon la bouteille de découplage", de = "Nach hydraulischer Weiche", nl = "Volgens evenwichtsfles", pl = "Według sprzęgła hydraulicznego", it = "Secondo il separatore idraulico" }
+PlateHeatExchanger = { en = "By plate heat exchanger", fr = "Selon l'échangeur à plaques", de = "Nach Plattenwärmetauscher", nl = "Volgens platenwisselaar", pl = "Według wymiennika płytowego", it = "Secondo lo scambiatore a piastre" }
 
 # --- devices -----------------------------------------------------------------------------
 # One device per controller. The circuit em1 (address 50) is the direct heating circuit of the
@@ -757,6 +767,20 @@ include = "memory"
 frostprotectiontemp = { label = { en = "Frost protection of the installation (P23)", fr = "Protection hors-gel de l'installation (P23)", de = "Anlagenfrostschutz (P23)", nl = "Vorstbeveiliging installatie (P23)", pl = "Ochrona instalacji przed zamarzaniem (P23)", it = "Protezione antigelo impianto (P23)" } }
 functionmfa2 = { label = { en = "Function of MFA2 (P14)", fr = "Fonction de MFA2 (P14)", de = "Funktion variabler Ausgang MFA2 (P14)", nl = "Functie variabele uitgang MFA2 (P14)", pl = "Funkcja MFA2 (P14)", it = "Funzione di MFA2 (P14)" } }
 functionva1 = { label = { en = "Function of VA1 (P15)", fr = "Fonction de VA1 (P15)", de = "Funktion variabler Ausgang VA1 (P15)", nl = "Functie variabele uitgang VA1 (P15)", pl = "Funkcja VA1 (P15)", it = "Funzione di VA1 (P15)" } }
+
+[fields.installerparameters8]
+include = "memory"
+pumpcontrolmode = { label = { en = "Pump control mode (P43)", fr = "Mode de régulation du circulateur (P43)", de = "Art der Pumpenregelung (P43)", nl = "Soort pompregeling (P43)", pl = "Tryb regulacji pompy (P43)", it = "Modo di regolazione pompa (P43)" } }
+ebussupply = { label = { en = "eBUS supply (P71)", fr = "Alimentation eBUS (P71)", de = "eBUS-Speisung (P71)", nl = "eBus-voeding (P71)", pl = "Zasilanie eBUS (P71)", it = "Alimentazione eBUS (P71)" } }
+gastype = { label = { en = "Gas type (P11)", fr = "Type de gaz (P11)", de = "Gasart (P11)", nl = "Gassoort (P11)", pl = "Rodzaj gazu (P11)", it = "Tipo di gas (P11)" } }
+fluegasdamper = { label = { en = "Flue-gas damper (P11)", fr = "Clapet de fumées (P11)", de = "Abgasklappe (P11)", nl = "Rookgasklep (P11)", pl = "Klapa spalin (P11)", it = "Serranda fumi (P11)" } }
+outsidetempcorrection = { label = { en = "Outside sensor correction (P20)", fr = "Correction de la sonde extérieure (P20)", de = "Außenfühler-Korrektur (P20)", nl = "Buitenvoeler-correctie (P20)", pl = "Korekta czujnika zewnętrznego (P20)", it = "Correzione sonda esterna (P20)" } }
+
+[fields.installerparameters9]
+include = "memory"
+functionh1 = { label = { en = "Function of H1 (P16)", fr = "Fonction de H1 (P16)", de = "Funktion Eingang H1 (P16)", nl = "Functie ingang H1 (P16)", pl = "Funkcja H1 (P16)", it = "Funzione di H1 (P16)" } }
+functionh2 = { label = { en = "Function of H2 (P17)", fr = "Fonction de H2 (P17)", de = "Funktion Eingang H2 (P17)", nl = "Functie ingang H2 (P17)", pl = "Funkcja H2 (P17)", it = "Funzione di H2 (P17)" } }
+functionmfa1 = { label = { en = "Function of MFA1 (P13)", fr = "Fonction de MFA1 (P13)", de = "Funktion variabler Ausgang MFA1 (P13)", nl = "Functie variabele uitgang MFA1 (P13)", pl = "Funkcja MFA1 (P13)", it = "Funzione di MFA1 (P13)" } }
 
 # Oil boiler WTC-OB (08.w.ob.HW5103): labels proposed 2026-12-14, accepted by the owner 2026-12-14.
 [fields.ob_installerparameters1]
@@ -1820,6 +1844,26 @@ label = { en = "Frost protection, inputs and outputs", fr = "Hors-gel, entrées 
 fields = "installerparameters7"
 poll = "on_demand"
 evidence = ["bc-packed-parameters", "bc-installer-parameters", "on-site-displays-2026-11-29", "larger-cascades"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "InstallerParameters8"
+kind = "setting"
+menu = "specialist"
+label = { en = "Gas type, pump control mode, outside sensor correction, eBUS supply", fr = "Type de gaz, mode du circulateur, correction de sonde, alimentation eBUS", de = "Gasart, Pumpenregelung, Fühlerkorrektur, eBUS-Speisung", nl = "Gassoort, pompregeling, voelercorrectie, eBus-voeding", pl = "Rodzaj gazu, regulacja pompy, korekta czujnika, zasilanie eBUS", it = "Tipo di gas, regolazione pompa, correzione sonda, alimentazione eBUS" }
+fields = "installerparameters8"
+poll = "on_demand"
+evidence = ["bc-packed-parameters-simulator-2026-12-24", "bc-packed-parameters", "bc-installer-parameters", "larger-cascades"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "InstallerParameters9"
+kind = "setting"
+menu = "specialist"
+label = { en = "Functions of MFA1, H1 and H2 (without flue-gas damper)", fr = "Fonctions de MFA1, H1 et H2 (sans clapet de fumées)", de = "Funktionen MFA1, H1 und H2 (ohne Abgasklappe)", nl = "Functies MFA1, H1 en H2 (zonder rookgasklep)", pl = "Funkcje MFA1, H1 i H2 (bez klapy spalin)", it = "Funzioni di MFA1, H1 e H2 (senza serranda fumi)" }
+fields = "installerparameters9"
+poll = "on_demand"
+evidence = ["bc-packed-parameters-simulator-2026-12-24", "bc-packed-parameters", "bc-installer-parameters", "larger-cascades"]
 
 [[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]

@@ -1317,12 +1317,13 @@ model InstallerParameters5 {
 /*
  * Parameters of the same block that share a byte with another one. The bits are those of the
  * vendor tool's symbol table for this automat, and each decodes both test boilers' bytes to the
- * value displayed for it (evidence bc-packed-parameters of the workbench). They stand in two reads
- * of their own, so that no field of InstallerParameters1 to 5 moves. The bytes are on record from
- * the reads of those five; a request of these two IDs has not been seen answered.
- * Left out: P13 and P16, whose bits hold 2 and 1 while the display shows 9 and 4, the values fixed
- * by the flue gas damper; P20 and P34, seen only as 0 and off; P10, P11, P43, P47 and P71, whose bits
- * are not established.
+ * value displayed for it (evidence bc-packed-parameters of the workbench). They stand in reads of
+ * their own, so that no field of InstallerParameters1 to 5 moves. The bytes are on record from the
+ * reads of those five; a request of these IDs has not been seen answered.
+ * The bits of P11, P13, P16, P17, P20, P43 and P71 were found with the vendor tool on a simulated
+ * bus (evidence bc-packed-parameters-simulator-2026-12-24).
+ * Left out: P34, seen only as off; P10, whose bits are not established; P47 (EEPROM 0x4b, low
+ * bits), of which the vendor tool shows three bits while the manual gives 1 to 12 K.
  */
 
 /** Interval of the pump control (P49) in s: the raw value times 2. */
@@ -1397,7 +1398,7 @@ enum _frostProtectionGb {
   `10`: 14,
 }
 
-/** Function of the outputs MFA2 (P14) and VA1 (P15) of a WTC-GB; 8 for MFA2 only. */
+/** Function of the outputs MFA1 (P13), MFA2 (P14) and VA1 (P15) of a WTC-GB; 8 not for VA1. */
 enum _boilerOutputFunction {
   OperationSignal: 0,
   FaultSignal: 1,
@@ -1451,8 +1452,7 @@ model InstallerParameters7 {
   @unit("°C")
   FrostProtectionTemp: BI0_5;
 
-  // EEPROM 0x47 holds P16 and P17, 0x48 also P13: the settings chosen, not those in effect. With a
-  // flue gas damper (P11) the boiler imposes 9, 4 and 4 whatever is stored, so no field is made of them.
+  // EEPROM 0x47 holds P16 and P17, 0x48 also P13: in InstallerParameters9, on a condition.
   @maxLength(5)
   ign2: IGN;
 
@@ -1463,6 +1463,88 @@ model InstallerParameters7 {
   /** function of the output VA1 (parameter P15) */
   @values(_boilerOutputFunction)
   FunctionVA1: BI0_4;
+}
+
+/** Mode of the pump control (P43) of a WTC-GB: 1 to 4 on the display, in this order. */
+enum _pumpControlMode {
+  BurnerRating: 0,
+  FlowReturnDifference: 1,
+  LowLossHeader: 2,
+  PlateHeatExchanger: 3,
+}
+
+/** Gas type (P11) of a WTC-GB; the flue gas damper has a bit of its own. */
+enum _gasTypeGb {
+  naturalGas: 0,
+  liquefiedGas: 1,
+}
+
+/** Function of the input H1 (P16) of a WTC-GB: 0, 1 and 3 on the display, in this order. */
+enum _boilerInputH1Function {
+  HeatingRelease: 0,
+  HeatingReducedNormal: 1,
+  StandbyFrostProtection: 2,
+}
+
+/**
+ * Function of the input H2 (P17) of a WTC-GB: 0, 2 and 3 on the display, in this order. The manual
+ * also gives 5, condensate neutraliser; the vendor tool shows no text for the stored 7.
+ */
+enum _boilerInputH2Function {
+  DHWRelease: 4,
+  SpecialLevel: 5,
+  BurnerLock: 6,
+}
+
+/** Heating-specialist parameters that share a byte, EEPROM 0x4b to 0x4e, and the byte 0x23. */
+@inherit(memr)
+@ext(0xf3, 0x32, 0x4b, 0x02, 0x23)
+model InstallerParameters8 {
+  // EEPROM 0x4b, bits 6 and 7; the low bits are P47.
+  /** mode of the pump control (parameter P43) */
+  @values(_pumpControlMode)
+  PumpControlMode: BI6_2;
+
+  @maxLength(2)
+  ign1: IGN;
+
+  /** eBUS supply (parameter P71) */
+  @values(_onoff)
+  EbusSupply: BI0;
+
+  /** gas type (parameter P11) */
+  @values(_gasTypeGb)
+  GasType: BI1;
+
+  // The condition of InstallerParameters9 tests this field.
+  /** flue gas damper (parameter P11) */
+  @values(_onoff)
+  FlueGasDamper: BI2;
+
+  /** outside sensor correction (parameter P20) */
+  @unit("K")
+  OutsideTempCorrection: SCH;
+}
+
+/**
+ * Functions chosen for MFA1, H1 and H2, EEPROM 0x47 and 0x48. With a flue gas damper (P11) the boiler
+ * imposes 9, 4 and 4 whatever is stored: each boiler file reads this only without a damper.
+ */
+@inherit(memr)
+@ext(0x4f, 0x12, 0x47)
+model InstallerParameters9 {
+  /** function of the input H1 (parameter P16) */
+  @values(_boilerInputH1Function)
+  FunctionH1: BI0_4;
+
+  /** function of the input H2 (parameter P17) */
+  @values(_boilerInputH2Function)
+  FunctionH2: BI4_4;
+
+  // EEPROM 0x48, low nibble; the high one is P14, in InstallerParameters7.
+  /** function of the output MFA1 (parameter P13) */
+  @values(_boilerOutputFunction)
+  FunctionMFA1: BI0_4;
 }
 
 // Signed tenths: outside sensors, and registers that answer -100.0 when no sensor is fitted.

@@ -177,6 +177,13 @@ namespace bc2 {
   /** heating-specialist parameters P14, P15 and P23, EEPROM 0x3e to 0x49 */
   model InstallerParameters7 is Wolf.InstallerParameters7;
 
+  /** heating-specialist parameters P11, P20, P43 and P71, EEPROM 0x4b to 0x4e and 0x23 */
+  model InstallerParameters8 is Wolf.InstallerParameters8;
+
+  /** heating-specialist parameters P13, P16 and P17, EEPROM 0x47 and 0x48, on a boiler without flue gas damper */
+  @condition(InstallerParameters8.FlueGasDamper, "0")
+  model InstallerParameters9 is Wolf.InstallerParameters9;
+
   // --- Fault counters, EEPROM 0x0196 to 0x01d7 ---
 
   /** fault counters, numbers 57 to 51 */
