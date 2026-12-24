@@ -179,7 +179,7 @@ namespace bc1 {
   /** heating-specialist parameters P40, P49 and P51, EEPROM 0x30 to 0x3b */
   model InstallerParameters6 is Wolf.InstallerParameters6;
 
-  /** heating-specialist parameters P14, P15, P17 and P23, EEPROM 0x3e to 0x49 */
+  /** heating-specialist parameters P14, P15 and P23, EEPROM 0x3e to 0x49 */
   model InstallerParameters7 is Wolf.InstallerParameters7;
 
   // --- Fault counters, EEPROM 0x0196 to 0x01d7 ---

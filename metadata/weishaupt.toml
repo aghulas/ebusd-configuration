@@ -234,17 +234,14 @@ PWM = { en = "PWM", fr = "PWM", de = "PWM", nl = "PWM", pl = "PWM", it = "PWM" }
 Off = { en = "Off", fr = "Arrêt", de = "Aus", nl = "Uit", pl = "Wył.", it = "Spento" }
 SupplyMax = { en = "Maximum flow", fr = "Départ max.", de = "Vorlauf max.", nl = "Vertrek max.", pl = "Maksymalne zasilanie", it = "Mandata massima" }
 
-# Functions of the outputs MFA2 and VA1 and of the input H2 of a WTC-GB (P14, P15, P17): the
-# lists of the boiler manual; labels accepted by the owner on 2026-12-24
+# Functions of the outputs MFA2 and VA1 of a WTC-GB (P14, P15): the
+# list of the boiler manual; labels accepted by the owner on 2026-12-24
 OperationSignal = { en = "Operation signal", fr = "Signal de fonctionnement", de = "Betriebsmeldung", nl = "Bedrijfsmelding", pl = "Sygnał pracy", it = "Segnale di funzionamento" }
 FaultSignal = { en = "Fault signal", fr = "Report de défaut", de = "Störmeldung", nl = "Storingsmelding", pl = "Sygnał usterki", it = "Segnale di guasto" }
 HeatingPump = { en = "Heating pump", fr = "Circulateur de chauffage", de = "Heizkreispumpe", nl = "Verwarmingspomp", pl = "Pompa obiegu grzewczego", it = "Pompa riscaldamento" }
 CirculationPumpByRoomUnit = { en = "Circulation pump by the room unit", fr = "Circulateur de bouclage ECS via WCM-FS", de = "Zirkulationspumpe über WCM-FS", nl = "Circulatiepomp via WCM-FS", pl = "Pompa cyrkulacyjna przez WCM-FS", it = "Pompa di ricircolo tramite WCM-FS" }
 HeatingPumpByRoomUnit = { en = "Heating pump by the room unit", fr = "Circulateur de chauffage via WCM-FS", de = "Heizkreispumpe über WCM-FS", nl = "Verwarmingspomp via WCM-FS", pl = "Pompa obiegu grzewczego przez WCM-FS", it = "Pompa riscaldamento tramite WCM-FS" }
 ContinuousVoltage = { en = "Continuous voltage", fr = "Tension continue", de = "Dauerspannung", nl = "Continue spanning", pl = "Napięcie ciągłe", it = "Tensione continua" }
-BurnerLock = { en = "Burner lock", fr = "Verrouillage brûleur", de = "Brennersperre", nl = "Brandervergrendeling", pl = "Blokada palnika", it = "Blocco bruciatore" }
-FlueGasDamper = { en = "Flue-gas damper", fr = "Clapet de fumées", de = "Abgasklappe", nl = "Rookgasklep", pl = "Klapa spalin", it = "Serranda fumi" }
-CondensateNeutraliser = { en = "Condensate neutraliser", fr = "Neutralisateur de condensats", de = "Kondensat-Neutralisation", nl = "Condensaatneutralisatie", pl = "Neutralizator kondensatu", it = "Neutralizzatore di condensa" }
 
 # --- devices -----------------------------------------------------------------------------
 # One device per controller. The circuit em1 (address 50) is the direct heating circuit of the
@@ -746,7 +743,7 @@ pumprunondhw = { label = { en = "Pump run-on, hot water (P42)", fr = "Post-fonct
 include = "memory"
 boileraddress = { label = { en = "Boiler address (P12)", fr = "Adresse chaudière (P12)", de = "Geräteadresse (P12)", nl = "Toesteladres (P12)", pl = "Adres kotła (P12)", it = "Indirizzo caldaia (P12)" } }
 
-# P14, P15, P17, P23, P40, P49 and P51 of the WTC-GB, each a part of a byte: P14, P15, P17 and P40 with
+# P14, P15, P23, P40, P49 and P51 of the WTC-GB, each a part of a byte: P14, P15 and P40 with
 # the labels of the oil boiler, P51 with that of ga306, P23 and P49 accepted by the owner on
 # 2026-12-24.
 [fields.installerparameters6]
@@ -758,7 +755,6 @@ dhwswitchdiff = { label = { en = "Hot-water switching difference (P51)", fr = "D
 [fields.installerparameters7]
 include = "memory"
 frostprotectiontemp = { label = { en = "Frost protection of the installation (P23)", fr = "Protection hors-gel de l'installation (P23)", de = "Anlagenfrostschutz (P23)", nl = "Vorstbeveiliging installatie (P23)", pl = "Ochrona instalacji przed zamarzaniem (P23)", it = "Protezione antigelo impianto (P23)" } }
-functionh2 = { label = { en = "Function of H2 (P17)", fr = "Fonction de H2 (P17)", de = "Funktion Eingang H2 (P17)", nl = "Functie ingang H2 (P17)", pl = "Funkcja H2 (P17)", it = "Funzione di H2 (P17)" } }
 functionmfa2 = { label = { en = "Function of MFA2 (P14)", fr = "Fonction de MFA2 (P14)", de = "Funktion variabler Ausgang MFA2 (P14)", nl = "Functie variabele uitgang MFA2 (P14)", pl = "Funkcja MFA2 (P14)", it = "Funzione di MFA2 (P14)" } }
 functionva1 = { label = { en = "Function of VA1 (P15)", fr = "Fonction de VA1 (P15)", de = "Funktion variabler Ausgang VA1 (P15)", nl = "Functie variabele uitgang VA1 (P15)", pl = "Funkcja VA1 (P15)", it = "Funzione di VA1 (P15)" } }
 

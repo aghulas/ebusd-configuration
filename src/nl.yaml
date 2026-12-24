@@ -1143,7 +1143,7 @@ circulation program, Sunday slot 1; em1 CircProgramSun1: circulatieprogramma, zo
 circulation program, Sunday slot 2; em1 CircProgramSun2: circulatieprogramma, zondag, tijdvenster 2; em1 CircProgramSun2
 circulation program, Sunday slot 3; em1 CircProgramSun3: circulatieprogramma, zondag, tijdvenster 3; em1 CircProgramSun3
 "heating-specialist parameters P40, P49 and P51, EEPROM 0x30 to 0x3b": "parameters van het vakmanmenu P40, P49 en P51, EEPROM 0x30 tot 0x3b"
-"heating-specialist parameters P14, P15, P17 and P23, EEPROM 0x3e to 0x49": "parameters van het vakmanmenu P14, P15, P17 en P23, EEPROM 0x3e tot 0x49"
+"heating-specialist parameters P14, P15 and P23, EEPROM 0x3e to 0x49": "parameters van het vakmanmenu P14, P15 en P23, EEPROM 0x3e tot 0x49"
 "interval of the pump control (parameter P49)": "regelinterval van de pomp (parameter P49)"
 "continuous run of the pump in heating operation (parameter P40)": "continue werking van de pomp bij verwarming (parameter P40)"
 "frost protection of the installation (parameter P23)": "vorstbeveiliging van de installatie (parameter P23)"

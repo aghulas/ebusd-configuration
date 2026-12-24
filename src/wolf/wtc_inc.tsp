@@ -1409,15 +1409,6 @@ enum _boilerOutputFunction {
   ContinuousVoltage: 8,
 }
 
-/** Function of the input H2 (P17) of a WTC-GB. */
-enum _boilerInputH2Function {
-  DHWRelease: 0,
-  SpecialLevel: 2,
-  BurnerLock: 3,
-  FlueGasDamper: 4,
-  CondensateNeutraliser: 5,
-}
-
 /** Heating-specialist parameters that share a byte, EEPROM 0x30 to 0x3b. */
 @inherit(memr)
 @ext(0xf4, 0xb2, 0x30)
@@ -1460,12 +1451,10 @@ model InstallerParameters7 {
   @unit("°C")
   FrostProtectionTemp: BI0_5;
 
-  @maxLength(4)
+  // EEPROM 0x47 holds P16 and P17, 0x48 also P13: the settings chosen, not those in effect. With a
+  // flue gas damper (P11) the boiler imposes 9, 4 and 4 whatever is stored, so no field is made of them.
+  @maxLength(5)
   ign2: IGN;
-
-  /** function of the input H2 (parameter P17) */
-  @values(_boilerInputH2Function)
-  FunctionH2: BI4_4;
 
   /** function of the output MFA2 (parameter P14) */
   @values(_boilerOutputFunction)

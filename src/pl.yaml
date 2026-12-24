@@ -1133,7 +1133,7 @@ circulation program, Sunday slot 1; em1 CircProgramSun1: program cyrkulacji, nie
 circulation program, Sunday slot 2; em1 CircProgramSun2: program cyrkulacji, niedziela, przedział czasowy 2; em1 CircProgramSun2
 circulation program, Sunday slot 3; em1 CircProgramSun3: program cyrkulacji, niedziela, przedział czasowy 3; em1 CircProgramSun3
 "heating-specialist parameters P40, P49 and P51, EEPROM 0x30 to 0x3b": "parametry serwisowe P40, P49 i P51, EEPROM od 0x30 do 0x3b"
-"heating-specialist parameters P14, P15, P17 and P23, EEPROM 0x3e to 0x49": "parametry serwisowe P14, P15, P17 i P23, EEPROM od 0x3e do 0x49"
+"heating-specialist parameters P14, P15 and P23, EEPROM 0x3e to 0x49": "parametry serwisowe P14, P15 i P23, EEPROM od 0x3e do 0x49"
 "interval of the pump control (parameter P49)": "interwał regulacji pompy (parametr P49)"
 "continuous run of the pump in heating operation (parameter P40)": "praca ciągła pompy w trybie ogrzewania (parametr P40)"
 "frost protection of the installation (parameter P23)": "ochrona instalacji przed zamarzaniem (parametr P23)"
