@@ -104,6 +104,14 @@ namespace Room_inc {
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
+  /** solar recovery during the legionella protection; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model LegionellaSolar is Wolf.HcLegionellaSolar;
+
+  /** circulation pump during the legionella protection of a room unit; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model CircWithLegionella is Wolf.HcUnitCircWithLegionella;
+
   /** enables the hot-water setpoints, off or on; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model DHWSetpointEnable is Wolf.HcDHWSetpointEnable;

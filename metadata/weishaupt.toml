@@ -732,6 +732,70 @@ fanspeedactual = { label = { en = "Fan actual speed", fr = "Vitesse réelle du v
 include = "memory"
 fanpwm = { label = { en = "Fan PWM signal", fr = "Signal PWM du ventilateur", de = "PWM-Signal Gebläse", nl = "PWM-signaal ventilator", pl = "Sygnał PWM wentylatora", it = "Segnale PWM ventilatore" } }
 
+# Batch 11: h458 to h497, and two counters. Labels provisional: not yet read by the owner.
+
+[fields.ga_automateventcounters]
+include = "memory"
+burnerhourstoday = { label = { en = "Burner hours today", fr = "Heures brûleur du jour", de = "Brennerstunden heute", nl = "Branderuren vandaag", pl = "Godziny palnika dzisiaj", it = "Ore bruciatore oggi" } }
+ignitionstoday = { label = { en = "Ignitions today", fr = "Allumages du jour", de = "Zündungen heute", nl = "Ontstekingen vandaag", pl = "Zapłony dzisiaj", it = "Accensioni oggi" } }
+poweroncount = { label = { en = "Mains switch-ons", fr = "Mises sous tension", de = "Netz-Einschaltungen", nl = "Inschakelingen van de netspanning", pl = "Załączenia zasilania sieciowego", it = "Inserimenti rete" } }
+
+[fields.ga_totalcounters]
+include = "memory"
+operatinghours = { label = { en = "Operating hours", fr = "Heures de fonctionnement", de = "Betriebsstunden", nl = "Werkingsuren", pl = "Godziny pracy", it = "Ore di funzionamento" } }
+burnerhours = { label = { en = "Burner hours", fr = "Heures brûleur", de = "Brennerstunden", nl = "Branderuren", pl = "Godziny pracy palnika", it = "Ore bruciatore" } }
+burnerstarts = { label = { en = "Burner starts", fr = "Démarrages du brûleur", de = "Brennerstarts", nl = "Branderstarts", pl = "Starty palnika", it = "Avviamenti bruciatore" } }
+
+[fields.ga_usersettings]
+include = "memory"
+supplysetpointnormal = { label = { en = "Flow setpoint, normal", fr = "Consigne de départ, normal", de = "Vorlaufsollwert, normal", nl = "Gewenste vertrektemperatuur, normaal", pl = "Zadana temperatura zasilania, normalna", it = "Setpoint di mandata, normale" } }
+supplysetpointsetback = { label = { en = "Flow setpoint, setback", fr = "Consigne de départ, réduit", de = "Vorlaufsollwert, Absenkung", nl = "Gewenste vertrektemperatuur, verlaagd", pl = "Zadana temperatura zasilania, obniżona", it = "Setpoint di mandata, ridotto" } }
+summerwintertemp = { label = { en = "Summer/winter changeover", fr = "Commutation été/hiver", de = "Umschaltung Sommer/Winter", nl = "Omschakeling zomer/winter", pl = "Przełączanie lato/zima", it = "Commutazione estate/inverno" } }
+summerwinterflag = { label = { en = "Summer/winter flag", fr = "Indicateur été/hiver", de = "Kennbit Sommer/Winter", nl = "Zomer/winter-bit", pl = "Bit lato/zima", it = "Bit estate/inverno" } }
+dhwsetpoint = { label = { en = "Hot-water setpoint", fr = "Consigne d'eau chaude", de = "Warmwassersollwert", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda" } }
+roomsetpointnormal = { label = { en = "Room setpoint, normal", fr = "Consigne d'ambiance, normal", de = "Raumsollwert, normal", nl = "Gewenste ruimtetemperatuur, normaal", pl = "Zadana temperatura pomieszczenia, normalna", it = "Setpoint ambiente, normale" } }
+roomsetpointsetback = { label = { en = "Room setpoint, setback", fr = "Consigne d'ambiance, réduit", de = "Raumsollwert, Absenkung", nl = "Gewenste ruimtetemperatuur, verlaagd", pl = "Zadana temperatura pomieszczenia, obniżona", it = "Setpoint ambiente, ridotto" } }
+
+[fields.ob_faultcountergroup]
+include = "memory"
+"fault(?P<n>\\d+)" = { label = { en = "Fault F{n} counter", fr = "Compteur du défaut F{n}", de = "Zähler des Fehlers F{n}", nl = "Teller van fout F{n}", pl = "Licznik usterki F{n}", it = "Contatore guasto F{n}" } }
+"warning(?P<n>\\d+)" = { label = { en = "Warning W{n} counter", fr = "Compteur de l'alarme W{n}", de = "Zähler der Warnung W{n}", nl = "Teller van waarschuwing W{n}", pl = "Licznik ostrzeżenia W{n}", it = "Contatore avviso W{n}" } }
+
+[fields.ob_faultcountergroup_f]
+include = "memory"
+"fault(?P<n>\\d+)" = { label = { en = "Fault F{n} counter", fr = "Compteur du défaut F{n}", de = "Zähler des Fehlers F{n}", nl = "Teller van fout F{n}", pl = "Licznik usterki F{n}", it = "Contatore guasto F{n}" } }
+
+[fields.ob_startstatistics]
+include = "memory"
+shutoffs1 = { label = { en = "Shut-offs, first kind", fr = "Coupures, premier type", de = "Abschaltungen, erste Art", nl = "Uitschakelingen, eerste soort", pl = "Wyłączenia, pierwszy rodzaj", it = "Spegnimenti, primo tipo" } }
+shutoffs2 = { label = { en = "Shut-offs, second kind", fr = "Coupures, second type", de = "Abschaltungen, zweite Art", nl = "Uitschakelingen, tweede soort", pl = "Wyłączenia, drugi rodzaj", it = "Spegnimenti, secondo tipo" } }
+warmstarts = { label = { en = "Warm starts", fr = "Démarrages à chaud", de = "Warmstarts", nl = "Warme starts", pl = "Starty na ciepło", it = "Avviamenti a caldo" } }
+coldstarts = { label = { en = "Cold starts", fr = "Démarrages à froid", de = "Kaltstarts", nl = "Koude starts", pl = "Starty na zimno", it = "Avviamenti a freddo" } }
+
+[fields.bc_usersettings]
+include = "memory"
+supplysetpointnormal = { label = { en = "Flow setpoint, normal", fr = "Consigne de départ, normal", de = "Vorlaufsollwert, normal", nl = "Gewenste vertrektemperatuur, normaal", pl = "Zadana temperatura zasilania, normalna", it = "Setpoint di mandata, normale" } }
+supplysetpointsetback = { label = { en = "Flow setpoint, setback", fr = "Consigne de départ, réduit", de = "Vorlaufsollwert, Absenkung", nl = "Gewenste vertrektemperatuur, verlaagd", pl = "Zadana temperatura zasilania, obniżona", it = "Setpoint di mandata, ridotto" } }
+dhwsetpoint = { label = { en = "Hot-water setpoint", fr = "Consigne d'eau chaude", de = "Warmwassersollwert", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda" } }
+summerwinterbyte = { label = { en = "Summer/winter byte", fr = "Octet été/hiver", de = "Sommer/Winter-Byte", nl = "Zomer/winter-byte", pl = "Bajt lato/zima", it = "Byte estate/inverno" } }
+
+[fields.bc_erroreventcounters]
+include = "memory"
+wrongaddress = { label = { en = "Wrong addresses", fr = "Adresses erronées", de = "Falsche Adressen", nl = "Verkeerde adressen", pl = "Błędne adresy", it = "Indirizzi errati" } }
+unknownfaultcode = { label = { en = "Unknown fault codes", fr = "Codes de défaut inconnus", de = "Unbekannte Fehlercodes", nl = "Onbekende foutcodes", pl = "Nieznane kody usterek", it = "Codici guasto sconosciuti" } }
+
+[fields.bc_burnerhoursatservice]
+include = "memory"
+value = { label = { en = "Burner hours at the last service", fr = "Heures du brûleur au dernier entretien", de = "Brennerstunden bei der letzten Wartung", nl = "Branderuren bij het laatste onderhoud", pl = "Godziny pracy palnika przy ostatnim serwisie", it = "Ore bruciatore all'ultima manutenzione" } }
+
+[fields.ga306_totaloperatinghours]
+include = "memory"
+value = { label = { en = "Total operating hours", fr = "Heures de fonctionnement cumulées", de = "Betriebsstunden gesamt", nl = "Totaal aantal werkingsuren", pl = "Łączne godziny pracy", it = "Ore di funzionamento totali" } }
+
+[fields.ga_automatservicehours]
+include = "memory"
+value = { label = { en = "Burner hours since service", fr = "Heures brûleur depuis l'entretien", de = "Brennerstunden seit Wartung", nl = "Branderuren sinds onderhoud", pl = "Godziny palnika od serwisu", it = "Ore bruciatore dalla manutenzione" } }
+
 # absent: the value a temperature reads when its sensor is not fitted. Boilers -40 (seen on the
 # outside, hot-water and separator registers and in RAM, evidence bc-info-values, bc-live-values);
 # system manager and heating modules -100.0 (seen on the outside temperature of the modules and on
@@ -3036,6 +3100,502 @@ menu = "info"
 label = { en = "Total burner hours (I43)", fr = "Heures cumulées du brûleur (I43)", de = "Brennerstunden gesamt (I43)", nl = "Totaal aantal branderuren (I43)", pl = "Łączny czas pracy palnika (I43)", it = "Ore totali del bruciatore (I43)" }
 fields = "ga306_totalburnerhours"
 evidence = ["wtc15a-sw0306-total-counters"]
+
+# --- batch 11 (h458 to h497), and two counters -----------------------------------------------
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultCounters1"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 1", fr = "Compteurs de défauts 1", de = "Fehlerzähler 1", nl = "Foutentellers 1", pl = "Liczniki usterek 1", it = "Contatori guasti 1" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h458"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultCounters2"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 2", fr = "Compteurs de défauts 2", de = "Fehlerzähler 2", nl = "Foutentellers 2", pl = "Liczniki usterek 2", it = "Contatori guasti 2" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h459"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultCounters3"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 3", fr = "Compteurs de défauts 3", de = "Fehlerzähler 3", nl = "Foutentellers 3", pl = "Liczniki usterek 3", it = "Contatori guasti 3" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h460"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultCounters4"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 4", fr = "Compteurs de défauts 4", de = "Fehlerzähler 4", nl = "Foutentellers 4", pl = "Liczniki usterek 4", it = "Contatori guasti 4" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h461"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultCounters5"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 5", fr = "Compteurs de défauts 5", de = "Fehlerzähler 5", nl = "Foutentellers 5", pl = "Liczniki usterek 5", it = "Contatori guasti 5" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h462"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultCounters6"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 6", fr = "Compteurs de défauts 6", de = "Fehlerzähler 6", nl = "Foutentellers 6", pl = "Liczniki usterek 6", it = "Contatori guasti 6" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h463"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultCounters7"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 7", fr = "Compteurs de défauts 7", de = "Fehlerzähler 7", nl = "Foutentellers 7", pl = "Liczniki usterek 7", it = "Contatori guasti 7" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h464"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatServiceHours"
+kind = "counter"
+menu = "info"
+label = { en = "Burner hours since service (automat)", fr = "Heures brûleur depuis l'entretien (automate)", de = "Brennerstunden seit Wartung (Automat)", nl = "Branderuren sinds onderhoud (automaat)", pl = "Godziny palnika od serwisu (automat)", it = "Ore bruciatore dalla manutenzione (centralina)" }
+fields = "ga_automatservicehours"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h465"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatEventCounters"
+kind = "counter"
+menu = "info"
+label = { en = "Counters of the day, mains switch-ons (automat)", fr = "Compteurs du jour, mises sous tension (automate)", de = "Tageszähler, Netz-Einschaltungen (Automat)", nl = "Dagtellers, netinschakelingen (automaat)", pl = "Liczniki dzienne, załączenia zasilania (automat)", it = "Contatori del giorno, inserimenti rete (centralina)" }
+fields = "ga_automateventcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h466"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "TotalCounters"
+kind = "counter"
+menu = "info"
+label = { en = "Total counters (automat)", fr = "Compteurs totaux (automate)", de = "Gesamtzähler (Automat)", nl = "Totaaltellers (automaat)", pl = "Liczniki całkowite (automat)", it = "Contatori totali (centralina)" }
+fields = "ga_totalcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h467"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "UserSettings"
+kind = "setting"
+menu = "specialist"
+label = { en = "User settings (automat)", fr = "Réglages utilisateur (automate)", de = "Benutzereinstellungen (Automat)", nl = "Gebruikersinstellingen (automaat)", pl = "Nastawy użytkownika (automat)", it = "Impostazioni utente (centralina)" }
+fields = "ga_usersettings"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h468"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultCounters1"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 1", fr = "Compteurs de défauts 1", de = "Fehlerzähler 1", nl = "Foutentellers 1", pl = "Liczniki usterek 1", it = "Contatori guasti 1" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h469"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultCounters2"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 2", fr = "Compteurs de défauts 2", de = "Fehlerzähler 2", nl = "Foutentellers 2", pl = "Liczniki usterek 2", it = "Contatori guasti 2" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h470"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultCounters3"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 3", fr = "Compteurs de défauts 3", de = "Fehlerzähler 3", nl = "Foutentellers 3", pl = "Liczniki usterek 3", it = "Contatori guasti 3" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h471"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultCounters4"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 4", fr = "Compteurs de défauts 4", de = "Fehlerzähler 4", nl = "Foutentellers 4", pl = "Liczniki usterek 4", it = "Contatori guasti 4" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h472"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultCounters5"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 5", fr = "Compteurs de défauts 5", de = "Fehlerzähler 5", nl = "Foutentellers 5", pl = "Liczniki usterek 5", it = "Contatori guasti 5" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h473"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultCounters6"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 6", fr = "Compteurs de défauts 6", de = "Fehlerzähler 6", nl = "Foutentellers 6", pl = "Liczniki usterek 6", it = "Contatori guasti 6" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h474"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultCounters7"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 7", fr = "Compteurs de défauts 7", de = "Fehlerzähler 7", nl = "Foutentellers 7", pl = "Liczniki usterek 7", it = "Contatori guasti 7" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h475"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatServiceHours"
+kind = "counter"
+menu = "info"
+label = { en = "Burner hours since service (automat)", fr = "Heures brûleur depuis l'entretien (automate)", de = "Brennerstunden seit Wartung (Automat)", nl = "Branderuren sinds onderhoud (automaat)", pl = "Godziny palnika od serwisu (automat)", it = "Ore bruciatore dalla manutenzione (centralina)" }
+fields = "ga_automatservicehours"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h476"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatEventCounters"
+kind = "counter"
+menu = "info"
+label = { en = "Counters of the day, mains switch-ons (automat)", fr = "Compteurs du jour, mises sous tension (automate)", de = "Tageszähler, Netz-Einschaltungen (Automat)", nl = "Dagtellers, netinschakelingen (automaat)", pl = "Liczniki dzienne, załączenia zasilania (automat)", it = "Contatori del giorno, inserimenti rete (centralina)" }
+fields = "ga_automateventcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h477"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "TotalCounters"
+kind = "counter"
+menu = "info"
+label = { en = "Total counters (automat)", fr = "Compteurs totaux (automate)", de = "Gesamtzähler (Automat)", nl = "Totaaltellers (automaat)", pl = "Liczniki całkowite (automat)", it = "Contatori totali (centralina)" }
+fields = "ga_totalcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h478"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "UserSettings"
+kind = "setting"
+menu = "specialist"
+label = { en = "User settings (automat)", fr = "Réglages utilisateur (automate)", de = "Benutzereinstellungen (Automat)", nl = "Gebruikersinstellingen (automaat)", pl = "Nastawy użytkownika (automat)", it = "Impostazioni utente (centralina)" }
+fields = "ga_usersettings"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h479"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup1"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of F11", fr = "Compteurs de F11", de = "Zähler von F11", nl = "Tellers van F11", pl = "Liczniki F11", it = "Contatori di F11" }
+fields = "ob_faultcountergroup_f"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h480"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup2"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of F13, W14, F15, W15, F16", fr = "Compteurs de F13, W14, F15, W15, F16", de = "Zähler von F13, W14, F15, W15, F16", nl = "Tellers van F13, W14, F15, W15, F16", pl = "Liczniki F13, W14, F15, W15, F16", it = "Contatori di F13, W14, F15, W15, F16" }
+fields = "ob_faultcountergroup"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h481"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup3"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of W16, F17, W17, F19, W19", fr = "Compteurs de W16, F17, W17, F19, W19", de = "Zähler von W16, F17, W17, F19, W19", nl = "Tellers van W16, F17, W17, F19, W19", pl = "Liczniki W16, F17, W17, F19, W19", it = "Contatori di W16, F17, W17, F19, W19" }
+fields = "ob_faultcountergroup"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h482"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup4"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of W43, F21, W21, F22, W22", fr = "Compteurs de W43, F21, W21, F22, W22", de = "Zähler von W43, F21, W21, F22, W22", nl = "Tellers van W43, F21, W21, F22, W22", pl = "Liczniki W43, F21, W21, F22, W22", it = "Contatori di W43, F21, W21, F22, W22" }
+fields = "ob_faultcountergroup"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h483"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup5"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of F23, W24, W25, W27, W28", fr = "Compteurs de F23, W24, W25, W27, W28", de = "Zähler von F23, W24, W25, W27, W28", nl = "Tellers van F23, W24, W25, W27, W28", pl = "Liczniki F23, W24, W25, W27, W28", it = "Contatori di F23, W24, W25, W27, W28" }
+fields = "ob_faultcountergroup"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h484"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup6"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of F29, F30, F31, F32, W33", fr = "Compteurs de F29, F30, F31, F32, W33", de = "Zähler von F29, F30, F31, F32, W33", nl = "Tellers van F29, F30, F31, F32, W33", pl = "Liczniki F29, F30, F31, F32, W33", it = "Contatori di F29, F30, F31, F32, W33" }
+fields = "ob_faultcountergroup"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h485"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup7"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of W34, W35, F36, W36, F37", fr = "Compteurs de W34, W35, F36, W36, F37", de = "Zähler von W34, W35, F36, W36, F37", nl = "Tellers van W34, W35, F36, W36, F37", pl = "Liczniki W34, W35, F36, W36, F37", it = "Contatori di W34, W35, F36, W36, F37" }
+fields = "ob_faultcountergroup"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h486"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup8"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of F38, F39, F41, W42, F43", fr = "Compteurs de F38, F39, F41, W42, F43", de = "Zähler von F38, F39, F41, W42, F43", nl = "Tellers van F38, F39, F41, W42, F43", pl = "Liczniki F38, F39, F41, W42, F43", it = "Contatori di F38, F39, F41, W42, F43" }
+fields = "ob_faultcountergroup"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h487"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup9"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of F44, F45, F47, F48, F50", fr = "Compteurs de F44, F45, F47, F48, F50", de = "Zähler von F44, F45, F47, F48, F50", nl = "Tellers van F44, F45, F47, F48, F50", pl = "Liczniki F44, F45, F47, F48, F50", it = "Contatori di F44, F45, F47, F48, F50" }
+fields = "ob_faultcountergroup_f"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h488"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup10"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of F51, F52, F53, F54, F55", fr = "Compteurs de F51, F52, F53, F54, F55", de = "Zähler von F51, F52, F53, F54, F55", nl = "Tellers van F51, F52, F53, F54, F55", pl = "Liczniki F51, F52, F53, F54, F55", it = "Contatori di F51, F52, F53, F54, F55" }
+fields = "ob_faultcountergroup_f"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h489"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup11"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of F56, F57, F58", fr = "Compteurs de F56, F57, F58", de = "Zähler von F56, F57, F58", nl = "Tellers van F56, F57, F58", pl = "Liczniki F56, F57, F58", it = "Contatori di F56, F57, F58" }
+fields = "ob_faultcountergroup_f"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h490"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "FaultCounterGroup12"
+kind = "counter"
+menu = "statistics"
+label = { en = "Counters of F70, F71", fr = "Compteurs de F70, F71", de = "Zähler von F70, F71", nl = "Tellers van F70, F71", pl = "Liczniki F70, F71", it = "Contatori di F70, F71" }
+fields = "ob_faultcountergroup_f"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h491"
+evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "StartStatistics"
+kind = "counter"
+menu = "statistics"
+label = { en = "Shut-offs, warm and cold starts", fr = "Coupures, démarrages à chaud et à froid", de = "Abschaltungen, Warm- und Kaltstarts", nl = "Uitschakelingen, warme en koude starts", pl = "Wyłączenia, starty na ciepło i na zimno", it = "Spegnimenti, avviamenti a caldo e a freddo" }
+fields = "ob_startstatistics"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h492"
+evidence = ["automat-statistics-inventory", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "UserSettings"
+kind = "setting"
+menu = "specialist"
+label = { en = "User settings (automat)", fr = "Réglages utilisateur (automate)", de = "Benutzereinstellungen (Automat)", nl = "Gebruikersinstellingen (automaat)", pl = "Nastawy użytkownika (automat)", it = "Impostazioni utente (centralina)" }
+fields = "bc_usersettings"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h493"
+evidence = ["wtc-eeprom-0300-2026-12-19"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "ErrorEventCounters"
+kind = "counter"
+menu = "statistics"
+label = { en = "Wrong addresses, unknown fault codes", fr = "Adresses erronées, codes de défaut inconnus", de = "Falsche Adressen, unbekannte Fehlercodes", nl = "Verkeerde adressen, onbekende foutcodes", pl = "Błędne adresy, nieznane kody usterek", it = "Indirizzi errati, codici guasto sconosciuti" }
+fields = "bc_erroreventcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h494"
+evidence = ["automat-statistics-inventory", "bc-fault-counters"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4"]
+message = "LegionellaSolar"
+kind = "setting"
+menu = "settings"
+label = { en = "Solar recovery during legionella protection", fr = "Récupération solaire pendant l'anti-légionelle", de = "Solarnutzung während des Legionellenschutzes", nl = "Zonnebenutting tijdens legionellenbescherming", pl = "Wykorzystanie solarne podczas ochrony przed legionellą", it = "Uso solare durante la protezione antilegionella" }
+status = "hypothesis"
+hypothesis = "h495"
+evidence = ["remaining-automat-memory"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4"]
+message = "CircWithLegionella"
+kind = "setting"
+menu = "settings"
+label = { en = "Circulation during legionella protection", fr = "Circulation ECS pendant la fonction anti-légionelle", de = "Zirkulation während der Legionellenschutzfunktion", nl = "Circulatie tijdens de legionellenbeschermingsfunctie", pl = "Cyrkulacja podczas ochrony przed legionellą", it = "Ricircolo durante la protezione antilegionella" }
+status = "hypothesis"
+hypothesis = "h496"
+evidence = ["remaining-automat-memory"]
+
+[[entry]]
+circuits = ["ka"]
+message = "LegionellaSolar"
+kind = "setting"
+menu = "dhw"
+label = { en = "Solar recovery during legionella protection", fr = "Récupération solaire pendant l'anti-légionelle", de = "Solarnutzung während des Legionellenschutzes", nl = "Zonnebenutting tijdens legionellenbescherming", pl = "Wykorzystanie solarne podczas ochrony przed legionellą", it = "Uso solare durante la protezione antilegionella" }
+status = "hypothesis"
+hypothesis = "h497"
+evidence = ["register-survey-findings"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "BurnerHoursAtService"
+kind = "counter"
+menu = "statistics"
+label = { en = "Burner hours at the last service", fr = "Heures du brûleur au dernier entretien", de = "Brennerstunden bei der letzten Wartung", nl = "Branderuren bij het laatste onderhoud", pl = "Godziny pracy palnika przy ostatnim serwisie", it = "Ore bruciatore all'ultima manutenzione" }
+fields = "bc_burnerhoursatservice"
+poll = "on_demand"
+evidence = ["automat-statistics-inventory", "bc-burner-hours-at-service"]
+
+[[entry]]
+circuits = ["ga306"]
+message = "TotalOperatingHours"
+kind = "counter"
+menu = "info"
+label = { en = "Total operating hours", fr = "Heures de fonctionnement cumulées", de = "Betriebsstunden gesamt", nl = "Totaal aantal werkingsuren", pl = "Łączne godziny pracy", it = "Ore di funzionamento totali" }
+fields = "ga306_totaloperatinghours"
+poll = "on_demand"
+evidence = ["wtc15a-sw0306-operating-hours"]
 
 # --- system manager (15) ---------------------------------------------------------------------
 

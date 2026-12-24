@@ -86,6 +86,10 @@ namespace ka {
   @Ebus.example("value HeatingProgram1", "50 22 09 12 01", "0b 00")
   model OperatingMode is Wolf.OperatingMode;
 
+  /** solar recovery during the legionella protection; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model LegionellaSolar is Wolf.HcLegionellaSolar;
+
   /** buffer temperature at the top, -100.0 when no sensor is fitted; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model BufferTopTemp is Wolf.HcBufferTopTemp;

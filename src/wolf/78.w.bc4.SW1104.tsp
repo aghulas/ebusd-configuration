@@ -210,4 +210,15 @@ namespace bc4 {
   /** hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatDHWTemp is Wolf.HcAutomatDHWTemp;
+
+  /** burner hours at the last service, EEPROM 0x305 to 0x306 */
+  model BurnerHoursAtService is Wolf.BurnerHoursAtService;
+
+  /** end-user settings of the boiler automat, EEPROM 0x300 to 0x304; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model UserSettings is Wolf.HcBcUserSettings;
+
+  /** counters of wrong addresses and unknown fault codes, EEPROM 0x192 to 0x195; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ErrorEventCounters is Wolf.HcBcErrorEventCounters;
 }

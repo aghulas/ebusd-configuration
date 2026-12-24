@@ -3053,3 +3053,13 @@ model HcMode {
   /** minimum flow temperature */
   @in SupplyHCMinTemp: temp1;
 }
+
+// The reference the vendor tool takes for the hours since the last service of the WTC-GB: burner
+// hours minus this value (evidence bc-burner-hours-at-service). High byte first.
+/** burner hours at the last service, EEPROM 0x305 to 0x306 */
+@inherit(memr)
+@ext(0xa5, 0x06, 0x03, 0x12, 0x05)
+model BurnerHoursAtService {
+  @unit("h")
+  value: UIR;
+}

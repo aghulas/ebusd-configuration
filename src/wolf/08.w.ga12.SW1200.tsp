@@ -396,4 +396,48 @@ namespace ga12 {
   /** fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatFanPWM is Wolf.HcGaAutomatFanPWM;
+
+  /** fault counters 1 of the boiler automat, codes 66 to 61, EEPROM 0xa2 to 0xab; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounters1 is Wolf.HcGaFaultCounters1;
+
+  /** fault counters 2 of the boiler automat, codes 53 to 43, EEPROM 0xac to 0xb5; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounters2 is Wolf.HcGaFaultCounters2;
+
+  /** fault counters 3 of the boiler automat, codes 42 to 36, EEPROM 0xb6 to 0xbf; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounters3 is Wolf.HcGaFaultCounters3;
+
+  /** fault counters 4 of the boiler automat, codes 35 to 30, EEPROM 0xc0 to 0xc9; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounters4 is Wolf.HcGaFaultCounters4;
+
+  /** fault counters 5 of the boiler automat, codes 24 to 18, EEPROM 0xca to 0xd3; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounters5 is Wolf.HcGaFaultCounters5;
+
+  /** fault counters 6 of the boiler automat, codes 16 to 12, EEPROM 0xd4 to 0xdd; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounters6 is Wolf.HcGaFaultCounters6;
+
+  /** fault counter 7 of the boiler automat, code 11, EEPROM 0xde to 0xdf; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounters7 is Wolf.HcGaFaultCounters7;
+
+  /** burner hours counted by the boiler automat since the last service, EEPROM 0x9c to 0x9d; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatServiceHours is Wolf.HcGaAutomatServiceHours;
+
+  /** counters of the day and mains switch-ons of the boiler automat, EEPROM 0xe0 to 0xe3; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatEventCounters is Wolf.HcGaAutomatEventCounters;
+
+  /** operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model TotalCounters is Wolf.HcGaTotalCounters;
+
+  /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model UserSettings is Wolf.HcGaUserSettings;
 }

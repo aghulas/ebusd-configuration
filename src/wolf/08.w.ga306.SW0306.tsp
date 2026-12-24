@@ -311,4 +311,18 @@ namespace ga306 {
     @unit("h")
     value: UIN;
   }
+
+  // Three bytes from 0xeb, in the area and length of the answered reads; this request itself was not
+  // seen answered. The same bytes in the answers of TotalBurnerHours went up by 1294 in 1298 hours.
+  /** total operating hours, mains on */
+  @inherit(memr)
+  @zz(0xf6)
+  @ext(0x2f, 0xb2, 0xeb)
+  model TotalOperatingHours {
+    @unit("h")
+    value: U3N;
+
+    @maxLength(9)
+    ign1: IGN;
+  }
 }

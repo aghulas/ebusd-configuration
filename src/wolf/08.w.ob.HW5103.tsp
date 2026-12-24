@@ -1,6 +1,7 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
+import "./hypotheses_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -596,7 +597,7 @@ namespace ob {
   }
 
   // The oil automat keeps one counter per warning and one per fault of the same number; only
-  // those of number 12 were read. The others (EEPROM 0x352 to 0x3c9) are left out.
+  // those of number 12 were read. The others (EEPROM 0x352 to 0x3c9) are hypotheses, below.
   /** counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357 */
   @inherit(memr)
   @ext(0xc8, 0x06, 0x03, 0x32, 0x54)
@@ -992,4 +993,56 @@ namespace ob {
     @unit("l")
     Remainder: UIN;
   }
+
+  /** fault and warning counters, F11, EEPROM 0x352 to 0x353; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup1 is Wolf.HcObFaultCounterGroup1;
+
+  /** fault and warning counters, F13, W14, F15, W15, F16, EEPROM 0x358 to 0x361; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup2 is Wolf.HcObFaultCounterGroup2;
+
+  /** fault and warning counters, W16, F17, W17, F19, W19, EEPROM 0x362 to 0x36b; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup3 is Wolf.HcObFaultCounterGroup3;
+
+  /** fault and warning counters, W43, F21, W21, F22, W22, EEPROM 0x36c to 0x375; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup4 is Wolf.HcObFaultCounterGroup4;
+
+  /** fault and warning counters, F23, W24, W25, W27, W28, EEPROM 0x376 to 0x37f; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup5 is Wolf.HcObFaultCounterGroup5;
+
+  /** fault and warning counters, F29, F30, F31, F32, W33, EEPROM 0x380 to 0x389; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup6 is Wolf.HcObFaultCounterGroup6;
+
+  /** fault and warning counters, W34, W35, F36, W36, F37, EEPROM 0x38a to 0x393; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup7 is Wolf.HcObFaultCounterGroup7;
+
+  /** fault and warning counters, F38, F39, F41, W42, F43, EEPROM 0x394 to 0x39d; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup8 is Wolf.HcObFaultCounterGroup8;
+
+  /** fault and warning counters, F44, F45, F47, F48, F50, EEPROM 0x39e to 0x3a7; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup9 is Wolf.HcObFaultCounterGroup9;
+
+  /** fault and warning counters, F51, F52, F53, F54, F55, EEPROM 0x3a8 to 0x3b1; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup10 is Wolf.HcObFaultCounterGroup10;
+
+  /** fault and warning counters, F56, F57, F58, EEPROM 0x3b2 to 0x3b7; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup11 is Wolf.HcObFaultCounterGroup11;
+
+  /** fault and warning counters, F70, F71, EEPROM 0x3c6 to 0x3c9; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultCounterGroup12 is Wolf.HcObFaultCounterGroup12;
+
+  /** shut-offs, warm and cold starts of the oil automat, EEPROM 0x336 to 0x33d; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model StartStatistics is Wolf.HcObStartStatistics;
 }

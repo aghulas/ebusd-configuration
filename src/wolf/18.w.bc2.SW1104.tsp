@@ -297,4 +297,15 @@ namespace bc2 {
   @ext(0xde, 0x2a, 0x02)
   @Ebus.example("value 20067", "50 22 de 2a 02", "63 4e")
   model BurnerHoursRegister is CrcRead<hours>;
+
+  /** burner hours at the last service, EEPROM 0x305 to 0x306 */
+  model BurnerHoursAtService is Wolf.BurnerHoursAtService;
+
+  /** end-user settings of the boiler automat, EEPROM 0x300 to 0x304; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model UserSettings is Wolf.HcBcUserSettings;
+
+  /** counters of wrong addresses and unknown fault codes, EEPROM 0x192 to 0x195; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ErrorEventCounters is Wolf.HcBcErrorEventCounters;
 }

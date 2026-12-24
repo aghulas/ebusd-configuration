@@ -616,3 +616,472 @@ model HcGaAutomatFanPWM {
   /** fan PWM signal, raw, 255 = 100 % */
   FanPWM: U1L;
 }
+
+// Batch 11 (h458 to h497): what the vendor tool still reads in the memory of the automats, and two
+// check boxes of the hot-water tab. Place and coding from its forms and symbol tables; evidence
+// remaining-automat-memory of the workbench.
+
+/** fault counters 1 of the boiler automat, codes 66 to 61, EEPROM 0xa2 to 0xab */
+@inherit(memr)
+@ext(0x5a, 0x92, 0xa2)
+model HcGaFaultCounters1 {
+  /** number of entries of code 66 */
+  Code66: UIN;
+
+  /** number of entries of code 65 */
+  Code65: UIN;
+
+  /** number of entries of code 64 */
+  Code64: UIN;
+
+  /** number of entries of code 62 */
+  Code62: UIN;
+
+  /** number of entries of code 61 */
+  Code61: UIN;
+}
+
+/** fault counters 2 of the boiler automat, codes 53 to 43, EEPROM 0xac to 0xb5 */
+@inherit(memr)
+@ext(0x54, 0x92, 0xac)
+model HcGaFaultCounters2 {
+  /** number of entries of code 53 */
+  Code53: UIN;
+
+  /** number of entries of code 52 */
+  Code52: UIN;
+
+  /** number of entries of code 51 */
+  Code51: UIN;
+
+  /** number of entries of code 44 */
+  Code44: UIN;
+
+  /** number of entries of code 43 */
+  Code43: UIN;
+}
+
+/** fault counters 3 of the boiler automat, codes 42 to 36, EEPROM 0xb6 to 0xbf */
+@inherit(memr)
+@ext(0x4e, 0x92, 0xb6)
+model HcGaFaultCounters3 {
+  /** number of entries of code 42 */
+  Code42: UIN;
+
+  /** number of entries of code 41 */
+  Code41: UIN;
+
+  /** number of entries of code 39 */
+  Code39: UIN;
+
+  /** number of entries of code 38 */
+  Code38: UIN;
+
+  /** number of entries of code 36 */
+  Code36: UIN;
+}
+
+/** fault counters 4 of the boiler automat, codes 35 to 30, EEPROM 0xc0 to 0xc9 */
+@inherit(memr)
+@ext(0x38, 0x92, 0xc0)
+model HcGaFaultCounters4 {
+  /** number of entries of code 35 */
+  Code35: UIN;
+
+  /** number of entries of code 34 */
+  Code34: UIN;
+
+  /** number of entries of code 33 */
+  Code33: UIN;
+
+  /** number of entries of code 31 */
+  Code31: UIN;
+
+  /** number of entries of code 30 */
+  Code30: UIN;
+}
+
+/** fault counters 5 of the boiler automat, codes 24 to 18, EEPROM 0xca to 0xd3 */
+@inherit(memr)
+@ext(0x32, 0x92, 0xca)
+model HcGaFaultCounters5 {
+  /** number of entries of code 24 */
+  Code24: UIN;
+
+  /** number of entries of code 23 */
+  Code23: UIN;
+
+  /** number of entries of code 22 */
+  Code22: UIN;
+
+  /** number of entries of code 21 */
+  Code21: UIN;
+
+  /** number of entries of code 18 */
+  Code18: UIN;
+}
+
+/** fault counters 6 of the boiler automat, codes 16 to 12, EEPROM 0xd4 to 0xdd */
+@inherit(memr)
+@ext(0x2c, 0x92, 0xd4)
+model HcGaFaultCounters6 {
+  /** number of entries of code 16 */
+  Code16: UIN;
+
+  /** number of entries of code 15 */
+  Code15: UIN;
+
+  /** number of entries of code 14 */
+  Code14: UIN;
+
+  /** number of entries of code 13 */
+  Code13: UIN;
+
+  /** number of entries of code 12 */
+  Code12: UIN;
+}
+
+/** fault counter 7 of the boiler automat, code 11, EEPROM 0xde to 0xdf */
+@inherit(memr)
+@ext(0xd6, 0x12, 0xde)
+model HcGaFaultCounters7 {
+  /** number of entries of code 11 */
+  Code11: UIN;
+}
+
+/** burner hours counted by the boiler automat since the last service, EEPROM 0x9c to 0x9d */
+@inherit(memr)
+@ext(0x94, 0x12, 0x9c)
+model HcGaAutomatServiceHours {
+  @unit("h")
+  value: UIN;
+}
+
+/** counters of the day and mains switch-ons of the boiler automat, EEPROM 0xe0 to 0xe3 */
+@inherit(memr)
+@ext(0xd4, 0x32, 0xe0)
+model HcGaAutomatEventCounters {
+  /** burner hours of the day (vendor symbol EEA_HBRONTAG) */
+  @unit("h")
+  BurnerHoursToday: UCH;
+
+  /** ignitions of the day, in steps of 4 (vendor symbol EEA_NZUENDTAG) */
+  @factor(4)
+  IgnitionsToday: UCH;
+
+  /** mains switch-ons (vendor symbol EEA_N_PON) */
+  PowerOnCount: UIN;
+}
+
+/** operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2 */
+@inherit(memr)
+@ext(0xa7, 0x72, 0xeb)
+model HcGaTotalCounters {
+  /** hours with the mains on (vendor symbol EEA_H_PON) */
+  @unit("h")
+  OperatingHours: U3N;
+
+  /** burner hours (vendor symbol EEA_H_BON) */
+  @unit("h")
+  BurnerHours: UIN;
+
+  /** burner starts (vendor symbol EEA_N_ZUE) */
+  BurnerStarts: U3N;
+}
+
+/** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */
+@inherit(memr)
+@ext(0xc1, 0x62, 0x3d)
+model HcGaUserSettings {
+  /** flow setpoint, normal operation */
+  SupplySetpointNormal: temp0;
+
+  /** flow setpoint, setback operation */
+  SupplySetpointSetback: temp0;
+
+  /** summer/winter changeover temperature */
+  @unit("°C")
+  SummerWinterTemp: BI0_5;
+
+  /** top bit of the summer/winter byte: 0 winter operation, 1 summer operation */
+  SummerWinterFlag: BI7;
+
+  /** hot-water setpoint of the automat */
+  DHWSetpoint: temp0;
+
+  /** room setpoint, normal operation */
+  RoomSetpointNormal: temp0;
+
+  /** room setpoint, setback operation */
+  RoomSetpointSetback: temp0;
+
+  ign1: IGN;
+}
+
+/** fault and warning counters, F11, EEPROM 0x352 to 0x353 */
+@inherit(memr)
+@ext(0xf2, 0x06, 0x03, 0x12, 0x52)
+model HcObFaultCounterGroup1 {
+  /** number of times fault F11 */
+  Fault11: UIN;
+}
+
+/** fault and warning counters, F13, W14, F15, W15, F16, EEPROM 0x358 to 0x361 */
+@inherit(memr)
+@ext(0x08, 0x06, 0x03, 0x92, 0x58)
+model HcObFaultCounterGroup2 {
+  /** number of times fault F13 */
+  Fault13: UIN;
+
+  /** number of times warning W14 */
+  Warning14: UIN;
+
+  /** number of times fault F15 */
+  Fault15: UIN;
+
+  /** number of times warning W15 */
+  Warning15: UIN;
+
+  /** number of times fault F16 */
+  Fault16: UIN;
+}
+
+/** fault and warning counters, W16, F17, W17, F19, W19, EEPROM 0x362 to 0x36b */
+@inherit(memr)
+@ext(0x32, 0x06, 0x03, 0x92, 0x62)
+model HcObFaultCounterGroup3 {
+  /** number of times warning W16 */
+  Warning16: UIN;
+
+  /** number of times fault F17 */
+  Fault17: UIN;
+
+  /** number of times warning W17 */
+  Warning17: UIN;
+
+  /** number of times fault F19 */
+  Fault19: UIN;
+
+  /** number of times warning W19 */
+  Warning19: UIN;
+}
+
+/** fault and warning counters, W43, F21, W21, F22, W22, EEPROM 0x36c to 0x375 */
+@inherit(memr)
+@ext(0x3c, 0x06, 0x03, 0x92, 0x6c)
+model HcObFaultCounterGroup4 {
+  /** number of times warning W43 */
+  Warning43: UIN;
+
+  /** number of times fault F21 */
+  Fault21: UIN;
+
+  /** number of times warning W21 */
+  Warning21: UIN;
+
+  /** number of times fault F22 */
+  Fault22: UIN;
+
+  /** number of times warning W22 */
+  Warning22: UIN;
+}
+
+/** fault and warning counters, F23, W24, W25, W27, W28, EEPROM 0x376 to 0x37f */
+@inherit(memr)
+@ext(0x26, 0x06, 0x03, 0x92, 0x76)
+model HcObFaultCounterGroup5 {
+  /** number of times fault F23 */
+  Fault23: UIN;
+
+  /** number of times warning W24 */
+  Warning24: UIN;
+
+  /** number of times warning W25 */
+  Warning25: UIN;
+
+  /** number of times warning W27 */
+  Warning27: UIN;
+
+  /** number of times warning W28 */
+  Warning28: UIN;
+}
+
+/** fault and warning counters, F29, F30, F31, F32, W33, EEPROM 0x380 to 0x389 */
+@inherit(memr)
+@ext(0xd0, 0x06, 0x03, 0x92, 0x80)
+model HcObFaultCounterGroup6 {
+  /** number of times fault F29 */
+  Fault29: UIN;
+
+  /** number of times fault F30 */
+  Fault30: UIN;
+
+  /** number of times fault F31 */
+  Fault31: UIN;
+
+  /** number of times fault F32 */
+  Fault32: UIN;
+
+  /** number of times warning W33 */
+  Warning33: UIN;
+}
+
+/** fault and warning counters, W34, W35, F36, W36, F37, EEPROM 0x38a to 0x393 */
+@inherit(memr)
+@ext(0xda, 0x06, 0x03, 0x92, 0x8a)
+model HcObFaultCounterGroup7 {
+  /** number of times warning W34 */
+  Warning34: UIN;
+
+  /** number of times warning W35 */
+  Warning35: UIN;
+
+  /** number of times fault F36 */
+  Fault36: UIN;
+
+  /** number of times warning W36 */
+  Warning36: UIN;
+
+  /** number of times fault F37 */
+  Fault37: UIN;
+}
+
+/** fault and warning counters, F38, F39, F41, W42, F43, EEPROM 0x394 to 0x39d */
+@inherit(memr)
+@ext(0xc4, 0x06, 0x03, 0x92, 0x94)
+model HcObFaultCounterGroup8 {
+  /** number of times fault F38 */
+  Fault38: UIN;
+
+  /** number of times fault F39 */
+  Fault39: UIN;
+
+  /** number of times fault F41 */
+  Fault41: UIN;
+
+  /** number of times warning W42 */
+  Warning42: UIN;
+
+  /** number of times fault F43 */
+  Fault43: UIN;
+}
+
+/** fault and warning counters, F44, F45, F47, F48, F50, EEPROM 0x39e to 0x3a7 */
+@inherit(memr)
+@ext(0xce, 0x06, 0x03, 0x92, 0x9e)
+model HcObFaultCounterGroup9 {
+  /** number of times fault F44 */
+  Fault44: UIN;
+
+  /** number of times fault F45 */
+  Fault45: UIN;
+
+  /** number of times fault F47 */
+  Fault47: UIN;
+
+  /** number of times fault F48 */
+  Fault48: UIN;
+
+  /** number of times fault F50 */
+  Fault50: UIN;
+}
+
+/** fault and warning counters, F51, F52, F53, F54, F55, EEPROM 0x3a8 to 0x3b1 */
+@inherit(memr)
+@ext(0xf8, 0x06, 0x03, 0x92, 0xa8)
+model HcObFaultCounterGroup10 {
+  /** number of times fault F51 */
+  Fault51: UIN;
+
+  /** number of times fault F52 */
+  Fault52: UIN;
+
+  /** number of times fault F53 */
+  Fault53: UIN;
+
+  /** number of times fault F54 */
+  Fault54: UIN;
+
+  /** number of times fault F55 */
+  Fault55: UIN;
+}
+
+/** fault and warning counters, F56, F57, F58, EEPROM 0x3b2 to 0x3b7 */
+@inherit(memr)
+@ext(0x6a, 0x06, 0x03, 0x52, 0xb2)
+model HcObFaultCounterGroup11 {
+  /** number of times fault F56 */
+  Fault56: UIN;
+
+  /** number of times fault F57 */
+  Fault57: UIN;
+
+  /** number of times fault F58 */
+  Fault58: UIN;
+}
+
+/** fault and warning counters, F70, F71, EEPROM 0x3c6 to 0x3c9 */
+@inherit(memr)
+@ext(0x5a, 0x06, 0x03, 0x32, 0xc6)
+model HcObFaultCounterGroup12 {
+  /** number of times fault F70 */
+  Fault70: UIN;
+
+  /** number of times fault F71 */
+  Fault71: UIN;
+}
+
+/** shut-offs, warm and cold starts of the oil automat, EEPROM 0x336 to 0x33d */
+@inherit(memr)
+@ext(0xd2, 0x06, 0x03, 0x72, 0x36)
+model HcObStartStatistics {
+  /** shut-offs, first kind (vendor symbol EEA_N_SHUT_OFF1) */
+  ShutOffs1: UIN;
+
+  /** shut-offs, second kind (vendor symbol EEA_N_SHUT_OFF2) */
+  ShutOffs2: UIN;
+
+  /** warm starts (vendor symbol EEA_N_WARMSTART) */
+  WarmStarts: UIN;
+
+  /** cold starts (vendor symbol EEA_N_KALTSTART) */
+  ColdStarts: UIN;
+}
+
+/** end-user settings of the boiler automat, EEPROM 0x300 to 0x304 */
+@inherit(memr)
+@ext(0x68, 0x06, 0x03, 0x42, 0x00)
+model HcBcUserSettings {
+  /** flow setpoint, normal operation */
+  SupplySetpointNormal: temp0;
+
+  /** flow setpoint, setback operation */
+  SupplySetpointSetback: temp0;
+
+  /** hot-water setpoint of the automat */
+  DHWSetpoint: temp0;
+
+  /** summer/winter byte, raw */
+  SummerWinterByte: UCH;
+
+  ign1: IGN;
+}
+
+/** counters of wrong addresses and unknown fault codes, EEPROM 0x192 to 0x195 */
+@inherit(memr)
+@ext(0x2a, 0x06, 0x01, 0x32, 0x92)
+model HcBcErrorEventCounters {
+  /** wrong addresses (vendor symbol EEA_WRONG_ADR) */
+  WrongAddress: UIN;
+
+  /** unknown fault codes (vendor symbol EEA_FCODE_NOT) */
+  UnknownFaultCode: UIN;
+}
+
+/** solar recovery during the legionella protection, register 5105 */
+@ext(0x4b, 0xf1, 0x13)
+model HcLegionellaSolar is CrcRead<onoff16>;
+
+/** circulation pump during the legionella protection of a room unit, register 5107 */
+@ext(0xf3, 0xf3, 0x13)
+model HcUnitCircWithLegionella is CrcRead<onoff16>;
