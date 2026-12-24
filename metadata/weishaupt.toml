@@ -254,7 +254,7 @@ LowLossHeader = { en = "By low-loss header", fr = "Selon la bouteille de découp
 PlateHeatExchanger = { en = "By plate heat exchanger", fr = "Selon l'échangeur à plaques", de = "Nach Plattenwärmetauscher", nl = "Volgens platenwisselaar", pl = "Według wymiennika płytowego", it = "Secondo lo scambiatore a piastre" }
 
 # Outputs MFA and VA (P13, P14) and inputs H1 and H2 (P15, P17) of the WTC-A automats (evidence
-# vendor-tool-wtc-a-settings-coding-2026-12-24); labels proposed 2026-12-24, not accepted yet.
+# vendor-tool-wtc-a-settings-coding-2026-12-24); labels accepted by the owner on 2026-12-24.
 LiquefiedGasValve = { en = "Valve for liquefied gas", fr = "Vanne de gaz liquéfié", de = "Flüssiggasventil", nl = "Ventiel vloeibaar gas", pl = "Zawór gazu płynnego", it = "Valvola gas liquido" }
 LockoutSignal = { en = "Lockout signal", fr = "Report de mise en sécurité", de = "Meldung Störabschaltung", nl = "Vergrendelingsmelding", pl = "Sygnał blokady", it = "Segnale di blocco" }
 FeedPumpBeforeDHW = { en = "Feed pump before the hot-water branch", fr = "Pompe d'alimentation avant le départ ECS", de = "Zubringerpumpe vor Warmwasserabgang", nl = "Toevoerpomp vóór de warmwateraftakking", pl = "Pompa zasilająca przed odejściem CWU", it = "Pompa di alimentazione prima della derivazione ACS" }
@@ -1000,7 +1000,7 @@ burnerhours = { label = { en = "Burner hours since reset (I41)", fr = "Heures br
 
 # Stored settings of the WTC-A automats 12.00 and 03.06 (after 4.5.0). Labels accepted for the same
 # parameter of other boilers, with the number it has here (P44 is P47 there, P14 is P15, P15 is
-# P16). New, proposed 2026-12-24, not accepted yet: P35, P39, P72, A7, A8, A9, A12, A13, "MFA" and
+# P16). New, accepted by the owner on 2026-12-24: P35, P39, P72, A7, A8, A9, A12, A13, "MFA" and
 # "VA" without a number, and the labels of the entries.
 [fields.ga12_installerparameters8]
 include = "memory"
