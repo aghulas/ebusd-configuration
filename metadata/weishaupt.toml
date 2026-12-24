@@ -357,6 +357,13 @@ type = "room"
 circuits = ["fs3"]
 label = { en = "Room unit – heating circuit 3", fr = "Commande à distance – circuit de chauffage 3", de = "Fernbedienstation – Heizkreis 3", nl = "Afstandsbedieningseenheid – stookkring 3", pl = "Moduł pokojowy – obieg grzewczy 3", it = "Unità ambiente – circuito di riscaldamento 3" }
 
+# Circuit 4 at the room-unit address 1c, where its heating module answers when no room unit is
+# fitted: named by the circuit, not by a device.
+[devices.room4]
+type = "room"
+circuits = ["fs4"]
+label = { en = "Heating circuit 4", fr = "Circuit de chauffage 4", de = "Heizkreis 4", nl = "Stookkring 4", pl = "Obieg grzewczy 4", it = "Circuito di riscaldamento 4" }
+
 # WRSol 2.0 solar controller (tem/15..wrsol.SW2522, manufacturer TEM; from 3.4.0): its own type.
 # Circuit wrsol from 3.7.0, sol up to 3.6.x (every entry below names its sol message in
 # renamed_from): sol did not say which solar device, and a Kromschröder WCM-SOL module answers at
@@ -4827,7 +4834,7 @@ hypothesis = "h422"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "em2", "em3"]
 message = "DHWSwitchDiff"
 kind = "setting"
 menu = "settings"
@@ -4909,7 +4916,7 @@ hypothesis = "h441"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs2", "fs3", "fs4"]
 message = "DHWSetpointEnable"
 kind = "state"
 menu = "info"
@@ -4919,7 +4926,7 @@ hypothesis = "h432"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs2", "fs3", "fs4"]
 message = "DHWCircuit"
 kind = "state"
 menu = "info"
@@ -4929,7 +4936,7 @@ hypothesis = "h433"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs2", "fs3", "fs4"]
 message = "LegionellaStartTime"
 kind = "setting"
 menu = "settings"
@@ -4939,7 +4946,7 @@ hypothesis = "h434"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs2", "fs3", "fs4"]
 message = "Presence"
 kind = "state"
 menu = "info"
@@ -6325,6 +6332,586 @@ status = "hypothesis"
 hypothesis = "h443"
 evidence = ["sol-identification"]
 
+# --- heating circuit 4 at the room-unit address (1c.w.fs4) ------------------------------------
+# Read only: the entries of circuit 3 without their write. Where circuit 4 has no room unit, its
+# heating module answers at 1c and only the messages of its part are read (wtc60-sw1200-third-party-log).
+
+[[entry]]
+circuits = ["fs4"]
+message = "SolarSetpointReduction"
+kind = "setting"
+menu = "settings"
+label = { en = "Setpoint reduction with solar yield", fr = "Abaissement de consigne avec apport solaire", de = "Sollwertabsenkung bei Solarertrag", nl = "Setpointverlaging bij zonne-opbrengst", pl = "Obniżenie wartości zadanej przy uzysku solarnym", it = "Riduzione del setpoint con apporto solare" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "PowerDemand"
+kind = "live"
+menu = "info"
+label = { en = "Heat demand to the cascade manager", fr = "Demande de chaleur au manager de cascade", de = "Wärmeanforderung an den Kaskadenmanager", nl = "Warmtevraag aan de cascademanager", pl = "Zapotrzebowanie na ciepło do menedżera kaskady", it = "Richiesta di calore al gestore di cascata" }
+fields = "powerdemand_fs"
+evidence = ["heat-demand", "on-site-displays-2026-11-29", "service-tool-pass-2026-11-29", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "HeatDemandTemp"
+kind = "live"
+menu = "info"
+label = { en = "Requested flow temperature", fr = "Température de départ demandée", de = "Angeforderte Vorlauftemperatur", nl = "Gevraagde vertrektemperatuur", pl = "Żądana temperatura zasilania", it = "Temperatura di mandata richiesta" }
+evidence = ["room-units-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SupplyHCSetTemp"
+kind = "live"
+menu = "info"
+label = { en = "Flow setpoint", fr = "Consigne de température départ", de = "Vorlaufsollwert", nl = "Gewenste vertrektemperatuur", pl = "Zadana temperatura zasilania", it = "Setpoint di mandata" }
+evidence = ["room-units-reads", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "OutsideTemp"
+kind = "live"
+menu = "info"
+label = { en = "Outside temperature", fr = "Température extérieure", de = "Außentemperatur", nl = "Buitentemperatuur", pl = "Temperatura zewnętrzna", it = "Temperatura esterna" }
+evidence = ["room-units-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "OutsideWeightedTemp"
+kind = "live"
+menu = "info"
+label = { en = "Weighted outside temperature", fr = "Température extérieure pondérée", de = "Gedämpfte Außentemperatur", nl = "Gedempte buitentemperatuur", pl = "Uśredniona temperatura zewnętrzna", it = "Temperatura esterna ponderata" }
+evidence = ["room-units-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "RoomSetpointTemp"
+kind = "live"
+menu = "info"
+label = { en = "Room setpoint in effect", fr = "Consigne d'ambiance en vigueur", de = "Aktuelle Raumsolltemperatur", nl = "Actuele gewenste ruimtetemperatuur", pl = "Obowiązująca zadana temperatura pomieszczenia", it = "Setpoint ambiente in vigore" }
+evidence = ["survey-reads", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "OutsideMixedTemp"
+kind = "live"
+menu = "info"
+label = { en = "Outside temperature, mixed", fr = "Température extérieure mélangée", de = "Außentemperatur gemischt", nl = "Buitentemperatuur gemengd", pl = "Temperatura zewnętrzna, mieszana", it = "Temperatura esterna, miscelata" }
+evidence = ["survey-reads", "larger-cascades"]
+absent = -100.0
+
+[[entry]]
+circuits = ["fs4"]
+message = "HeatingCircuitType"
+kind = "setting"
+menu = "control"
+label = { en = "Heating circuit type", fr = "Type de circuit de chauffage", de = "Heizkreistyp", nl = "Stookkringtype", pl = "Typ obiegu grzewczego", it = "Tipo di circuito di riscaldamento" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ReducedOperation"
+kind = "setting"
+menu = "control"
+label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Absenkart", nl = "Verlaagde werking", pl = "Tryb obniżenia", it = "Funzionamento ridotto" }
+evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "BuildingConstruction"
+kind = "setting"
+menu = "control"
+label = { en = "Building construction", fr = "Type de construction", de = "Bauweise", nl = "Bouwwijze", pl = "Konstrukcja budynku", it = "Tipo di costruzione" }
+evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "raw-probe-2026-12-16", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "OperatingMode"
+kind = "setting"
+menu = "settings"
+label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand", pl = "Tryb pracy", it = "Modalità di funzionamento" }
+evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29", "larger-cascades", "vendor-tool-against-new-data", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "VersionMajor"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Software version, major part", fr = "Version du logiciel, partie majeure", de = "Softwareversion, Hauptteil", nl = "Softwareversie, hoofddeel", pl = "Wersja oprogramowania, część główna", it = "Versione software, parte principale" }
+evidence = ["survey-reads", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "VersionMinor"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Software version, minor part", fr = "Version du logiciel, partie mineure", de = "Softwareversion, Nebenteil", nl = "Softwareversie, subdeel", pl = "Wersja oprogramowania, część podrzędna", it = "Versione software, parte secondaria" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "DHWLoadingPriority"
+kind = "setting"
+menu = "settings"
+label = { en = "Hot water priority (stored)", fr = "Priorité ECS (mémorisée)", de = "Priorität Warmwasser (gespeichert)", nl = "Prioriteit warm water (opgeslagen)", pl = "Priorytet CWU (zapisany)", it = "Priorità ACS (memorizzata)" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "DHWSetbackTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Reduced hot water setpoint (stored)", fr = "Consigne ECS réduite (mémorisée)", de = "Absenk Warmwasser-Solltemperatur (gespeichert)", nl = "Verlaagde gewenste warmwatertemperatuur (opgeslagen)", pl = "Obniżona zadana temperatura CWU (zapisana)", it = "Setpoint ACS ridotto (memorizzato)" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "DHWMaxTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Maximum hot water temperature (stored)", fr = "Température ECS maximale (mémorisée)", de = "Maximale Warmwassertemperatur (gespeichert)", nl = "Maximale warmwatertemperatuur (opgeslagen)", pl = "Maksymalna temperatura CWU (zapisana)", it = "Temperatura ACS massima (memorizzata)" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "DHWLegionellaDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Legionella day (stored)", fr = "Jour anti-légionelle (mémorisé)", de = "Legionellenschutz, Wochentag (gespeichert)", nl = "Legionellenbescherming, weekdag (opgeslagen)", pl = "Dzień ochrony przed legionellą (zapisany)", it = "Giorno antilegionella (memorizzato)" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "LegionellaCirculationTime"
+kind = "setting"
+menu = "settings"
+label = { en = "Circulation time with legionella (stored)", fr = "Temps de circulation anti-légionelle (mémorisé)", de = "Laufzeit Zirkulation Legionellenschutz (gespeichert)", nl = "Looptijd circulatie legionellenbescherming (opgeslagen)", pl = "Czas cyrkulacji przy ochronie przed legionellą (zapisany)", it = "Tempo di ricircolo con antilegionella (memorizzato)" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "HistorySelector"
+renamed_from = "{circuit}/ErrorId"
+kind = "diagnostic"
+menu = "info"
+label = { en = "History selector (entry shown)", fr = "Sélecteur de l'historique (entrée affichée)", de = "Auswahl der Fehlerhistorie (angezeigter Eintrag)", nl = "Keuze van de foutenhistoriek (getoonde vermelding)", pl = "Wybór historii (wyświetlany wpis)", it = "Selettore storico (voce mostrata)" }
+evidence = ["survey-reads", "vendor-tool-write-tests-2026-12-19", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ErrorCode"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fault code of the entry", fr = "Code défaut de l'entrée", de = "Fehlercode des Eintrags", nl = "Foutcode van de vermelding", pl = "Kod usterki wpisu", it = "Codice guasto della voce" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ErrorType"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fault type of the entry", fr = "Type de défaut de l'entrée", de = "Fehlerart des Eintrags", nl = "Fouttype van de vermelding", pl = "Rodzaj usterki wpisu", it = "Tipo di guasto della voce" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ErrorDevice"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Origin of the entry", fr = "Origine du défaut de l'entrée", de = "Fehlerquelle des Eintrags", nl = "Foutbron van de vermelding", pl = "Źródło wpisu", it = "Origine della voce" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ErrorMinute"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fault minute", fr = "Minute du défaut", de = "Minute des Fehlers", nl = "Minuut van de fout", pl = "Minuta usterki", it = "Minuto del guasto" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ErrorHour"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fault hour", fr = "Heure du défaut", de = "Stunde des Fehlers", nl = "Uur van de fout", pl = "Godzina usterki", it = "Ora del guasto" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ErrorDay"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fault day of the month", fr = "Jour du mois du défaut", de = "Tag des Monats des Fehlers", nl = "Dag van de maand van de fout", pl = "Dzień miesiąca usterki", it = "Giorno del mese del guasto" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ErrorMonth"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fault month", fr = "Mois du défaut", de = "Monat des Fehlers", nl = "Maand van de fout", pl = "Miesiąc usterki", it = "Mese del guasto" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ErrorYear"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fault year", fr = "Année du défaut", de = "Jahr des Fehlers", nl = "Jaar van de fout", pl = "Rok usterki", it = "Anno del guasto" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "LegionellaSetpoint"
+kind = "setting"
+menu = "settings"
+label = { en = "Legionella setpoint (stored)", fr = "Consigne anti-légionelle (mémorisée)", de = "Antilegionellen Solltemperatur (gespeichert)", nl = "Gewenste antilegionellen-temperatuur (opgeslagen)", pl = "Zadana temperatura ochrony przed legionellą (zapisana)", it = "Setpoint antilegionella (memorizzato)" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SummerTimeStartDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer time start, day", fr = "Début heure d'été, jour", de = "Sommerzeit Start, Tag", nl = "Zomertijd start, dag", pl = "Początek czasu letniego, dzień", it = "Inizio ora legale, giorno" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SummerTimeStartMonth"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer time start, month", fr = "Début heure d'été, mois", de = "Sommerzeit Start, Monat", nl = "Zomertijd start, maand", pl = "Początek czasu letniego, miesiąc", it = "Inizio ora legale, mese" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SummerTimeEndDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer time end, day", fr = "Fin heure d'été, jour", de = "Sommerzeit Ende, Tag", nl = "Zomertijd einde, dag", pl = "Koniec czasu letniego, dzień", it = "Fine ora legale, giorno" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SummerTimeEndMonth"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer time end, month", fr = "Fin heure d'été, mois", de = "Sommerzeit Ende, Monat", nl = "Zomertijd einde, maand", pl = "Koniec czasu letniego, miesiąc", it = "Fine ora legale, mese" }
+evidence = ["survey-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SystemDay"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, day of the month", fr = "Horloge, jour du mois", de = "Uhr, Tag des Monats", nl = "Klok, dag van de maand", pl = "Zegar, dzień miesiąca", it = "Orologio, giorno del mese" }
+evidence = ["raw-probe-2026-12-01", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SystemMonth"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, month", fr = "Horloge, mois", de = "Uhr, Monat", nl = "Klok, maand", pl = "Zegar, miesiąc", it = "Orologio, mese" }
+evidence = ["raw-probe-2026-12-01", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SystemYear"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, year", fr = "Horloge, année", de = "Uhr, Jahr", nl = "Klok, jaar", pl = "Zegar, rok", it = "Orologio, anno" }
+evidence = ["raw-probe-2026-12-01", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SystemHour"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, hour", fr = "Horloge, heure", de = "Uhr, Stunde", nl = "Klok, uur", pl = "Zegar, godzina", it = "Orologio, ora" }
+evidence = ["raw-probe-2026-12-01", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SystemMinute"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, minute", fr = "Horloge, minute", de = "Uhr, Minute", nl = "Klok, minuut", pl = "Zegar, minuta", it = "Orologio, minuto" }
+evidence = ["raw-probe-2026-12-01", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "RoomTemp"
+kind = "live"
+menu = "info"
+label = { en = "Room temperature", fr = "Température ambiante", de = "Raumtemperatur", nl = "Ruimtetemperatuur", pl = "Temperatura pomieszczenia", it = "Temperatura ambiente" }
+evidence = ["room-units-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "InputH1Function"
+kind = "setting"
+menu = "settings"
+label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion Eingang H1", nl = "Functie ingang H1", pl = "Funkcja wejścia H1", it = "Funzione ingresso H1" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "WTCDelay"
+kind = "setting"
+menu = "settings"
+label = { en = "Boiler delay", fr = "Temporisation chaudière", de = "Verzögerung Kessel", nl = "Vertraging ketel", pl = "Opóźnienie kotła", it = "Ritardo caldaia" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ScreedDryingFunction"
+kind = "setting"
+menu = "settings"
+label = { en = "Screed drying", fr = "Séchage de chape", de = "Estrichtrocknung", nl = "Dekvloerdroging", pl = "Suszenie jastrychu", it = "Asciugatura massetto" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "CurrentStartOptimisation"
+kind = "live"
+menu = "info"
+label = { en = "Current start optimisation", fr = "Optimisation d'enclenchement actuelle", de = "Aktuelle Einschaltoptimierung", nl = "Actuele inschakeloptimalisatie", pl = "Aktualna optymalizacja załączenia", it = "Ottimizzazione di accensione attuale" }
+evidence = ["start-optimisation-and-p32", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ErrorStatus"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fault code", fr = "Code de défaut", de = "Störcode", nl = "Storingscode", pl = "Kod usterki", it = "Codice guasto" }
+evidence = ["outputs-and-faults-history", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "RoomNormalTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Normal room temperature", fr = "Température ambiante normale", de = "Normal Raumtemperatur", nl = "Normale ruimtetemperatuur", pl = "Normalna temperatura pomieszczenia", it = "Temperatura ambiente normale" }
+evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "RoomSetbackTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Setback room temperature", fr = "Température ambiante réduite", de = "Absenk Raumtemperatur", nl = "Verlaagde ruimtetemperatuur", pl = "Obniżona temperatura pomieszczenia", it = "Temperatura ambiente ridotta" }
+evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "RoomFrostProtectionTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Frost protection room temperature", fr = "Température ambiante hors-gel", de = "Raumfrosttemperatur", nl = "Ruimtevorsttemperatuur", pl = "Temperatura pomieszczenia ochrony przed zamarzaniem", it = "Temperatura ambiente antigelo" }
+evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "GradientCurve"
+kind = "setting"
+menu = "settings"
+label = { en = "Heating curve gradient", fr = "Pente de la courbe de chauffe", de = "Steilheit der Heizkennlinie", nl = "Steilheid van de stookcurve", pl = "Nachylenie krzywej grzewczej", it = "Pendenza della curva climatica" }
+evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SummerWinterChangeOverTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
+evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SupplyMaxTemp"
+kind = "setting"
+menu = "flow"
+label = { en = "Maximum flow temperature", fr = "Température de départ maximale", de = "Maximale Vorlauftemperatur", nl = "Maximale vertrektemperatuur", pl = "Maksymalna temperatura zasilania", it = "Temperatura di mandata massima" }
+evidence = ["settings-writes", "room-units-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SupplyMinTemp"
+kind = "setting"
+menu = "flow"
+label = { en = "Minimum flow temperature", fr = "Température de départ minimale", de = "Minimale Vorlauftemperatur", nl = "Minimale vertrektemperatuur", pl = "Minimalna temperatura zasilania", it = "Temperatura di mandata minima" }
+evidence = ["settings-writes", "room-units-reads", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "DHWSetpoint"
+kind = "setting"
+menu = "settings"
+label = { en = "Hot water setpoint", fr = "Consigne de température ECS", de = "Warmwasser-Solltemperatur", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda sanitaria" }
+evidence = ["settings-writes", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "BoilerMCBoostTemp"
+kind = "setting"
+menu = "flow"
+label = { en = "Boiler boost offset", fr = "Surélévation de température chaudière", de = "Kessel-Mischerkreisüberhöhung", nl = "Ketel-mengkringverhoging", pl = "Podwyższenie temperatury kotła", it = "Sovratemperatura caldaia" }
+evidence = ["settings-writes", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "SwitchOnRuntime"
+kind = "setting"
+menu = "control"
+label = { en = "Optimised switch-on lead time", fr = "Durée d'anticipation de l'optimisation au démarrage", de = "Vorverlegung der Einschaltoptimierung", nl = "Voorprogrammering van de aanschakeloptimalisatie", pl = "Wyprzedzenie optymalizacji załączenia", it = "Anticipo ottimizzato di accensione" }
+evidence = ["settings-writes", "room-units-reads", "switchonruntime-quarter-hours", "service-tool-pass-2026-11-29", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "HolidayTempLevel"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday temperature level", fr = "Niveau de température pendant les vacances", de = "Temperaturniveau Urlaub", nl = "Vakantie-temperatuurniveau", pl = "Poziom temperatury podczas urlopu", it = "Livello di temperatura vacanze" }
+evidence = ["choice-date-program-writes", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "ControlVariation"
+kind = "setting"
+menu = "control"
+label = { en = "Control variation", fr = "Variante de régulation", de = "Regelvariante", nl = "Regelvariante", pl = "Wariant regulacji", it = "Variante di regolazione" }
+evidence = ["room-units-control-variation", "service-tool-control-variation-decouple-max", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "HolidayStartDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Urlaubsbeginn, Tag", nl = "Begin vakantie, dag", pl = "Dzień początku urlopu", it = "Giorno inizio vacanze" }
+evidence = ["holiday-dates", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "HolidayStartMonth"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "Urlaubsbeginn, Monat", nl = "Begin vakantie, maand", pl = "Miesiąc początku urlopu", it = "Mese inizio vacanze" }
+evidence = ["holiday-dates", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "HolidayStartYear"
+renamed_from = "{circuit}/HolidayStartThird"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday start year", fr = "Année de début des vacances", de = "Urlaubsbeginn, Jahr", nl = "Begin vakantie, jaar", pl = "Rok początku urlopu", it = "Anno inizio vacanze" }
+evidence = ["holiday-dates", "on-site-displays-2026-11-29", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "HolidayEndDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubsende, Tag", nl = "Einde vakantie, dag", pl = "Dzień końca urlopu", it = "Giorno fine vacanze" }
+evidence = ["holiday-dates", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "HolidayEndMonth"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlaubsende, Monat", nl = "Einde vakantie, maand", pl = "Miesiąc końca urlopu", it = "Mese fine vacanze" }
+evidence = ["holiday-dates", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "HolidayEndYear"
+renamed_from = "{circuit}/HolidayEndThird"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday end year", fr = "Année de fin des vacances", de = "Urlaubsende, Jahr", nl = "Einde vakantie, jaar", pl = "Rok końca urlopu", it = "Anno fine vacanze" }
+evidence = ["holiday-dates", "on-site-displays-2026-11-29", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+message = "RoomSensorConfig"
+kind = "setting"
+menu = "control"
+label = { en = "Room sensor", fr = "Sonde d'ambiance", de = "Raumfühler", nl = "Ruimtevoeler", pl = "Czujnik pokojowy", it = "Sonda ambiente" }
+evidence = ["ebusd-test-session-2026-12-18", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+pattern = "HCProgram(?P<p>1)(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
+count = 21
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program {p}, {day} slot {slot}", fr = "Programme de chauffe {p}, {day}, plage horaire {slot}", de = "Heizprogramm {p}, {day}, Heizphase {slot}", nl = "Stookprogramma {p}, {day}, verwarmingsfase {slot}", pl = "Program grzewczy {p}, {day}, przedział {slot}", it = "Programma di riscaldamento {p}, {day} fascia {slot}" }
+family = "program"
+group_id = "heating{p}"
+group_label = { en = "Heating program {p}", fr = "Programme de chauffe {p}", de = "Heizprogramm {p}", nl = "Stookprogramma {p}", pl = "Program grzewczy {p}", it = "Programma di riscaldamento {p}" }
+fields = "slot"
+evidence = ["room-units-programs", "choice-date-program-writes", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+pattern = "HCProgram(?P<p>2)(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
+count = 21
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program {p}, {day} slot {slot}", fr = "Programme de chauffe {p}, {day}, plage horaire {slot}", de = "Heizprogramm {p}, {day}, Heizphase {slot}", nl = "Stookprogramma {p}, {day}, verwarmingsfase {slot}", pl = "Program grzewczy {p}, {day}, przedział {slot}", it = "Programma di riscaldamento {p}, {day} fascia {slot}" }
+family = "program"
+group_id = "heating{p}"
+group_label = { en = "Heating program {p}", fr = "Programme de chauffe {p}", de = "Heizprogramm {p}", nl = "Stookprogramma {p}", pl = "Program grzewczy {p}", it = "Programma di riscaldamento {p}" }
+fields = "slot"
+evidence = ["room-units-programs", "choice-date-program-writes", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+pattern = "HCProgram(?P<p>3)(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
+count = 21
+kind = "program_slot"
+menu = "programs"
+label = { en = "Heating program {p}, {day} slot {slot}", fr = "Programme de chauffe {p}, {day}, plage horaire {slot}", de = "Heizprogramm {p}, {day}, Heizphase {slot}", nl = "Stookprogramma {p}, {day}, verwarmingsfase {slot}", pl = "Program grzewczy {p}, {day}, przedział {slot}", it = "Programma di riscaldamento {p}, {day} fascia {slot}" }
+family = "program"
+group_id = "heating{p}"
+group_label = { en = "Heating program {p}", fr = "Programme de chauffe {p}", de = "Heizprogramm {p}", nl = "Stookprogramma {p}", pl = "Program grzewczy {p}", it = "Programma di riscaldamento {p}" }
+fields = "slot"
+evidence = ["room-units-programs", "choice-date-program-writes", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+pattern = "DHWProgram(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
+count = 21
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored hot water program, {day} slot {slot}", fr = "Programme ECS enregistré, {day}, plage horaire {slot}", de = "Gespeichertes Warmwasserprogramm, {day}, Zeitfenster {slot}", nl = "Opgeslagen WW-programma, {day}, tijdvenster {slot}", pl = "Zapisany program CWU, {day}, przedział {slot}", it = "Programma ACS memorizzato, {day} fascia {slot}" }
+family = "program"
+group_id = "dhw_stored"
+group_label = { en = "Hot water program stored in the room unit", fr = "Programme ECS enregistré dans la commande à distance", de = "Warmwasserprogramm, in der Fernbedienstation gespeichert", nl = "WW-programma, opgeslagen in de afstandsbedieningseenheid", pl = "Program CWU zapisany w module pokojowym", it = "Programma ACS memorizzato nell'unità ambiente" }
+stored_only = true
+fields = "slot"
+evidence = ["room-units-programs", "choice-date-program-writes", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4"]
+pattern = "CircProgram(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
+count = 21
+kind = "program_slot"
+menu = "programs"
+label = { en = "Stored circulation program, {day} slot {slot}", fr = "Programme de circulation ECS enregistré, {day}, plage horaire {slot}", de = "Gespeichertes Zirkulationsprogramm, {day}, Zeitfenster {slot}", nl = "Opgeslagen circulatieprogramma, {day}, tijdvenster {slot}", pl = "Zapisany program cyrkulacji, {day}, przedział {slot}", it = "Programma di ricircolo memorizzato, {day} fascia {slot}" }
+family = "program"
+group_id = "circulation_stored"
+group_label = { en = "Circulation program stored in the room unit", fr = "Programme de circulation ECS enregistré dans la commande à distance", de = "Zirkulationsprogramm, in der Fernbedienstation gespeichert", nl = "Circulatieprogramma, opgeslagen in de afstandsbedieningseenheid", pl = "Program cyrkulacji zapisany w module pokojowym", it = "Programma di ricircolo memorizzato nell'unità ambiente" }
+stored_only = true
+fields = "slot"
+evidence = ["room-units-programs", "choice-date-program-writes", "larger-cascades"]
+
 # --- broadcast -------------------------------------------------------------------------------
 
 [[entry]]
@@ -6707,7 +7294,7 @@ source = "system manager manual 83258404, p. 66, menu Date; service tool form, r
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["fs1", "fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "RoomNormalTemp"
 code = "P112"
 scheme = "wcm-fs-2"
@@ -6715,7 +7302,7 @@ source = "room unit and module manual 83277504, p. 32, menu Réglage#1; service 
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["fs1", "fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "RoomSetbackTemp"
 code = "P113"
 scheme = "wcm-fs-2"
@@ -6723,7 +7310,7 @@ source = "room unit and module manual 83277504, p. 32, menu Réglage#1; service 
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["fs1", "fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "RoomFrostProtectionTemp"
 code = "P118"
 scheme = "wcm-fs-2"
@@ -7522,7 +8109,7 @@ source = "room unit and module manual 83277504, p. 36 and p. 52-53, installer me
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["em2", "em3", "fs4", "em4", "em5", "em6", "em7", "em8"]
 message = "VersionMajor"
 code = "P341"
 scheme = "wcm-fs-2"
@@ -7824,7 +8411,7 @@ reason = "display"
 note = "P313 and P526 expected for the own circuit of a unit; these screens were not opened on the unit for circuit 3"
 
 [[vendor_open]]
-circuits = ["em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs4", "em4", "em5", "em6", "em7", "em8"]
 messages = ["GradientCurve", "SummerWinterChangeOverTemp"]
 reason = "display"
 note = "P117 and P119 expected, as on the unit for circuit 3 (service tool form, 3.7.0); no unit for circuits 4 to 8 was read"
@@ -7836,7 +8423,7 @@ reason = "mismatch"
 note = "571 (Variante ECS, 83258404 p. 94) is the hydraulic position of the hot-water tank, another register in the service tool's form; the direct-circuit menus have no hot-water priority"
 
 [[vendor_open]]
-circuits = ["fs2", "em2", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs2", "fs4", "em2", "em4", "em5", "em6", "em7", "em8"]
 messages = ["OperatingMode"]
 reason = "display"
 note = "candidate P111: the service tool's form numbers register 274 111 for the unit's own circuit (fs1, fs3, em3 from 3.7.0) and gives no number for the second circuit of a unit for circuits 1 and 2, whose Réglage#2 (83277504 p. 32) has no mode; Fct Chauffage#2 of a module shows 111 (p. 98). A screen of that unit settles fs2 and em2"

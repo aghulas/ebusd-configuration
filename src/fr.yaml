@@ -237,6 +237,7 @@ heat demand of the cascade manager to the second boiler: demande de chaleur du m
 heat demand of the cascade manager to the third boiler: demande de chaleur du manager de cascade à la troisième chaudière
 heat demand of the cascade manager to the fourth boiler: demande de chaleur du manager de cascade à la quatrième chaudière
 heat demand of the room unit, sent to master 0xf1 (the cascade manager where one is fitted): demande de chaleur de la commande à distance, envoyée au maître 0xf1 (le manager de cascade s'il y en a un)
+heat demand of heating circuit 4, sent to master 0xf1 (the cascade manager where one is fitted): demande de chaleur du circuit de chauffage 4, envoyée au maître 0xf1 (le manager de cascade s'il y en a un)
 requested flow temperature: température de départ demandée
 modulation demand: demande de modulation
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "état de la demande : puissance demandée (0x66, 0xee) ou non (0x55, 0x00) par le manager de cascade ; chauffage libéré (0xbb) ou non (0x55) pour une commande à distance"

@@ -351,6 +351,7 @@ fault type of the selected entry: rodzaj usterki wybranego wpisu
 device that raised the selected entry: urządzenie, które zgłosiło wybrany wpis
 percent: procent
 heat demand of the room unit, sent to master 0xf1 (the cascade manager where one is fitted): zapotrzebowanie na ciepło modułu pokojowego, wysyłane do mastera 0xf1 (menedżera kaskady, jeśli jest zamontowany)
+heat demand of heating circuit 4, sent to master 0xf1 (the cascade manager where one is fitted): zapotrzebowanie na ciepło obiegu grzewczego 4, wysyłane do mastera 0xf1 (menedżera kaskady, jeśli jest zamontowany)
 requested flow temperature: żądana temperatura zasilania
 modulation demand: żądanie modulacji
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "stan żądania: moc żądana (0x66, 0xee) lub nie (0x55, 0x00) od menedżera kaskady; ogrzewanie zezwolone (0xbb) lub nie (0x55) od modułu pokojowego"

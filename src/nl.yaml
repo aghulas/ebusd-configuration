@@ -357,6 +357,7 @@ fault type of the selected entry: fouttype van de geselecteerde vermelding
 device that raised the selected entry: foutbron van de geselecteerde vermelding
 percent: procent
 heat demand of the room unit, sent to master 0xf1 (the cascade manager where one is fitted): warmtevraag van de afstandsbedieningseenheid, naar master 0xf1 gestuurd (de cascademanager, waar er een ingebouwd is)
+heat demand of heating circuit 4, sent to master 0xf1 (the cascade manager where one is fitted): warmtevraag van stookkring 4, naar master 0xf1 gestuurd (de cascademanager, waar er een ingebouwd is)
 requested flow temperature: gevraagde vertrektemperatuur
 modulation demand: modulatievraag
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "aanvraagstatus: vermogen aangevraagd (0x66, 0xee) of niet (0x55, 0x00) door de cascademanager; verwarming vrijgegeven (0xbb) of niet (0x55) door een afstandsbedieningseenheid"

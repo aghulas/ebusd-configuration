@@ -4123,6 +4123,7 @@ heat demand of the cascade manager to the second boiler: Wärmeanforderung des K
 heat demand of the cascade manager to the third boiler: Wärmeanforderung des Kaskadenmanagers an das dritte Brennwertgerät
 heat demand of the cascade manager to the fourth boiler: Wärmeanforderung des Kaskadenmanagers an das vierte Brennwertgerät
 heat demand of the room unit, sent to master 0xf1 (the cascade manager where one is fitted): Wärmeanforderung der Fernbedienstation, an Master 0xf1 gesendet (den Kaskadenmanager, wo einer eingebaut ist)
+heat demand of heating circuit 4, sent to master 0xf1 (the cascade manager where one is fitted): Wärmeanforderung des Heizkreises 4, an Master 0xf1 gesendet (den Kaskadenmanager, wo einer eingebaut ist)
 requested flow temperature: angeforderte Vorlauftemperatur
 modulation demand: Modulationsanforderung
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "Anforderungsstatus: Leistung angefordert (0x66, 0xee) oder nicht (0x55, 0x00) vom Kaskadenmanager; Heizbetrieb freigegeben (0xbb) oder nicht (0x55) von einer Fernbedienstation"
