@@ -1144,3 +1144,5 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: program cyrkulacji, nie
 "eBUS supply (parameter P71)": "zasilanie eBUS (parametr P71)"
 "flue gas damper (parameter P11)": "klapa spalin (parametr P11)"
 "function of the output MFA1 (parameter P13)": "funkcja wyjścia MFA1 (parametr P13)"
+
+room sensor correction: Korekta czujnika pokojowego

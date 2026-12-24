@@ -75,6 +75,17 @@ namespace fs1 {
   @Ebus.example("value 28.2", "50 22 ec 11 00", "1a 01")
   model RoomTemp is Wolf.RoomTemp;
 
+  /** room sensor correction */
+  @wcrc(0x09, 0x01)
+  @inherit(crcr)
+  @Ebus.example("value -1.7", "50 22 05 09 01", "ef ff")
+  model RoomSensorCorrection {
+    /** room sensor correction */
+    @unit("K")
+    @divisor(10)
+    value: SIN;
+  }
+
   /** floor-drying temperature, 0x8000 when no floor-drying sensor is connected */
   @Ebus.example("value -", "50 22 5e 13 0a", "00 80")
   model FloorDryingTemp is Wolf.FloorDryingTemp;

@@ -8113,3 +8113,12 @@ flow_min = "fs3/SupplyMinTemp"
 flow_max = "fs3/SupplyMaxTemp"
 changeover = "fs3/SummerWinterChangeOverTemp"
 boost = "fs3/BoilerMCBoostTemp"
+
+[[entry]]
+circuits = ["fs1"]
+message = "RoomSensorCorrection"
+kind = "setting"
+menu = "control"
+poll = "on_demand"
+evidence = ["wcm-fb-sw9634-2026-12-23"]
+label = { en = "Room sensor correction", de = "Raumfühlerkorrektur", fr = "Correction de la sonde d’ambiance", nl = "Correctie ruimtetemperatuursensor", pl = "Korekta czujnika pokojowego", it = "Correzione della sonda ambiente" }
