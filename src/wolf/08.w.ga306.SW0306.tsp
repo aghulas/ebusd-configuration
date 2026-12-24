@@ -15,10 +15,9 @@ namespace Wolf;
 // and at its second participant f6 with the same software and hardware; the reads below were
 // sent to f6 and answered there, and no read of this software at 08 is on record, so each is
 // addressed to f6. Established on one WTC 15-A, a single boiler (third-party data: panel changes
-// and their reads). Read only. Evidence: wtc15a-sw0306-third-party-reads.
+// and their reads). Read only. Evidence: wtc15a-sw0306-third-party-reads and wtc15a-sw0306-total-counters.
 //
-// The three requests are those the reporter sent, byte for byte: a memory read of another area
-// or length was not tried on this software, and a read of area 0 restarted that automat.
+// Keep the observed blocks and lengths. A read of area 0 restarted this automat.
 namespace ga306 {
   // Message names: InstallerParameters6 and 7, since the metadata gives one meaning to a name
   // across the WTC-A files, and InstallerParameters / InstallerParameters2 read other parameters
@@ -202,5 +201,40 @@ namespace ga306 {
 
     @maxLength(5)
     ign2: IGN;
+  }
+
+  // Area 2 stores individual starts and whole hours. The panel truncates them in
+  // groups of 1024 starts and 100 hours. I40 and I41 are separate resettable counters.
+  /** Total burner starts (I42) */
+  @inherit(memr)
+  @zz(0xf6)
+  @ext(0x34, 0xb2, 0xf0)
+  @Ebus.example(
+    "263090 starts",
+    "50 00 34 b2 f0",
+    "00 b2 03 04 ff ff ff ff ff ff ff ff ff"
+  )
+  model TotalBurnerStarts {
+    value: U3N;
+
+    @maxLength(9)
+    ign1: IGN;
+  }
+
+  /** Total burner hours (I43) */
+  @inherit(memr)
+  @zz(0xf6)
+  @ext(0x20, 0xb2, 0xe4)
+  @Ebus.example(
+    "25729 hours",
+    "50 00 20 b2 e4",
+    "00 09 00 d3 0a 00 09 00 1c a8 02 81 64"
+  )
+  model TotalBurnerHours {
+    @maxLength(10)
+    ign1: IGN;
+
+    @unit("h")
+    value: UIN;
   }
 }

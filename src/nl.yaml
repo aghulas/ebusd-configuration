@@ -1052,3 +1052,5 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: circulatieprogramma, zo
 room sensor correction: Correctie ruimtetemperatuursensor
 solar controller error bits: Foutbits zonneregelaar
 "solar controller error bits; hypothesis, not established": "Foutbits zonneregelaar; hypothese, niet vastgesteld"
+"Total burner starts (I42)": "Totaal aantal branderstarts (I42)"
+"Total burner hours (I43)": "Totaal aantal branderuren (I43)"

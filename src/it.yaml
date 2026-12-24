@@ -1042,3 +1042,5 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: programma di ricircolo,
 room sensor correction: Correzione della sonda ambiente
 solar controller error bits: Bit di errore regolatore solare
 "solar controller error bits; hypothesis, not established": "Bit di errore regolatore solare; ipotesi, non accertata"
+"Total burner starts (I42)": "Avviamenti totali del bruciatore (I42)"
+"Total burner hours (I43)": "Ore totali del bruciatore (I43)"

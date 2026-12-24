@@ -4911,3 +4911,5 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: Zirkulationsprogramm, S
 room sensor correction: Raumfühlerkorrektur
 solar controller error bits: Fehlerbits Solarregler
 "solar controller error bits; hypothesis, not established": "Fehlerbits Solarregler; Hypothese, nicht belegt"
+"Total burner starts (I42)": "Brennerstarts gesamt (I42)"
+"Total burner hours (I43)": "Brennerstunden gesamt (I43)"

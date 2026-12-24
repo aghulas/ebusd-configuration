@@ -981,6 +981,14 @@ dhwsetbackreduction = { label = { en = "Hot-water setback reduction (P53)", fr =
 outsidetempcorrection = { label = { en = "Outside sensor correction (P20)", fr = "Correction de la sonde extérieure (P20)", de = "Außenfühler-Korrektur (P20)", nl = "Buitenvoeler-correctie (P20)", pl = "Korekta czujnika zewnętrznego (P20)", it = "Correzione sonda esterna (P20)" } }
 dhwloadtimemax = { label = { en = "Maximum hot-water load time (P52)", fr = "Durée maximale de charge ECS (P52)", de = "Maximale Warmwasser-Ladezeit (P52)", nl = "Maximale warmwater-laadtijd (P52)", pl = "Maksymalny czas ładowania CWU (P52)", it = "Tempo massimo di carica ACS (P52)" } }
 
+[fields.ga306_totalburnerstarts]
+include = "memory"
+value = { label = { en = "Total burner starts (I42)", fr = "Démarrages cumulés du brûleur (I42)", de = "Brennerstarts gesamt (I42)", nl = "Totaal aantal branderstarts (I42)", pl = "Łączna liczba startów palnika (I42)", it = "Avviamenti totali del bruciatore (I42)" } }
+
+[fields.ga306_totalburnerhours]
+include = "memory"
+value = { label = { en = "Total burner hours (I43)", fr = "Heures cumulées du brûleur (I43)", de = "Brennerstunden gesamt (I43)", nl = "Totaal aantal branderuren (I43)", pl = "Łączny czas pracy palnika (I43)", it = "Ore totali del bruciatore (I43)" } }
+
 [fields.ga306_counters]
 include = "memory"
 burnerstarts = { label = { en = "Burner starts since reset (I40)", fr = "Démarrages brûleur depuis la remise à zéro (I40)", de = "Brennerstarts seit Rücksetzung (I40)", nl = "Branderstarts sinds reset (I40)", pl = "Starty palnika od resetu (I40)", it = "Avviamenti bruciatore dall'azzeramento (I40)" } }
@@ -2612,6 +2620,24 @@ menu = "info"
 label = { en = "Burner counters since reset (I40, I41)", fr = "Compteurs brûleur depuis la remise à zéro (I40, I41)", de = "Brennerzähler seit Rücksetzung (I40, I41)", nl = "Brandertellers sinds reset (I40, I41)", pl = "Liczniki palnika od resetu (I40, I41)", it = "Contatori bruciatore dall'azzeramento (I40, I41)" }
 fields = "ga306_counters"
 evidence = ["wtc15a-sw0306-third-party-reads", "third-party-forum-and-repositories"]
+
+[[entry]]
+circuits = ["ga306"]
+message = "TotalBurnerStarts"
+kind = "counter"
+menu = "info"
+label = { en = "Total burner starts (I42)", fr = "Démarrages cumulés du brûleur (I42)", de = "Brennerstarts gesamt (I42)", nl = "Totaal aantal branderstarts (I42)", pl = "Łączna liczba startów palnika (I42)", it = "Avviamenti totali del bruciatore (I42)" }
+fields = "ga306_totalburnerstarts"
+evidence = ["wtc15a-sw0306-total-counters"]
+
+[[entry]]
+circuits = ["ga306"]
+message = "TotalBurnerHours"
+kind = "counter"
+menu = "info"
+label = { en = "Total burner hours (I43)", fr = "Heures cumulées du brûleur (I43)", de = "Brennerstunden gesamt (I43)", nl = "Totaal aantal branderuren (I43)", pl = "Łączny czas pracy palnika (I43)", it = "Ore totali del bruciatore (I43)" }
+fields = "ga306_totalburnerhours"
+evidence = ["wtc15a-sw0306-total-counters"]
 
 # --- system manager (15) ---------------------------------------------------------------------
 
