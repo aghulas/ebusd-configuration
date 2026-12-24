@@ -12,7 +12,9 @@ namespace Tem;
 // Values are read from the controller's RAM with service 09 00 (two bytes, low byte first).
 // From the vendor document "Implementierte eBUS-Befehle der Weishaupt-Geräte", chapter 11
 // (RAM map for internal version 2.40). The shared values follow the SW2522 layout with
-// address shifts. SolarLeistung1 and ErrorBits below were read at fc on SW2422.
+// address shifts. SolarLeistung1 and ErrorBits below answered zero at fc on SW2422: hypotheses
+// (h442, h443 of the workbench), hidden from a client without the level NOT_YET_CONFIRMED. The
+// other values were not compared with the display of a unit with software 2422.
 // The shared names expose one circuit on either version. The namespace has its own name
 // because TypeSpec merges namespaces of one name. Read only. Evidence: sol-identification.
 namespace wrsol_SW2422 {
@@ -66,8 +68,10 @@ namespace wrsol_SW2422 {
     value: UIN;
   }
 
-  // Zero confirmed. Keep the unscaled word until a non-zero display comparison resolves the unit.
-  /** collector power raw value */
+  // Read as zero only. The unit is open: the vendor's map says kW, another owner's file reads the
+  // word times ten, the WRSol 2.0 holds tenths of a kW. A non-zero read beside the display settles it.
+  /** collector power raw value; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
   @inherit(r)
   @ext(0x36, 0xf5, 0x02)
   model CollectorPowerRaw {
@@ -75,7 +79,9 @@ namespace wrsol_SW2422 {
     value: UIN;
   }
 
-  /** solar controller error bits */
+  // Read as zero only, no fault seen: which bit is which fault is open.
+  /** solar controller error bits; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
   @inherit(r)
   @ext(0x30, 0xf4, 0x02)
   model ErrorBits {

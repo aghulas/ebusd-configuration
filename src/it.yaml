@@ -1147,4 +1147,6 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: programma di ricircolo,
 
 room sensor correction: Correzione della sonda ambiente
 collector power raw value: Potenza collettore (grezza)
+"collector power raw value; hypothesis, not established": "Potenza collettore (grezza); ipotesi, non accertata"
 solar controller error bits: Bit di errore regolatore solare
+"solar controller error bits; hypothesis, not established": "Bit di errore regolatore solare; ipotesi, non accertata"

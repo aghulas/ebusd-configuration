@@ -6318,19 +6318,21 @@ evidence = ["sol-identification"]
 [[entry]]
 circuits = ["wrsol"]
 message = "CollectorPowerRaw"
-poll = "cyclic"
-kind = "state"
+kind = "live"
 menu = "info"
 label = { en = "Collector power raw value", fr = "Puissance capteurs brute", de = "Kollektorleistung (Rohwert)", nl = "Collectorvermogen (ruw)", pl = "Moc kolektora (surowa)", it = "Potenza collettore (grezza)" }
+status = "hypothesis"
+hypothesis = "h442"
 evidence = ["sol-identification"]
 
 [[entry]]
 circuits = ["wrsol"]
 message = "ErrorBits"
-poll = "cyclic"
 kind = "state"
 menu = "info"
 label = { en = "Solar controller error bits", fr = "Bits d’erreur du régulateur solaire", de = "Fehlerbits Solarregler", nl = "Foutbits zonneregelaar", pl = "Bity błędów regulatora solarnego", it = "Bit di errore regolatore solare" }
+status = "hypothesis"
+hypothesis = "h443"
 evidence = ["sol-identification"]
 
 # --- broadcast -------------------------------------------------------------------------------
