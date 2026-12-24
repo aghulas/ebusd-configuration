@@ -2254,8 +2254,11 @@ model GasAStatus {
 
   // The bit CircPump of Status. On a WTC 45-A it is on in exactly the 184 of 357 broadcasts
   // that show phase 6, while Pump is on throughout; on a WTC 25-A it is on in the one broadcast
-  // that shows phase 6 and off while the burner starts (phase 19) and is off.
-  /** on while the burner is in operation (phase 6) */
+  // that shows phase 6 and off while the burner starts (phase 19) and is off. On a WTC 15-A
+  // (12.00, one owner's report, no bytes) it stayed off for 27 min of burner operation for hot
+  // water. All phase 6 telegrams on record are heating, as far as they show: "for heating" fits
+  // them and that report, and is not established. Evidence: wtc15a-sw1200-third-party-reads.
+  /** on while the burner is in operation for heating (phase 6) */
   @values(_onoff)
   BurnerRunning: BI6;
 

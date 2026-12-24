@@ -765,7 +765,7 @@ fault history slot 6: memoria guasti, posizione 6
 "fault history entry 16, in memory order: pressure, valves, temperatures and burner starts": "memoria guasti, voce 16 in ordine di memoria: pressione, valvole, temperature e avviamenti bruciatore"
 # end of the patterned entries
 status the gas boiler broadcasts every 30 s: stato che la caldaia a gas trasmette in broadcast ogni 30 s
-on while the burner is in operation (phase 6): acceso mentre il bruciatore è in funzione (fase 6)
+on while the burner is in operation for heating (phase 6): acceso mentre il bruciatore è in funzione per il riscaldamento (fase 6)
 heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20: parametri del tecnico P31, P32, P41 e P42, EEPROM da 0x17 a 0x20
 heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24: parametri del tecnico P34, P11 e P43, EEPROM da 0x19 a 0x24
 heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24: parametri del tecnico P36, P37 e P38, EEPROM da 0x1c a 0x24

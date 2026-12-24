@@ -216,7 +216,8 @@ model HcManufacturerSettings {
 }
 
 // --- RAM of the older WTC gas automats 03.xx (board 362) and 12.xx (board 366) (50 00):
-// hypotheses h031 to h055 of the workbench, never read on a bus ---
+// hypotheses h031 to h055 of the workbench. No bytes of a read are on record; one owner reports
+// that those of 12.xx answer ---
 
 /** standby flag of the boiler automat, RAM 0x20 */
 @inherit(memr)

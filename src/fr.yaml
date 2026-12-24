@@ -791,7 +791,7 @@ heating release from input H1: libération chauffage par l'entrée H1
 
 # gas boilers of the WTC-A series (08.w.ga12.SW1200, 08.w.ga315.SW0315): accepted by the owner 2026-12-16; P42 / P43 in the manual's terms (83053005 p. 43)
 status the gas boiler broadcasts every 30 s: état que la chaudière gaz diffuse toutes les 30 s
-on while the burner is in operation (phase 6): actif pendant que le brûleur est en fonctionnement (phase 6)
+on while the burner is in operation for heating (phase 6): actif pendant que le brûleur fonctionne pour le chauffage (phase 6)
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "paramètres du niveau chauffagiste P31, P32, P41 et P42, EEPROM 0x17 à 0x20"
 "heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24": "paramètres du niveau chauffagiste P34, P11 et P43, EEPROM 0x19 à 0x24"
 "heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24": "paramètres du niveau chauffagiste P36, P37 et P38, EEPROM 0x1c à 0x24"

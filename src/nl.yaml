@@ -773,7 +773,7 @@ fault history slot 6: foutgeheugen, plaats 6
 
 # gas boilers of the WTC-A series (08.w.ga12.SW1200, 08.w.ga315.SW0315): accepted by the owner 2026-12-16 (no native reader)
 status the gas boiler broadcasts every 30 s: status die de gasketel elke 30 s uitzendt
-on while the burner is in operation (phase 6): aan zolang de brander in werking is (fase 6)
+on while the burner is in operation for heating (phase 6): aan zolang de brander voor verwarming in werking is (fase 6)
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "parameters van het vakmanmenu P31, P32, P41 en P42, EEPROM 0x17 tot 0x20"
 "heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24": "parameters van het vakmanmenu P34, P11 en P43, EEPROM 0x19 tot 0x24"
 "heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24": "parameters van het vakmanmenu P36, P37 en P38, EEPROM 0x1c tot 0x24"

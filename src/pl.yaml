@@ -765,7 +765,7 @@ fault history slot 6: pamięć błędów, pozycja 6
 "fault history entry 16, in memory order: pressure, valves, temperatures and burner starts": "pamięć błędów, wpis 16 w kolejności zapisu: ciśnienie, zawory, temperatury i starty palnika"
 # end of the patterned entries
 status the gas boiler broadcasts every 30 s: stan rozgłaszany przez kocioł gazowy co 30 s
-on while the burner is in operation (phase 6): zał., gdy palnik pracuje (faza 6)
+on while the burner is in operation for heating (phase 6): zał., gdy palnik pracuje na potrzeby ogrzewania (faza 6)
 heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20: parametry serwisowe P31, P32, P41 i P42, EEPROM od 0x17 do 0x20
 heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24: parametry serwisowe P34, P11 i P43, EEPROM od 0x19 do 0x24
 heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24: parametry serwisowe P36, P37 i P38, EEPROM od 0x1c do 0x24

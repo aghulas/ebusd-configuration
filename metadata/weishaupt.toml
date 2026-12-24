@@ -838,7 +838,7 @@ flame = { label = { en = "Flame", fr = "Flamme", de = "Flamme", nl = "Vlam", pl 
 gasvalve1 = { label = { en = "Gas valve 1", fr = "Vanne gaz 1", de = "Gasventil 1", nl = "Gasventiel 1", pl = "Zawór gazowy 1", it = "Valvola gas 1" } }
 gasvalve2 = { label = { en = "Gas valve 2", fr = "Vanne gaz 2", de = "Gasventil 2", nl = "Gasventiel 2", pl = "Zawór gazowy 2", it = "Valvola gas 2" } }
 pump = { label = { en = "Pump", fr = "Circulateur", de = "Pumpe", nl = "Pomp", pl = "Pompa", it = "Pompa" } }
-burnerrunning = { label = { en = "Burner in operation", fr = "Brûleur en fonctionnement", de = "Brenner in Betrieb", nl = "Brander in werking", pl = "Palnik pracuje", it = "Bruciatore in funzione" } }
+burnerrunning = { label = { en = "Burner in operation (heating)", fr = "Brûleur en fonctionnement (chauffage)", de = "Brenner in Betrieb (Heizung)", nl = "Brander in werking (verwarming)", pl = "Palnik pracuje (ogrzewanie)", it = "Bruciatore in funzione (riscaldamento)" } }
 load = { label = { en = "Burner load", fr = "Puissance du brûleur", de = "Brennerleistung", nl = "Brandervermogen", pl = "Moc palnika", it = "Potenza bruciatore" }, kind = "live" }
 supplytemp = { label = { en = "Flow temperature", fr = "Température de départ", de = "Vorlauftemperatur", nl = "Vertrektemperatuur", pl = "Temperatura zasilania", it = "Temperatura di mandata" }, kind = "live" }
 storagetemp = { label = { en = "Storage tank temperature", fr = "Température du réservoir de stockage", de = "Speichertemperatur", nl = "Temperatuur opslagvat", pl = "Temperatura zasobnika", it = "Temperatura bollitore" }, kind = "live" }
@@ -2378,7 +2378,7 @@ kind = "state"
 menu = "info"
 label = { en = "Boiler status", fr = "État de la chaudière", de = "Kesselstatus", nl = "Ketelstatus", pl = "Stan kotła", it = "Stato caldaia" }
 fields = "ga_status"
-evidence = ["wtc45a-third-party-data", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads", "boiler-status-byte6"]
+evidence = ["wtc45a-third-party-data", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads", "boiler-status-byte6", "wtc15a-sw1200-third-party-reads"]
 
 [[entry]]
 circuits = ["ga12"]

@@ -146,9 +146,10 @@ namespace ga12 {
     LoadMaxDHW: U1L;
   }
 
-  // --- RAM reads whose meaning comes from the vendor service tool's symbol file alone, never
-  // read on any bus: the automat answers 50 00 in the established reads of this file.
-  // Hypotheses at the user level NOT_YET_CONFIRMED, records of the workbench ---
+  // --- RAM reads whose meaning comes from the vendor service tool's symbol file alone. One
+  // owner of a WTC 15-A reports that they answer; no bytes are on record and no value was
+  // compared with the panel. Hypotheses at the user level NOT_YET_CONFIRMED, records of the
+  // workbench ---
 
   /** standby flag of the boiler automat, RAM 0x20; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
