@@ -700,7 +700,8 @@ buffertemp = { label = { en = "Buffer temperature B10", fr = "Température du ba
 include = "memory"
 supplytemp = { label = { en = "Flow temperature (eSTB)", fr = "Température de départ (eSTB)", de = "Vorlauftemperatur (eSTB)", nl = "Vertrektemperatuur (eSTB)", pl = "Temperatura zasilania (eSTB)", it = "Temperatura di mandata (eSTB)" } }
 
-# Batch 10: the other live values, h445 to h457.
+# Batch 10: the other live values, h445 to h457. Labels (en, fr) of these, and of the changeover valve,
+# chimney sweep and winter operation: accepted by the owner on 2026-12-24.
 
 [fields.ga_automationisation]
 include = "memory"
