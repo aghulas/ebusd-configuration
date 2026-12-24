@@ -1075,3 +1075,5 @@ solar controller error bits: Foutbits zonneregelaar
 "heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "parameters van het vakmanmenu P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 en A13, EEPROM 0x30 tot 0x3b; hypothese, niet vastgesteld"
 "heating-specialist parameters P44, P52 and P53, EEPROM 0x20 to 0x2b": "parameters van het vakmanmenu P44, P52 en P53, EEPROM 0x20 tot 0x2b"
 "heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "parameters van het vakmanmenu P18, P22, P33, P70 en A8, EEPROM 0x2c tot 0x37"
+"Total burner starts (I42)": "Totaal aantal branderstarts (I42)"
+"Total burner hours (I43)": "Totaal aantal branderuren (I43)"

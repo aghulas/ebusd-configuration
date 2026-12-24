@@ -1093,3 +1093,5 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "paramètres du niveau chauffagiste P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 et A13, EEPROM 0x30 à 0x3b ; hypothèse, non établie"
 "heating-specialist parameters P44, P52 and P53, EEPROM 0x20 to 0x2b": "paramètres du niveau chauffagiste P44, P52 et P53, EEPROM 0x20 à 0x2b"
 "heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "paramètres du niveau chauffagiste P18, P22, P33, P70 et A8, EEPROM 0x2c à 0x37"
+"Total burner starts (I42)": "Démarrages cumulés du brûleur (I42)"
+"Total burner hours (I43)": "Heures cumulées du brûleur (I43)"

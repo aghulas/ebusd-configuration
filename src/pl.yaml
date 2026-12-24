@@ -1065,3 +1065,5 @@ solar controller error bits: Bity błędów regulatora solarnego
 "heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "parametry serwisowe P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 i A13, EEPROM od 0x30 do 0x3b; hipoteza, nieustalona"
 "heating-specialist parameters P44, P52 and P53, EEPROM 0x20 to 0x2b": "parametry serwisowe P44, P52 i P53, EEPROM od 0x20 do 0x2b"
 "heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "parametry serwisowe P18, P22, P33, P70 i A8, EEPROM od 0x2c do 0x37"
+"Total burner starts (I42)": "Łączna liczba startów palnika (I42)"
+"Total burner hours (I43)": "Łączny czas pracy palnika (I43)"

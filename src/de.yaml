@@ -4934,3 +4934,5 @@ solar controller error bits: Fehlerbits Solarregler
 "heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "Parameter der Fachmann-Ebene P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 und A13, EEPROM 0x30 bis 0x3b; Hypothese, nicht belegt"
 "heating-specialist parameters P44, P52 and P53, EEPROM 0x20 to 0x2b": "Parameter der Fachmann-Ebene P44, P52 und P53, EEPROM 0x20 bis 0x2b"
 "heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "Parameter der Fachmann-Ebene P18, P22, P33, P70 und A8, EEPROM 0x2c bis 0x37"
+"Total burner starts (I42)": "Brennerstarts gesamt (I42)"
+"Total burner hours (I43)": "Brennerstunden gesamt (I43)"
