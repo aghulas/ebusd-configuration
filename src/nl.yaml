@@ -780,12 +780,12 @@ on while the burner is in operation for heating (phase 6): aan zolang de brander
 "heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24": "parameters van het vakmanmenu P36, P37 en P38, EEPROM 0x1c tot 0x24"
 "burner short-cycle lock (parameter P34)": "uitstel van de branderstart (parameter P34)"
 "gas type (parameter P11)": "gassoort (parameter P11)"
-"heating-specialist parameter P31, EEPROM 0x17 to 0x1a": "parameter van het vakmanmenu P31, EEPROM 0x17 tot 0x1a"
-"heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26": "parameters van het vakmanmenu P42 en P43, EEPROM 0x1b tot 0x26"
-"heating-specialist parameter P41, EEPROM 0x1f": "parameter van het vakmanmenu P41, EEPROM 0x1f"
+"heating-specialist parameters P11, P31, P32, P34 and P71, EEPROM 0x17 to 0x1a": "parameters van het vakmanmenu P11, P31, P32, P34 en P71, EEPROM 0x17 tot 0x1a"
+"heating-specialist parameters P38, P39, P42, P43, P45, P50 and P51, EEPROM 0x1b to 0x26": "parameters van het vakmanmenu P38, P39, P42, P43, P45, P50 en P51, EEPROM 0x1b tot 0x26"
+"heating-specialist parameters P21, P40 and P41, EEPROM 0x1f": "parameters van het vakmanmenu P21, P40 en P41, EEPROM 0x1f"
 "heating-specialist parameters P36 and P37, EEPROM 0x1c to 0x1e": "parameters van het vakmanmenu P36 en P37, EEPROM 0x1c tot 0x1e"
-"heating-specialist parameter P20, EEPROM 0x27 to 0x32": "parameter van het vakmanmenu P20, EEPROM 0x27 tot 0x32"
-"heating-specialist parameter P30, EEPROM 0x33 to 0x3e": "parameter van het vakmanmenu P30, EEPROM 0x33 tot 0x3e"
+"heating-specialist parameters P15, P17, P20, P23, P35 and A13, EEPROM 0x27 to 0x32": "parameters van het vakmanmenu P15, P17, P20, P23, P35 en A13, EEPROM 0x27 tot 0x32"
+"heating-specialist parameters P13, P14, P30, P72, A7, A9 and A12, EEPROM 0x33 to 0x3e": "parameters van het vakmanmenu P13, P14, P30, P72, A7, A9 en A12, EEPROM 0x33 tot 0x3e"
 minimum pump rating (parameter P42): minimaal pomptoerental (parameter P42)
 maximum pump rating (parameter P43): maximaal pomptoerental (parameter P43)
 "output bits: gas valves, ignition, MFA1": "uitgangsbits: gasventielen, ontsteking, MFA1"
@@ -1053,7 +1053,7 @@ room sensor correction: Correctie ruimtetemperatuursensor
 solar controller error bits: Foutbits zonneregelaar
 "solar controller error bits; hypothesis, not established": "Foutbits zonneregelaar; hypothese, niet vastgesteld"
 
-# stored settings of the WTC-A automats 12.00 and 03.06, proposed 2026-12-24, not yet accepted
+# stored settings of the WTC-A automats 12.00, 03.06 and 03.15, proposed 2026-12-24, not yet accepted
 "O2 correction (parameter P39)": "O2-correctie (parameter P39)"
 "O2 correction, lower range (parameter P72)": "O2-correctie, onderste bereik (parameter P72)"
 "boiler rating at ignition (parameter A8)": "ketelvermogen bij ontsteking (parameter A8)"
@@ -1073,3 +1073,5 @@ solar controller error bits: Foutbits zonneregelaar
 "heating-specialist parameters P11, P21, P40 and P71, EEPROM 0x19 to 0x24": "parameters van het vakmanmenu P11, P21, P40 en P71, EEPROM 0x19 tot 0x24"
 "heating-specialist parameters P22, P39, P44 and P45, EEPROM 0x22 to 0x2d": "parameters van het vakmanmenu P22, P39, P44 en P45, EEPROM 0x22 tot 0x2d"
 "heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "parameters van het vakmanmenu P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 en A13, EEPROM 0x30 tot 0x3b; hypothese, niet vastgesteld"
+"heating-specialist parameters P44, P52 and P53, EEPROM 0x20 to 0x2b": "parameters van het vakmanmenu P44, P52 en P53, EEPROM 0x20 tot 0x2b"
+"heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "parameters van het vakmanmenu P18, P22, P33, P70 en A8, EEPROM 0x2c tot 0x37"

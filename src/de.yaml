@@ -4639,12 +4639,12 @@ on while the burner is in operation for heating (phase 6): an, solange der Brenn
 "heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24": "Parameter der Fachmann-Ebene P36, P37 und P38, EEPROM 0x1c bis 0x24"
 "burner short-cycle lock (parameter P34)": "Brenner-Taktsperre (Parameter P34)"
 "gas type (parameter P11)": "Gasart (Parameter P11)"
-"heating-specialist parameter P31, EEPROM 0x17 to 0x1a": "Parameter der Fachmann-Ebene P31, EEPROM 0x17 bis 0x1a"
-"heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26": "Parameter der Fachmann-Ebene P42 und P43, EEPROM 0x1b bis 0x26"
-"heating-specialist parameter P41, EEPROM 0x1f": "Parameter der Fachmann-Ebene P41, EEPROM 0x1f"
+"heating-specialist parameters P11, P31, P32, P34 and P71, EEPROM 0x17 to 0x1a": "Parameter der Fachmann-Ebene P11, P31, P32, P34 und P71, EEPROM 0x17 bis 0x1a"
+"heating-specialist parameters P38, P39, P42, P43, P45, P50 and P51, EEPROM 0x1b to 0x26": "Parameter der Fachmann-Ebene P38, P39, P42, P43, P45, P50 und P51, EEPROM 0x1b bis 0x26"
+"heating-specialist parameters P21, P40 and P41, EEPROM 0x1f": "Parameter der Fachmann-Ebene P21, P40 und P41, EEPROM 0x1f"
 "heating-specialist parameters P36 and P37, EEPROM 0x1c to 0x1e": "Parameter der Fachmann-Ebene P36 und P37, EEPROM 0x1c bis 0x1e"
-"heating-specialist parameter P20, EEPROM 0x27 to 0x32": "Parameter der Fachmann-Ebene P20, EEPROM 0x27 bis 0x32"
-"heating-specialist parameter P30, EEPROM 0x33 to 0x3e": "Parameter der Fachmann-Ebene P30, EEPROM 0x33 bis 0x3e"
+"heating-specialist parameters P15, P17, P20, P23, P35 and A13, EEPROM 0x27 to 0x32": "Parameter der Fachmann-Ebene P15, P17, P20, P23, P35 und A13, EEPROM 0x27 bis 0x32"
+"heating-specialist parameters P13, P14, P30, P72, A7, A9 and A12, EEPROM 0x33 to 0x3e": "Parameter der Fachmann-Ebene P13, P14, P30, P72, A7, A9 und A12, EEPROM 0x33 bis 0x3e"
 minimum pump rating (parameter P42): minimale Pumpendrehzahl (Parameter P42)
 maximum pump rating (parameter P43): maximale Pumpendrehzahl (Parameter P43)
 "output bits: gas valves, ignition, MFA1": "Ausgangsbits: Gasventile, Zündung, MFA1"
@@ -4912,7 +4912,7 @@ room sensor correction: Raumfühlerkorrektur
 solar controller error bits: Fehlerbits Solarregler
 "solar controller error bits; hypothesis, not established": "Fehlerbits Solarregler; Hypothese, nicht belegt"
 
-# stored settings of the WTC-A automats 12.00 and 03.06, proposed 2026-12-24, not yet accepted
+# stored settings of the WTC-A automats 12.00, 03.06 and 03.15, proposed 2026-12-24, not yet accepted
 "O2 correction (parameter P39)": "O2-Korrektur (Parameter P39)"
 "O2 correction, lower range (parameter P72)": "O2-Korrektur, unterer Bereich (Parameter P72)"
 "boiler rating at ignition (parameter A8)": "Kesselleistung bei Zündung (Parameter A8)"
@@ -4932,3 +4932,5 @@ solar controller error bits: Fehlerbits Solarregler
 "heating-specialist parameters P11, P21, P40 and P71, EEPROM 0x19 to 0x24": "Parameter der Fachmann-Ebene P11, P21, P40 und P71, EEPROM 0x19 bis 0x24"
 "heating-specialist parameters P22, P39, P44 and P45, EEPROM 0x22 to 0x2d": "Parameter der Fachmann-Ebene P22, P39, P44 und P45, EEPROM 0x22 bis 0x2d"
 "heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "Parameter der Fachmann-Ebene P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 und A13, EEPROM 0x30 bis 0x3b; Hypothese, nicht belegt"
+"heating-specialist parameters P44, P52 and P53, EEPROM 0x20 to 0x2b": "Parameter der Fachmann-Ebene P44, P52 und P53, EEPROM 0x20 bis 0x2b"
+"heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "Parameter der Fachmann-Ebene P18, P22, P33, P70 und A8, EEPROM 0x2c bis 0x37"

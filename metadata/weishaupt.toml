@@ -943,15 +943,26 @@ loadmaxdhw = { label = { en = "Maximum rating, hot water (P38)", fr = "Puissance
 [fields.ga315_installerparameters0]
 include = "memory"
 supplymaxtemp = { label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)", de = "Maximale Vorlauftemperatur (P31)", nl = "Maximale vertrektemperatuur (P31)", pl = "Maksymalna temperatura zasilania (P31)", it = "Temperatura di mandata massima (P31)" } }
+supplyswitchdiff = { label = { en = "Flow switching difference (P32)", fr = "Différentiel de départ (P32)", de = "Schaltdifferenz Vorlauftemperatur (P32)", nl = "Schakeldifferentieel vertrektemperatuur (P32)", pl = "Histereza temperatury zasilania (P32)", it = "Differenziale di commutazione mandata (P32)" } }
+burnerblockingtime = { label = { en = "Burner short-cycle lock (P34)", fr = "Blocage anti-court-cycle du brûleur (P34)", de = "Brennertaktsperre (P34)", nl = "Uitstel van de branderstart (P34)", pl = "Blokada taktowania palnika (P34)", it = "Blocco cicli brevi bruciatore (P34)" } }
+gastype = { label = { en = "Gas type (P11)", fr = "Type de gaz (P11)", de = "Gasart (P11)", nl = "Gassoort (P11)", pl = "Rodzaj gazu (P11)", it = "Tipo di gas (P11)" } }
+ebussupply = { label = { en = "eBUS supply (P71)", fr = "Alimentation eBUS (P71)", de = "eBUS-Speisung (P71)", nl = "eBus-voeding (P71)", pl = "Zasilanie eBUS (P71)", it = "Alimentazione eBUS (P71)" } }
 
 [fields.ga315_installerparameters4]
 include = "memory"
 pumprunonheating = { label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)", pl = "Wybieg pompy, ogrzewanie (P41)", it = "Postcircolazione pompa, riscaldamento (P41)" } }
+buildingtype = { label = { en = "Building type (P21)", fr = "Type de bâtiment (P21)", de = "Bewertung Gebäude (P21)", nl = "Gebouwtype (P21)", pl = "Typ budynku (P21)", it = "Tipo di edificio (P21)" } }
+pumpcontinuous = { label = { en = "Pump continuous run (P40)", fr = "Circulateur en marche continue (P40)", de = "Pumpendauerlauf (P40)", nl = "Continue werking van de pomp (P40)", pl = "Praca ciągła pompy (P40)", it = "Pompa in funzionamento continuo (P40)" } }
 
 [fields.ga315_installerparameters]
 include = "memory"
 pumploadmin = { label = { en = "Minimum pump speed (P42)", fr = "Vitesse mini pompe (P42)", de = "Minimale Pumpendrehzahl (P42)", nl = "Minimaal pomptoerental (P42)", pl = "Minimalna prędkość pompy (P42)", it = "Velocità minima pompa (P42)" } }
 pumploadmax = { label = { en = "Maximum pump speed (P43)", fr = "Vitesse maxi pompe (P43)", de = "Maximale Pumpendrehzahl (P43)", nl = "Maximaal pomptoerental (P43)", pl = "Maksymalna prędkość pompy (P43)", it = "Velocità massima pompa (P43)" } }
+dhwswitchdiff = { label = { en = "Hot-water switching difference (P51)", fr = "Différentiel ECS (P51)", de = "Schaltdifferenz Warmwasser (P51)", nl = "Schakeldifferentieel warm water (P51)", pl = "Histereza CWU (P51)", it = "Differenziale di commutazione ACS (P51)" } }
+pumploaddhw = { label = { en = "Hot-water pump rating (P45)", fr = "Puissance circulateur ECS (P45)", de = "Pumpenleistung Warmwasser (P45)", nl = "Pompvermogen warm water (P45)", pl = "Moc pompy CWU (P45)", it = "Potenza pompa ACS (P45)" } }
+dhwboosttemp = { label = { en = "Hot-water excess (P50)", fr = "Surélévation ECS (P50)", de = "Vorlaufüberhöhung bei Warmwasserladung (P50)", nl = "Temperatuurverhoging vertrek bij warmwaterlading (P50)", pl = "Podwyższenie zasilania przy ładowaniu CWU (P50)", it = "Sovratemperatura acqua calda sanitaria (P50)" } }
+loadmaxdhw = { label = { en = "Maximum rating, hot water (P38)", fr = "Puissance maximale, ECS (P38)", de = "Maximale Leistung Warmwasserbetrieb (P38)", nl = "Maximaal vermogen warm water (P38)", pl = "Maksymalna moc, CWU (P38)", it = "Potenza massima, acqua calda sanitaria (P38)" } }
+o2correction = { label = { en = "O2 correction (P39)", fr = "Correction O2 (P39)", de = "O2-Korrektur (P39)", nl = "O2-correctie (P39)", pl = "Korekta O2 (P39)", it = "Correzione O2 (P39)" } }
 
 # P20 and P30 of the WTC 25-A read from EEPROM (InstallerParameters2 / 3 of 08.w.ga315, from
 # 3.5.0): the parameters of the slot reads OutsideTempCorrection / SupplyMinTemp, the same terms
@@ -966,10 +977,37 @@ loadmaxheating = { label = { en = "Maximum rating, heating (P37)", fr = "Puissan
 [fields.ga315_installerparameters2]
 include = "memory"
 outsidetempcorrection = { label = { en = "Outside sensor correction (P20, EEPROM)", fr = "Correction de la sonde extérieure (P20, EEPROM)", de = "Außenfühler-Korrektur (P20, EEPROM)", nl = "Buitenvoeler-correctie (P20, EEPROM)", pl = "Korekta czujnika zewnętrznego (P20, EEPROM)", it = "Correzione sonda esterna (P20, EEPROM)" } }
+gasstartamount = { label = { en = "Start gas quantity (P35)", fr = "Quantité de gaz au démarrage (P35)", de = "Startgasmenge (P35)", nl = "Startgashoeveelheid (P35)", pl = "Ilość gazu startowego (P35)", it = "Quantità di gas all'avvio (P35)" } }
+functionh2 = { label = { en = "Function of H2 (P17)", fr = "Fonction de H2 (P17)", de = "Funktion Eingang H2 (P17)", nl = "Functie ingang H2 (P17)", pl = "Funkcja H2 (P17)", it = "Funzione di H2 (P17)" } }
+frostprotectiontemp = { label = { en = "Frost protection of the installation (P23)", fr = "Protection hors-gel de l'installation (P23)", de = "Anlagenfrostschutz (P23)", nl = "Vorstbeveiliging installatie (P23)", pl = "Ochrona instalacji przed zamarzaniem (P23)", it = "Protezione antigelo impianto (P23)" } }
+functionh1 = { label = { en = "Function of H1 (P15)", fr = "Fonction de H1 (P15)", de = "Funktion Eingang H1 (P15)", nl = "Functie ingang H1 (P15)", pl = "Funkcja H1 (P15)", it = "Funzione di H1 (P15)" } }
+sensorspreadmax = { label = { en = "Maximum spread eSTB / NTC (A13)", fr = "Écart maximal eSTB / NTC (A13)", de = "Maximale Differenz eSTB / NTC (A13)", nl = "Maximaal verschil eSTB / NTC (A13)", pl = "Maksymalna różnica eSTB / NTC (A13)", it = "Differenza massima eSTB / NTC (A13)" } }
 
 [fields.ga315_installerparameters3]
 include = "memory"
 supplymintemp = { label = { en = "Minimum flow temperature (P30, EEPROM)", fr = "Température de départ minimale (P30, EEPROM)", de = "Minimale Vorlauftemperatur (P30, EEPROM)", nl = "Minimale vertrektemperatuur (P30, EEPROM)", pl = "Minimalna temperatura zasilania (P30, EEPROM)", it = "Temperatura di mandata minima (P30, EEPROM)" } }
+flowfluegasspreadmax = { label = { en = "Maximum spread flow / flue gas (A7)", fr = "Écart maximal départ / fumées (A7)", de = "Maximale Differenz Vorlauf / Abgas (A7)", nl = "Maximaal verschil vertrek / rookgas (A7)", pl = "Maksymalna różnica zasilanie / spaliny (A7)", it = "Differenza massima mandata / fumi (A7)" } }
+supplygradientmax = { label = { en = "Maximum rise of the flow temperature (A9)", fr = "Montée maximale de la température de départ (A9)", de = "Maximaler Anstieg der Vorlauftemperatur (A9)", nl = "Maximale stijging van de vertrektemperatuur (A9)", pl = "Maksymalny wzrost temperatury zasilania (A9)", it = "Aumento massimo della temperatura di mandata (A9)" } }
+parametera12 = { label = { en = "Manufacturer parameter A12", fr = "Paramètre constructeur A12", de = "Herstellerparameter A12", nl = "Fabrikantparameter A12", pl = "Parametr producenta A12", it = "Parametro costruttore A12" } }
+o2correctionlow = { label = { en = "O2 correction, lower range (P72)", fr = "Correction O2, plage basse (P72)", de = "O2-Korrektur, unterer Bereich (P72)", nl = "O2-correctie, onderste bereik (P72)", pl = "Korekta O2, dolny zakres (P72)", it = "Correzione O2, campo inferiore (P72)" } }
+functionmfa = { label = { en = "Function of MFA (P13)", fr = "Fonction de MFA (P13)", de = "Funktion variabler Ausgang MFA (P13)", nl = "Functie variabele uitgang MFA (P13)", pl = "Funkcja MFA (P13)", it = "Funzione di MFA (P13)" } }
+functionva = { label = { en = "Function of VA (P14)", fr = "Fonction de VA (P14)", de = "Funktion variabler Ausgang VA (P14)", nl = "Functie variabele uitgang VA (P14)", pl = "Funkcja VA (P14)", it = "Funzione di VA (P14)" } }
+
+# The other stored settings of the WTC-A 03.15 (after 4.5.0), here and at the end of the blocks above:
+# the labels of ga12 and ga306. The labels of the seven entries proposed 2026-12-24, not accepted yet.
+[fields.ga315_installerparameters15]
+include = "memory"
+dhwloadtimemax = { label = { en = "Maximum hot-water load time (P52)", fr = "Durée maximale de charge ECS (P52)", de = "Maximale Warmwasser-Ladezeit (P52)", nl = "Maximale warmwater-laadtijd (P52)", pl = "Maksymalny czas ładowania CWU (P52)", it = "Tempo massimo di carica ACS (P52)" } }
+separatorcontroldiff = { label = { en = "Separator control difference (P44)", fr = "Écart de régulation de la bouteille casse-pression (P44)", de = "Optimierung Weichenregelung (P44)", nl = "Optimalisatie regeling evenwichtsfles (P44)", pl = "Różnica regulacji sprzęgła (P44)", it = "Differenza di regolazione del separatore (P44)" } }
+dhwsetbackreduction = { label = { en = "Hot-water setback reduction (P53)", fr = "Abaissement ECS en réduit (P53)", de = "Abzugswert Warmwasser im Absenkbetrieb (P53)", nl = "Verlaging warm water in verlaagde werking (P53)", pl = "Obniżenie CWU w trybie obniżonym (P53)", it = "Riduzione ACS in funzionamento ridotto (P53)" } }
+
+[fields.ga315_installerparameters16]
+include = "memory"
+gradientcurve = { label = { en = "Heating curve steepness (P22)", fr = "Pente de la courbe de chauffe (P22)", de = "Heizkurven-Steilheit (P22)", nl = "Stookcurves-steilheid (P22)", pl = "Nachylenie krzywej grzewczej (P22)", it = "Pendenza della curva climatica (P22)" } }
+specialleveltemp = { label = { en = "Special level, heating (P18)", fr = "Niveau spécial, chauffage (P18)", de = "Sonderniveau Heizbetrieb (P18)", nl = "Speciaal niveau verwarming (P18)", pl = "Poziom specjalny, ogrzewanie (P18)", it = "Livello speciale, riscaldamento (P18)" } }
+serviceinterval = { label = { en = "Service interval (P70)", fr = "Intervalle d'entretien (P70)", de = "Wartungsintervall (P70)", nl = "Onderhoudsinterval (P70)", pl = "Interwał serwisowy (P70)", it = "Intervallo di manutenzione (P70)" } }
+fluegassafetytemp = { label = { en = "Flue gas switch-off temperature (P33)", fr = "Température de coupure des fumées (P33)", de = "Abschalttemperatur Abgasweg (P33)", nl = "Uitschakeltemperatuur rookgasweg (P33)", pl = "Temperatura wyłączenia spalin (P33)", it = "Temperatura di spegnimento fumi (P33)" } }
+ignitionload = { label = { en = "Rating at ignition (A8)", fr = "Puissance à l'allumage (A8)", de = "Leistung bei Zündung (A8)", nl = "Vermogen bij ontsteking (A8)", pl = "Moc przy zapłonie (A8)", it = "Potenza all'accensione (A8)" } }
 
 # WTC 15-A with automat software 03.06, read at f6 (08.w.ga306.SW0306, from 4.0.0).
 # Both existing blocks expose the additional installer settings without extra requests.
@@ -2606,18 +2644,18 @@ circuits = ["ga315"]
 message = "InstallerParameters0"
 kind = "setting"
 menu = "specialist"
-label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)", de = "Maximale Vorlauftemperatur (P31)", nl = "Maximale vertrektemperatuur (P31)", pl = "Maksymalna temperatura zasilania (P31)", it = "Temperatura di mandata massima (P31)" }
+label = { en = "Flow limit, burner lock, gas type, eBUS supply", fr = "Limite de départ, blocage brûleur, type de gaz, alimentation eBUS", de = "Vorlaufgrenze, Brennersperre, Gasart, eBUS-Speisung", nl = "Vertrekgrens, brandervergrendeling, gassoort, eBus-voeding", pl = "Granica zasilania, blokada palnika, rodzaj gazu, zasilanie eBUS", it = "Limite di mandata, blocco bruciatore, tipo di gas, alimentazione eBUS" }
 fields = "ga315_installerparameters0"
-evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24"]
 
 [[entry]]
 circuits = ["ga315"]
 message = "InstallerParameters4"
 kind = "setting"
 menu = "specialist"
-label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)", pl = "Wybieg pompy, ogrzewanie (P41)", it = "Postcircolazione pompa, riscaldamento (P41)" }
+label = { en = "Pump run-on and continuous run, building type", fr = "Post-fonctionnement et marche continue du circulateur, type de bâtiment", de = "Pumpennachlauf und Dauerlauf, Gebäude", nl = "Pompnaloop en continue werking, gebouwtype", pl = "Wybieg i praca ciągła pompy, typ budynku", it = "Postcircolazione e funzionamento continuo della pompa, tipo di edificio" }
 fields = "ga315_installerparameters4"
-evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24"]
 
 [[entry]]
 circuits = ["ga315"]
@@ -2633,27 +2671,45 @@ circuits = ["ga315"]
 message = "InstallerParameters"
 kind = "setting"
 menu = "specialist"
-label = { en = "Flow limits and pump", fr = "Limites de départ et circulateur", de = "Vorlaufgrenzen und Pumpe", nl = "Vertrekgrenzen en pomp", pl = "Granice zasilania i pompa", it = "Limiti di mandata e pompa" }
+label = { en = "Pump speeds, hot water, O2 correction", fr = "Vitesses de pompe, ECS, correction O2", de = "Pumpendrehzahlen, Warmwasser, O2-Korrektur", nl = "Pomptoerentallen, warm water, O2-correctie", pl = "Prędkości pompy, CWU, korekta O2", it = "Velocità pompa, ACS, correzione O2" }
 fields = "ga315_installerparameters"
-evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "wtc25a-sw0315-third-party-reads"]
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "wtc25a-sw0315-third-party-reads", "vendor-tool-wtc-a-settings-coding-2026-12-24"]
 
 [[entry]]
 circuits = ["ga315"]
 message = "InstallerParameters2"
 kind = "setting"
 menu = "specialist"
-label = { en = "Outside sensor correction (P20, EEPROM)", fr = "Correction de la sonde extérieure (P20, EEPROM)", de = "Außenfühler-Korrektur (P20, EEPROM)", nl = "Buitenvoeler-correctie (P20, EEPROM)", pl = "Korekta czujnika zewnętrznego (P20, EEPROM)", it = "Correzione sonda esterna (P20, EEPROM)" }
+label = { en = "Outside sensor, start gas, frost protection, inputs H1 and H2", fr = "Sonde extérieure, gaz de démarrage, hors-gel, entrées H1 et H2", de = "Außenfühler, Startgas, Frostschutz, Eingänge H1 und H2", nl = "Buitenvoeler, startgas, vorstbeveiliging, ingangen H1 en H2", pl = "Czujnik zewnętrzny, gaz startowy, ochrona przed zamarzaniem, wejścia H1 i H2", it = "Sonda esterna, gas di avvio, antigelo, ingressi H1 e H2" }
 fields = "ga315_installerparameters2"
-evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24"]
 
 [[entry]]
 circuits = ["ga315"]
 message = "InstallerParameters3"
 kind = "setting"
 menu = "specialist"
-label = { en = "Minimum flow temperature (P30, EEPROM)", fr = "Température de départ minimale (P30, EEPROM)", de = "Minimale Vorlauftemperatur (P30, EEPROM)", nl = "Minimale vertrektemperatuur (P30, EEPROM)", pl = "Minimalna temperatura zasilania (P30, EEPROM)", it = "Temperatura di mandata minima (P30, EEPROM)" }
+label = { en = "Minimum flow temperature, limits, outputs MFA and VA", fr = "Température de départ minimale, limites, sorties MFA et VA", de = "Minimale Vorlauftemperatur, Grenzwerte, Ausgänge MFA und VA", nl = "Minimale vertrektemperatuur, grenswaarden, uitgangen MFA en VA", pl = "Minimalna temperatura zasilania, wartości graniczne, wyjścia MFA i VA", it = "Temperatura di mandata minima, limiti, uscite MFA e VA" }
 fields = "ga315_installerparameters3"
-evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "InstallerParameters15"
+kind = "setting"
+menu = "specialist"
+label = { en = "Hot-water load time and setback, separator", fr = "Durée de charge et abaissement ECS, bouteille", de = "Warmwasser-Ladezeit und -Absenkung, Weiche", nl = "Warmwater-laadtijd en -verlaging, evenwichtsfles", pl = "Czas ładowania i obniżenie CWU, sprzęgło", it = "Tempo di carica e riduzione ACS, separatore" }
+fields = "ga315_installerparameters15"
+evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "second-installation-ebus2mqtt"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "InstallerParameters16"
+kind = "setting"
+menu = "specialist"
+label = { en = "Heating curve, special level, service interval, flue gas", fr = "Courbe de chauffe, niveau spécial, entretien, fumées", de = "Heizkurve, Sonderniveau, Wartung, Abgas", nl = "Stookcurve, speciaal niveau, onderhoud, rookgas", pl = "Krzywa grzewcza, poziom specjalny, serwis, spaliny", it = "Curva climatica, livello speciale, manutenzione, fumi" }
+fields = "ga315_installerparameters16"
+evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "second-installation-ebus2mqtt"]
 
 [[entry]]
 circuits = ["ga315"]

@@ -2,6 +2,7 @@ import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
 import "./hypotheses_inc.tsp";
+import "./bits_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -15,7 +16,8 @@ namespace Wolf;
 // software only, in place of the controller file 08..hc, which is not meant for this boiler.
 // Established on one WTC 25-A, a single boiler without system manager, and the status broadcast
 // of a second one (third-party data). Read only. Evidence: second-installation-ebus2mqtt,
-// automat-firmware-tables, wtc25a-sw0315-third-party-reads.
+// automat-firmware-tables, wtc25a-sw0315-third-party-reads,
+// vendor-tool-wtc-a-settings-coding-2026-12-24.
 namespace ga315 {
   // --- Status broadcast (50 0A to 0xfe from 0xf1), passive ---
   // Conditional on purpose: the condition holds wherever this file is loaded (it is selected by
@@ -45,29 +47,51 @@ namespace ga315 {
   // --- Heating-specialist parameters in EEPROM (50 00, area 2), read only ---
   // The vendor tool's table for this software starts the block at 0x17 and ends it with a check
   // byte at 0x3c, computed as on the WTC-GB; a dump of one WTC 25-A from 0x00 confirms that byte.
+  // Only P20, P30, P31, P36, P37, P41, P42 and P43 were compared with the display. The place and the
+  // coding of the others are those of the vendor tool: on a simulated 03.15 automat with the dump of
+  // that WTC 25-A, and with two more sets of bytes, it showed each of them as predicted. They stand
+  // after the fields a message had before, so that those keep their position; what lies in front
+  // of them is read by InstallerParameters15 and 16. The requests df b2 1b, e3 b2 27 and f7 b2 33
+  // were seen answered by that boiler, the others were not.
   // P31 at 0x17, the first byte of the block. It equalled the display (44 °C) on that boiler,
   // where a room-led control moves P31 several times a day, so it may change between reads.
   // This four-byte request was not sent by the reporter, whose dump does not say how it was read.
 
-  /** heating-specialist parameter P31, EEPROM 0x17 to 0x1a */
+  /** heating-specialist parameters P11, P31, P32, P34 and P71, EEPROM 0x17 to 0x1a */
   @inherit(memr)
   @ext(0x23, 0x32, 0x17)
   model InstallerParameters0 {
     /** maximum flow temperature (parameter P31) */
     SupplyMaxTemp: temp0;
 
-    @maxLength(3)
+    /** flow switching difference (parameter P32) */
+    @unit("K")
+    SupplySwitchDiff: UCH;
+
+    /** burner short-cycle lock (parameter P34) */
+    @unit("min")
+    BurnerBlockingTime: BI0_4;
+
+    /** gas type (parameter P11) */
+    @values(_gasType)
+    GasType: BI4_2;
+
+    /** eBUS supply (parameter P71) */
+    @values(_onoff)
+    EbusSupply: BI6;
+
+    @maxLength(1)
     ign1: IGN;
   }
 
   // Twelve bytes from 0x1b, the request and answer of the same WTC 25-A. The table places P36,
   // A11, P37, P40/P21/P41, P42, P43, P45/P51, P50, P38, P39 and the cascade address in these
   // bytes, and every byte read decodes inside the range of its parameter; only P42 and P43 were
-  // compared with the display (60 and 70 %), and P43 followed a change made on the boiler. The
-  // other bytes are left out until a value backs them: P41 is read by InstallerParameters4, P36
-  // and P37 by InstallerParameters5.
+  // compared with the display (60 and 70 %), and P43 followed a change made on the boiler. P40, P21
+  // and P41 are read by InstallerParameters4, P36 and P37 by InstallerParameters5; A11 and the
+  // cascade address are left out.
 
-  /** heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26 */
+  /** heating-specialist parameters P38, P39, P42, P43, P45, P50 and P51, EEPROM 0x1b to 0x26 */
   @inherit(memr)
   @ext(0xdf, 0xb2, 0x1b)
   @Ebus.example(
@@ -85,22 +109,53 @@ namespace ga315 {
     /** maximum pump rating (parameter P43) */
     PumpLoadMax: percent0;
 
-    @maxLength(5)
+    /** hot-water switching difference (parameter P51), as the panel shows it */
+    @values(_dhwSwitchDiffGa)
+    @unit("K")
+    DHWSwitchDiff: BI0_3;
+
+    /** hot-water pump rating (parameter P45) */
+    @factor(5)
+    @unit("%")
+    PumpLoadDHW: BI3_5;
+
+    /** flow temperature excess while the hot water is loaded (parameter P50) */
+    @unit("K")
+    DHWBoostTemp: UCH;
+
+    /** maximum rating in hot-water operation (parameter P38) */
+    @values(_ratingPercent)
+    @unit("%")
+    LoadMaxDHW: U1L;
+
+    /** O2 correction (parameter P39) */
+    @divisor(10)
+    @unit("%")
+    O2Correction: SCH;
+
+    @maxLength(1)
     ign2: IGN;
   }
 
   // P41 in the low six bits of 0x1f, in a message of its own so that InstallerParameters keeps
-  // its fields. It equalled the display (3 min) on the same WTC 25-A; bits 6 and 7 (P40, P21 by
-  // the table) are left out. This one-byte request was not sent by the reporter: the byte is
+  // its fields. It equalled the display (3 min) on the same WTC 25-A; bits 6 and 7 are P21 and P40.
+  // This one-byte request was not sent by the reporter: the byte is
   // known from the answer to df b2 1b and from the dump.
 
-  /** heating-specialist parameter P41, EEPROM 0x1f */
+  /** heating-specialist parameters P21, P40 and P41, EEPROM 0x1f */
   @inherit(memr)
   @ext(0xa7, 0x02, 0x1f)
   model InstallerParameters4 {
     /** pump run-on time after heating operation (parameter P41) */
     @unit("min")
     PumpRunOnHeating: BI0_6;
+
+    /** building type, 0 or 1 (parameter P21) */
+    BuildingType: BI6;
+
+    /** continuous run of the pump in heating operation (parameter P40) */
+    @values(_onoff)
+    PumpContinuous: BI7;
   }
 
   // P36 at 0x1c and P37 at 0x1e, in a message of its own so that InstallerParameters keeps its
@@ -132,9 +187,9 @@ namespace ga315 {
   // The next twelve bytes from 0x27 and from 0x33, the requests and answers of the same WTC 25-A.
   // The vendor tool's table predicted P20 at 0x2e and P30 at 0x37; both bytes equalled the
   // display and the slot reads below (-1 K and 41 °C). Each field reads the same parameter as
-  // the slot read of the same name; the other bytes are left out until a value backs them.
+  // the slot read of the same name.
 
-  /** heating-specialist parameter P20, EEPROM 0x27 to 0x32 */
+  /** heating-specialist parameters P15, P17, P20, P23, P35 and A13, EEPROM 0x27 to 0x32 */
   @inherit(memr)
   @ext(0xe3, 0xb2, 0x27)
   model InstallerParameters2 {
@@ -144,11 +199,34 @@ namespace ga315 {
     /** outside sensor correction (parameter P20) */
     OutsideTempCorrection: temp0sk;
 
-    @maxLength(4)
+    @maxLength(1)
     ign2: IGN;
+
+    /** start gas quantity at ignition (parameter P35) */
+    @divisor(2)
+    @unit("%")
+    GasStartAmount: UCH;
+
+    /** function of the input H2 (parameter P17) */
+    @values(_inputH2FunctionGa)
+    FunctionH2: BI0_3;
+
+    /** frost protection of the installation (parameter P23) */
+    @values(_frostProtectionGa)
+    @unit("°C")
+    FrostProtectionTemp: BI3_5;
+
+    /** function of the input H1 (parameter P15) */
+    @values(_inputH1FunctionGa)
+    FunctionH1: BI0_3;
+
+    /** maximum spread between the sensors eSTB and NTC (parameter A13) */
+    @values(_sensorSpreadGa)
+    @unit("K")
+    SensorSpreadMax: BI3_5;
   }
 
-  /** heating-specialist parameter P30, EEPROM 0x33 to 0x3e */
+  /** heating-specialist parameters P13, P14, P30, P72, A7, A9 and A12, EEPROM 0x33 to 0x3e */
   @inherit(memr)
   @ext(0xf7, 0xb2, 0x33)
   model InstallerParameters3 {
@@ -158,8 +236,97 @@ namespace ga315 {
     /** minimum flow temperature (parameter P30) */
     SupplyMinTemp: temp0;
 
-    @maxLength(7)
+    /** maximum spread between flow and flue gas temperature (parameter A7) */
+    @unit("K")
+    FlowFlueGasSpreadMax: UCH;
+
+    /** maximum rise of the flow temperature (parameter A9) */
+    @values(_supplyGradientGa)
+    @unit("K/s")
+    SupplyGradientMax: U1L;
+
+    /** manufacturer parameter A12 of the vendor tool, 0 or 1, meaning not established */
+    ParameterA12: BI2;
+
+    /** O2 correction, lower range (parameter P72) */
+    @values(_o2CorrectionLowGa)
+    @unit("%")
+    O2CorrectionLow: BI4_4;
+
+    /** function of the output MFA (parameter P13) */
+    @values(_outputFunctionGa)
+    FunctionMFA: BI0_4;
+
+    /** function of the output VA (parameter P14) */
+    @values(_outputFunctionGa)
+    FunctionVA: BI4_4;
+
+    @maxLength(3)
     ign2: IGN;
+  }
+
+  // The settings in front of P20 and P30. The two requests are the vendor tool's own to this software;
+  // they were not seen answered by a real automat, whose bytes are known from the answers to
+  // e3 b2 27 and f7 b2 33 and from the dump.
+  // P44: on a combi boiler (P60 to P62) the byte 0x2a has another use, not established here. How the
+  // "off" of the manual is stored is not known. A12: the tool names it by two abbreviations only.
+
+  /** heating-specialist parameters P44, P52 and P53, EEPROM 0x20 to 0x2b */
+  @inherit(memr)
+  @ext(0xe4, 0xb2, 0x20)
+  model InstallerParameters15 {
+    @maxLength(7)
+    ign1: IGN;
+
+    /** maximum hot-water load time (parameter P52) */
+    @unit("min")
+    DHWLoadTimeMax: UCH;
+
+    @maxLength(2)
+    ign2: IGN;
+
+    /** control difference at the hydraulic separator (parameter P44) */
+    @unit("K")
+    SeparatorControlDiff: BI0_4;
+
+    /** hot-water reduction in setback (parameter P53): the panel shows it negative, 15 is -15 K */
+    @values(_storageSetbackGa)
+    @unit("K")
+    DHWSetbackReduction: UCH;
+  }
+
+  /** heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37 */
+  @inherit(memr)
+  @ext(0xe8, 0xb2, 0x2c)
+  model InstallerParameters16 {
+    @maxLength(1)
+    ign1: IGN;
+
+    /** steepness of the heating curve (parameter P22) */
+    @divisor(2)
+    GradientCurve: UCH;
+
+    @maxLength(5)
+    ign2: IGN;
+
+    /** special level in heating operation (parameter P18) */
+    SpecialLevelTemp: temp0;
+
+    /** service interval, in burner hours (parameter P70) */
+    @unit("h")
+    @factor(100)
+    ServiceInterval: UCH;
+
+    /** flue gas temperature at which the burner is switched off (parameter P33) */
+    FlueGasSafetyTemp: temp0;
+
+    /** boiler rating at ignition (parameter A8) */
+    @values(_ratingPercent)
+    @unit("%")
+    IgnitionLoad: U1L;
+
+    @maxLength(1)
+    ign3: IGN;
   }
 
   // --- Heating-specialist parameters read through the display slots (50 03), read only ---

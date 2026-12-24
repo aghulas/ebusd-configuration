@@ -772,12 +772,12 @@ heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24: parametry s
 heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24: parametry serwisowe P36, P37 i P38, EEPROM od 0x1c do 0x24
 burner short-cycle lock (parameter P34): blokada taktowania palnika (parametr P34)
 gas type (parameter P11): rodzaj gazu (parametr P11)
-heating-specialist parameter P31, EEPROM 0x17 to 0x1a: parametr serwisowy P31, EEPROM od 0x17 do 0x1a
-heating-specialist parameters P42 and P43, EEPROM 0x1b to 0x26: parametry serwisowe P42 i P43, EEPROM od 0x1b do 0x26
-heating-specialist parameter P41, EEPROM 0x1f: parametr serwisowy P41, EEPROM 0x1f
+"heating-specialist parameters P11, P31, P32, P34 and P71, EEPROM 0x17 to 0x1a": "parametry serwisowe P11, P31, P32, P34 i P71, EEPROM od 0x17 do 0x1a"
+"heating-specialist parameters P38, P39, P42, P43, P45, P50 and P51, EEPROM 0x1b to 0x26": "parametry serwisowe P38, P39, P42, P43, P45, P50 i P51, EEPROM od 0x1b do 0x26"
+"heating-specialist parameters P21, P40 and P41, EEPROM 0x1f": "parametry serwisowe P21, P40 i P41, EEPROM 0x1f"
 heating-specialist parameters P36 and P37, EEPROM 0x1c to 0x1e: parametry serwisowe P36 i P37, EEPROM od 0x1c do 0x1e
-heating-specialist parameter P20, EEPROM 0x27 to 0x32: parametr serwisowy P20, EEPROM od 0x27 do 0x32
-heating-specialist parameter P30, EEPROM 0x33 to 0x3e: parametr serwisowy P30, EEPROM od 0x33 do 0x3e
+"heating-specialist parameters P15, P17, P20, P23, P35 and A13, EEPROM 0x27 to 0x32": "parametry serwisowe P15, P17, P20, P23, P35 i A13, EEPROM od 0x27 do 0x32"
+"heating-specialist parameters P13, P14, P30, P72, A7, A9 and A12, EEPROM 0x33 to 0x3e": "parametry serwisowe P13, P14, P30, P72, A7, A9 i A12, EEPROM od 0x33 do 0x3e"
 minimum pump rating (parameter P42): minimalna moc pompy (parametr P42)
 maximum pump rating (parameter P43): maksymalna moc pompy (parametr P43)
 "output bits: gas valves, ignition, MFA1": "bity wyjść: zawory gazowe, zapłon, MFA1"
@@ -1043,7 +1043,7 @@ room sensor correction: Korekta czujnika pokojowego
 solar controller error bits: Bity błędów regulatora solarnego
 "solar controller error bits; hypothesis, not established": "Bity błędów regulatora solarnego; hipoteza, nieustalona"
 
-# stored settings of the WTC-A automats 12.00 and 03.06, proposed 2026-12-24, not yet accepted
+# stored settings of the WTC-A automats 12.00, 03.06 and 03.15, proposed 2026-12-24, not yet accepted
 "O2 correction (parameter P39)": "korekta O2 (parametr P39)"
 "O2 correction, lower range (parameter P72)": "korekta O2, dolny zakres (parametr P72)"
 "boiler rating at ignition (parameter A8)": "moc kotła przy zapłonie (parametr A8)"
@@ -1063,3 +1063,5 @@ solar controller error bits: Bity błędów regulatora solarnego
 "heating-specialist parameters P11, P21, P40 and P71, EEPROM 0x19 to 0x24": "parametry serwisowe P11, P21, P40 i P71, EEPROM od 0x19 do 0x24"
 "heating-specialist parameters P22, P39, P44 and P45, EEPROM 0x22 to 0x2d": "parametry serwisowe P22, P39, P44 i P45, EEPROM od 0x22 do 0x2d"
 "heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "parametry serwisowe P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 i A13, EEPROM od 0x30 do 0x3b; hipoteza, nieustalona"
+"heating-specialist parameters P44, P52 and P53, EEPROM 0x20 to 0x2b": "parametry serwisowe P44, P52 i P53, EEPROM od 0x20 do 0x2b"
+"heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "parametry serwisowe P18, P22, P33, P70 i A8, EEPROM od 0x2c do 0x37"
