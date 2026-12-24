@@ -1156,3 +1156,5 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: circulatieprogramma, zo
 "function of the output MFA1 (parameter P13)": "functie uitgang MFA1 (parameter P13)"
 
 room sensor correction: Correctie ruimtetemperatuursensor
+collector power raw value: Collectorvermogen (ruw)
+solar controller error bits: Foutbits zonneregelaar

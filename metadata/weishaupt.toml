@@ -364,8 +364,8 @@ label = { en = "Room unit – heating circuit 3", fr = "Commande à distance –
 # Device label, menu and short labels accepted by the owner of the project on 2026-12-17; the
 # French terms are those of its manual 83258305. Evidence: sol-identification.
 # From 3.7.0 also the WRSol at internal version 2.40 (tem/fc..wrsol.SW2422, software 2422, at
-# fc), from the vendor's RAM map, not read on such a unit yet: the same circuit wrsol and the same
-# messages, so the entries below cover both files; the device lists wrsol at 15 and at fc.
+# fc), from the vendor's RAM map, with variant-specific power and fault coverage. Shared
+# messages use the same labels; the device lists wrsol at 15 and at fc.
 [devices.solar]
 type = "solar"
 circuits = ["wrsol"]
@@ -6313,6 +6313,24 @@ message = "CollectorPower"
 kind = "live"
 menu = "info"
 label = { en = "Collector power", fr = "Puissance capteurs", de = "Kollektorleistung", nl = "Collectorvermogen", pl = "Moc kolektora", it = "Potenza collettore" }
+evidence = ["sol-identification"]
+
+[[entry]]
+circuits = ["wrsol"]
+message = "CollectorPowerRaw"
+poll = "cyclic"
+kind = "state"
+menu = "info"
+label = { en = "Collector power raw value", fr = "Puissance capteurs brute", de = "Kollektorleistung (Rohwert)", nl = "Collectorvermogen (ruw)", pl = "Moc kolektora (surowa)", it = "Potenza collettore (grezza)" }
+evidence = ["sol-identification"]
+
+[[entry]]
+circuits = ["wrsol"]
+message = "ErrorBits"
+poll = "cyclic"
+kind = "state"
+menu = "info"
+label = { en = "Solar controller error bits", fr = "Bits d’erreur du régulateur solaire", de = "Fehlerbits Solarregler", nl = "Foutbits zonneregelaar", pl = "Bity błędów regulatora solarnego", it = "Bit di errore regolatore solare" }
 evidence = ["sol-identification"]
 
 # --- broadcast -------------------------------------------------------------------------------

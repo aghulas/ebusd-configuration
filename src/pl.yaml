@@ -1146,3 +1146,5 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: program cyrkulacji, nie
 "function of the output MFA1 (parameter P13)": "funkcja wyjścia MFA1 (parametr P13)"
 
 room sensor correction: Korekta czujnika pokojowego
+collector power raw value: Moc kolektora (surowa)
+solar controller error bits: Bity błędów regulatora solarnego

@@ -5015,3 +5015,5 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: Zirkulationsprogramm, S
 "function of the output MFA1 (parameter P13)": "Funktion des Ausgangs MFA1 (Parameter P13)"
 
 room sensor correction: Raumfühlerkorrektur
+collector power raw value: Kollektorleistung (Rohwert)
+solar controller error bits: Fehlerbits Solarregler
