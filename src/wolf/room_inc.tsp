@@ -1231,7 +1231,7 @@ namespace Room_fb_inc {
   @ext(0x10, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Mon1 {
-    ...Room_own_inc.HCProgram1Mon1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Monday slot 2; hypothesis, not established */
@@ -1239,7 +1239,7 @@ namespace Room_fb_inc {
   @ext(0x11, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Mon2 {
-    ...Room_own_inc.HCProgram1Mon2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Monday slot 3; hypothesis, not established */
@@ -1247,7 +1247,7 @@ namespace Room_fb_inc {
   @ext(0x12, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Mon3 {
-    ...Room_own_inc.HCProgram1Mon3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Tuesday slot 1; hypothesis, not established */
@@ -1255,7 +1255,7 @@ namespace Room_fb_inc {
   @ext(0x20, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Tue1 {
-    ...Room_own_inc.HCProgram1Tue1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Tuesday slot 2; hypothesis, not established */
@@ -1263,7 +1263,7 @@ namespace Room_fb_inc {
   @ext(0x21, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Tue2 {
-    ...Room_own_inc.HCProgram1Tue2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Tuesday slot 3; hypothesis, not established */
@@ -1271,7 +1271,7 @@ namespace Room_fb_inc {
   @ext(0x22, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Tue3 {
-    ...Room_own_inc.HCProgram1Tue3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Wednesday slot 1; hypothesis, not established */
@@ -1279,7 +1279,7 @@ namespace Room_fb_inc {
   @ext(0x30, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Wed1 {
-    ...Room_own_inc.HCProgram1Wed1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Wednesday slot 2; hypothesis, not established */
@@ -1287,7 +1287,7 @@ namespace Room_fb_inc {
   @ext(0x31, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Wed2 {
-    ...Room_own_inc.HCProgram1Wed2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Wednesday slot 3; hypothesis, not established */
@@ -1295,7 +1295,7 @@ namespace Room_fb_inc {
   @ext(0x32, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Wed3 {
-    ...Room_own_inc.HCProgram1Wed3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Thursday slot 1; hypothesis, not established */
@@ -1303,7 +1303,7 @@ namespace Room_fb_inc {
   @ext(0x40, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Thu1 {
-    ...Room_own_inc.HCProgram1Thu1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Thursday slot 2; hypothesis, not established */
@@ -1311,7 +1311,7 @@ namespace Room_fb_inc {
   @ext(0x41, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Thu2 {
-    ...Room_own_inc.HCProgram1Thu2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Thursday slot 3; hypothesis, not established */
@@ -1319,7 +1319,7 @@ namespace Room_fb_inc {
   @ext(0x42, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Thu3 {
-    ...Room_own_inc.HCProgram1Thu3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Friday slot 1; hypothesis, not established */
@@ -1327,7 +1327,7 @@ namespace Room_fb_inc {
   @ext(0x50, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Fri1 {
-    ...Room_own_inc.HCProgram1Fri1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Friday slot 2; hypothesis, not established */
@@ -1335,7 +1335,7 @@ namespace Room_fb_inc {
   @ext(0x51, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Fri2 {
-    ...Room_own_inc.HCProgram1Fri2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Friday slot 3; hypothesis, not established */
@@ -1343,7 +1343,7 @@ namespace Room_fb_inc {
   @ext(0x52, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Fri3 {
-    ...Room_own_inc.HCProgram1Fri3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Saturday slot 1; hypothesis, not established */
@@ -1351,7 +1351,7 @@ namespace Room_fb_inc {
   @ext(0x60, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Sat1 {
-    ...Room_own_inc.HCProgram1Sat1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Saturday slot 2; hypothesis, not established */
@@ -1359,7 +1359,7 @@ namespace Room_fb_inc {
   @ext(0x61, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Sat2 {
-    ...Room_own_inc.HCProgram1Sat2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Saturday slot 3; hypothesis, not established */
@@ -1367,7 +1367,7 @@ namespace Room_fb_inc {
   @ext(0x62, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Sat3 {
-    ...Room_own_inc.HCProgram1Sat3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Sunday slot 1; hypothesis, not established */
@@ -1375,7 +1375,7 @@ namespace Room_fb_inc {
   @ext(0x70, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Sun1 {
-    ...Room_own_inc.HCProgram1Sun1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Sunday slot 2; hypothesis, not established */
@@ -1383,7 +1383,7 @@ namespace Room_fb_inc {
   @ext(0x71, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Sun2 {
-    ...Room_own_inc.HCProgram1Sun2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 1, Sunday slot 3; hypothesis, not established */
@@ -1391,7 +1391,7 @@ namespace Room_fb_inc {
   @ext(0x72, 0x14, 0x02)
   @inherit(svcr)
   model FbHCProgram1Sun3 {
-    ...Room_own_inc.HCProgram1Sun3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Monday slot 1; hypothesis, not established */
@@ -1399,7 +1399,7 @@ namespace Room_fb_inc {
   @ext(0x10, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Mon1 {
-    ...Room_own_inc.HCProgram2Mon1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Monday slot 2; hypothesis, not established */
@@ -1407,7 +1407,7 @@ namespace Room_fb_inc {
   @ext(0x11, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Mon2 {
-    ...Room_own_inc.HCProgram2Mon2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Monday slot 3; hypothesis, not established */
@@ -1415,7 +1415,7 @@ namespace Room_fb_inc {
   @ext(0x12, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Mon3 {
-    ...Room_own_inc.HCProgram2Mon3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Tuesday slot 1; hypothesis, not established */
@@ -1423,7 +1423,7 @@ namespace Room_fb_inc {
   @ext(0x20, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Tue1 {
-    ...Room_own_inc.HCProgram2Tue1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Tuesday slot 2; hypothesis, not established */
@@ -1431,7 +1431,7 @@ namespace Room_fb_inc {
   @ext(0x21, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Tue2 {
-    ...Room_own_inc.HCProgram2Tue2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Tuesday slot 3; hypothesis, not established */
@@ -1439,7 +1439,7 @@ namespace Room_fb_inc {
   @ext(0x22, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Tue3 {
-    ...Room_own_inc.HCProgram2Tue3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Wednesday slot 1; hypothesis, not established */
@@ -1447,7 +1447,7 @@ namespace Room_fb_inc {
   @ext(0x30, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Wed1 {
-    ...Room_own_inc.HCProgram2Wed1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Wednesday slot 2; hypothesis, not established */
@@ -1455,7 +1455,7 @@ namespace Room_fb_inc {
   @ext(0x31, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Wed2 {
-    ...Room_own_inc.HCProgram2Wed2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Wednesday slot 3; hypothesis, not established */
@@ -1463,7 +1463,7 @@ namespace Room_fb_inc {
   @ext(0x32, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Wed3 {
-    ...Room_own_inc.HCProgram2Wed3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Thursday slot 1; hypothesis, not established */
@@ -1471,7 +1471,7 @@ namespace Room_fb_inc {
   @ext(0x40, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Thu1 {
-    ...Room_own_inc.HCProgram2Thu1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Thursday slot 2; hypothesis, not established */
@@ -1479,7 +1479,7 @@ namespace Room_fb_inc {
   @ext(0x41, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Thu2 {
-    ...Room_own_inc.HCProgram2Thu2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Thursday slot 3; hypothesis, not established */
@@ -1487,7 +1487,7 @@ namespace Room_fb_inc {
   @ext(0x42, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Thu3 {
-    ...Room_own_inc.HCProgram2Thu3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Friday slot 1; hypothesis, not established */
@@ -1495,7 +1495,7 @@ namespace Room_fb_inc {
   @ext(0x50, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Fri1 {
-    ...Room_own_inc.HCProgram2Fri1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Friday slot 2; hypothesis, not established */
@@ -1503,7 +1503,7 @@ namespace Room_fb_inc {
   @ext(0x51, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Fri2 {
-    ...Room_own_inc.HCProgram2Fri2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Friday slot 3; hypothesis, not established */
@@ -1511,7 +1511,7 @@ namespace Room_fb_inc {
   @ext(0x52, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Fri3 {
-    ...Room_own_inc.HCProgram2Fri3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Saturday slot 1; hypothesis, not established */
@@ -1519,7 +1519,7 @@ namespace Room_fb_inc {
   @ext(0x60, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Sat1 {
-    ...Room_own_inc.HCProgram2Sat1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Saturday slot 2; hypothesis, not established */
@@ -1527,7 +1527,7 @@ namespace Room_fb_inc {
   @ext(0x61, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Sat2 {
-    ...Room_own_inc.HCProgram2Sat2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Saturday slot 3; hypothesis, not established */
@@ -1535,7 +1535,7 @@ namespace Room_fb_inc {
   @ext(0x62, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Sat3 {
-    ...Room_own_inc.HCProgram2Sat3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Sunday slot 1; hypothesis, not established */
@@ -1543,7 +1543,7 @@ namespace Room_fb_inc {
   @ext(0x70, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Sun1 {
-    ...Room_own_inc.HCProgram2Sun1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Sunday slot 2; hypothesis, not established */
@@ -1551,7 +1551,7 @@ namespace Room_fb_inc {
   @ext(0x71, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Sun2 {
-    ...Room_own_inc.HCProgram2Sun2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 2, Sunday slot 3; hypothesis, not established */
@@ -1559,7 +1559,7 @@ namespace Room_fb_inc {
   @ext(0x72, 0x15, 0x02)
   @inherit(svcr)
   model FbHCProgram2Sun3 {
-    ...Room_own_inc.HCProgram2Sun3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Monday slot 1; hypothesis, not established */
@@ -1567,7 +1567,7 @@ namespace Room_fb_inc {
   @ext(0x10, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Mon1 {
-    ...Room_own_inc.HCProgram3Mon1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Monday slot 2; hypothesis, not established */
@@ -1575,7 +1575,7 @@ namespace Room_fb_inc {
   @ext(0x11, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Mon2 {
-    ...Room_own_inc.HCProgram3Mon2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Monday slot 3; hypothesis, not established */
@@ -1583,7 +1583,7 @@ namespace Room_fb_inc {
   @ext(0x12, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Mon3 {
-    ...Room_own_inc.HCProgram3Mon3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Tuesday slot 1; hypothesis, not established */
@@ -1591,7 +1591,7 @@ namespace Room_fb_inc {
   @ext(0x20, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Tue1 {
-    ...Room_own_inc.HCProgram3Tue1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Tuesday slot 2; hypothesis, not established */
@@ -1599,7 +1599,7 @@ namespace Room_fb_inc {
   @ext(0x21, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Tue2 {
-    ...Room_own_inc.HCProgram3Tue2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Tuesday slot 3; hypothesis, not established */
@@ -1607,7 +1607,7 @@ namespace Room_fb_inc {
   @ext(0x22, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Tue3 {
-    ...Room_own_inc.HCProgram3Tue3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Wednesday slot 1; hypothesis, not established */
@@ -1615,7 +1615,7 @@ namespace Room_fb_inc {
   @ext(0x30, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Wed1 {
-    ...Room_own_inc.HCProgram3Wed1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Wednesday slot 2; hypothesis, not established */
@@ -1623,7 +1623,7 @@ namespace Room_fb_inc {
   @ext(0x31, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Wed2 {
-    ...Room_own_inc.HCProgram3Wed2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Wednesday slot 3; hypothesis, not established */
@@ -1631,7 +1631,7 @@ namespace Room_fb_inc {
   @ext(0x32, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Wed3 {
-    ...Room_own_inc.HCProgram3Wed3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Thursday slot 1; hypothesis, not established */
@@ -1639,7 +1639,7 @@ namespace Room_fb_inc {
   @ext(0x40, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Thu1 {
-    ...Room_own_inc.HCProgram3Thu1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Thursday slot 2; hypothesis, not established */
@@ -1647,7 +1647,7 @@ namespace Room_fb_inc {
   @ext(0x41, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Thu2 {
-    ...Room_own_inc.HCProgram3Thu2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Thursday slot 3; hypothesis, not established */
@@ -1655,7 +1655,7 @@ namespace Room_fb_inc {
   @ext(0x42, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Thu3 {
-    ...Room_own_inc.HCProgram3Thu3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Friday slot 1; hypothesis, not established */
@@ -1663,7 +1663,7 @@ namespace Room_fb_inc {
   @ext(0x50, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Fri1 {
-    ...Room_own_inc.HCProgram3Fri1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Friday slot 2; hypothesis, not established */
@@ -1671,7 +1671,7 @@ namespace Room_fb_inc {
   @ext(0x51, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Fri2 {
-    ...Room_own_inc.HCProgram3Fri2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Friday slot 3; hypothesis, not established */
@@ -1679,7 +1679,7 @@ namespace Room_fb_inc {
   @ext(0x52, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Fri3 {
-    ...Room_own_inc.HCProgram3Fri3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Saturday slot 1; hypothesis, not established */
@@ -1687,7 +1687,7 @@ namespace Room_fb_inc {
   @ext(0x60, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Sat1 {
-    ...Room_own_inc.HCProgram3Sat1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Saturday slot 2; hypothesis, not established */
@@ -1695,7 +1695,7 @@ namespace Room_fb_inc {
   @ext(0x61, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Sat2 {
-    ...Room_own_inc.HCProgram3Sat2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Saturday slot 3; hypothesis, not established */
@@ -1703,7 +1703,7 @@ namespace Room_fb_inc {
   @ext(0x62, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Sat3 {
-    ...Room_own_inc.HCProgram3Sat3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Sunday slot 1; hypothesis, not established */
@@ -1711,7 +1711,7 @@ namespace Room_fb_inc {
   @ext(0x70, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Sun1 {
-    ...Room_own_inc.HCProgram3Sun1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Sunday slot 2; hypothesis, not established */
@@ -1719,7 +1719,7 @@ namespace Room_fb_inc {
   @ext(0x71, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Sun2 {
-    ...Room_own_inc.HCProgram3Sun2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** heating program 3, Sunday slot 3; hypothesis, not established */
@@ -1727,7 +1727,7 @@ namespace Room_fb_inc {
   @ext(0x72, 0x16, 0x02)
   @inherit(svcr)
   model FbHCProgram3Sun3 {
-    ...Room_own_inc.HCProgram3Sun3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Monday slot 1; hypothesis, not established */
@@ -1735,7 +1735,7 @@ namespace Room_fb_inc {
   @ext(0x10, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramMon1 {
-    ...Room_own_inc.DHWProgramMon1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Monday slot 2; hypothesis, not established */
@@ -1743,7 +1743,7 @@ namespace Room_fb_inc {
   @ext(0x11, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramMon2 {
-    ...Room_own_inc.DHWProgramMon2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Monday slot 3; hypothesis, not established */
@@ -1751,7 +1751,7 @@ namespace Room_fb_inc {
   @ext(0x12, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramMon3 {
-    ...Room_own_inc.DHWProgramMon3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Tuesday slot 1; hypothesis, not established */
@@ -1759,7 +1759,7 @@ namespace Room_fb_inc {
   @ext(0x20, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramTue1 {
-    ...Room_own_inc.DHWProgramTue1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Tuesday slot 2; hypothesis, not established */
@@ -1767,7 +1767,7 @@ namespace Room_fb_inc {
   @ext(0x21, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramTue2 {
-    ...Room_own_inc.DHWProgramTue2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Tuesday slot 3; hypothesis, not established */
@@ -1775,7 +1775,7 @@ namespace Room_fb_inc {
   @ext(0x22, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramTue3 {
-    ...Room_own_inc.DHWProgramTue3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Wednesday slot 1; hypothesis, not established */
@@ -1783,7 +1783,7 @@ namespace Room_fb_inc {
   @ext(0x30, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramWed1 {
-    ...Room_own_inc.DHWProgramWed1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Wednesday slot 2; hypothesis, not established */
@@ -1791,7 +1791,7 @@ namespace Room_fb_inc {
   @ext(0x31, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramWed2 {
-    ...Room_own_inc.DHWProgramWed2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Wednesday slot 3; hypothesis, not established */
@@ -1799,7 +1799,7 @@ namespace Room_fb_inc {
   @ext(0x32, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramWed3 {
-    ...Room_own_inc.DHWProgramWed3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Thursday slot 1; hypothesis, not established */
@@ -1807,7 +1807,7 @@ namespace Room_fb_inc {
   @ext(0x40, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramThu1 {
-    ...Room_own_inc.DHWProgramThu1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Thursday slot 2; hypothesis, not established */
@@ -1815,7 +1815,7 @@ namespace Room_fb_inc {
   @ext(0x41, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramThu2 {
-    ...Room_own_inc.DHWProgramThu2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Thursday slot 3; hypothesis, not established */
@@ -1823,7 +1823,7 @@ namespace Room_fb_inc {
   @ext(0x42, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramThu3 {
-    ...Room_own_inc.DHWProgramThu3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Friday slot 1; hypothesis, not established */
@@ -1831,7 +1831,7 @@ namespace Room_fb_inc {
   @ext(0x50, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramFri1 {
-    ...Room_own_inc.DHWProgramFri1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Friday slot 2; hypothesis, not established */
@@ -1839,7 +1839,7 @@ namespace Room_fb_inc {
   @ext(0x51, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramFri2 {
-    ...Room_own_inc.DHWProgramFri2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Friday slot 3; hypothesis, not established */
@@ -1847,7 +1847,7 @@ namespace Room_fb_inc {
   @ext(0x52, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramFri3 {
-    ...Room_own_inc.DHWProgramFri3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Saturday slot 1; hypothesis, not established */
@@ -1855,7 +1855,7 @@ namespace Room_fb_inc {
   @ext(0x60, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramSat1 {
-    ...Room_own_inc.DHWProgramSat1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Saturday slot 2; hypothesis, not established */
@@ -1863,7 +1863,7 @@ namespace Room_fb_inc {
   @ext(0x61, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramSat2 {
-    ...Room_own_inc.DHWProgramSat2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Saturday slot 3; hypothesis, not established */
@@ -1871,7 +1871,7 @@ namespace Room_fb_inc {
   @ext(0x62, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramSat3 {
-    ...Room_own_inc.DHWProgramSat3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Sunday slot 1; hypothesis, not established */
@@ -1879,7 +1879,7 @@ namespace Room_fb_inc {
   @ext(0x70, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramSun1 {
-    ...Room_own_inc.DHWProgramSun1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Sunday slot 2; hypothesis, not established */
@@ -1887,7 +1887,7 @@ namespace Room_fb_inc {
   @ext(0x71, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramSun2 {
-    ...Room_own_inc.DHWProgramSun2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** hot-water program stored in the room unit, Sunday slot 3; hypothesis, not established */
@@ -1895,7 +1895,7 @@ namespace Room_fb_inc {
   @ext(0x72, 0x17, 0x02)
   @inherit(svcr)
   model FbDHWProgramSun3 {
-    ...Room_own_inc.DHWProgramSun3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Monday slot 1; hypothesis, not established */
@@ -1903,7 +1903,7 @@ namespace Room_fb_inc {
   @ext(0x10, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramMon1 {
-    ...Room_own_inc.CircProgramMon1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Monday slot 2; hypothesis, not established */
@@ -1911,7 +1911,7 @@ namespace Room_fb_inc {
   @ext(0x11, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramMon2 {
-    ...Room_own_inc.CircProgramMon2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Monday slot 3; hypothesis, not established */
@@ -1919,7 +1919,7 @@ namespace Room_fb_inc {
   @ext(0x12, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramMon3 {
-    ...Room_own_inc.CircProgramMon3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Tuesday slot 1; hypothesis, not established */
@@ -1927,7 +1927,7 @@ namespace Room_fb_inc {
   @ext(0x20, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramTue1 {
-    ...Room_own_inc.CircProgramTue1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Tuesday slot 2; hypothesis, not established */
@@ -1935,7 +1935,7 @@ namespace Room_fb_inc {
   @ext(0x21, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramTue2 {
-    ...Room_own_inc.CircProgramTue2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Tuesday slot 3; hypothesis, not established */
@@ -1943,7 +1943,7 @@ namespace Room_fb_inc {
   @ext(0x22, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramTue3 {
-    ...Room_own_inc.CircProgramTue3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Wednesday slot 1; hypothesis, not established */
@@ -1951,7 +1951,7 @@ namespace Room_fb_inc {
   @ext(0x30, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramWed1 {
-    ...Room_own_inc.CircProgramWed1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Wednesday slot 2; hypothesis, not established */
@@ -1959,7 +1959,7 @@ namespace Room_fb_inc {
   @ext(0x31, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramWed2 {
-    ...Room_own_inc.CircProgramWed2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Wednesday slot 3; hypothesis, not established */
@@ -1967,7 +1967,7 @@ namespace Room_fb_inc {
   @ext(0x32, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramWed3 {
-    ...Room_own_inc.CircProgramWed3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Thursday slot 1; hypothesis, not established */
@@ -1975,7 +1975,7 @@ namespace Room_fb_inc {
   @ext(0x40, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramThu1 {
-    ...Room_own_inc.CircProgramThu1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Thursday slot 2; hypothesis, not established */
@@ -1983,7 +1983,7 @@ namespace Room_fb_inc {
   @ext(0x41, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramThu2 {
-    ...Room_own_inc.CircProgramThu2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Thursday slot 3; hypothesis, not established */
@@ -1991,7 +1991,7 @@ namespace Room_fb_inc {
   @ext(0x42, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramThu3 {
-    ...Room_own_inc.CircProgramThu3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Friday slot 1; hypothesis, not established */
@@ -1999,7 +1999,7 @@ namespace Room_fb_inc {
   @ext(0x50, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramFri1 {
-    ...Room_own_inc.CircProgramFri1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Friday slot 2; hypothesis, not established */
@@ -2007,7 +2007,7 @@ namespace Room_fb_inc {
   @ext(0x51, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramFri2 {
-    ...Room_own_inc.CircProgramFri2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Friday slot 3; hypothesis, not established */
@@ -2015,7 +2015,7 @@ namespace Room_fb_inc {
   @ext(0x52, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramFri3 {
-    ...Room_own_inc.CircProgramFri3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Saturday slot 1; hypothesis, not established */
@@ -2023,7 +2023,7 @@ namespace Room_fb_inc {
   @ext(0x60, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramSat1 {
-    ...Room_own_inc.CircProgramSat1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Saturday slot 2; hypothesis, not established */
@@ -2031,7 +2031,7 @@ namespace Room_fb_inc {
   @ext(0x61, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramSat2 {
-    ...Room_own_inc.CircProgramSat2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Saturday slot 3; hypothesis, not established */
@@ -2039,7 +2039,7 @@ namespace Room_fb_inc {
   @ext(0x62, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramSat3 {
-    ...Room_own_inc.CircProgramSat3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Sunday slot 1; hypothesis, not established */
@@ -2047,7 +2047,7 @@ namespace Room_fb_inc {
   @ext(0x70, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramSun1 {
-    ...Room_own_inc.CircProgramSun1;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Sunday slot 2; hypothesis, not established */
@@ -2055,7 +2055,7 @@ namespace Room_fb_inc {
   @ext(0x71, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramSun2 {
-    ...Room_own_inc.CircProgramSun2;
+    ...Wolf.SwitchTimesStartFirst;
   }
 
   /** circulation program stored in the room unit, Sunday slot 3; hypothesis, not established */
@@ -2063,7 +2063,7 @@ namespace Room_fb_inc {
   @ext(0x72, 0x1a, 0x02)
   @inherit(svcr)
   model FbCircProgramSun3 {
-    ...Room_own_inc.CircProgramSun3;
+    ...Wolf.SwitchTimesStartFirst;
   }
 }
 

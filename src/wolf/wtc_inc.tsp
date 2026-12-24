@@ -1841,6 +1841,18 @@ model SwitchTimesSetting {
   @values(_enabled) FromEnabled: BI7;
 }
 
+/**
+ * One switch-time slot with the start in the first byte, the reverse of SwitchTimes: the order of
+ * the remote control WCM-FB. An empty slot is ff ff there (80 80 on the FS units); ebusd answers
+ * it with "argument value out of valid range", TTQ having no code for it.
+ */
+model SwitchTimesStartFirst {
+  FromTime: TTQ;
+  @values(_enabled) FromEnabled: BI7;
+  ToTime: TTQ;
+  @values(_enabled) ToEnabled: BI7;
+}
+
 /** Switch-time slot written, as SwitchTimesSetting; its read side is SwitchTimes. */
 @inherit(crcw)
 model SwitchTimesWrite {
