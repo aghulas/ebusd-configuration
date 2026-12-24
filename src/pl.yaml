@@ -975,7 +975,7 @@ use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego prze
 "current day of the screed drying program": "bieżący dzień programu osuszania jastrychu"
 "enables the hot-water setpoints, off or on; hypothesis, not established": "włącza nastawy CWU, wył. lub wł.; hipoteza, nieustalona"
 "set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established": "ustawiony, gdy obieg jest obiegiem CWU (bit 0x40 rejestru 104); hipoteza, nieustalona"
-"start time of the legionella protection (P607), in quarter hours since midnight; hypothesis, not established": "godzina rozpoczęcia ochrony przed legionellą (P607), w kwadransach od północy; hipoteza, nieustalona"
+"start time of the legionella protection (P607), in quarter hours since midnight": "godzina rozpoczęcia ochrony przed legionellą (P607), w kwadransach od północy"
 "presence override of the room unit, present or absent; hypothesis, not established": "wymuszenie obecności modułu pokojowego, obecny lub nieobecny; hipoteza, nieustalona"
 "percent in tenths": "procent w dziesiątych"
 "function of input H1 of a heating module": "funkcja wejścia H1 modułu grzewczego"

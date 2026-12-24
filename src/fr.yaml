@@ -1003,7 +1003,7 @@ collector yield since the last reset of the partial counter: rendement du capteu
 "current day of the screed drying program": "jour en cours du programme de séchage de chape"
 "enables the hot-water setpoints, off or on; hypothesis, not established": "active les consignes d'eau chaude, arrêt ou marche ; hypothèse, non établie"
 "set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established": "activé lorsque le circuit est un circuit d'eau chaude (bit 0x40 du registre 104) ; hypothèse, non établie"
-"start time of the legionella protection (P607), in quarter hours since midnight; hypothesis, not established": "heure de début de la protection anti-légionelles (P607), en quarts d'heure depuis minuit ; hypothèse, non établie"
+"start time of the legionella protection (P607), in quarter hours since midnight": "heure de début de la protection anti-légionelles (P607), en quarts d'heure depuis minuit"
 "presence override of the room unit, present or absent; hypothesis, not established": "forçage de présence de la commande à distance, présent ou absent ; hypothèse, non établie"
 "percent in tenths": "pourcentage en dixièmes"
 "function of input H1 of a heating module": "fonction de l'entrée H1 d'un module de chauffage"

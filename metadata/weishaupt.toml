@@ -5365,9 +5365,7 @@ message = "LegionellaStartTime"
 kind = "setting"
 menu = "settings"
 label = { en = "Legionella start time", fr = "Heure anti-légionelle", de = "Legionellen Zeitpunkt", nl = "Legionellen tijdstip", pl = "Godzina ochrony przed legionellą", it = "Ora di inizio antilegionella" }
-status = "hypothesis"
-hypothesis = "h434"
-evidence = ["register-survey-findings"]
+evidence = ["legionella-start-time-room-units", "register-survey-findings"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3", "fs4"]

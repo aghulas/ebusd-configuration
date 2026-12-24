@@ -5,6 +5,8 @@ import "./hypotheses_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
+using Ebus.Dtm;
+using Ebus.Str;
 
 namespace Wolf;
 
@@ -98,7 +100,7 @@ namespace Room_level_inc {
 
 // Read side of a room unit, same on every circuit.
 namespace Room_inc {
-  // Hypotheses (hypotheses/records.toml of the workbench, h423, h432 to h435): read-only messages
+  // Hypotheses (hypotheses/records.toml of the workbench, h423, h432, h433, h435): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
@@ -114,13 +116,22 @@ namespace Room_inc {
   @auth("NOT_YET_CONFIRMED")
   model DHWCircuit is Wolf.HcCircuitFlags;
 
-  /** start time of the legionella protection (P607), in quarter hours since midnight; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model LegionellaStartTime is Wolf.HcLegionellaStartTime;
-
   /** presence override of the room unit, present or absent; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model Presence is Wolf.HcPresence;
+
+  // Quarter hours since midnight, as the system manager's register of the same number (evidence
+  // legionella-start-time-room-units). Read only.
+  /** start time of the legionella protection (P607), in quarter hours since midnight */
+  @ext(0xd5, 0xf4, 0xfd)
+  @inherit(crcr)
+  @Ebus.example("value 22:00", "50 22 d5 f4 fd", "58 00")
+  model LegionellaStartTime {
+    value: TTQ;
+
+    @maxLength(1)
+    ign: IGN;
+  }
 
   // Values of the heating circuit, read side only.
 

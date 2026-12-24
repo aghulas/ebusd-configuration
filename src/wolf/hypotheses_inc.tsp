@@ -503,16 +503,6 @@ model HcCircuitFlags {
   ign: IGN;
 }
 
-/** start time of the legionella protection of a room unit (P607, register 65012), quarter hours since midnight */
-@ext(0xd5, 0xf4, 0xfd)
-@inherit(crcr)
-model HcLegionellaStartTime {
-  value: TTQ;
-
-  @maxLength(1)
-  ign: IGN;
-}
-
 // Batch 9 (h444): settings of the boiler automat 03.06 no answer on record holds.
 
 /** heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b */

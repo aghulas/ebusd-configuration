@@ -985,7 +985,7 @@ collector yield since the last reset of the partial counter: collectoropbrengst 
 "current day of the screed drying program": "huidige dag van het dekvloerdroogprogramma"
 "enables the hot-water setpoints, off or on; hypothesis, not established": "geeft de warmwaterinstellingen vrij, uit of aan; hypothese, niet bevestigd"
 "set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established": "gezet als het circuit een warmwatercircuit is (bit 0x40 van register 104); hypothese, niet bevestigd"
-"start time of the legionella protection (P607), in quarter hours since midnight; hypothesis, not established": "starttijd van de legionellabeveiliging (P607), in kwartieren sinds middernacht; hypothese, niet bevestigd"
+"start time of the legionella protection (P607), in quarter hours since midnight": "starttijd van de legionellabeveiliging (P607), in kwartieren sinds middernacht"
 "presence override of the room unit, present or absent; hypothesis, not established": "aanwezigheidsinstelling van de ruimte-eenheid, aanwezig of afwezig; hypothese, niet bevestigd"
 "percent in tenths": "procent in tienden"
 "function of input H1 of a heating module": "functie van ingang H1 van een verwarmingsmodule"
