@@ -2288,9 +2288,13 @@ model PowerDemand {
   // manager's direct circuit (address 50), in 99.97 % of 632 155 telegrams (March to July 2026).
   // 4 lasts 600 s, the manager's own circulation time of the legionella protection (parameter
   // 583), once a week right after that charge of the hot water; output MFA 2 (circulation pump
-  // there) read on in both windows where it was read. Seen on one installation; whether 4 also
-  // comes with the daily circulation program is not known. Evidence: outputs-and-faults-history.
-  /** second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or 3 / 4 seen where no cascade manager is fitted */
+  // there) read on in both windows where it was read. Whether the manager also sends 4 with its daily
+  // circulation program is not known. Evidence: outputs-and-faults-history.
+  // A WCM-FB on a WTC 15-A without manager does (138 329 updates over 32 days, reported by its
+  // owner): 4 during the three daily circulation windows and for 3 min after each of the four weekly
+  // legionella charges, 3 the rest of the time. No circulation pump is fitted there: a request, not
+  // the state of an output. Evidence: wtc15a-sw0306-third-party-reads.
+  /** second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or without a cascade manager 3 / 4 circulation request off / on */
   Ukn2: UCH;
 
   // From a room unit, the heat demand of its heating circuit. From the cascade manager, its

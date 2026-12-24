@@ -360,7 +360,7 @@ heat demand of the room unit, sent to master 0xf1 (the cascade manager where one
 requested flow temperature: gevraagde vertrektemperatuur
 modulation demand: modulatievraag
 "request state: power requested (0x66, 0xee) or not (0x55, 0x00) from the cascade manager; heating released (0xbb) or not (0x55) from a room unit": "aanvraagstatus: vermogen aangevraagd (0x66, 0xee) of niet (0x55, 0x00) door de cascademanager; verwarming vrijgegeven (0xbb) of niet (0x55) door een afstandsbedieningseenheid"
-"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or 3 / 4 seen where no cascade manager is fitted": "tweede byte: van de cascademanager twee opdrachten om beurten, 5 / 6 verwarming van zijn directe kring uit / aan, 3 / 4 circulatie van de legionellenbeschermingsfunctie uit / aan; een ruimte-eenheid stuurt 0xff, of 3 / 4, zo gezien zonder cascademanager"
+"second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or without a cascade manager 3 / 4 circulation request off / on": "tweede byte: van de cascademanager twee opdrachten om beurten, 5 / 6 verwarming van zijn directe kring uit / aan, 3 / 4 circulatie van de legionellenbeschermingsfunctie uit / aan; een ruimte-eenheid stuurt 0xff, of zonder cascademanager 3 / 4 circulatieaanvraag uit / aan"
 fifth and sixth byte, meaning not established: vijfde en zesde byte, betekenis niet vastgesteld
 ninth byte, meaning not established: negende byte, betekenis niet vastgesteld
 fault counters, numbers 57 to 51: foutentellers, nummers 57 tot 51
