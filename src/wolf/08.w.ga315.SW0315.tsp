@@ -264,9 +264,8 @@ namespace ga315 {
     ign2: IGN;
   }
 
-  // The settings in front of P20 and P30. The two requests are the vendor tool's own to this software;
-  // they were not seen answered by a real automat, whose bytes are known from the answers to
-  // e3 b2 27 and f7 b2 33 and from the dump.
+  // The settings in front of P20 and P30. The two requests are the vendor tool's own to this
+  // software; a third WTC 25-A answered both, with the bytes its other answers hold.
   // P44: on a combi boiler (P60 to P62) the byte 0x2a has another use, not established here. How the
   // "off" of the manual is stored is not known. A12: the tool names it by two abbreviations only.
 
