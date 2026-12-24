@@ -1630,6 +1630,12 @@ model SwitchTimesSetting {
   @values(_enabled) FromEnabled: BI7;
 }
 
+/** Switch-time slot written, as SwitchTimesSetting; its read side is SwitchTimes. */
+@inherit(crcw)
+model SwitchTimesWrite {
+  ...SwitchTimes;
+}
+
 // --- weekly programs of the room units (FS), read side, see evidence ---
 // Three switch-time slots per weekday. Register address: the weekday in the high nibble
 // (1 = Monday to 7 = Sunday) and the slot in the low nibble (0 to 2); the second byte selects
