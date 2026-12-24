@@ -424,16 +424,6 @@ model HcGa12AutomatSupplyTemp {
 @divisor(10)
 scalar percent10 extends UIN;
 
-enum _moduleInputH1Function {
-  StandbyFrostProtection: 0,
-  HeatSourceLock: 1,
-  CirculationRequest: 2,
-}
-
-/** function of input H1 of a heating module */
-@values(_moduleInputH1Function)
-scalar moduleInputH1Function extends UIN;
-
 enum _presenceOverride {
   Present: 0,
   Absent: 1,
@@ -451,14 +441,6 @@ model HcShortCycleLock is CrcRead<minutes>;
 @ext(0xcd, 0x59, 0x01)
 model HcMaxDHWLoad is CrcRead<percent10>;
 
-/** hot-water switching differential of a room unit or module (P602, register 320) */
-@ext(0x79, 0x40, 0x01)
-model HcDHWSwitchDiff is CrcRead<diff10>;
-
-/** maximum hot-water charging time of a module (P604, register 384) */
-@ext(0xf1, 0x80, 0x01)
-model HcMaxDHWChargingTime is CrcRead<minutes>;
-
 /** circulation temperature of a module (register 1257) */
 @ext(0xb4, 0xe9, 0x04)
 model HcCirculationTemp is CrcRead<otemp10>;
@@ -466,10 +448,6 @@ model HcCirculationTemp is CrcRead<otemp10>;
 /** hot-water temperature at a module's sensor input (register 14) */
 @ext(0xcc, 0x0e, 0x00)
 model HcModuleDHWTemp is CrcRead<otemp10>;
-
-/** function of input H1 of a module (P402, register 2661) */
-@ext(0x3e, 0x65, 0x0a)
-model HcModuleInputH1Function is CrcRead<moduleInputH1Function>;
 
 /** speed of a module's mixer-circuit pump, in % (vendor form, register 645) */
 @ext(0x82, 0x85, 0x02)

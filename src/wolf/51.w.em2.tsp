@@ -10,7 +10,7 @@ namespace Wolf;
 
 // Exchange between the room controller (QQ 0x70) and heating module #2 (ZZ 0x51).
 namespace em2 {
-  // Hypotheses (hypotheses/test-channel.toml of the workbench, h019 to h022, h423, h427 to h430, h439 to h441): read-only messages
+  // Hypotheses (hypotheses/test-channel.toml of the workbench, h019 to h022, h428, h429, h439 to h441): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
@@ -22,14 +22,6 @@ namespace em2 {
   @auth("NOT_YET_CONFIRMED")
   model OutsideTemp is Wolf.HcModuleOutsideTemp;
 
-  /** hot-water switching differential (P602), below the setpoint; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model DHWSwitchDiff is Wolf.HcDHWSwitchDiff;
-
-  /** maximum hot-water charging time, in minutes, 0 = off; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model MaxDHWChargingTime is Wolf.HcMaxDHWChargingTime;
-
   /** circulation temperature of the mixer circuit, -100.0 when no sensor is fitted; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model CirculationTemp is Wolf.HcCirculationTemp;
@@ -37,10 +29,6 @@ namespace em2 {
   /** hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model DHWTemp is Wolf.HcModuleDHWTemp;
-
-  /** function of input H1 of the module; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model InputH1Function is Wolf.HcModuleInputH1Function;
 
   /** mixer motor opening; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -61,6 +49,18 @@ namespace em2 {
   /** state of the circulation pump at the module; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model CirculationPump is Wolf.HcCirculationPump;
+
+  // Settings of the hot-water side of the module, read only. Coding from the vendor's tool (evidence
+  // module-hot-water-settings).
+
+  /** hot-water switching differential (P602), below the setpoint */
+  model DHWSwitchDiff is Wolf.UnitDHWSwitchDiff;
+
+  /** maximum hot-water charging time (P604), in minutes, 0 = off */
+  model MaxDHWChargingTime is Wolf.ModuleMaxDHWChargingTime;
+
+  /** function of input H1 of the module (P402) */
+  model InputH1Function is Wolf.ModuleInputH1Function;
 
   /** room-controller / heating-module exchange */
   @passive

@@ -5263,9 +5263,7 @@ message = "DHWSwitchDiff"
 kind = "setting"
 menu = "settings"
 label = { en = "Hot water switching differential", fr = "Différentiel de commutation ECS", de = "Warmwasser-Schaltdifferenz", nl = "Warmwater-schakeldifferentieel", pl = "Histereza CWU", it = "Differenziale di commutazione ACS" }
-status = "hypothesis"
-hypothesis = "h423"
-evidence = ["register-survey-findings"]
+evidence = ["module-hot-water-settings", "register-survey-findings"]
 
 [[entry]]
 circuits = ["em2", "em3"]
@@ -5273,9 +5271,7 @@ message = "MaxDHWChargingTime"
 kind = "setting"
 menu = "settings"
 label = { en = "Maximum hot water charging time", fr = "Durée maximale de charge ECS", de = "Maximale Warmwasser-Ladezeit", nl = "Maximale warmwater-laadtijd", pl = "Maksymalny czas ładowania CWU", it = "Durata massima di carica ACS" }
-status = "hypothesis"
-hypothesis = "h427"
-evidence = ["register-survey-findings"]
+evidence = ["module-hot-water-settings", "register-survey-findings"]
 
 [[entry]]
 circuits = ["em2", "em3"]
@@ -5305,9 +5301,7 @@ message = "InputH1Function"
 kind = "setting"
 menu = "settings"
 label = { en = "Input H1 function (module)", fr = "Fonction entrée H1 (module)", de = "Funktion Eingang H1 (Modul)", nl = "Functie ingang H1 (module)", pl = "Funkcja wejścia H1 (moduł)", it = "Funzione ingresso H1 (modulo)" }
-status = "hypothesis"
-hypothesis = "h430"
-evidence = ["register-survey-findings"]
+evidence = ["module-hot-water-settings", "register-survey-findings"]
 
 [[entry]]
 circuits = ["em2", "em3"]

@@ -378,6 +378,28 @@ scalar pumpSpeedVariant extends UIN;
 @ext(0x7e, 0x5b, 0x0a)
 model RoomUnitInputH1Function is CrcRead<roomUnitInputH1Function>;
 
+enum _moduleInputH1Function {
+  StandbyFrostProtection: 0,
+  HeatSourceLock: 1,
+  CirculationRequest: 2,
+}
+
+/** function of input H1 of a heating module */
+@values(_moduleInputH1Function)
+scalar moduleInputH1Function extends UIN;
+
+/** hot-water switching differential of a room unit or module (P602, register 320), below the setpoint */
+@ext(0x79, 0x40, 0x01)
+model UnitDHWSwitchDiff is CrcRead<diff10>;
+
+/** maximum hot-water charging time of a module (P604, register 384), 0 = off */
+@ext(0xf1, 0x80, 0x01)
+model ModuleMaxDHWChargingTime is CrcRead<minutes>;
+
+/** function of input H1 of a module (P402, register 2661) */
+@ext(0x3e, 0x65, 0x0a)
+model ModuleInputH1Function is CrcRead<moduleInputH1Function>;
+
 /** delay WTC (register 1556) */
 @ext(0x9a, 0x14, 0x06)
 model WTCDelay is CrcRead<seconds>;

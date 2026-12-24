@@ -100,13 +100,9 @@ namespace Room_level_inc {
 
 // Read side of a room unit, same on every circuit.
 namespace Room_inc {
-  // Hypotheses (hypotheses/records.toml of the workbench, h423, h432, h433, h435): read-only messages
+  // Hypotheses (hypotheses/records.toml of the workbench, h432, h433, h435): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
-
-  /** hot-water switching differential (P602), below the setpoint; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model DHWSwitchDiff is Wolf.HcDHWSwitchDiff;
 
   /** enables the hot-water setpoints, off or on; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -119,6 +115,9 @@ namespace Room_inc {
   /** presence override of the room unit, present or absent; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model Presence is Wolf.HcPresence;
+
+  /** hot-water switching differential (P602), below the setpoint */
+  model DHWSwitchDiff is Wolf.UnitDHWSwitchDiff;
 
   // Quarter hours since midnight, as the system manager's register of the same number (evidence
   // legionella-start-time-room-units). Read only.
