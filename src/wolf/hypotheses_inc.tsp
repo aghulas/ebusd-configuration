@@ -546,8 +546,8 @@ model HcGa306InstallerParameters14 {
   SpecialLevelTemp: temp0;
 
   /** service interval, in burner hours (parameter P70) */
+  @values(_serviceIntervalGa)
   @unit("h")
-  @factor(100)
   ServiceInterval: UCH;
 
   /** flue gas temperature at which the burner is switched off (parameter P33) */

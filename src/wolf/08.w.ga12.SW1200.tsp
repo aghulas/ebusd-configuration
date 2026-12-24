@@ -267,8 +267,8 @@ namespace ga12 {
   @ext(0x7c, 0x82, 0x34)
   model InstallerParameters10 {
     /** service interval, in burner hours (parameter P70) */
+    @values(_serviceIntervalGa)
     @unit("h")
-    @factor(100)
     ServiceInterval: UCH;
 
     /** flue gas temperature at which the burner is switched off (parameter P33) */

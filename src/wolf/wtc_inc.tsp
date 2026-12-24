@@ -567,6 +567,55 @@ enum _storageSetbackGa {
   `-20`: 20,
 }
 
+/**
+ * Service interval P70 of a WTC-A automat in h: hundreds of hours, 1000 to 5000. The raw value 9,
+ * below the range, is the setting without an interval: the panel of a 25-A (03.15) shows "---".
+ */
+enum _serviceIntervalGa {
+  off: 9,
+  `1000`: 10,
+  `1100`: 11,
+  `1200`: 12,
+  `1300`: 13,
+  `1400`: 14,
+  `1500`: 15,
+  `1600`: 16,
+  `1700`: 17,
+  `1800`: 18,
+  `1900`: 19,
+  `2000`: 20,
+  `2100`: 21,
+  `2200`: 22,
+  `2300`: 23,
+  `2400`: 24,
+  `2500`: 25,
+  `2600`: 26,
+  `2700`: 27,
+  `2800`: 28,
+  `2900`: 29,
+  `3000`: 30,
+  `3100`: 31,
+  `3200`: 32,
+  `3300`: 33,
+  `3400`: 34,
+  `3500`: 35,
+  `3600`: 36,
+  `3700`: 37,
+  `3800`: 38,
+  `3900`: 39,
+  `4000`: 40,
+  `4100`: 41,
+  `4200`: 42,
+  `4300`: 43,
+  `4400`: 44,
+  `4500`: 45,
+  `4600`: 46,
+  `4700`: 47,
+  `4800`: 48,
+  `4900`: 49,
+  `5000`: 50,
+}
+
 /** Frost protection temperature P23 of a WTC-A automat in °C: five bits, signed, no offset. */
 enum _frostProtectionGa {
   `-16`: 16,

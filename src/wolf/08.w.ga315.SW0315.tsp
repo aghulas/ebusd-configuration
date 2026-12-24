@@ -14,8 +14,8 @@ namespace Wolf;
 // identification W, software 0315 and hardware 0301 (ZZ 0x08 from the file name), seen on
 // WTC 15-A and WTC 25-A boilers. SW0315 in the file name makes ebusd load this file for that
 // software only, in place of the controller file 08..hc, which is not meant for this boiler.
-// Established on one WTC 25-A, a single boiler without system manager, and the status broadcast
-// of a second one (third-party data). Read only. Evidence: second-installation-ebus2mqtt,
+// Established on one WTC 25-A, a single boiler without system manager, the status broadcast of a
+// second one, and the settings of a third one beside its panel (third-party data). Read only. Evidence: second-installation-ebus2mqtt,
 // automat-firmware-tables, wtc25a-sw0315-third-party-reads,
 // vendor-tool-wtc-a-settings-coding-2026-12-24.
 namespace ga315 {
@@ -139,8 +139,7 @@ namespace ga315 {
 
   // P41 in the low six bits of 0x1f, in a message of its own so that InstallerParameters keeps
   // its fields. It equalled the display (3 min) on the same WTC 25-A; bits 6 and 7 are P21 and P40.
-  // This one-byte request was not sent by the reporter: the byte is
-  // known from the answer to df b2 1b and from the dump.
+  // This one-byte request was seen answered by a third WTC 25-A.
 
   /** heating-specialist parameters P21, P40 and P41, EEPROM 0x1f */
   @inherit(memr)
@@ -163,8 +162,8 @@ namespace ga315 {
   // gateway showing 60 too). The table's scale, 0.390625 per step plus 0.39, has no integer
   // divisor in ebusd: the value list _ratingPercent, shared with 08.w.ga12, names each raw value,
   // by its whole percent where the panel sets it (percent x 2.55 rounded down: 81 = 32, 153 = 60).
-  // 0x1d (A11 by the table) is left out. This three-byte request was not sent by the reporter:
-  // the bytes are known from the answer to df b2 1b and from the dump.
+  // 0x1d (A11 by the table) is left out. This three-byte request was seen answered by a third
+  // WTC 25-A.
 
   /** heating-specialist parameters P36 and P37, EEPROM 0x1c to 0x1e */
   @inherit(memr)
@@ -313,8 +312,8 @@ namespace ga315 {
     SpecialLevelTemp: temp0;
 
     /** service interval, in burner hours (parameter P70) */
+    @values(_serviceIntervalGa)
     @unit("h")
-    @factor(100)
     ServiceInterval: UCH;
 
     /** flue gas temperature at which the burner is switched off (parameter P33) */

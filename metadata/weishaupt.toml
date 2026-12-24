@@ -2838,7 +2838,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Flow limit, burner lock, gas type, eBUS supply", fr = "Limite de départ, blocage brûleur, type de gaz, alimentation eBUS", de = "Vorlaufgrenze, Brennersperre, Gasart, eBUS-Speisung", nl = "Vertrekgrens, brandervergrendeling, gassoort, eBus-voeding", pl = "Granica zasilania, blokada palnika, rodzaj gazu, zasilanie eBUS", it = "Limite di mandata, blocco bruciatore, tipo di gas, alimentazione eBUS" }
 fields = "ga315_installerparameters0"
-evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24"]
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga315"]
@@ -2847,7 +2847,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Pump run-on and continuous run, building type", fr = "Post-fonctionnement et marche continue du circulateur, type de bâtiment", de = "Pumpennachlauf und Dauerlauf, Gebäude", nl = "Pompnaloop en continue werking, gebouwtype", pl = "Wybieg i praca ciągła pompy, typ budynku", it = "Postcircolazione e funzionamento continuo della pompa, tipo di edificio" }
 fields = "ga315_installerparameters4"
-evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24"]
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga315"]
@@ -2856,7 +2856,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Boiler ratings", fr = "Puissances de la chaudière", de = "Kesselleistungen", nl = "Ketelvermogens", pl = "Moce kotła", it = "Potenze caldaia" }
 fields = "ga315_installerparameters5"
-evidence = ["second-installation-ebus2mqtt", "vendor-tool-against-new-data"]
+evidence = ["second-installation-ebus2mqtt", "vendor-tool-against-new-data", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga315"]
@@ -2874,7 +2874,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Outside sensor, start gas, frost protection, inputs H1 and H2", fr = "Sonde extérieure, gaz de démarrage, hors-gel, entrées H1 et H2", de = "Außenfühler, Startgas, Frostschutz, Eingänge H1 und H2", nl = "Buitenvoeler, startgas, vorstbeveiliging, ingangen H1 en H2", pl = "Czujnik zewnętrzny, gaz startowy, ochrona przed zamarzaniem, wejścia H1 i H2", it = "Sonda esterna, gas di avvio, antigelo, ingressi H1 e H2" }
 fields = "ga315_installerparameters2"
-evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24"]
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga315"]
@@ -2883,7 +2883,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Minimum flow temperature, limits, outputs MFA and VA", fr = "Température de départ minimale, limites, sorties MFA et VA", de = "Minimale Vorlauftemperatur, Grenzwerte, Ausgänge MFA und VA", nl = "Minimale vertrektemperatuur, grenswaarden, uitgangen MFA en VA", pl = "Minimalna temperatura zasilania, wartości graniczne, wyjścia MFA i VA", it = "Temperatura di mandata minima, limiti, uscite MFA e VA" }
 fields = "ga315_installerparameters3"
-evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24"]
+evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga315"]
@@ -2892,7 +2892,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Hot-water load time and setback, separator", fr = "Durée de charge et abaissement ECS, bouteille", de = "Warmwasser-Ladezeit und -Absenkung, Weiche", nl = "Warmwater-laadtijd en -verlaging, evenwichtsfles", pl = "Czas ładowania i obniżenie CWU, sprzęgło", it = "Tempo di carica e riduzione ACS, separatore" }
 fields = "ga315_installerparameters15"
-evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "second-installation-ebus2mqtt"]
+evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga315"]
@@ -2901,7 +2901,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Heating curve, special level, service interval, flue gas", fr = "Courbe de chauffe, niveau spécial, entretien, fumées", de = "Heizkurve, Sonderniveau, Wartung, Abgas", nl = "Stookcurve, speciaal niveau, onderhoud, rookgas", pl = "Krzywa grzewcza, poziom specjalny, serwis, spaliny", it = "Curva climatica, livello speciale, manutenzione, fumi" }
 fields = "ga315_installerparameters16"
-evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "second-installation-ebus2mqtt"]
+evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga315"]
@@ -2979,7 +2979,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Service interval, limits, outputs MFA and VA", fr = "Entretien, limites, sorties MFA et VA", de = "Wartung, Grenzwerte, Ausgänge MFA und VA", nl = "Onderhoud, grenswaarden, uitgangen MFA en VA", pl = "Serwis, wartości graniczne, wyjścia MFA i VA", it = "Manutenzione, limiti, uscite MFA e VA" }
 fields = "ga12_installerparameters10"
-evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data"]
+evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga12"]
