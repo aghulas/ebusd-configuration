@@ -4285,12 +4285,13 @@ heating release from input H1: Heizungsfreigabe über den Eingang H1
 "on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations)": "bei einem WTC-GB gleich Pump; bei einem einzelnen Gaskessel WTC 25-A oder 45-A ein, solange der Brenner in Betrieb ist, keine Zirkulationspumpe (auf zwei anderen Anlagen gesehen)"
 "storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one": "Speichertemperatur; welcher Fühler es ist (Pufferfühler B10 oder B11 bei einem WTC-A), ist nicht ermittelt; ohne Fühler nicht verfügbar"
 
-# boiler automat R5 memory, hypotheses h026 to h030
+# boiler automat R5 memory, hypotheses h026 to h029 and the manufacturer settings
 hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established: Warmwasseranforderung des Feuerungsautomaten, RAM 0x21 Bit 1; Hypothese, nicht belegt
 heating release of the boiler automat, RAM 0x25 bit 1; hypothesis, not established: Heizungsfreigabe des Feuerungsautomaten, RAM 0x25 Bit 1; Hypothese, nicht belegt
 current fault code of the boiler automat, RAM 0x65; hypothesis, not established: aktueller Störcode des Feuerungsautomaten, RAM 0x65; Hypothese, nicht belegt
 hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established: Warmwassertemperatur des Feuerungsautomaten, RAM 0x6a; Hypothese, nicht belegt
-manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established: Herstellereinstellungen des Feuerungsautomaten (S-Codes), EEPROM 0x02 bis 0x17, Rohwerte; Hypothese, nicht belegt
+manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values: Herstellereinstellungen des Feuerungsautomaten (S-Codes), EEPROM 0x02 bis 0x0d, Rohwerte
+manufacturer settings of the boiler automat (S codes), EEPROM 0x0e to 0x17, raw values: Herstellereinstellungen des Feuerungsautomaten (S-Codes), EEPROM 0x0e bis 0x17, Rohwerte
 hot-water demand: Warmwasseranforderung
 heating release: Heizungsfreigabe
 current fault code, 0 = none: aktueller Störcode, 0 = keiner
@@ -4298,8 +4299,8 @@ hot-water temperature, -40 when no sensor is fitted: Warmwassertemperatur, -40 o
 S01 restart option: S01 Option Wiederanlauf
 S03 valve check option: S03 Option Ventilprüfung
 S02 air pressure switch checked during the pre-purge only: S02 Luftdruckwächter nur während der Vorspülung geprüft
-bit not named by the tool: vom Werkzeug nicht benanntes Bit
-S42 air pressure switch option: S42 Option Luftdruckwächter
+option bit the tool does not show on its manufacturer tab: Optionsbit, das das Werkzeug auf seiner Herstellerseite nicht zeigt
+"S42 boiler without air pressure switch: the bit set means none (vendor symbol OPTNOLDW)": "S42 Gerät ohne Luftdruckwächter: gesetztes Bit bedeutet keiner (Herstellersymbol OPTNOLDW)"
 S43 valve proving option: S43 Option Ventildichtheitskontrolle
 S41 gas pressure switch option: S41 Option Gasdruckwächter
 S21 pre-purge time, raw: S21 Vorspülzeit, roh

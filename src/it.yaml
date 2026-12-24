@@ -420,12 +420,13 @@ heating release from input H1: abilitazione riscaldamento dall'ingresso H1
 on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations): su una WTC-GB uguale a Pump; su una singola caldaia a gas WTC 25-A o 45-A acceso mentre il bruciatore è in funzione, non una pompa di ricircolo (visto su altri due impianti)
 storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one: temperatura del bollitore; non è accertato di quale sonda si tratti (accumulo B10 o B11 su una WTC-A); non disponibile in sua assenza
 
-# boiler automat R5 memory, hypotheses h026 to h030
+# boiler automat R5 memory, hypotheses h026 to h029 and the manufacturer settings
 hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established: richiesta di acqua calda della centralina caldaia, RAM 0x21 bit 1; ipotesi, non accertata
 heating release of the boiler automat, RAM 0x25 bit 1; hypothesis, not established: abilitazione al riscaldamento della centralina caldaia, RAM 0x25 bit 1; ipotesi, non accertata
 current fault code of the boiler automat, RAM 0x65; hypothesis, not established: codice guasto attuale della centralina caldaia, RAM 0x65; ipotesi, non accertata
 hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established: temperatura dell'acqua calda della centralina caldaia, RAM 0x6a; ipotesi, non accertata
-manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established: impostazioni del costruttore della centralina caldaia (codici S), EEPROM da 0x02 a 0x17, valori grezzi; ipotesi, non accertata
+manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values: impostazioni del costruttore della centralina caldaia (codici S), EEPROM da 0x02 a 0x0d, valori grezzi
+manufacturer settings of the boiler automat (S codes), EEPROM 0x0e to 0x17, raw values: impostazioni del costruttore della centralina caldaia (codici S), EEPROM da 0x0e a 0x17, valori grezzi
 hot-water demand: richiesta di acqua calda
 heating release: abilitazione al riscaldamento
 current fault code, 0 = none: codice guasto attuale, 0 = nessuno
@@ -433,8 +434,8 @@ hot-water temperature, -40 when no sensor is fitted: temperatura dell'acqua cald
 S01 restart option: S01 opzione riavvio
 S03 valve check option: S03 opzione controllo valvole
 S02 air pressure switch checked during the pre-purge only: S02 pressostato aria controllato solo durante la preventilazione
-bit not named by the tool: bit senza nome nello strumento
-S42 air pressure switch option: S42 opzione pressostato aria
+option bit the tool does not show on its manufacturer tab: bit di opzione che lo strumento non mostra nella scheda costruttore
+"S42 boiler without air pressure switch: the bit set means none (vendor symbol OPTNOLDW)": "S42 caldaia senza pressostato aria: il bit a 1 significa nessuno (simbolo del costruttore OPTNOLDW)"
 S43 valve proving option: S43 opzione controllo tenuta valvole
 S41 gas pressure switch option: S41 opzione pressostato gas
 S21 pre-purge time, raw: S21 tempo di preventilazione, grezzo

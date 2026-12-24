@@ -82,7 +82,7 @@ model HcVoltageOutputState is CrcRead<voltageOutputState>;
 @ext(0x74, 0x0c, 0x00)
 model HcModuleOutsideTemp is CrcRead<otemp10>;
 
-// --- memory of the WTC-GB automat R5 (50 00): hypotheses h026 to h030 of the workbench ---
+// --- memory of the WTC-GB automat R5 (50 00): hypotheses h026 to h029 of the workbench ---
 
 /** hot-water demand of the boiler automat, RAM 0x21 bit 1 */
 @inherit(memr)
@@ -116,104 +116,6 @@ model HcAutomatFaultCode {
 model HcAutomatDHWTemp {
   /** hot-water temperature, -40 when no sensor is fitted */
   DHWTemp: temp0s;
-}
-
-/** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values */
-@inherit(memr)
-@ext(0x32, 0xb2, 0x02, 0x92, 0x0e)
-model HcManufacturerSettings {
-  /** S01 restart option */
-  @values(_onoff)
-  Restart: BI0;
-
-  /** S03 valve check option */
-  @values(_onoff)
-  ValveCheck: BI1;
-
-  /** S02 air pressure switch checked during the pre-purge only */
-  @values(_onoff)
-  AirPressurePrePurgeOnly: BI2;
-
-  /** bit not named by the tool */
-  Ukn3: BI3;
-
-  /** S42 air pressure switch option */
-  @values(_onoff)
-  AirPressureSwitch: BI4;
-
-  /** S43 valve proving option */
-  @values(_onoff)
-  ValveProving: BI5;
-
-  /** S41 gas pressure switch option */
-  @values(_onoff)
-  GasPressureSwitch: BI6;
-
-  /** bit not named by the tool */
-  Ukn7: BI7;
-
-  /** S21 pre-purge time, raw */
-  PrePurgeTime: UCH;
-
-  /** S24 safety time, raw */
-  SafetyTime: UCH;
-
-  /** S23 post-purge time, raw */
-  PostPurgeTime: UCH;
-
-  /** S22 maximum stabilisation time, raw */
-  StabilisationTimeMax: UCH;
-
-  /** S52 pre-purge fan speed, raw */
-  PrePurgeSpeed: UCH;
-
-  /** S53 post-purge fan speed, raw */
-  PostPurgeSpeed: UCH;
-
-  /** fan configuration byte: S55 pulses per revolution in bits 5 and 6, fan speed sampling flag in bit 7, raw */
-  FanConfig: UCH;
-
-  /** S51 upper input limit of the maximum speed, raw */
-  MaxSpeedInputLimit: UCH;
-
-  /** limit of the maximum fan speed, no S code, raw */
-  MaxSpeedLimit: UCH;
-
-  /** S12 cut-out temperature of the safety temperature limiter, raw */
-  STBCutOutTemp: UCH;
-
-  /** S13 cut-out temperature of the temperature monitor, raw */
-  TWCutOutTemp: UCH;
-
-  /** S32 ionisation threshold for flame on in operation, raw */
-  IonisationOn: UCH;
-
-  /** S33 ionisation threshold for flame off in operation, raw */
-  IonisationOff: UCH;
-
-  /** S31 ionisation threshold for flame on at the end of the stabilisation time, raw */
-  IonisationStabilisationEnd: UCH;
-
-  /** S44 test time of the valve proving at the pre-purge, raw */
-  ValveProvingTimePrePurge: UCH;
-
-  /** S45 test time of the valve proving at the post-purge, raw */
-  ValveProvingTimePostPurge: UCH;
-
-  /** LPG byte: S62 start load in bits 0 to 3, S61 load reduction in bits 4 to 7, raw */
-  LPGLoad: UCH;
-
-  /** S63 lower load increase in a cascade, raw */
-  CascadeLoadIncrease: UCH;
-
-  /** S64 upper load increase with a flue gas damper, raw */
-  FlueGasDamperLoadIncrease: UCH;
-
-  /** S34 maximum number of start attempts */
-  StartAttemptsMax: UCH;
-
-  /** S11 minimum load, raw */
-  MinLoad: UCH;
 }
 
 // --- RAM of the older WTC gas automats 03.xx (board 362) and 12.xx (board 366) (50 00):

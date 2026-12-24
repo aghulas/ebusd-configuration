@@ -267,12 +267,13 @@ WCM-CUI software version (info value i45): version du logiciel WCM-CUI (valeur d
 "room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "consigne de température ambiante hors-gel, en lecture seule : vue comme la consigne de la commande à distance 1, écrite via 35.w.fs1"
 "hot water excess over its setpoint, as a temperature difference; which parameter it is is not established": "surélévation de l'ECS au-dessus de sa consigne, en différence de température ; le paramètre correspondant n'est pas établi"
 
-# boiler automat R5 memory, hypotheses h026 to h030
+# boiler automat R5 memory, hypotheses h026 to h029 and the manufacturer settings
 hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established: demande d'eau chaude de l'automate de la chaudière, RAM 0x21 bit 1 ; hypothèse, non établie
 heating release of the boiler automat, RAM 0x25 bit 1; hypothesis, not established: libération du chauffage dans l'automate de la chaudière, RAM 0x25 bit 1 ; hypothèse, non établie
 current fault code of the boiler automat, RAM 0x65; hypothesis, not established: code de défaut en cours de l'automate de la chaudière, RAM 0x65 ; hypothèse, non établie
 hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established: température d'eau chaude de l'automate de la chaudière, RAM 0x6a ; hypothèse, non établie
-manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established: réglages constructeur de l'automate de la chaudière (codes S), EEPROM 0x02 à 0x17, valeurs brutes ; hypothèse, non établie
+manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values: réglages constructeur de l'automate de la chaudière (codes S), EEPROM 0x02 à 0x0d, valeurs brutes
+manufacturer settings of the boiler automat (S codes), EEPROM 0x0e to 0x17, raw values: réglages constructeur de l'automate de la chaudière (codes S), EEPROM 0x0e à 0x17, valeurs brutes
 hot-water demand: demande d'eau chaude
 heating release: libération du chauffage
 current fault code, 0 = none: code de défaut en cours, 0 = aucun
@@ -280,8 +281,8 @@ hot-water temperature, -40 when no sensor is fitted: température d'eau chaude, 
 S01 restart option: S01 option redémarrage
 S03 valve check option: S03 option contrôle des vannes
 S02 air pressure switch checked during the pre-purge only: S02 pressostat d'air contrôlé pendant la pré-ventilation seulement
-bit not named by the tool: bit non nommé par l'outil
-S42 air pressure switch option: S42 option pressostat d'air
+option bit the tool does not show on its manufacturer tab: bit d'option que l'outil ne montre pas dans son onglet constructeur
+"S42 boiler without air pressure switch: the bit set means none (vendor symbol OPTNOLDW)": "S42 chaudière sans pressostat d'air : le bit à 1 signifie aucun (symbole constructeur OPTNOLDW)"
 S43 valve proving option: S43 option contrôle d'étanchéité des vannes
 S41 gas pressure switch option: S41 option pressostat gaz
 S21 pre-purge time, raw: S21 durée de pré-ventilation, brute

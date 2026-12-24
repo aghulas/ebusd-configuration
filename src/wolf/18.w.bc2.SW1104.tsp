@@ -184,6 +184,14 @@ namespace bc2 {
   @condition(InstallerParameters8.FlueGasDamper, "0")
   model InstallerParameters9 is Wolf.InstallerParameters9;
 
+  // --- Manufacturer settings (S codes), EEPROM 0x02 to 0x17, raw values, read only ---
+
+  /** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values */
+  model ManufacturerSettings1 is Wolf.ManufacturerSettings1;
+
+  /** manufacturer settings of the boiler automat (S codes), EEPROM 0x0e to 0x17, raw values */
+  model ManufacturerSettings2 is Wolf.ManufacturerSettings2;
+
   // --- Fault counters, EEPROM 0x0196 to 0x01d7 ---
 
   /** fault counters, numbers 57 to 51 */
@@ -250,7 +258,7 @@ namespace bc2 {
 
   // --- memory reads whose meaning comes from the vendor service tool alone (symbol table
   // WH11928): hypotheses at the user level NOT_YET_CONFIRMED, answered by the test boilers
-  // (evidence ebusd-test-session-2026-12-18); records h026 to h030 of the workbench ---
+  // (evidence ebusd-test-session-2026-12-18); records h026 to h029 of the workbench ---
 
   /** hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -267,10 +275,6 @@ namespace bc2 {
   /** hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatDHWTemp is Wolf.HcAutomatDHWTemp;
-
-  /** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model ManufacturerSettings is Wolf.HcManufacturerSettings;
 
   // --- register reads of the WCM-COM list (evidence wcm-com), answered in the register survey of
   // 2026-11-19 on both test boilers: hypotheses h421 and h422 of the workbench ---

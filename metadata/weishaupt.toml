@@ -587,7 +587,7 @@ operatinghours = { label = { en = "Operating hours", fr = "Heures de fonctionnem
 burnerhours = { label = { en = "Burner operating hours", fr = "Heures de fonctionnement du brûleur", de = "Betriebsstunden Brenner", nl = "Werkingsuren brander", pl = "Godziny pracy palnika", it = "Ore di funzionamento bruciatore" } }
 burnerstarts = { label = { en = "Burner starts", fr = "Démarrages brûleur", de = "Brennerstarts", nl = "Branderstarts", pl = "Starty palnika", it = "Avviamenti bruciatore" } }
 
-# Boiler automat R5 memory read as hypotheses (h026 to h030).
+# Boiler automat R5 memory read as hypotheses (h026 to h029), and its manufacturer settings.
 
 [fields.automat_dhwdemand]
 include = "memory"
@@ -605,13 +605,13 @@ faultcode = { label = { en = "Fault code", fr = "Code de défaut", de = "Störco
 include = "memory"
 dhwtemp = { label = { en = "Hot-water temperature", fr = "Température d'eau chaude", de = "Warmwassertemperatur", nl = "Warmwatertemperatuur", pl = "Temperatura CWU", it = "Temperatura acqua calda" }, absent = -40 }
 
-[fields.manufacturersettings]
+[fields.manufacturersettings1]
 include = "memory"
 "ukn\\d+" = { skip = true }
 restart = { label = { en = "S01 restart", fr = "S01 redémarrage", de = "S01 Wiederanlauf", nl = "S01 herstart", pl = "S01 ponowny start", it = "S01 riavvio" } }
 valvecheck = { label = { en = "S03 valve check", fr = "S03 contrôle des vannes", de = "S03 Ventilprüfung", nl = "S03 ventielcontrole", pl = "S03 kontrola zaworów", it = "S03 controllo valvole" } }
 airpressureprepurgeonly = { label = { en = "S02 air pressure switch in pre-purge only", fr = "S02 pressostat d'air en pré-ventilation seulement", de = "S02 Luftdruckwächter nur in Vorspülung", nl = "S02 luchtdrukschakelaar alleen bij voorspoelen", pl = "S02 presostat powietrza tylko przy przewietrzaniu wstępnym", it = "S02 pressostato aria solo in preventilazione" } }
-airpressureswitch = { label = { en = "S42 air pressure switch", fr = "S42 pressostat d'air", de = "S42 Luftdruckwächter", nl = "S42 luchtdrukschakelaar", pl = "S42 presostat powietrza", it = "S42 pressostato aria" } }
+noairpressureswitch = { label = { en = "S42 no air pressure switch", fr = "S42 sans pressostat d'air", de = "S42 ohne Luftdruckwächter", nl = "S42 zonder luchtdrukschakelaar", pl = "S42 bez presostatu powietrza", it = "S42 senza pressostato aria" } }
 valveproving = { label = { en = "S43 valve proving", fr = "S43 contrôle d'étanchéité des vannes", de = "S43 Ventildichtheitskontrolle", nl = "S43 ventieldichtheidscontrole", pl = "S43 kontrola szczelności zaworów", it = "S43 controllo tenuta valvole" } }
 gaspressureswitch = { label = { en = "S41 gas pressure switch", fr = "S41 pressostat gaz", de = "S41 Gasdruckwächter", nl = "S41 gasdrukschakelaar", pl = "S41 presostat gazu", it = "S41 pressostato gas" } }
 prepurgetime = { label = { en = "S21 pre-purge time", fr = "S21 durée de pré-ventilation", de = "S21 Vorspülzeit", nl = "S21 voorspoeltijd", pl = "S21 czas przewietrzania wstępnego", it = "S21 tempo di preventilazione" } }
@@ -625,6 +625,9 @@ maxspeedinputlimit = { label = { en = "S51 maximum speed input limit", fr = "S51
 maxspeedlimit = { label = { en = "Maximum fan speed limit", fr = "Limite de vitesse maximale du ventilateur", de = "Grenze maximale Gebläsedrehzahl", nl = "Grens maximaal ventilatortoerental", pl = "Granica maks. prędkości wentylatora", it = "Limite velocità massima ventilatore" } }
 stbcutouttemp = { label = { en = "S12 safety limiter cut-out temperature", fr = "S12 température de coupure du limiteur de sécurité", de = "S12 Abschalttemperatur STB", nl = "S12 uitschakeltemperatuur maximaalthermostaat", pl = "S12 temperatura wyłączenia ogranicznika bezpieczeństwa", it = "S12 temperatura intervento limitatore di sicurezza" } }
 twcutouttemp = { label = { en = "S13 temperature monitor cut-out temperature", fr = "S13 température de coupure du contrôleur", de = "S13 Abschalttemperatur TW", nl = "S13 uitschakeltemperatuur temperatuurbewaking", pl = "S13 temperatura wyłączenia czujnika nadzoru", it = "S13 temperatura intervento termostato di controllo" } }
+
+[fields.manufacturersettings2]
+include = "memory"
 ionisationon = { label = { en = "S32 ionisation threshold, flame on", fr = "S32 seuil d'ionisation, flamme présente", de = "S32 Ionisationsschwelle Flamme ein", nl = "S32 ionisatiedrempel vlam aan", pl = "S32 próg jonizacji, płomień obecny", it = "S32 soglia ionizzazione, fiamma presente" } }
 ionisationoff = { label = { en = "S33 ionisation threshold, flame off", fr = "S33 seuil d'ionisation, flamme absente", de = "S33 Ionisationsschwelle Flamme aus", nl = "S33 ionisatiedrempel vlam uit", pl = "S33 próg jonizacji, brak płomienia", it = "S33 soglia ionizzazione, fiamma assente" } }
 ionisationstabilisationend = { label = { en = "S31 ionisation threshold, end of stabilisation", fr = "S31 seuil d'ionisation, fin de stabilisation", de = "S31 Ionisationsschwelle Ende Stabilisierung", nl = "S31 ionisatiedrempel einde stabilisatie", pl = "S31 próg jonizacji, koniec stabilizacji", it = "S31 soglia ionizzazione, fine stabilizzazione" } }
@@ -1487,17 +1490,6 @@ hypothesis = "h029"
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
-message = "ManufacturerSettings"
-kind = "diagnostic"
-menu = "specialist"
-label = { en = "Manufacturer settings (S codes)", fr = "Réglages constructeur (codes S)", de = "Herstellereinstellungen (S-Codes)", nl = "Fabrikantinstellingen (S-codes)", pl = "Ustawienia producenta (kody S)", it = "Impostazioni costruttore (codici S)" }
-fields = "manufacturersettings"
-status = "hypothesis"
-hypothesis = "h030"
-evidence = ["ebusd-test-session-2026-12-18"]
-
-[[entry]]
 circuits = ["ga315"]
 message = "AutomatStandby"
 kind = "diagnostic"
@@ -2138,6 +2130,26 @@ label = { en = "Boiler address", fr = "Adresse chaudière", de = "Geräteadresse
 fields = "installerparameters5"
 poll = "on_demand"
 evidence = ["bc-installer-parameters", "on-site-displays-2026-11-29", "bc-parameter-block-check-byte", "larger-cascades"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "ManufacturerSettings1"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer settings (S codes, 1/2)", fr = "Réglages constructeur (codes S, 1/2)", de = "Herstellereinstellungen (S-Codes, 1/2)", nl = "Fabrikantinstellingen (S-codes, 1/2)", pl = "Ustawienia producenta (kody S, 1/2)", it = "Impostazioni costruttore (codici S, 1/2)" }
+fields = "manufacturersettings1"
+poll = "on_demand"
+evidence = ["boiler-manufacturer-settings", "ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "ManufacturerSettings2"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer settings (S codes, 2/2)", fr = "Réglages constructeur (codes S, 2/2)", de = "Herstellereinstellungen (S-Codes, 2/2)", nl = "Fabrikantinstellingen (S-codes, 2/2)", pl = "Ustawienia producenta (kody S, 2/2)", it = "Impostazioni costruttore (codici S, 2/2)" }
+fields = "manufacturersettings2"
+poll = "on_demand"
+evidence = ["boiler-manufacturer-settings", "ebusd-test-session-2026-12-18"]
 
 [[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]

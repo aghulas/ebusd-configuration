@@ -1526,6 +1526,120 @@ model InstallerParameters5 {
 }
 
 /*
+ * Manufacturer settings of the block EEPROM 0x02 to 0x17. The two requests are those the vendor
+ * tool sends for its manufacturer tab, answered by both test boilers; the names and the raw values
+ * are those the tool shows for a real boiler (evidence boiler-manufacturer-settings of the
+ * workbench). Units and scales are not established: the values are raw.
+ */
+
+/** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values */
+@inherit(memr)
+@ext(0xc6, 0xb2, 0x02)
+model ManufacturerSettings1 {
+  /** S01 restart option */
+  @values(_onoff)
+  Restart: BI0;
+
+  /** S03 valve check option */
+  @values(_onoff)
+  ValveCheck: BI1;
+
+  /** S02 air pressure switch checked during the pre-purge only */
+  @values(_onoff)
+  AirPressurePrePurgeOnly: BI2;
+
+  /** option bit the tool does not show on its manufacturer tab */
+  Ukn3: BI3;
+
+  /** S42 boiler without air pressure switch: the bit set means none (vendor symbol OPTNOLDW) */
+  @values(_onoff)
+  NoAirPressureSwitch: BI4;
+
+  /** S43 valve proving option */
+  @values(_onoff)
+  ValveProving: BI5;
+
+  /** S41 gas pressure switch option */
+  @values(_onoff)
+  GasPressureSwitch: BI6;
+
+  /** option bit the tool does not show on its manufacturer tab */
+  Ukn7: BI7;
+
+  /** S21 pre-purge time, raw */
+  PrePurgeTime: UCH;
+
+  /** S24 safety time, raw */
+  SafetyTime: UCH;
+
+  /** S23 post-purge time, raw */
+  PostPurgeTime: UCH;
+
+  /** S22 maximum stabilisation time, raw */
+  StabilisationTimeMax: UCH;
+
+  /** S52 pre-purge fan speed, raw */
+  PrePurgeSpeed: UCH;
+
+  /** S53 post-purge fan speed, raw */
+  PostPurgeSpeed: UCH;
+
+  /** fan configuration byte: S55 pulses per revolution in bits 5 and 6, fan speed sampling flag in bit 7, raw */
+  FanConfig: UCH;
+
+  /** S51 upper input limit of the maximum speed, raw */
+  MaxSpeedInputLimit: UCH;
+
+  /** limit of the maximum fan speed, no S code, raw */
+  MaxSpeedLimit: UCH;
+
+  /** S12 cut-out temperature of the safety temperature limiter, raw */
+  STBCutOutTemp: UCH;
+
+  /** S13 cut-out temperature of the temperature monitor, raw */
+  TWCutOutTemp: UCH;
+}
+
+/** manufacturer settings of the boiler automat (S codes), EEPROM 0x0e to 0x17, raw values */
+@inherit(memr)
+@ext(0x09, 0xa2, 0x0e, 0x02, 0x2d)
+model ManufacturerSettings2 {
+  /** S32 ionisation threshold for flame on in operation, raw */
+  IonisationOn: UCH;
+
+  /** S33 ionisation threshold for flame off in operation, raw */
+  IonisationOff: UCH;
+
+  /** S31 ionisation threshold for flame on at the end of the stabilisation time, raw */
+  IonisationStabilisationEnd: UCH;
+
+  /** S44 test time of the valve proving at the pre-purge, raw */
+  ValveProvingTimePrePurge: UCH;
+
+  /** S45 test time of the valve proving at the post-purge, raw */
+  ValveProvingTimePostPurge: UCH;
+
+  /** LPG byte: S62 start load in bits 0 to 3, S61 load reduction in bits 4 to 7, raw */
+  LPGLoad: UCH;
+
+  /** S63 lower load increase in a cascade, raw */
+  CascadeLoadIncrease: UCH;
+
+  /** S64 upper load increase with a flue gas damper, raw */
+  FlueGasDamperLoadIncrease: UCH;
+
+  /** S34 maximum number of start attempts */
+  StartAttemptsMax: UCH;
+
+  /** S11 minimum load, raw */
+  MinLoad: UCH;
+
+  // EEPROM 0x18, the check byte of the block 0x02 to 0x17, and EEPROM 0x2d, not identified
+  @maxLength(2)
+  ign1: IGN;
+}
+
+/*
  * Parameters of the same block that share a byte with another one. The bits are those of the
  * vendor tool's symbol table for this automat, and each decodes both test boilers' bytes to the
  * value displayed for it (evidence bc-packed-parameters of the workbench). They stand in reads of

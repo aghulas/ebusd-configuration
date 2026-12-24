@@ -420,12 +420,13 @@ heating release from input H1: zezwolenie ogrzewania z wejścia H1
 on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations): w WTC-GB równy Pump; w pojedynczym kotle gazowym WTC 25-A lub 45-A zał., gdy palnik pracuje, a nie pompa cyrkulacyjna (widziane w dwóch innych instalacjach)
 storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one: temperatura zasobnika; nie ustalono, który to czujnik (bufor B10 lub B11 w WTC-A); niedostępna bez czujnika
 
-# boiler automat R5 memory, hypotheses h026 to h030
+# boiler automat R5 memory, hypotheses h026 to h029 and the manufacturer settings
 hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established: zapotrzebowanie na CWU w automacie kotła, RAM 0x21 bit 1; hipoteza, nieustalona
 heating release of the boiler automat, RAM 0x25 bit 1; hypothesis, not established: zezwolenie na ogrzewanie w automacie kotła, RAM 0x25 bit 1; hipoteza, nieustalona
 current fault code of the boiler automat, RAM 0x65; hypothesis, not established: bieżący kod usterki automatu kotła, RAM 0x65; hipoteza, nieustalona
 hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established: temperatura CWU w automacie kotła, RAM 0x6a; hipoteza, nieustalona
-manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x17, raw values; hypothesis, not established: ustawienia producenta automatu kotła (kody S), EEPROM od 0x02 do 0x17, wartości surowe; hipoteza, nieustalona
+manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values: ustawienia producenta automatu kotła (kody S), EEPROM od 0x02 do 0x0d, wartości surowe
+manufacturer settings of the boiler automat (S codes), EEPROM 0x0e to 0x17, raw values: ustawienia producenta automatu kotła (kody S), EEPROM od 0x0e do 0x17, wartości surowe
 hot-water demand: zapotrzebowanie na CWU
 heating release: zezwolenie na ogrzewanie
 current fault code, 0 = none: bieżący kod usterki, 0 = brak
@@ -433,8 +434,8 @@ hot-water temperature, -40 when no sensor is fitted: temperatura CWU, -40 bez cz
 S01 restart option: S01 opcja ponownego startu
 S03 valve check option: S03 opcja kontroli zaworów
 S02 air pressure switch checked during the pre-purge only: S02 presostat powietrza sprawdzany tylko podczas przewietrzania wstępnego
-bit not named by the tool: bit bez nazwy w narzędziu
-S42 air pressure switch option: S42 opcja presostatu powietrza
+option bit the tool does not show on its manufacturer tab: bit opcji, którego narzędzie nie pokazuje na karcie producenta
+"S42 boiler without air pressure switch: the bit set means none (vendor symbol OPTNOLDW)": "S42 kocioł bez presostatu powietrza: ustawiony bit oznacza brak (symbol producenta OPTNOLDW)"
 S43 valve proving option: S43 opcja kontroli szczelności zaworów
 S41 gas pressure switch option: S41 opcja presostatu gazu
 S21 pre-purge time, raw: S21 czas przewietrzania wstępnego, surowy
