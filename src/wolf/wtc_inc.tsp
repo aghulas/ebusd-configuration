@@ -522,7 +522,7 @@ model memr {
 }
 
 /**
- * Hot-water switching difference P51 of a WTC-A automat in K (08.w.ga306), as the panel shows it.
+ * Hot-water switching difference P51 of a WTC-A automat in K (08.w.ga306, 08.w.ga12), as the panel shows it.
  * The vendor tool's table 0003362 stores minus three minus the panel value in three bits: raw 2
  * is -5 K, raw 3 is -6 K, both read beside the panel.
  */
@@ -535,6 +535,217 @@ enum _dhwSwitchDiffGa {
   `-8`: 5,
   `-9`: 6,
   `-10`: 7,
+}
+
+/**
+ * Gas type of a WTC-A automat (parameter P11): bits 4 and 5 of EEPROM 0x19 hold the index of the
+ * vendor tool's list plus one.
+ */
+enum _gasType {
+  liquefiedGas: 1,
+  naturalGas: 2,
+  naturalGasFlueDamper: 3,
+}
+
+/** Hot-water setback P53 of a WTC-A automat in K: the byte is the size of a negative value. */
+enum _storageSetbackGa {
+  `-5`: 5,
+  `-6`: 6,
+  `-7`: 7,
+  `-8`: 8,
+  `-9`: 9,
+  `-10`: 10,
+  `-11`: 11,
+  `-12`: 12,
+  `-13`: 13,
+  `-14`: 14,
+  `-15`: 15,
+  `-16`: 16,
+  `-17`: 17,
+  `-18`: 18,
+  `-19`: 19,
+  `-20`: 20,
+}
+
+/** Frost protection temperature P23 of a WTC-A automat in °C: five bits, signed, no offset. */
+enum _frostProtectionGa {
+  `-16`: 16,
+  `-15`: 17,
+  `-14`: 18,
+  `-13`: 19,
+  `-12`: 20,
+  `-11`: 21,
+  `-10`: 22,
+  `-9`: 23,
+  `-8`: 24,
+  `-7`: 25,
+  `-6`: 26,
+  `-5`: 27,
+  `-4`: 28,
+  `-3`: 29,
+  `-2`: 30,
+  `-1`: 31,
+  `0`: 0,
+  `1`: 1,
+  `2`: 2,
+  `3`: 3,
+  `4`: 4,
+  `5`: 5,
+  `6`: 6,
+  `7`: 7,
+  `8`: 8,
+  `9`: 9,
+  `10`: 10,
+  `11`: 11,
+  `12`: 12,
+  `13`: 13,
+  `14`: 14,
+  `15`: 15,
+}
+
+/** Maximum spread A13 of a WTC-A automat in K: the raw value plus 12. */
+enum _sensorSpreadGa {
+  `12`: 0,
+  `13`: 1,
+  `14`: 2,
+  `15`: 3,
+  `16`: 4,
+  `17`: 5,
+  `18`: 6,
+  `19`: 7,
+  `20`: 8,
+  `21`: 9,
+  `22`: 10,
+  `23`: 11,
+  `24`: 12,
+  `25`: 13,
+  `26`: 14,
+  `27`: 15,
+  `28`: 16,
+  `29`: 17,
+  `30`: 18,
+  `31`: 19,
+  `32`: 20,
+  `33`: 21,
+  `34`: 22,
+  `35`: 23,
+  `36`: 24,
+  `37`: 25,
+  `38`: 26,
+  `39`: 27,
+  `40`: 28,
+  `41`: 29,
+  `42`: 30,
+  `43`: 31,
+}
+
+/** Maximum rise of the flow temperature A9 of a WTC-A automat in K/s: the signed byte / -16. */
+enum _supplyGradientGa {
+  `0`: 0,
+  `0.0625`: 255,
+  `0.125`: 254,
+  `0.1875`: 253,
+  `0.25`: 252,
+  `0.3125`: 251,
+  `0.375`: 250,
+  `0.4375`: 249,
+  `0.5`: 248,
+  `0.5625`: 247,
+  `0.625`: 246,
+  `0.6875`: 245,
+  `0.75`: 244,
+  `0.8125`: 243,
+  `0.875`: 242,
+  `0.9375`: 241,
+  `1`: 240,
+  `1.0625`: 239,
+  `1.125`: 238,
+  `1.1875`: 237,
+  `1.25`: 236,
+  `1.3125`: 235,
+  `1.375`: 234,
+  `1.4375`: 233,
+  `1.5`: 232,
+  `1.5625`: 231,
+  `1.625`: 230,
+  `1.6875`: 229,
+  `1.75`: 228,
+  `1.8125`: 227,
+  `1.875`: 226,
+  `1.9375`: 225,
+  `2`: 224,
+  `2.0625`: 223,
+  `2.125`: 222,
+  `2.1875`: 221,
+  `2.25`: 220,
+  `2.3125`: 219,
+  `2.375`: 218,
+  `2.4375`: 217,
+  `2.5`: 216,
+  `2.5625`: 215,
+  `2.625`: 214,
+  `2.6875`: 213,
+  `2.75`: 212,
+  `2.8125`: 211,
+  `2.875`: 210,
+  `2.9375`: 209,
+  `3`: 208,
+  `3.0625`: 207,
+  `3.125`: 206,
+  `3.1875`: 205,
+  `3.25`: 204,
+  `3.3125`: 203,
+  `3.375`: 202,
+  `3.4375`: 201,
+  `3.5`: 200,
+}
+
+/** O2 correction P72 of a WTC-A automat in %: four bits, signed, in tenths. */
+enum _o2CorrectionLowGa {
+  `-0.8`: 8,
+  `-0.7`: 9,
+  `-0.6`: 10,
+  `-0.5`: 11,
+  `-0.4`: 12,
+  `-0.3`: 13,
+  `-0.2`: 14,
+  `-0.1`: 15,
+  `0`: 0,
+  `0.1`: 1,
+  `0.2`: 2,
+  `0.3`: 3,
+  `0.4`: 4,
+  `0.5`: 5,
+  `0.6`: 6,
+  `0.7`: 7,
+}
+
+/** Function of the outputs MFA (P13) and VA (P14) of a WTC-A automat; not the list of the WTC-GB. */
+enum _outputFunctionGa {
+  LiquefiedGasValve: 0,
+  LockoutSignal: 1,
+  FeedPumpBeforeDHW: 2,
+  FeedPumpAfterDHW: 3,
+  DHWPump: 4,
+  CirculationPump: 5,
+  HeatingPumpByRoomUnitProgram: 6,
+  PumpByRoomUnit1: 7,
+}
+
+/** Function of the input H1 (P15) of a WTC-A automat. */
+enum _inputH1FunctionGa {
+  HeatingRelease: 0,
+  HeatingReducedNormal: 1,
+  NotUsed: 2,
+  StandbyFrostProtection: 3,
+}
+
+/** Function of the input H2 (P17) of a WTC-A automat; SpecialLevel is heating with the special level. */
+enum _inputH2FunctionGa {
+  DHWRelease: 0,
+  DHWReducedNormal: 1,
+  SpecialLevel: 2,
+  EmergencyStop: 3,
 }
 
 /**

@@ -1070,3 +1070,21 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: programme de circulatio
 room sensor correction: Correction de la sonde d’ambiance
 solar controller error bits: Bits d’erreur du régulateur solaire
 "solar controller error bits; hypothesis, not established": "Bits d’erreur du régulateur solaire ; hypothèse, non établie"
+
+# stored settings of the WTC-A automat 12.00, proposed 2026-12-24, not yet accepted
+"O2 correction (parameter P39)": "correction O2 (paramètre P39)"
+"O2 correction, lower range (parameter P72)": "correction O2, plage basse (paramètre P72)"
+"boiler rating at ignition (parameter A8)": "puissance de la chaudière à l'allumage (paramètre A8)"
+"control difference at the hydraulic separator (parameter P44)": "écart de régulation à la bouteille casse-pression (paramètre P44)"
+"function of the input H1 (parameter P15)": "fonction de l'entrée H1 (paramètre P15)"
+"function of the output MFA (parameter P13)": "fonction de la sortie MFA (paramètre P13)"
+"function of the output VA (parameter P14)": "fonction de la sortie VA (paramètre P14)"
+"manufacturer parameter A12 of the vendor tool, 0 or 1, meaning not established": "paramètre constructeur A12 de l'outil du constructeur, 0 ou 1, signification non établie"
+"maximum rise of the flow temperature (parameter A9)": "montée maximale de la température de départ (paramètre A9)"
+"maximum spread between flow and flue gas temperature (parameter A7)": "écart maximal entre la température de départ et celle des fumées (paramètre A7)"
+"maximum spread between the sensors eSTB and NTC (parameter A13)": "écart maximal entre les sondes eSTB et NTC (paramètre A13)"
+"start gas quantity at ignition (parameter P35)": "quantité de gaz au démarrage, à l'allumage (paramètre P35)"
+"heating-specialist parameters P21, P39, P40, P45, P50, P51 and P52, EEPROM 0x1c to 0x27": "paramètres du niveau chauffagiste P21, P39, P40, P45, P50, P51 et P52, EEPROM 0x1c à 0x27"
+"heating-specialist parameters P15, P17, P18, P20, P22, P23, P35, P44, P53 and A13, EEPROM 0x28 to 0x33": "paramètres du niveau chauffagiste P15, P17, P18, P20, P22, P23, P35, P44, P53 et A13, EEPROM 0x28 à 0x33"
+"heating-specialist parameters P13, P14, P30, P33, P70, P72, A7, A8, A9 and A12, EEPROM 0x34 to 0x3c": "paramètres du niveau chauffagiste P13, P14, P30, P33, P70, P72, A7, A8, A9 et A12, EEPROM 0x34 à 0x3c"
+"heating-specialist parameter P71, EEPROM 0x19": "paramètre du niveau chauffagiste P71, EEPROM 0x19"

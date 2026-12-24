@@ -1052,3 +1052,21 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: circulatieprogramma, zo
 room sensor correction: Correctie ruimtetemperatuursensor
 solar controller error bits: Foutbits zonneregelaar
 "solar controller error bits; hypothesis, not established": "Foutbits zonneregelaar; hypothese, niet vastgesteld"
+
+# stored settings of the WTC-A automat 12.00, proposed 2026-12-24, not yet accepted
+"O2 correction (parameter P39)": "O2-correctie (parameter P39)"
+"O2 correction, lower range (parameter P72)": "O2-correctie, onderste bereik (parameter P72)"
+"boiler rating at ignition (parameter A8)": "ketelvermogen bij ontsteking (parameter A8)"
+"control difference at the hydraulic separator (parameter P44)": "optimalisatie regeling evenwichtsfles (parameter P44)"
+"function of the input H1 (parameter P15)": "functie ingang H1 (parameter P15)"
+"function of the output MFA (parameter P13)": "functie uitgang MFA (parameter P13)"
+"function of the output VA (parameter P14)": "functie uitgang VA (parameter P14)"
+"manufacturer parameter A12 of the vendor tool, 0 or 1, meaning not established": "fabrikantparameter A12 van de servicetool van de fabrikant, 0 of 1, betekenis niet vastgesteld"
+"maximum rise of the flow temperature (parameter A9)": "maximale stijging van de vertrektemperatuur (parameter A9)"
+"maximum spread between flow and flue gas temperature (parameter A7)": "maximaal verschil tussen vertrek- en rookgastemperatuur (parameter A7)"
+"maximum spread between the sensors eSTB and NTC (parameter A13)": "maximaal verschil tussen de voelers eSTB en NTC (parameter A13)"
+"start gas quantity at ignition (parameter P35)": "startgashoeveelheid bij de ontsteking (parameter P35)"
+"heating-specialist parameters P21, P39, P40, P45, P50, P51 and P52, EEPROM 0x1c to 0x27": "parameters van het vakmanmenu P21, P39, P40, P45, P50, P51 en P52, EEPROM 0x1c tot 0x27"
+"heating-specialist parameters P15, P17, P18, P20, P22, P23, P35, P44, P53 and A13, EEPROM 0x28 to 0x33": "parameters van het vakmanmenu P15, P17, P18, P20, P22, P23, P35, P44, P53 en A13, EEPROM 0x28 tot 0x33"
+"heating-specialist parameters P13, P14, P30, P33, P70, P72, A7, A8, A9 and A12, EEPROM 0x34 to 0x3c": "parameters van het vakmanmenu P13, P14, P30, P33, P70, P72, A7, A8, A9 en A12, EEPROM 0x34 tot 0x3c"
+"heating-specialist parameter P71, EEPROM 0x19": "parameter van het vakmanmenu P71, EEPROM 0x19"

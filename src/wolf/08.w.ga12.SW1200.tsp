@@ -2,6 +2,7 @@ import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
 import "./hypotheses_inc.tsp";
+import "./bits_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -146,6 +147,179 @@ namespace ga12 {
     LoadMaxDHW: U1L;
   }
 
+  // The other settings of the block, 0x19 to 0x3b. The coding of each is that of the vendor tool:
+  // on a simulated 12.00 automat it showed the expected value for three sets of bytes, one of
+  // them the block of the WTC 45-A. InstallerParameters8 to 10 are the tool's own requests to this
+  // software; InstallerParameters11 reads one byte, a request never seen. None was seen answered
+  // by a real automat: the bytes are known from the dumps (eight bytes at a time). Bytes left out
+  // are read by the messages above, or are not settings of this list. Of these settings, A8 alone
+  // was compared with the panel (73 %). Evidence: vendor-tool-wtc-a-settings-coding-2026-12-24,
+  // wtc-a-stored-settings-map.
+  // P44: on a combi boiler (P60 to P62) the byte 0x2a has another use, not established here. How
+  // the "off" of the manual is stored is not known. A12: the tool names it by two abbreviations
+  // only.
+
+  /** heating-specialist parameters P21, P39, P40, P45, P50, P51 and P52, EEPROM 0x1c to 0x27 */
+  @inherit(memr)
+  @ext(0xd8, 0xb2, 0x1c)
+  model InstallerParameters8 {
+    @maxLength(3)
+    ign1: IGN;
+
+    /** building type, 0 or 1 (parameter P21) */
+    BuildingType: BI6;
+
+    /** continuous run of the pump in heating operation (parameter P40) */
+    @values(_onoff)
+    PumpContinuous: BI7;
+
+    @maxLength(2)
+    ign2: IGN;
+
+    /** hot-water switching difference (parameter P51), as the panel shows it */
+    @values(_dhwSwitchDiffGa)
+    @unit("K")
+    DHWSwitchDiff: BI0_3;
+
+    /** hot-water pump rating (parameter P45) */
+    @factor(5)
+    @unit("%")
+    PumpLoadDHW: BI3_5;
+
+    /** flow temperature excess while the hot water is loaded (parameter P50) */
+    @unit("K")
+    DHWBoostTemp: UCH;
+
+    @maxLength(1)
+    ign3: IGN;
+
+    /** O2 correction (parameter P39) */
+    @divisor(10)
+    @unit("%")
+    O2Correction: SCH;
+
+    @maxLength(1)
+    ign4: IGN;
+
+    /** maximum hot-water load time (parameter P52) */
+    @unit("min")
+    DHWLoadTimeMax: UCH;
+  }
+
+  /** heating-specialist parameters P15, P17, P18, P20, P22, P23, P35, P44, P53 and A13, EEPROM 0x28 to 0x33 */
+  @inherit(memr)
+  @ext(0xec, 0xb2, 0x28)
+  model InstallerParameters9 {
+    @maxLength(2)
+    ign1: IGN;
+
+    /** control difference at the hydraulic separator (parameter P44) */
+    @unit("K")
+    SeparatorControlDiff: BI0_4;
+
+    /** hot-water reduction in setback (parameter P53): the panel shows it negative, 15 is -15 K */
+    @values(_storageSetbackGa)
+    @unit("K")
+    DHWSetbackReduction: UCH;
+
+    @maxLength(1)
+    ign2: IGN;
+
+    /** steepness of the heating curve (parameter P22) */
+    @divisor(2)
+    GradientCurve: UCH;
+
+    /** outside sensor correction (parameter P20) */
+    OutsideTempCorrection: temp0sk;
+
+    @maxLength(1)
+    ign3: IGN;
+
+    /** start gas quantity at ignition (parameter P35) */
+    @divisor(2)
+    @unit("%")
+    GasStartAmount: UCH;
+
+    /** function of the input H2 (parameter P17) */
+    @values(_inputH2FunctionGa)
+    FunctionH2: BI0_3;
+
+    /** frost protection of the installation (parameter P23) */
+    @values(_frostProtectionGa)
+    @unit("°C")
+    FrostProtectionTemp: BI3_5;
+
+    /** function of the input H1 (parameter P15) */
+    @values(_inputH1FunctionGa)
+    FunctionH1: BI0_3;
+
+    /** maximum spread between the sensors eSTB and NTC (parameter A13) */
+    @values(_sensorSpreadGa)
+    @unit("K")
+    SensorSpreadMax: BI3_5;
+
+    /** special level in heating operation (parameter P18) */
+    SpecialLevelTemp: temp0;
+  }
+
+  /** heating-specialist parameters P13, P14, P30, P33, P70, P72, A7, A8, A9 and A12, EEPROM 0x34 to 0x3c */
+  @inherit(memr)
+  @ext(0x7c, 0x82, 0x34)
+  model InstallerParameters10 {
+    /** service interval, in burner hours (parameter P70) */
+    @unit("h")
+    @factor(100)
+    ServiceInterval: UCH;
+
+    /** flue gas temperature at which the burner is switched off (parameter P33) */
+    FlueGasSafetyTemp: temp0;
+
+    /** boiler rating at ignition (parameter A8) */
+    @values(_ratingPercent)
+    @unit("%")
+    IgnitionLoad: U1L;
+
+    /** minimum flow temperature (parameter P30) */
+    SupplyMinTemp: temp0;
+
+    /** maximum spread between flow and flue gas temperature (parameter A7) */
+    @unit("K")
+    FlowFlueGasSpreadMax: UCH;
+
+    /** maximum rise of the flow temperature (parameter A9) */
+    @values(_supplyGradientGa)
+    @unit("K/s")
+    SupplyGradientMax: U1L;
+
+    /** manufacturer parameter A12 of the vendor tool, 0 or 1, meaning not established */
+    ParameterA12: BI2;
+
+    /** O2 correction, lower range (parameter P72) */
+    @values(_o2CorrectionLowGa)
+    @unit("%")
+    O2CorrectionLow: BI4_4;
+
+    /** function of the output MFA (parameter P13) */
+    @values(_outputFunctionGa)
+    FunctionMFA: BI0_4;
+
+    /** function of the output VA (parameter P14) */
+    @values(_outputFunctionGa)
+    FunctionVA: BI4_4;
+
+    @maxLength(1)
+    ign1: IGN;
+  }
+
+  /** heating-specialist parameter P71, EEPROM 0x19 */
+  @inherit(memr)
+  @ext(0xa1, 0x02, 0x19)
+  model InstallerParameters11 {
+    /** eBUS supply (parameter P71) */
+    @values(_onoff)
+    EbusSupply: BI6;
+  }
+
   // --- RAM reads whose meaning comes from the vendor service tool's symbol file alone. One
   // owner of a WTC 15-A reports that they answer; no bytes are on record and no value was
   // compared with the panel. Hypotheses at the user level NOT_YET_CONFIRMED, records of the
@@ -198,12 +372,4 @@ namespace ga12 {
   /** flow temperature of the boiler automat, RAM 0x68; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatSupplyTemp is Wolf.HcGa12AutomatSupplyTemp;
-}
-
-// Gas type of a WTC-A automat (parameter P11): bits 4 and 5 of EEPROM 0x19 hold the index of the
-// vendor tool's list plus one.
-enum _gasType {
-  liquefiedGas: 1,
-  naturalGas: 2,
-  naturalGasFlueDamper: 3,
 }

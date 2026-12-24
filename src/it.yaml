@@ -1042,3 +1042,21 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: programma di ricircolo,
 room sensor correction: Correzione della sonda ambiente
 solar controller error bits: Bit di errore regolatore solare
 "solar controller error bits; hypothesis, not established": "Bit di errore regolatore solare; ipotesi, non accertata"
+
+# stored settings of the WTC-A automat 12.00, proposed 2026-12-24, not yet accepted
+"O2 correction (parameter P39)": "correzione O2 (parametro P39)"
+"O2 correction, lower range (parameter P72)": "correzione O2, campo inferiore (parametro P72)"
+"boiler rating at ignition (parameter A8)": "potenza della caldaia all'accensione (parametro A8)"
+"control difference at the hydraulic separator (parameter P44)": "differenza di regolazione al separatore idraulico (parametro P44)"
+"function of the input H1 (parameter P15)": "funzione dell'ingresso H1 (parametro P15)"
+"function of the output MFA (parameter P13)": "funzione dell'uscita MFA (parametro P13)"
+"function of the output VA (parameter P14)": "funzione dell'uscita VA (parametro P14)"
+"manufacturer parameter A12 of the vendor tool, 0 or 1, meaning not established": "parametro costruttore A12 dello strumento del costruttore, 0 o 1, significato non accertato"
+"maximum rise of the flow temperature (parameter A9)": "aumento massimo della temperatura di mandata (parametro A9)"
+"maximum spread between flow and flue gas temperature (parameter A7)": "differenza massima tra temperatura di mandata e temperatura fumi (parametro A7)"
+"maximum spread between the sensors eSTB and NTC (parameter A13)": "differenza massima tra le sonde eSTB e NTC (parametro A13)"
+"start gas quantity at ignition (parameter P35)": "quantità di gas di avvio all'accensione (parametro P35)"
+"heating-specialist parameters P21, P39, P40, P45, P50, P51 and P52, EEPROM 0x1c to 0x27": "parametri del tecnico P21, P39, P40, P45, P50, P51 e P52, EEPROM da 0x1c a 0x27"
+"heating-specialist parameters P15, P17, P18, P20, P22, P23, P35, P44, P53 and A13, EEPROM 0x28 to 0x33": "parametri del tecnico P15, P17, P18, P20, P22, P23, P35, P44, P53 e A13, EEPROM da 0x28 a 0x33"
+"heating-specialist parameters P13, P14, P30, P33, P70, P72, A7, A8, A9 and A12, EEPROM 0x34 to 0x3c": "parametri del tecnico P13, P14, P30, P33, P70, P72, A7, A8, A9 e A12, EEPROM da 0x34 a 0x3c"
+"heating-specialist parameter P71, EEPROM 0x19": "parametro del tecnico P71, EEPROM 0x19"
