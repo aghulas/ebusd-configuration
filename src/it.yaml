@@ -1132,3 +1132,9 @@ circulation program, Saturday slot 3; em1 CircProgramSat3: programma di ricircol
 circulation program, Sunday slot 1; em1 CircProgramSun1: programma di ricircolo, domenica, fascia oraria 1; em1 CircProgramSun1
 circulation program, Sunday slot 2; em1 CircProgramSun2: programma di ricircolo, domenica, fascia oraria 2; em1 CircProgramSun2
 circulation program, Sunday slot 3; em1 CircProgramSun3: programma di ricircolo, domenica, fascia oraria 3; em1 CircProgramSun3
+"heating-specialist parameters P40, P49 and P51, EEPROM 0x30 to 0x3b": "parametri del tecnico P40, P49 e P51, EEPROM da 0x30 a 0x3b"
+"heating-specialist parameters P14, P15, P17 and P23, EEPROM 0x3e to 0x49": "parametri del tecnico P14, P15, P17 e P23, EEPROM da 0x3e a 0x49"
+"interval of the pump control (parameter P49)": "intervallo di regolazione della pompa (parametro P49)"
+"continuous run of the pump in heating operation (parameter P40)": "funzionamento continuo della pompa in riscaldamento (parametro P40)"
+"frost protection of the installation (parameter P23)": "protezione antigelo dell'impianto (parametro P23)"
+"function of the output MFA2 (parameter P14)": "funzione dell'uscita MFA2 (parametro P14)"

@@ -1243,10 +1243,9 @@ model InstallerParameters2 {
 @inherit(memr)
 @ext(0xf7, 0xb2, 0x33)
 model InstallerParameters3 {
-  // The first of these two bytes, EEPROM 0x33, holds parameter P49 in its low nibble, in steps of
-  // 2 s (0x62 reads 2, shown as 4; the display steps by 2 and 0x63 shows 6, 2026-11-29); the high
-  // nibble (6 here) did not move and is not identified. Not exposed: a nibble in steps of 2 s
-  // does not fit a plain bit field, and it would split an ignored field of a published message.
+  // The first of these two bytes, EEPROM 0x33, holds parameter P49 in its low five bits, in steps
+  // of 2 s: read by InstallerParameters6, since a field here would split an ignored field of a
+  // published message. The bits above did not move with it and are not identified.
   @maxLength(2)
   ign1: IGN;
 
@@ -1313,6 +1312,168 @@ model InstallerParameters5 {
   // parameter written without updating it would not match it.
   @maxLength(7)
   ign2: IGN;
+}
+
+/*
+ * Parameters of the same block that share a byte with another one. The bits are those of the
+ * vendor tool's symbol table for this automat, and each decodes both test boilers' bytes to the
+ * value displayed for it (evidence bc-packed-parameters of the workbench). They stand in two reads
+ * of their own, so that no field of InstallerParameters1 to 5 moves. The bytes are on record from
+ * the reads of those five; a request of these two IDs has not been seen answered.
+ * Left out: P13 and P16, whose bits hold 2 and 1 while the display shows 9 and 4, the values fixed
+ * by the flue gas damper; P20 and P34, seen only as 0 and off; P10, P11, P43, P47 and P71, whose bits
+ * are not established.
+ */
+
+/** Interval of the pump control (P49) in s: the raw value times 2. */
+enum _pumpControlInterval {
+  `2`: 1,
+  `4`: 2,
+  `6`: 3,
+  `8`: 4,
+  `10`: 5,
+  `12`: 6,
+  `14`: 7,
+  `16`: 8,
+  `18`: 9,
+  `20`: 10,
+  `22`: 11,
+  `24`: 12,
+  `26`: 13,
+  `28`: 14,
+  `30`: 15,
+  `32`: 16,
+  `34`: 17,
+  `36`: 18,
+  `38`: 19,
+  `40`: 20,
+  `42`: 21,
+  `44`: 22,
+  `46`: 23,
+  `48`: 24,
+  `50`: 25,
+  `52`: 26,
+  `54`: 27,
+  `56`: 28,
+  `58`: 29,
+  `60`: 30,
+  `62`: 31,
+}
+
+/** Hot-water switching difference (P51) of a WTC-GB in K, as the display shows it. */
+enum _dhwSwitchDiffGb {
+  `-3`: 3,
+  `-4`: 4,
+  `-5`: 5,
+  `-6`: 6,
+  `-7`: 7,
+  `-8`: 8,
+  `-9`: 9,
+  `-10`: 10,
+}
+
+/** Frost protection temperature (P23) in °C: five bits, signed, plus 4. */
+enum _frostProtectionGb {
+  `-10`: 26,
+  `-9`: 27,
+  `-8`: 28,
+  `-7`: 29,
+  `-6`: 30,
+  `-5`: 31,
+  `-4`: 0,
+  `-3`: 1,
+  `-2`: 2,
+  `-1`: 3,
+  `0`: 4,
+  `1`: 5,
+  `2`: 6,
+  `3`: 7,
+  `4`: 8,
+  `5`: 9,
+  `6`: 10,
+  `7`: 11,
+  `8`: 12,
+  `9`: 13,
+  `10`: 14,
+}
+
+/** Function of the outputs MFA2 (P14) and VA1 (P15) of a WTC-GB; 8 for MFA2 only. */
+enum _boilerOutputFunction {
+  OperationSignal: 0,
+  FaultSignal: 1,
+  FeedPump: 2,
+  HeatingPump: 3,
+  DHWPump: 4,
+  CirculationPumpByRoomUnit: 6,
+  HeatingPumpByRoomUnit: 7,
+  ContinuousVoltage: 8,
+}
+
+/** Function of the input H2 (P17) of a WTC-GB. */
+enum _boilerInputH2Function {
+  DHWRelease: 0,
+  SpecialLevel: 2,
+  BurnerLock: 3,
+  FlueGasDamper: 4,
+  CondensateNeutraliser: 5,
+}
+
+/** Heating-specialist parameters that share a byte, EEPROM 0x30 to 0x3b. */
+@inherit(memr)
+@ext(0xf4, 0xb2, 0x30)
+model InstallerParameters6 {
+  @maxLength(3)
+  ign1: IGN;
+
+  // EEPROM 0x33, low five bits: 0x62 and 0x63 with 4 s and 6 s on the display.
+  /** interval of the pump control (parameter P49) */
+  @values(_pumpControlInterval)
+  @unit("s")
+  PumpControlInterval: BI0_5;
+
+  @maxLength(4)
+  ign2: IGN;
+
+  // EEPROM 0x38, bit 7; the other bits are P41, which InstallerParameters3 reads as the whole byte.
+  /** continuous run of the pump in heating operation (parameter P40) */
+  @values(_onoff)
+  PumpContinuous: BI7;
+
+  @maxLength(2)
+  ign3: IGN;
+
+  /** hot-water switching difference (parameter P51), as the panel shows it */
+  @values(_dhwSwitchDiffGb)
+  @unit("K")
+  DHWSwitchDiff: BI4_4;
+}
+
+/** Heating-specialist parameters that share a byte, EEPROM 0x3e to 0x49. */
+@inherit(memr)
+@ext(0xfa, 0xb2, 0x3e)
+model InstallerParameters7 {
+  @maxLength(4)
+  ign1: IGN;
+
+  /** frost protection of the installation (parameter P23) */
+  @values(_frostProtectionGb)
+  @unit("°C")
+  FrostProtectionTemp: BI0_5;
+
+  @maxLength(4)
+  ign2: IGN;
+
+  /** function of the input H2 (parameter P17) */
+  @values(_boilerInputH2Function)
+  FunctionH2: BI4_4;
+
+  /** function of the output MFA2 (parameter P14) */
+  @values(_boilerOutputFunction)
+  FunctionMFA2: BI4_4;
+
+  /** function of the output VA1 (parameter P15) */
+  @values(_boilerOutputFunction)
+  FunctionVA1: BI0_4;
 }
 
 // Signed tenths: outside sensors, and registers that answer -100.0 when no sensor is fitted.
