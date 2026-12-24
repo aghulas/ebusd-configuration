@@ -469,8 +469,8 @@ S11 minimum load, raw: S11 minimaal vermogen, ruw
 standby flag of the boiler automat, RAM 0x20; hypothesis, not established: standby-vlag van de branderautomaat, RAM 0x20; hypothese, niet vastgesteld
 standby flag (vendor symbol ESTANDBY): standby-vlag (fabrikantsymbool ESTANDBY)
 demand bits of the boiler automat, RAM 0x21; hypothesis, not established: aanvraagbits van de branderautomaat, RAM 0x21; hypothese, niet vastgesteld
-winter/summer flag (vendor symbol WI_SO): winter/zomer-vlag (fabrikantsymbool WI_SO)
-flag of the vendor symbol TKKB, meaning not known: vlag van het fabrikantsymbool TKKB, betekenis onbekend
+"winter operation, off = summer (vendor symbol WI_SO)": "winterbedrijf, off = zomer (fabrikantsymbool WI_SO)"
+"chimney sweep (vendor symbol TKKB)": "schoorsteenveger (fabrikantsymbool TKKB)"
 release bits of the boiler automat, RAM 0x22; hypothesis, not established: vrijgavebits van de branderautomaat, RAM 0x22; hypothese, niet vastgesteld
 flag of the vendor symbol ThFrS_HZ (heating), meaning not known: vlag van het fabrikantsymbool ThFrS_HZ (verwarming), betekenis onbekend
 flag of the vendor symbol ThFrS_WW (hot water), meaning not known: vlag van het fabrikantsymbool ThFrS_WW (warm water), betekenis onbekend
@@ -478,8 +478,8 @@ inputs of the boiler automat, RAM 0x27; hypothesis, not established: ingangen va
 input H1: ingang H1
 input H2 (vendor symbol WW_STOP): ingang H2 (fabrikantsymbool WW_STOP)
 flame: vlam
-pump flag of the boiler automat, RAM 0x28; hypothesis, not established: pompvlag van de branderautomaat, RAM 0x28; hypothese, niet vastgesteld
-flag of the vendor symbol PUWWANF, meaning not known: vlag van het fabrikantsymbool PUWWANF, betekenis onbekend
+"changeover valve of the boiler automat, RAM 0x28; hypothesis, not established": "omschakelklep van de branderautomaat, RAM 0x28; hypothese, niet vastgesteld"
+"changeover valve on hot water (vendor symbol PUWWANF)": "omschakelklep op warm water (fabrikantsymbool PUWWANF)"
 outputs of the boiler automat, RAM 0x2b; hypothesis, not established: uitgangen van de branderautomaat, RAM 0x2b; hypothese, niet vastgesteld
 gas valve 1: gasklep 1
 gas valve 2: gasklep 2
@@ -1077,3 +1077,15 @@ solar controller error bits: Foutbits zonneregelaar
 "heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "parameters van het vakmanmenu P18, P22, P33, P70 en A8, EEPROM 0x2c tot 0x37"
 "Total burner starts (I42)": "Totaal aantal branderstarts (I42)"
 "Total burner hours (I43)": "Totaal aantal branderuren (I43)"
+"ionisation signal of the boiler automat, RAM 0x61; hypothesis, not established": "ionisatiesignaal van de branderautomaat, RAM 0x61; hypothese, niet vastgesteld"
+"ionisation signal, raw": "ionisatiesignaal, ruw"
+"gas signal of the boiler automat, RAM 0x62 and 0x63; hypothesis, not established": "gassignaal van de branderautomaat, RAM 0x62 en 0x63; hypothese, niet vastgesteld"
+"gas signal, high byte first, unit not known": "gassignaal, hoge byte eerst, eenheid onbekend"
+"hot-water temperature": "warmwatertemperatuur"
+"flow and hot-water setpoints of the boiler automat, RAM 0x6e and 0x6f; hypothesis, not established": "gewenste vertrek- en warmwatertemperatuur van de branderautomaat, RAM 0x6e en 0x6f; hypothese, niet vastgesteld"
+"flow setpoint": "gewenste vertrektemperatuur"
+"hot-water setpoint": "gewenste warmwatertemperatuur"
+"fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71; hypothesis, not established": "ventilatortoerental, gewenst en actueel van de branderautomaat, RAM 0x70 en 0x71; hypothese, niet vastgesteld"
+"actual fan speed": "actueel ventilatortoerental"
+"fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established": "PWM-signaal van de ventilator van de branderautomaat, RAM 0x77; hypothese, niet vastgesteld"
+"fan PWM signal, raw, 255 = 100 %": "PWM-signaal van de ventilator, ruw, 255 = 100 %"

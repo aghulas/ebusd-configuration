@@ -4328,8 +4328,8 @@ S11 minimum load, raw: S11 Minimalleistung, roh
 standby flag of the boiler automat, RAM 0x20; hypothesis, not established: Standby-Kennung des Feuerungsautomaten, RAM 0x20; Hypothese, nicht belegt
 standby flag (vendor symbol ESTANDBY): Standby-Kennung (Herstellersymbol ESTANDBY)
 demand bits of the boiler automat, RAM 0x21; hypothesis, not established: Anforderungsbits des Feuerungsautomaten, RAM 0x21; Hypothese, nicht belegt
-winter/summer flag (vendor symbol WI_SO): Winter/Sommer-Kennung (Herstellersymbol WI_SO)
-flag of the vendor symbol TKKB, meaning not known: Kennung des Herstellersymbols TKKB, Bedeutung unbekannt
+"winter operation, off = summer (vendor symbol WI_SO)": "Winterbetrieb, off = Sommer (Herstellersymbol WI_SO)"
+"chimney sweep (vendor symbol TKKB)": "Schornsteinfeger (Herstellersymbol TKKB)"
 release bits of the boiler automat, RAM 0x22; hypothesis, not established: Freigabebits des Feuerungsautomaten, RAM 0x22; Hypothese, nicht belegt
 flag of the vendor symbol ThFrS_HZ (heating), meaning not known: Kennung des Herstellersymbols ThFrS_HZ (Heizung), Bedeutung unbekannt
 flag of the vendor symbol ThFrS_WW (hot water), meaning not known: Kennung des Herstellersymbols ThFrS_WW (Warmwasser), Bedeutung unbekannt
@@ -4337,8 +4337,8 @@ inputs of the boiler automat, RAM 0x27; hypothesis, not established: Eingänge d
 input H1: Eingang H1
 input H2 (vendor symbol WW_STOP): Eingang H2 (Herstellersymbol WW_STOP)
 flame: Flamme
-pump flag of the boiler automat, RAM 0x28; hypothesis, not established: Pumpenkennung des Feuerungsautomaten, RAM 0x28; Hypothese, nicht belegt
-flag of the vendor symbol PUWWANF, meaning not known: Kennung des Herstellersymbols PUWWANF, Bedeutung unbekannt
+"changeover valve of the boiler automat, RAM 0x28; hypothesis, not established": "Umschaltventil des Feuerungsautomaten, RAM 0x28; Hypothese, nicht belegt"
+"changeover valve on hot water (vendor symbol PUWWANF)": "Umschaltventil auf Warmwasser (Herstellersymbol PUWWANF)"
 outputs of the boiler automat, RAM 0x2b; hypothesis, not established: Ausgänge des Feuerungsautomaten, RAM 0x2b; Hypothese, nicht belegt
 gas valve 1: Gasventil 1
 gas valve 2: Gasventil 2
@@ -4936,3 +4936,14 @@ solar controller error bits: Fehlerbits Solarregler
 "heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "Parameter der Fachmann-Ebene P18, P22, P33, P70 und A8, EEPROM 0x2c bis 0x37"
 "Total burner starts (I42)": "Brennerstarts gesamt (I42)"
 "Total burner hours (I43)": "Brennerstunden gesamt (I43)"
+"ionisation signal of the boiler automat, RAM 0x61; hypothesis, not established": "Ionisationssignal des Feuerungsautomaten, RAM 0x61; Hypothese, nicht belegt"
+"ionisation signal, raw": "Ionisationssignal, roh"
+"gas signal of the boiler automat, RAM 0x62 and 0x63; hypothesis, not established": "Gassignal des Feuerungsautomaten, RAM 0x62 und 0x63; Hypothese, nicht belegt"
+"gas signal, high byte first, unit not known": "Gassignal, High-Byte zuerst, Einheit unbekannt"
+"hot-water temperature": "Warmwassertemperatur"
+"flow and hot-water setpoints of the boiler automat, RAM 0x6e and 0x6f; hypothesis, not established": "Vorlauf- und Warmwassersollwert des Feuerungsautomaten, RAM 0x6e und 0x6f; Hypothese, nicht belegt"
+"flow setpoint": "Vorlaufsollwert"
+"hot-water setpoint": "Warmwassersollwert"
+"fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71; hypothesis, not established": "Gebläsedrehzahl, Soll und Ist des Feuerungsautomaten, RAM 0x70 und 0x71; Hypothese, nicht belegt"
+"fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established": "PWM-Signal des Gebläses des Feuerungsautomaten, RAM 0x77; Hypothese, nicht belegt"
+"fan PWM signal, raw, 255 = 100 %": "PWM-Signal des Gebläses, roh, 255 = 100 %"

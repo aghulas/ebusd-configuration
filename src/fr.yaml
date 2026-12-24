@@ -310,8 +310,8 @@ S11 minimum load, raw: S11 puissance minimale, brute
 standby flag of the boiler automat, RAM 0x20; hypothesis, not established: indicateur de veille de l'automate de la chaudière, RAM 0x20 ; hypothèse, non établie
 standby flag (vendor symbol ESTANDBY): indicateur de veille (symbole constructeur ESTANDBY)
 demand bits of the boiler automat, RAM 0x21; hypothesis, not established: bits de demande de l'automate de la chaudière, RAM 0x21 ; hypothèse, non établie
-winter/summer flag (vendor symbol WI_SO): indicateur hiver/été (symbole constructeur WI_SO)
-flag of the vendor symbol TKKB, meaning not known: indicateur du symbole constructeur TKKB, signification inconnue
+"winter operation, off = summer (vendor symbol WI_SO)": "régime hiver, off = été (symbole constructeur WI_SO)"
+"chimney sweep (vendor symbol TKKB)": "ramonage (symbole constructeur TKKB)"
 release bits of the boiler automat, RAM 0x22; hypothesis, not established: bits de libération de l'automate de la chaudière, RAM 0x22 ; hypothèse, non établie
 flag of the vendor symbol ThFrS_HZ (heating), meaning not known: indicateur du symbole constructeur ThFrS_HZ (chauffage), signification inconnue
 flag of the vendor symbol ThFrS_WW (hot water), meaning not known: indicateur du symbole constructeur ThFrS_WW (eau chaude), signification inconnue
@@ -319,8 +319,8 @@ inputs of the boiler automat, RAM 0x27; hypothesis, not established: entrées de
 input H1: entrée H1
 input H2 (vendor symbol WW_STOP): entrée H2 (symbole constructeur WW_STOP)
 flame: flamme
-pump flag of the boiler automat, RAM 0x28; hypothesis, not established: indicateur de pompe de l'automate de la chaudière, RAM 0x28 ; hypothèse, non établie
-flag of the vendor symbol PUWWANF, meaning not known: indicateur du symbole constructeur PUWWANF, signification inconnue
+"changeover valve of the boiler automat, RAM 0x28; hypothesis, not established": "vanne d'inversion de l'automate de la chaudière, RAM 0x28 ; hypothèse, non établie"
+"changeover valve on hot water (vendor symbol PUWWANF)": "vanne d'inversion sur eau chaude (symbole constructeur PUWWANF)"
 outputs of the boiler automat, RAM 0x2b; hypothesis, not established: sorties de l'automate de la chaudière, RAM 0x2b ; hypothèse, non établie
 gas valve 1: vanne gaz 1
 gas valve 2: vanne gaz 2
@@ -1095,3 +1095,15 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "paramètres du niveau chauffagiste P18, P22, P33, P70 et A8, EEPROM 0x2c à 0x37"
 "Total burner starts (I42)": "Démarrages cumulés du brûleur (I42)"
 "Total burner hours (I43)": "Heures cumulées du brûleur (I43)"
+"ionisation signal of the boiler automat, RAM 0x61; hypothesis, not established": "signal d'ionisation de l'automate de la chaudière, RAM 0x61 ; hypothèse, non établie"
+"ionisation signal, raw": "signal d'ionisation, brut"
+"gas signal of the boiler automat, RAM 0x62 and 0x63; hypothesis, not established": "signal de gaz de l'automate de la chaudière, RAM 0x62 et 0x63 ; hypothèse, non établie"
+"gas signal, high byte first, unit not known": "signal de gaz, octet haut en premier, unité inconnue"
+"hot-water temperature": "température d'eau chaude"
+"flow and hot-water setpoints of the boiler automat, RAM 0x6e and 0x6f; hypothesis, not established": "consignes de départ et d'eau chaude de l'automate de la chaudière, RAM 0x6e et 0x6f ; hypothèse, non établie"
+"flow setpoint": "consigne de température de départ"
+"hot-water setpoint": "consigne d'eau chaude"
+"fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71; hypothesis, not established": "vitesse du ventilateur, consigne et réelle de l'automate de la chaudière, RAM 0x70 et 0x71 ; hypothèse, non établie"
+"actual fan speed": "vitesse réelle du ventilateur"
+"fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established": "signal PWM du ventilateur de l'automate de la chaudière, RAM 0x77 ; hypothèse, non établie"
+"fan PWM signal, raw, 255 = 100 %": "signal PWM du ventilateur, brut, 255 = 100 %"

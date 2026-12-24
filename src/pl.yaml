@@ -463,8 +463,8 @@ S11 minimum load, raw: S11 moc minimalna, surowa
 standby flag of the boiler automat, RAM 0x20; hypothesis, not established: znacznik czuwania automatu kotła, RAM 0x20; hipoteza, nieustalona
 standby flag (vendor symbol ESTANDBY): znacznik czuwania (symbol producenta ESTANDBY)
 demand bits of the boiler automat, RAM 0x21; hypothesis, not established: bity żądań automatu kotła, RAM 0x21; hipoteza, nieustalona
-winter/summer flag (vendor symbol WI_SO): znacznik zima/lato (symbol producenta WI_SO)
-flag of the vendor symbol TKKB, meaning not known: znacznik symbolu producenta TKKB, znaczenie nieznane
+"winter operation, off = summer (vendor symbol WI_SO)": "tryb zimowy, off = lato (symbol producenta WI_SO)"
+"chimney sweep (vendor symbol TKKB)": "kominiarz (symbol producenta TKKB)"
 release bits of the boiler automat, RAM 0x22; hypothesis, not established: bity zezwoleń automatu kotła, RAM 0x22; hipoteza, nieustalona
 flag of the vendor symbol ThFrS_HZ (heating), meaning not known: znacznik symbolu producenta ThFrS_HZ (ogrzewanie), znaczenie nieznane
 flag of the vendor symbol ThFrS_WW (hot water), meaning not known: znacznik symbolu producenta ThFrS_WW (CWU), znaczenie nieznane
@@ -472,8 +472,8 @@ inputs of the boiler automat, RAM 0x27; hypothesis, not established: wejścia au
 input H1: wejście H1
 input H2 (vendor symbol WW_STOP): wejście H2 (symbol producenta WW_STOP)
 flame: płomień
-pump flag of the boiler automat, RAM 0x28; hypothesis, not established: znacznik pompy automatu kotła, RAM 0x28; hipoteza, nieustalona
-flag of the vendor symbol PUWWANF, meaning not known: znacznik symbolu producenta PUWWANF, znaczenie nieznane
+"changeover valve of the boiler automat, RAM 0x28; hypothesis, not established": "zawór przełączający automatu kotła, RAM 0x28; hipoteza, nieustalona"
+"changeover valve on hot water (vendor symbol PUWWANF)": "zawór przełączający na CWU (symbol producenta PUWWANF)"
 outputs of the boiler automat, RAM 0x2b; hypothesis, not established: wyjścia automatu kotła, RAM 0x2b; hipoteza, nieustalona
 gas valve 1: zawór gazowy 1
 gas valve 2: zawór gazowy 2
@@ -1067,3 +1067,15 @@ solar controller error bits: Bity błędów regulatora solarnego
 "heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "parametry serwisowe P18, P22, P33, P70 i A8, EEPROM od 0x2c do 0x37"
 "Total burner starts (I42)": "Łączna liczba startów palnika (I42)"
 "Total burner hours (I43)": "Łączny czas pracy palnika (I43)"
+"ionisation signal of the boiler automat, RAM 0x61; hypothesis, not established": "sygnał jonizacji automatu kotła, RAM 0x61; hipoteza, nieustalona"
+"ionisation signal, raw": "sygnał jonizacji, surowy"
+"gas signal of the boiler automat, RAM 0x62 and 0x63; hypothesis, not established": "sygnał gazu automatu kotła, RAM 0x62 i 0x63; hipoteza, nieustalona"
+"gas signal, high byte first, unit not known": "sygnał gazu, starszy bajt pierwszy, jednostka nieznana"
+"hot-water temperature": "temperatura CWU"
+"flow and hot-water setpoints of the boiler automat, RAM 0x6e and 0x6f; hypothesis, not established": "wartości zadane zasilania i CWU automatu kotła, RAM 0x6e i 0x6f; hipoteza, nieustalona"
+"flow setpoint": "zadana temperatura zasilania"
+"hot-water setpoint": "zadana temperatura CWU"
+"fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71; hypothesis, not established": "prędkość wentylatora, zadana i rzeczywista automatu kotła, RAM 0x70 i 0x71; hipoteza, nieustalona"
+"actual fan speed": "rzeczywista prędkość wentylatora"
+"fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established": "sygnał PWM wentylatora automatu kotła, RAM 0x77; hipoteza, nieustalona"
+"fan PWM signal, raw, 255 = 100 %": "sygnał PWM wentylatora, surowy, 255 = 100 %"

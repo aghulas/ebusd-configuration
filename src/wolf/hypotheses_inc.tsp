@@ -237,13 +237,13 @@ model HcGa315AutomatDemandBits {
   @values(_onoff)
   DHWDemand: BI1;
 
-  /** winter/summer flag (vendor symbol WI_SO) */
+  /** winter operation, off = summer (vendor symbol WI_SO) */
   @values(_onoff)
   WinterSummer: BI2;
 
-  /** flag of the vendor symbol TKKB, meaning not known */
+  /** chimney sweep (vendor symbol TKKB) */
   @values(_onoff)
-  Tkkb: BI3;
+  ChimneySweep: BI3;
 }
 
 /** release bits of the boiler automat, RAM 0x22 */
@@ -280,13 +280,13 @@ model HcGa315AutomatInputs {
   Flame: BI3;
 }
 
-/** pump flag of the boiler automat, RAM 0x28 */
+/** changeover valve of the boiler automat, RAM 0x28 */
 @inherit(memr)
 @ext(0x74, 0x01, 0x28)
-model HcGa315AutomatPumpFlag {
-  /** flag of the vendor symbol PUWWANF, meaning not known */
+model HcGa315AutomatChangeoverValve {
+  /** changeover valve on hot water (vendor symbol PUWWANF) */
   @values(_onoff)
-  Puwwanf: BI3;
+  ChangeoverValveDHW: BI3;
 }
 
 /** outputs of the boiler automat, RAM 0x2b */
@@ -388,13 +388,13 @@ model HcGa12AutomatDemandBits {
   @values(_onoff)
   DHWDemand: BI1;
 
-  /** winter/summer flag (vendor symbol WI_SO) */
+  /** winter operation, off = summer (vendor symbol WI_SO) */
   @values(_onoff)
   WinterSummer: BI2;
 
-  /** flag of the vendor symbol TKKB, meaning not known */
+  /** chimney sweep (vendor symbol TKKB) */
   @values(_onoff)
-  Tkkb: BI3;
+  ChimneySweep: BI3;
 }
 
 /** release bits of the boiler automat, RAM 0x22 */
@@ -431,13 +431,13 @@ model HcGa12AutomatInputs {
   Flame: BI3;
 }
 
-/** pump flag of the boiler automat, RAM 0x28 */
+/** changeover valve of the boiler automat, RAM 0x28 */
 @inherit(memr)
 @ext(0x74, 0x01, 0x28)
-model HcGa12AutomatPumpFlag {
-  /** flag of the vendor symbol PUWWANF, meaning not known */
+model HcGa12AutomatChangeoverValve {
+  /** changeover valve on hot water (vendor symbol PUWWANF) */
   @values(_onoff)
-  Puwwanf: BI3;
+  ChangeoverValveDHW: BI3;
 }
 
 /** outputs of the boiler automat, RAM 0x2b */
@@ -683,4 +683,66 @@ model HcGa306InstallerParameters14 {
   /** function of the output VA (parameter P14) */
   @values(_outputFunctionGa)
   FunctionVA: BI4_4;
+}
+
+// Batch 10 (h445 to h457): the other live values of the boiler window, both older automats alike
+// (gas signal: 03.xx only). Place and coding shown by the vendor tool on a simulated bus.
+
+/** ionisation signal of the boiler automat, RAM 0x61 */
+@inherit(memr)
+@ext(0x3d, 0x01, 0x61)
+model HcGaAutomatIonisation {
+  /** ionisation signal, raw */
+  Ionisation: UCH;
+}
+
+/** gas signal of the boiler automat, RAM 0x62 and 0x63 */
+@inherit(memr)
+@ext(0x8e, 0x11, 0x62)
+model HcGaAutomatGasSignal {
+  /** gas signal, high byte first, unit not known */
+  @divisor(5)
+  GasSignal: UIR;
+}
+
+/** hot-water temperature of the boiler automat, RAM 0x6a */
+@inherit(memr)
+@ext(0x36, 0x01, 0x6a)
+model HcGaAutomatDHWTemp {
+  /** hot-water temperature */
+  DHWTemp: temp0s;
+}
+
+/** flow and hot-water setpoints of the boiler automat, RAM 0x6e and 0x6f */
+@inherit(memr)
+@ext(0x82, 0x11, 0x6e)
+model HcGaAutomatSetpoints {
+  /** flow setpoint */
+  SupplySetpoint: temp0;
+
+  /** hot-water setpoint */
+  DHWSetpoint: temp0;
+}
+
+/** fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71 */
+@inherit(memr)
+@ext(0x9c, 0x11, 0x70)
+model HcGaAutomatFanSpeed {
+  /** set fan speed */
+  @unit("1/min")
+  @factor(30)
+  FanSpeedSet: UCH;
+
+  /** actual fan speed */
+  @unit("1/min")
+  @factor(30)
+  FanSpeedActual: UCH;
+}
+
+/** fan PWM signal of the boiler automat, RAM 0x77 */
+@inherit(memr)
+@ext(0x2b, 0x01, 0x77)
+model HcGaAutomatFanPWM {
+  /** fan PWM signal, raw, 255 = 100 % */
+  FanPWM: U1L;
 }

@@ -645,8 +645,8 @@ standby = { label = { en = "Standby flag (ESTANDBY)", fr = "Indicateur de veille
 [fields.ga_automatdemandbits]
 include = "memory"
 dhwdemand = { label = { en = "Hot-water demand", fr = "Demande d'eau chaude", de = "Warmwasseranforderung", nl = "Warmwateraanvraag", pl = "Zapotrzebowanie na CWU", it = "Richiesta acqua calda" } }
-wintersummer = { label = { en = "Winter/summer flag (WI_SO)", fr = "Indicateur hiver/été (WI_SO)", de = "Winter/Sommer-Kennung (WI_SO)", nl = "Winter/zomer-vlag (WI_SO)", pl = "Znacznik zima/lato (WI_SO)", it = "Indicatore inverno/estate (WI_SO)" } }
-tkkb = { label = { en = "Flag TKKB", fr = "Indicateur TKKB", de = "Kennung TKKB", nl = "Vlag TKKB", pl = "Znacznik TKKB", it = "Indicatore TKKB" } }
+wintersummer = { label = { en = "Winter operation", fr = "Régime hiver", de = "Winterbetrieb", nl = "Winterbedrijf", pl = "Tryb zimowy", it = "Funzionamento invernale" } }
+chimneysweep = { label = { en = "Chimney sweep", fr = "Ramonage", de = "Schornsteinfeger", nl = "Schoorsteenveger", pl = "Kominiarz", it = "Spazzacamino" } }
 
 [fields.ga_automatreleasebits]
 include = "memory"
@@ -660,9 +660,9 @@ inputh1 = { label = { en = "Input H1", fr = "Entrée H1", de = "Eingang H1", nl 
 inputh2 = { label = { en = "Input H2", fr = "Entrée H2", de = "Eingang H2", nl = "Ingang H2", pl = "Wejście H2", it = "Ingresso H2" } }
 flame = { label = { en = "Flame", fr = "Flamme", de = "Flamme", nl = "Vlam", pl = "Płomień", it = "Fiamma" } }
 
-[fields.ga_automatpumpflag]
+[fields.ga_automatchangeovervalve]
 include = "memory"
-puwwanf = { label = { en = "Flag PUWWANF", fr = "Indicateur PUWWANF", de = "Kennung PUWWANF", nl = "Vlag PUWWANF", pl = "Znacznik PUWWANF", it = "Indicatore PUWWANF" } }
+changeovervalvedhw = { label = { en = "Changeover valve on hot water", fr = "Vanne d'inversion sur eau chaude", de = "Umschaltventil auf Warmwasser", nl = "Omschakelklep op warm water", pl = "Zawór przełączający na CWU", it = "Valvola deviatrice su acqua calda" } }
 
 [fields.ga_automatoutputs]
 include = "memory"
@@ -699,6 +699,34 @@ buffertemp = { label = { en = "Buffer temperature B10", fr = "Température du ba
 [fields.ga_automatsupplytemp]
 include = "memory"
 supplytemp = { label = { en = "Flow temperature (eSTB)", fr = "Température de départ (eSTB)", de = "Vorlauftemperatur (eSTB)", nl = "Vertrektemperatuur (eSTB)", pl = "Temperatura zasilania (eSTB)", it = "Temperatura di mandata (eSTB)" } }
+
+# Batch 10: the other live values, h445 to h457.
+
+[fields.ga_automationisation]
+include = "memory"
+ionisation = { label = { en = "Ionisation signal", fr = "Signal d'ionisation", de = "Ionisationssignal", nl = "Ionisatiesignaal", pl = "Sygnał jonizacji", it = "Segnale di ionizzazione" } }
+
+[fields.ga_automatgassignal]
+include = "memory"
+gassignal = { label = { en = "Gas signal", fr = "Signal de gaz", de = "Gassignal", nl = "Gassignaal", pl = "Sygnał gazu", it = "Segnale gas" } }
+
+[fields.ga_automatdhwtemp]
+include = "memory"
+dhwtemp = { label = { en = "Hot-water temperature", fr = "Température d'eau chaude", de = "Warmwassertemperatur", nl = "Warmwatertemperatuur", pl = "Temperatura CWU", it = "Temperatura acqua calda" } }
+
+[fields.ga_automatsetpoints]
+include = "memory"
+supplysetpoint = { label = { en = "Flow setpoint", fr = "Consigne de départ", de = "Vorlaufsollwert", nl = "Gewenste vertrektemperatuur", pl = "Zadana temperatura zasilania", it = "Setpoint di mandata" } }
+dhwsetpoint = { label = { en = "Hot-water setpoint", fr = "Consigne d'eau chaude", de = "Warmwassersollwert", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda" } }
+
+[fields.ga_automatfanspeed]
+include = "memory"
+fanspeedset = { label = { en = "Fan set speed", fr = "Vitesse de consigne du ventilateur", de = "Gebläse-Solldrehzahl", nl = "Gewenst ventilatortoerental", pl = "Zadana prędkość wentylatora", it = "Velocità nominale ventilatore" } }
+fanspeedactual = { label = { en = "Fan actual speed", fr = "Vitesse réelle du ventilateur", de = "Aktuelle Gebläsedrehzahl", nl = "Actueel ventilatortoerental", pl = "Rzeczywista prędkość wentylatora", it = "Velocità effettiva ventilatore" } }
+
+[fields.ga_automatfanpwm]
+include = "memory"
+fanpwm = { label = { en = "Fan PWM signal", fr = "Signal PWM du ventilateur", de = "PWM-Signal Gebläse", nl = "PWM-signaal ventilator", pl = "Sygnał PWM wentylatora", it = "Segnale PWM ventilatore" } }
 
 # absent: the value a temperature reads when its sensor is not fitted. Boilers -40 (seen on the
 # outside, hot-water and separator registers and in RAM, evidence bc-info-values, bc-live-values);
@@ -1514,11 +1542,11 @@ evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga315"]
-message = "AutomatPumpFlag"
+message = "AutomatChangeoverValve"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Pump flag (automat)", fr = "Indicateur de pompe (automate)", de = "Pumpenkennung (Automat)", nl = "Pompvlag (automaat)", pl = "Znacznik pompy (automat)", it = "Indicatore pompa (centralina)" }
-fields = "ga_automatpumpflag"
+label = { en = "Changeover valve (automat)", fr = "Vanne d'inversion (automate)", de = "Umschaltventil (Automat)", nl = "Omschakelklep (automaat)", pl = "Zawór przełączający (automat)", it = "Valvola deviatrice (centralina)" }
+fields = "ga_automatchangeovervalve"
 status = "hypothesis"
 hypothesis = "h035"
 evidence = ["wtc25a-sw0315-third-party-reads"]
@@ -1612,6 +1640,83 @@ hypothesis = "h043"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
+circuits = ["ga315"]
+message = "AutomatIonisation"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Ionisation signal (automat)", fr = "Signal d'ionisation (automate)", de = "Ionisationssignal (Automat)", nl = "Ionisatiesignaal (automaat)", pl = "Sygnał jonizacji (automat)", it = "Segnale di ionizzazione (centralina)" }
+fields = "ga_automationisation"
+status = "hypothesis"
+hypothesis = "h445"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatGasSignal"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Gas signal (automat)", fr = "Signal de gaz (automate)", de = "Gassignal (Automat)", nl = "Gassignaal (automaat)", pl = "Sygnał gazu (automat)", it = "Segnale gas (centralina)" }
+fields = "ga_automatgassignal"
+status = "hypothesis"
+hypothesis = "h446"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatFaultCode"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Current fault code (automat)", fr = "Code de défaut en cours (automate)", de = "Aktueller Störcode (Automat)", nl = "Actuele storingscode (automaat)", pl = "Bieżący kod usterki (automat)", it = "Codice guasto attuale (centralina)" }
+fields = "automat_faultcode"
+status = "hypothesis"
+hypothesis = "h447"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatDHWTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Hot-water temperature (automat)", fr = "Température d'eau chaude (automate)", de = "Warmwassertemperatur (Automat)", nl = "Warmwatertemperatuur (automaat)", pl = "Temperatura CWU (automat)", it = "Temperatura acqua calda (centralina)" }
+fields = "ga_automatdhwtemp"
+status = "hypothesis"
+hypothesis = "h448"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatSetpoints"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Setpoints (automat)", fr = "Consignes (automate)", de = "Sollwerte (Automat)", nl = "Gewenste waarden (automaat)", pl = "Wartości zadane (automat)", it = "Setpoint (centralina)" }
+fields = "ga_automatsetpoints"
+status = "hypothesis"
+hypothesis = "h449"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatFanSpeed"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fan speed (automat)", fr = "Vitesse du ventilateur (automate)", de = "Gebläsedrehzahl (Automat)", nl = "Ventilatortoerental (automaat)", pl = "Prędkość wentylatora (automat)", it = "Velocità ventilatore (centralina)" }
+fields = "ga_automatfanspeed"
+status = "hypothesis"
+hypothesis = "h450"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatFanPWM"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fan PWM signal (automat)", fr = "Signal PWM du ventilateur (automate)", de = "PWM-Signal Gebläse (Automat)", nl = "PWM-signaal ventilator (automaat)", pl = "Sygnał PWM wentylatora (automat)", it = "Segnale PWM ventilatore (centralina)" }
+fields = "ga_automatfanpwm"
+status = "hypothesis"
+hypothesis = "h451"
+evidence = ["wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
 circuits = ["ga12"]
 message = "AutomatStandby"
 kind = "diagnostic"
@@ -1657,11 +1762,11 @@ evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
 circuits = ["ga12"]
-message = "AutomatPumpFlag"
+message = "AutomatChangeoverValve"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Pump flag (automat)", fr = "Indicateur de pompe (automate)", de = "Pumpenkennung (Automat)", nl = "Pompvlag (automaat)", pl = "Znacznik pompy (automat)", it = "Indicatore pompa (centralina)" }
-fields = "ga_automatpumpflag"
+label = { en = "Changeover valve (automat)", fr = "Vanne d'inversion (automate)", de = "Umschaltventil (Automat)", nl = "Omschakelklep (automaat)", pl = "Zawór przełączający (automat)", it = "Valvola deviatrice (centralina)" }
+fields = "ga_automatchangeovervalve"
 status = "hypothesis"
 hypothesis = "h048"
 evidence = ["wtc45a-third-party-data"]
@@ -1741,6 +1846,72 @@ label = { en = "Flow temperature (automat)", fr = "Température de départ (auto
 fields = "ga_automatsupplytemp"
 status = "hypothesis"
 hypothesis = "h055"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatIonisation"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Ionisation signal (automat)", fr = "Signal d'ionisation (automate)", de = "Ionisationssignal (Automat)", nl = "Ionisatiesignaal (automaat)", pl = "Sygnał jonizacji (automat)", it = "Segnale di ionizzazione (centralina)" }
+fields = "ga_automationisation"
+status = "hypothesis"
+hypothesis = "h452"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatFaultCode"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Current fault code (automat)", fr = "Code de défaut en cours (automate)", de = "Aktueller Störcode (Automat)", nl = "Actuele storingscode (automaat)", pl = "Bieżący kod usterki (automat)", it = "Codice guasto attuale (centralina)" }
+fields = "automat_faultcode"
+status = "hypothesis"
+hypothesis = "h453"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatDHWTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Hot-water temperature (automat)", fr = "Température d'eau chaude (automate)", de = "Warmwassertemperatur (Automat)", nl = "Warmwatertemperatuur (automaat)", pl = "Temperatura CWU (automat)", it = "Temperatura acqua calda (centralina)" }
+fields = "ga_automatdhwtemp"
+status = "hypothesis"
+hypothesis = "h454"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatSetpoints"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Setpoints (automat)", fr = "Consignes (automate)", de = "Sollwerte (Automat)", nl = "Gewenste waarden (automaat)", pl = "Wartości zadane (automat)", it = "Setpoint (centralina)" }
+fields = "ga_automatsetpoints"
+status = "hypothesis"
+hypothesis = "h455"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatFanSpeed"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fan speed (automat)", fr = "Vitesse du ventilateur (automate)", de = "Gebläsedrehzahl (Automat)", nl = "Ventilatortoerental (automaat)", pl = "Prędkość wentylatora (automat)", it = "Velocità ventilatore (centralina)" }
+fields = "ga_automatfanspeed"
+status = "hypothesis"
+hypothesis = "h456"
+evidence = ["wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatFanPWM"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fan PWM signal (automat)", fr = "Signal PWM du ventilateur (automate)", de = "PWM-Signal Gebläse (Automat)", nl = "PWM-signaal ventilator (automaat)", pl = "Sygnał PWM wentylatora (automat)", it = "Segnale PWM ventilatore (centralina)" }
+fields = "ga_automatfanpwm"
+status = "hypothesis"
+hypothesis = "h457"
 evidence = ["wtc45a-third-party-data"]
 
 # --- boiler automats (08, 18) ----------------------------------------------------------------

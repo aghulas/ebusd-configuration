@@ -341,9 +341,9 @@ namespace ga12 {
   @auth("NOT_YET_CONFIRMED")
   model AutomatInputs is Wolf.HcGa12AutomatInputs;
 
-  /** pump flag of the boiler automat, RAM 0x28; hypothesis, not established */
+  /** changeover valve of the boiler automat, RAM 0x28; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
-  model AutomatPumpFlag is Wolf.HcGa12AutomatPumpFlag;
+  model AutomatChangeoverValve is Wolf.HcGa12AutomatChangeoverValve;
 
   /** outputs of the boiler automat, RAM 0x2b; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -372,4 +372,28 @@ namespace ga12 {
   /** flow temperature of the boiler automat, RAM 0x68; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatSupplyTemp is Wolf.HcGa12AutomatSupplyTemp;
+
+  /** ionisation signal of the boiler automat, RAM 0x61; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatIonisation is Wolf.HcGaAutomatIonisation;
+
+  /** current fault code of the boiler automat, RAM 0x65; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatFaultCode is Wolf.HcAutomatFaultCode;
+
+  /** hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatDHWTemp is Wolf.HcGaAutomatDHWTemp;
+
+  /** flow and hot-water setpoints of the boiler automat, RAM 0x6e and 0x6f; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatSetpoints is Wolf.HcGaAutomatSetpoints;
+
+  /** fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatFanSpeed is Wolf.HcGaAutomatFanSpeed;
+
+  /** fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatFanPWM is Wolf.HcGaAutomatFanPWM;
 }

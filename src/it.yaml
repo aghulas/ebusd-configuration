@@ -463,8 +463,8 @@ S11 minimum load, raw: S11 potenza minima, grezza
 standby flag of the boiler automat, RAM 0x20; hypothesis, not established: indicatore di standby della centralina caldaia, RAM 0x20; ipotesi, non accertata
 standby flag (vendor symbol ESTANDBY): indicatore di standby (simbolo del costruttore ESTANDBY)
 demand bits of the boiler automat, RAM 0x21; hypothesis, not established: bit di richiesta della centralina caldaia, RAM 0x21; ipotesi, non accertata
-winter/summer flag (vendor symbol WI_SO): indicatore inverno/estate (simbolo del costruttore WI_SO)
-flag of the vendor symbol TKKB, meaning not known: indicatore del simbolo del costruttore TKKB, significato sconosciuto
+"winter operation, off = summer (vendor symbol WI_SO)": "funzionamento invernale, off = estate (simbolo del costruttore WI_SO)"
+"chimney sweep (vendor symbol TKKB)": "spazzacamino (simbolo del costruttore TKKB)"
 release bits of the boiler automat, RAM 0x22; hypothesis, not established: bit di abilitazione della centralina caldaia, RAM 0x22; ipotesi, non accertata
 flag of the vendor symbol ThFrS_HZ (heating), meaning not known: indicatore del simbolo del costruttore ThFrS_HZ (riscaldamento), significato sconosciuto
 flag of the vendor symbol ThFrS_WW (hot water), meaning not known: indicatore del simbolo del costruttore ThFrS_WW (acqua calda), significato sconosciuto
@@ -472,8 +472,8 @@ inputs of the boiler automat, RAM 0x27; hypothesis, not established: ingressi de
 input H1: ingresso H1
 input H2 (vendor symbol WW_STOP): ingresso H2 (simbolo del costruttore WW_STOP)
 flame: fiamma
-pump flag of the boiler automat, RAM 0x28; hypothesis, not established: indicatore pompa della centralina caldaia, RAM 0x28; ipotesi, non accertata
-flag of the vendor symbol PUWWANF, meaning not known: indicatore del simbolo del costruttore PUWWANF, significato sconosciuto
+"changeover valve of the boiler automat, RAM 0x28; hypothesis, not established": "valvola deviatrice della centralina caldaia, RAM 0x28; ipotesi, non accertata"
+"changeover valve on hot water (vendor symbol PUWWANF)": "valvola deviatrice su acqua calda (simbolo del costruttore PUWWANF)"
 outputs of the boiler automat, RAM 0x2b; hypothesis, not established: uscite della centralina caldaia, RAM 0x2b; ipotesi, non accertata
 gas valve 1: valvola gas 1
 gas valve 2: valvola gas 2
@@ -1067,3 +1067,15 @@ solar controller error bits: Bit di errore regolatore solare
 "heating-specialist parameters P18, P22, P33, P70 and A8, EEPROM 0x2c to 0x37": "parametri del tecnico P18, P22, P33, P70 e A8, EEPROM da 0x2c a 0x37"
 "Total burner starts (I42)": "Avviamenti totali del bruciatore (I42)"
 "Total burner hours (I43)": "Ore totali del bruciatore (I43)"
+"ionisation signal of the boiler automat, RAM 0x61; hypothesis, not established": "segnale di ionizzazione della centralina caldaia, RAM 0x61; ipotesi, non accertata"
+"ionisation signal, raw": "segnale di ionizzazione, grezzo"
+"gas signal of the boiler automat, RAM 0x62 and 0x63; hypothesis, not established": "segnale gas della centralina caldaia, RAM 0x62 e 0x63; ipotesi, non accertata"
+"gas signal, high byte first, unit not known": "segnale gas, byte alto per primo, unità sconosciuta"
+"hot-water temperature": "temperatura dell'acqua calda"
+"flow and hot-water setpoints of the boiler automat, RAM 0x6e and 0x6f; hypothesis, not established": "setpoint di mandata e acqua calda della centralina caldaia, RAM 0x6e e 0x6f; ipotesi, non accertata"
+"flow setpoint": "setpoint di mandata"
+"hot-water setpoint": "setpoint acqua calda"
+"fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71; hypothesis, not established": "velocità ventilatore, nominale ed effettiva della centralina caldaia, RAM 0x70 e 0x71; ipotesi, non accertata"
+"actual fan speed": "velocità effettiva del ventilatore"
+"fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established": "segnale PWM del ventilatore della centralina caldaia, RAM 0x77; ipotesi, non accertata"
+"fan PWM signal, raw, 255 = 100 %": "segnale PWM del ventilatore, grezzo, 255 = 100 %"
