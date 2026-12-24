@@ -1071,7 +1071,7 @@ room sensor correction: Correction de la sonde d’ambiance
 solar controller error bits: Bits d’erreur du régulateur solaire
 "solar controller error bits; hypothesis, not established": "Bits d’erreur du régulateur solaire ; hypothèse, non établie"
 
-# stored settings of the WTC-A automat 12.00, proposed 2026-12-24, not yet accepted
+# stored settings of the WTC-A automats 12.00 and 03.06, proposed 2026-12-24, not yet accepted
 "O2 correction (parameter P39)": "correction O2 (paramètre P39)"
 "O2 correction, lower range (parameter P72)": "correction O2, plage basse (paramètre P72)"
 "boiler rating at ignition (parameter A8)": "puissance de la chaudière à l'allumage (paramètre A8)"
@@ -1088,3 +1088,6 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "heating-specialist parameters P15, P17, P18, P20, P22, P23, P35, P44, P53 and A13, EEPROM 0x28 to 0x33": "paramètres du niveau chauffagiste P15, P17, P18, P20, P22, P23, P35, P44, P53 et A13, EEPROM 0x28 à 0x33"
 "heating-specialist parameters P13, P14, P30, P33, P70, P72, A7, A8, A9 and A12, EEPROM 0x34 to 0x3c": "paramètres du niveau chauffagiste P13, P14, P30, P33, P70, P72, A7, A8, A9 et A12, EEPROM 0x34 à 0x3c"
 "heating-specialist parameter P71, EEPROM 0x19": "paramètre du niveau chauffagiste P71, EEPROM 0x19"
+"heating-specialist parameters P11, P21, P40 and P71, EEPROM 0x19 to 0x24": "paramètres du niveau chauffagiste P11, P21, P40 et P71, EEPROM 0x19 à 0x24"
+"heating-specialist parameters P22, P39, P44 and P45, EEPROM 0x22 to 0x2d": "paramètres du niveau chauffagiste P22, P39, P44 et P45, EEPROM 0x22 à 0x2d"
+"heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "paramètres du niveau chauffagiste P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 et A13, EEPROM 0x30 à 0x3b ; hypothèse, non établie"

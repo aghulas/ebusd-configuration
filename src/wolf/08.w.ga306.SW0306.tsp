@@ -1,6 +1,8 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
+import "./hypotheses_inc.tsp";
+import "./bits_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -17,8 +19,10 @@ namespace Wolf;
 // addressed to f6. Established on one WTC 15-A, a single boiler (third-party data: panel changes
 // and their reads). Read only. Evidence: wtc15a-sw0306-third-party-reads.
 //
-// The three requests are those the reporter sent, byte for byte: a memory read of another area
-// or length was not tried on this software, and a read of area 0 restarted that automat.
+// InstallerParameters6, InstallerParameters7 and Counters are the requests the reporter sent, byte
+// for byte: a memory read of another area or length was not tried on this software, and a read of
+// area 0 restarted that automat. The others keep the area and the length of the first two and
+// start at another address: they have not been seen answered.
 namespace ga306 {
   // Message names: InstallerParameters6 and 7, since the metadata gives one meaning to a name
   // across the WTC-A files, and InstallerParameters / InstallerParameters2 read other parameters
@@ -34,25 +38,6 @@ namespace ga306 {
   // Table 0003362 places P34 at RAM 0x82 (EEPROM 0x19), mask 0x0f.
   // E5, E6 and EF matched 5, 6 and 15 minutes. Disabling P34 on the panel moved EF to E0 and back on restoration.
   // The byte between P36 and P37 is independent.
-  // P53 stores the absolute value of a negative setback (5 to 20 K).
-  enum _storageSetbackGa {
-    `-5`: 5,
-    `-6`: 6,
-    `-7`: 7,
-    `-8`: 8,
-    `-9`: 9,
-    `-10`: 10,
-    `-11`: 11,
-    `-12`: 12,
-    `-13`: 13,
-    `-14`: 14,
-    `-15`: 15,
-    `-16`: 16,
-    `-17`: 17,
-    `-18`: 18,
-    `-19`: 19,
-    `-20`: 20,
-  }
 
   /** heating-specialist parameters P31, P32, P34, P36, P37, P41 and P51, EEPROM 0x17 to 0x22 */
   @inherit(memr)
@@ -168,6 +153,74 @@ namespace ga306 {
     OutsideTempCorrection: temp0sk;
   }
 
+  // Eight more settings of the bytes InstallerParameters6 and 7 read, in messages of their own so
+  // that those keep their fields. The coding is that of the vendor tool, which showed the expected
+  // value for three sets of bytes on a simulated 03.06 automat; the bytes of this automat are in
+  // the answers above (0x19 to 0x2d) and decode inside the ranges of the tool. None was compared
+  // with the panel. Evidence: vendor-tool-wtc-a-settings-coding-2026-12-24.
+  // P44: on a combi boiler (P60 to P62) the byte 0x2a has another use, not established here. How
+  // the "off" of the manual is stored is not known.
+
+  /** heating-specialist parameters P11, P21, P40 and P71, EEPROM 0x19 to 0x24 */
+  @inherit(memr)
+  @zz(0xf6)
+  @ext(0xdd, 0xb2, 0x19)
+  model InstallerParameters12 {
+    /** gas type (parameter P11) */
+    @values(_gasType)
+    GasType: BI4_2;
+
+    /** eBUS supply (parameter P71) */
+    @values(_onoff)
+    EbusSupply: BI6;
+
+    @maxLength(5)
+    ign1: IGN;
+
+    /** building type, 0 or 1 (parameter P21) */
+    BuildingType: BI6;
+
+    /** continuous run of the pump in heating operation (parameter P40) */
+    @values(_onoff)
+    PumpContinuous: BI7;
+
+    @maxLength(5)
+    ign2: IGN;
+  }
+
+  /** heating-specialist parameters P22, P39, P44 and P45, EEPROM 0x22 to 0x2d */
+  @inherit(memr)
+  @zz(0xf6)
+  @ext(0xe6, 0xb2, 0x22)
+  model InstallerParameters13 {
+    /** hot-water pump rating (parameter P45) */
+    @factor(5)
+    @unit("%")
+    PumpLoadDHW: BI3_5;
+
+    @maxLength(2)
+    ign1: IGN;
+
+    /** O2 correction (parameter P39) */
+    @divisor(10)
+    @unit("%")
+    O2Correction: SCH;
+
+    @maxLength(4)
+    ign2: IGN;
+
+    /** control difference at the hydraulic separator (parameter P44) */
+    @unit("K")
+    SeparatorControlDiff: BI0_4;
+
+    @maxLength(2)
+    ign3: IGN;
+
+    /** steepness of the heating curve (parameter P22) */
+    @divisor(2)
+    GradientCurve: UCH;
+  }
+
   // --- Info values I40 and I41 (50 00, area 3), read only ---
   // Twelve bytes from 0xf0. Bytes 5 and 6 are I40 high byte first, byte 7 is I41: 699 starts
   // and 237 h, then 700 and 238, each as the panel showed them, and 861 and 210 on an earlier
@@ -203,4 +256,13 @@ namespace ga306 {
     @maxLength(5)
     ign2: IGN;
   }
+
+  // --- The rest of the block, 0x30 to 0x3b: the coding is that of the vendor tool, but no answer of
+  // a 03.06 automat with these bytes is on record. Hypothesis at the user level NOT_YET_CONFIRMED,
+  // record of the workbench ---
+
+  /** heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @zz(0xf6)
+  model InstallerParameters14 is Wolf.HcGa306InstallerParameters14;
 }

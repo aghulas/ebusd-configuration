@@ -1043,7 +1043,7 @@ room sensor correction: Correzione della sonda ambiente
 solar controller error bits: Bit di errore regolatore solare
 "solar controller error bits; hypothesis, not established": "Bit di errore regolatore solare; ipotesi, non accertata"
 
-# stored settings of the WTC-A automat 12.00, proposed 2026-12-24, not yet accepted
+# stored settings of the WTC-A automats 12.00 and 03.06, proposed 2026-12-24, not yet accepted
 "O2 correction (parameter P39)": "correzione O2 (parametro P39)"
 "O2 correction, lower range (parameter P72)": "correzione O2, campo inferiore (parametro P72)"
 "boiler rating at ignition (parameter A8)": "potenza della caldaia all'accensione (parametro A8)"
@@ -1060,3 +1060,6 @@ solar controller error bits: Bit di errore regolatore solare
 "heating-specialist parameters P15, P17, P18, P20, P22, P23, P35, P44, P53 and A13, EEPROM 0x28 to 0x33": "parametri del tecnico P15, P17, P18, P20, P22, P23, P35, P44, P53 e A13, EEPROM da 0x28 a 0x33"
 "heating-specialist parameters P13, P14, P30, P33, P70, P72, A7, A8, A9 and A12, EEPROM 0x34 to 0x3c": "parametri del tecnico P13, P14, P30, P33, P70, P72, A7, A8, A9 e A12, EEPROM da 0x34 a 0x3c"
 "heating-specialist parameter P71, EEPROM 0x19": "parametro del tecnico P71, EEPROM 0x19"
+"heating-specialist parameters P11, P21, P40 and P71, EEPROM 0x19 to 0x24": "parametri del tecnico P11, P21, P40 e P71, EEPROM da 0x19 a 0x24"
+"heating-specialist parameters P22, P39, P44 and P45, EEPROM 0x22 to 0x2d": "parametri del tecnico P22, P39, P44 e P45, EEPROM da 0x22 a 0x2d"
+"heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "parametri del tecnico P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 e A13, EEPROM da 0x30 a 0x3b; ipotesi, non accertata"

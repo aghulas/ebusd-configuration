@@ -2,6 +2,7 @@ import "@ebusd/ebus-typespec";
 import "../_templates.tsp";
 import "./_templates.tsp";
 import "./wtc_inc.tsp";
+import "./bits_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
@@ -608,4 +609,78 @@ model HcLegionellaStartTime {
 
   @maxLength(1)
   ign: IGN;
+}
+
+// Batch 9 (h444): settings of the boiler automat 03.06 no answer on record holds.
+
+/** heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b */
+@inherit(memr)
+@ext(0xf4, 0xb2, 0x30)
+model HcGa306InstallerParameters14 {
+  /** start gas quantity at ignition (parameter P35) */
+  @divisor(2)
+  @unit("%")
+  GasStartAmount: UCH;
+
+  /** function of the input H2 (parameter P17) */
+  @values(_inputH2FunctionGa)
+  FunctionH2: BI0_3;
+
+  /** frost protection of the installation (parameter P23) */
+  @values(_frostProtectionGa)
+  @unit("°C")
+  FrostProtectionTemp: BI3_5;
+
+  /** function of the input H1 (parameter P15) */
+  @values(_inputH1FunctionGa)
+  FunctionH1: BI0_3;
+
+  /** maximum spread between the sensors eSTB and NTC (parameter A13) */
+  @values(_sensorSpreadGa)
+  @unit("K")
+  SensorSpreadMax: BI3_5;
+
+  /** special level in heating operation (parameter P18) */
+  SpecialLevelTemp: temp0;
+
+  /** service interval, in burner hours (parameter P70) */
+  @unit("h")
+  @factor(100)
+  ServiceInterval: UCH;
+
+  /** flue gas temperature at which the burner is switched off (parameter P33) */
+  FlueGasSafetyTemp: temp0;
+
+  /** boiler rating at ignition (parameter A8) */
+  @values(_ratingPercent)
+  @unit("%")
+  IgnitionLoad: U1L;
+
+  /** minimum flow temperature (parameter P30) */
+  SupplyMinTemp: temp0;
+
+  /** maximum spread between flow and flue gas temperature (parameter A7) */
+  @unit("K")
+  FlowFlueGasSpreadMax: UCH;
+
+  /** maximum rise of the flow temperature (parameter A9) */
+  @values(_supplyGradientGa)
+  @unit("K/s")
+  SupplyGradientMax: U1L;
+
+  /** manufacturer parameter A12 of the vendor tool, 0 or 1, meaning not established */
+  ParameterA12: BI2;
+
+  /** O2 correction, lower range (parameter P72) */
+  @values(_o2CorrectionLowGa)
+  @unit("%")
+  O2CorrectionLow: BI4_4;
+
+  /** function of the output MFA (parameter P13) */
+  @values(_outputFunctionGa)
+  FunctionMFA: BI0_4;
+
+  /** function of the output VA (parameter P14) */
+  @values(_outputFunctionGa)
+  FunctionVA: BI4_4;
 }

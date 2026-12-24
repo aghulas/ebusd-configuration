@@ -1053,7 +1053,7 @@ room sensor correction: Correctie ruimtetemperatuursensor
 solar controller error bits: Foutbits zonneregelaar
 "solar controller error bits; hypothesis, not established": "Foutbits zonneregelaar; hypothese, niet vastgesteld"
 
-# stored settings of the WTC-A automat 12.00, proposed 2026-12-24, not yet accepted
+# stored settings of the WTC-A automats 12.00 and 03.06, proposed 2026-12-24, not yet accepted
 "O2 correction (parameter P39)": "O2-correctie (parameter P39)"
 "O2 correction, lower range (parameter P72)": "O2-correctie, onderste bereik (parameter P72)"
 "boiler rating at ignition (parameter A8)": "ketelvermogen bij ontsteking (parameter A8)"
@@ -1070,3 +1070,6 @@ solar controller error bits: Foutbits zonneregelaar
 "heating-specialist parameters P15, P17, P18, P20, P22, P23, P35, P44, P53 and A13, EEPROM 0x28 to 0x33": "parameters van het vakmanmenu P15, P17, P18, P20, P22, P23, P35, P44, P53 en A13, EEPROM 0x28 tot 0x33"
 "heating-specialist parameters P13, P14, P30, P33, P70, P72, A7, A8, A9 and A12, EEPROM 0x34 to 0x3c": "parameters van het vakmanmenu P13, P14, P30, P33, P70, P72, A7, A8, A9 en A12, EEPROM 0x34 tot 0x3c"
 "heating-specialist parameter P71, EEPROM 0x19": "parameter van het vakmanmenu P71, EEPROM 0x19"
+"heating-specialist parameters P11, P21, P40 and P71, EEPROM 0x19 to 0x24": "parameters van het vakmanmenu P11, P21, P40 en P71, EEPROM 0x19 tot 0x24"
+"heating-specialist parameters P22, P39, P44 and P45, EEPROM 0x22 to 0x2d": "parameters van het vakmanmenu P22, P39, P44 en P45, EEPROM 0x22 tot 0x2d"
+"heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "parameters van het vakmanmenu P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 en A13, EEPROM 0x30 tot 0x3b; hypothese, niet vastgesteld"

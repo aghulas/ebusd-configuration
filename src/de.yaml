@@ -4912,7 +4912,7 @@ room sensor correction: Raumfühlerkorrektur
 solar controller error bits: Fehlerbits Solarregler
 "solar controller error bits; hypothesis, not established": "Fehlerbits Solarregler; Hypothese, nicht belegt"
 
-# stored settings of the WTC-A automat 12.00, proposed 2026-12-24, not yet accepted
+# stored settings of the WTC-A automats 12.00 and 03.06, proposed 2026-12-24, not yet accepted
 "O2 correction (parameter P39)": "O2-Korrektur (Parameter P39)"
 "O2 correction, lower range (parameter P72)": "O2-Korrektur, unterer Bereich (Parameter P72)"
 "boiler rating at ignition (parameter A8)": "Kesselleistung bei Zündung (Parameter A8)"
@@ -4929,3 +4929,6 @@ solar controller error bits: Fehlerbits Solarregler
 "heating-specialist parameters P15, P17, P18, P20, P22, P23, P35, P44, P53 and A13, EEPROM 0x28 to 0x33": "Parameter der Fachmann-Ebene P15, P17, P18, P20, P22, P23, P35, P44, P53 und A13, EEPROM 0x28 bis 0x33"
 "heating-specialist parameters P13, P14, P30, P33, P70, P72, A7, A8, A9 and A12, EEPROM 0x34 to 0x3c": "Parameter der Fachmann-Ebene P13, P14, P30, P33, P70, P72, A7, A8, A9 und A12, EEPROM 0x34 bis 0x3c"
 "heating-specialist parameter P71, EEPROM 0x19": "Parameter der Fachmann-Ebene P71, EEPROM 0x19"
+"heating-specialist parameters P11, P21, P40 and P71, EEPROM 0x19 to 0x24": "Parameter der Fachmann-Ebene P11, P21, P40 und P71, EEPROM 0x19 bis 0x24"
+"heating-specialist parameters P22, P39, P44 and P45, EEPROM 0x22 to 0x2d": "Parameter der Fachmann-Ebene P22, P39, P44 und P45, EEPROM 0x22 bis 0x2d"
+"heating-specialist parameters P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 and A13, EEPROM 0x30 to 0x3b; hypothesis, not established": "Parameter der Fachmann-Ebene P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12 und A13, EEPROM 0x30 bis 0x3b; Hypothese, nicht belegt"
