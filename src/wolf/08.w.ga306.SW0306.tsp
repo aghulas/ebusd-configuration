@@ -224,9 +224,9 @@ namespace ga306 {
   // --- Info values I40 and I41 (50 00, area 3), read only ---
   // Twelve bytes from 0xf0. Bytes 5 and 6 are I40 high byte first, byte 7 is I41: 699 starts
   // and 237 h, then 700 and 238, each as the panel showed them, and 861 and 210 on an earlier
-  // day. Both count since a reset, so the starts can be lower on a later day. The reporter's own
-  // file gives 0 to 999 for I40; a value of I41 above 255, a wrap of the byte or a higher
-  // byte elsewhere, was never seen.
+  // day. Both count since a reset, so the starts can be lower on a later day. On SW0306, the panel
+  // showed 255 h for byte 0xff. Consecutive polls showed I41 going from 255 to 0 while
+  // I40 stayed at 863. Use U1L to preserve the full byte, including 0xff.
 
   /** burner starts and hours since reset (info values I40 and I41), area 3 from 0xf0 */
   @inherit(memr)
@@ -242,6 +242,16 @@ namespace ga306 {
     "50 00 68 b3 f0",
     "00 03 ff 35 03 02 bc ee 30 3c 00 ff 00"
   )
+  @Ebus.example(
+    "I40 841 and I41 255 h (0xff confirmed on the panel)",
+    "50 00 68 b3 f0",
+    "00 03 ff 35 03 03 49 ff 36 0f 00 ff 00"
+  )
+  @Ebus.example(
+    "I40 863 and I41 0 h after rollover",
+    "50 00 68 b3 f0",
+    "00 ff ff 36 03 03 5f 00 0a ff 00 ff 00"
+  )
   model Counters {
     @maxLength(4)
     ign1: IGN;
@@ -251,7 +261,7 @@ namespace ga306 {
 
     /** burner operating hours since reset (info value I41) */
     @unit("h")
-    BurnerHours: UCH;
+    BurnerHours: U1L;
 
     @maxLength(5)
     ign2: IGN;
