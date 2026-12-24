@@ -96,8 +96,8 @@ Sun = { en = "Sunday", fr = "dimanche", de = "Sonntag", nl = "zondag", pl = "Nie
 # lists of hypothesis messages, as the vendor service tool's forms name them; provisional
 StandbyFrostProtection = { en = "Standby with frost protection", fr = "Veille avec protection hors-gel", de = "Standby mit Frostschutz", nl = "Stand-by met vorstbeveiliging", pl = "Czuwanie z ochroną przed zamarzaniem", it = "Standby con protezione antigelo" }
 SetbackLevel = { en = "Setback level", fr = "Niveau réduit", de = "Absenkniveau", nl = "Verlaagd niveau", pl = "Poziom obniżony", it = "Livello ridotto", provisional = true }
-HeatSourceLock = { en = "Heat source lock", fr = "Blocage du générateur", de = "Wärmeerzeugersperre", nl = "Blokkering warmteopwekker", pl = "Blokada źródła ciepła", it = "Blocco del generatore di calore", provisional = true }
-CirculationRequest = { en = "Circulation request", fr = "Demande de bouclage", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo", provisional = true }
+HeatSourceLock = { en = "Heat source lock", fr = "Blocage du générateur", de = "Wärmeerzeugersperre", nl = "Blokkering warmteopwekker", pl = "Blokada źródła ciepła", it = "Blocco del generatore di calore" }
+CirculationRequest = { en = "Circulation request", fr = "Demande de bouclage", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo" }
 Present = { en = "Present", fr = "Présent", de = "Anwesend", nl = "Aanwezig", pl = "Obecny", it = "Presente", provisional = true }
 Absent = { en = "Absent", fr = "Absent", de = "Abwesend", nl = "Afwezig", pl = "Nieobecny", it = "Assente", provisional = true }
 NormalLevel = { en = "Normal level", fr = "Niveau normal", de = "Normalniveau", nl = "Normaal niveau", pl = "Poziom normalny", it = "Livello normale", provisional = true }
