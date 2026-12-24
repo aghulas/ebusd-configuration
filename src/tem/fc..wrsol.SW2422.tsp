@@ -12,9 +12,10 @@ namespace Tem;
 // Values are read from the controller's RAM with service 09 00 (two bytes, low byte first).
 // From the vendor document "Implementierte eBUS-Befehle der Weishaupt-Geräte", chapter 11
 // (RAM map for internal version 2.40). The shared values follow the SW2522 layout with
-// address shifts. SolarLeistung1 and ErrorBits below answered zero at fc on SW2422: hypotheses
-// (h442, h443 of the workbench), hidden from a client without the level NOT_YET_CONFIRMED. The
-// other values were not compared with the display of a unit with software 2422.
+// address shifts. The scale of CollectorPower was found on a unit with software 2422, against its yield
+// counters. ErrorBits answered only zero there: a hypothesis (h443 of the workbench), hidden from
+// a client without the level NOT_YET_CONFIRMED. No value was compared with the display of a unit
+// with software 2422.
 // The shared names expose one circuit on either version. The namespace has its own name
 // because TypeSpec merges namespaces of one name. Read only. Evidence: sol-identification.
 namespace wrsol_SW2422 {
@@ -68,14 +69,15 @@ namespace wrsol_SW2422 {
     value: UIN;
   }
 
-  // Read as zero only. The unit is open: the vendor's map says kW, another owner's file reads the
-  // word times ten, the WRSol 2.0 holds tenths of a kW. A non-zero read beside the display settles it.
-  /** collector power raw value; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
+  /** collector power */
+  // SolarLeistung1. Tenths of a kW, as on the WRSol 2.0 (the vendor's map says kW): the power
+  // added up over two periods gives the increase of both yield counters (third-party data,
+  // 2026-12-24). A few raw values of 65508 and above, with the pump stopped, are not explained.
   @inherit(r)
   @ext(0x36, 0xf5, 0x02)
-  model CollectorPowerRaw {
-    /** collector power raw value */
+  model CollectorPower {
+    @unit("kW")
+    @divisor(10)
     value: UIN;
   }
 

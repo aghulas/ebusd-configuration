@@ -6317,16 +6317,6 @@ evidence = ["sol-identification"]
 
 [[entry]]
 circuits = ["wrsol"]
-message = "CollectorPowerRaw"
-kind = "live"
-menu = "info"
-label = { en = "Collector power raw value", fr = "Puissance capteurs brute", de = "Kollektorleistung (Rohwert)", nl = "Collectorvermogen (ruw)", pl = "Moc kolektora (surowa)", it = "Potenza collettore (grezza)" }
-status = "hypothesis"
-hypothesis = "h442"
-evidence = ["sol-identification"]
-
-[[entry]]
-circuits = ["wrsol"]
 message = "ErrorBits"
 kind = "state"
 menu = "info"

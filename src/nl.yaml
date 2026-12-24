@@ -1156,7 +1156,5 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: circulatieprogramma, zo
 "function of the output MFA1 (parameter P13)": "functie uitgang MFA1 (parameter P13)"
 
 room sensor correction: Correctie ruimtetemperatuursensor
-collector power raw value: Collectorvermogen (ruw)
-"collector power raw value; hypothesis, not established": "Collectorvermogen (ruw); hypothese, niet vastgesteld"
 solar controller error bits: Foutbits zonneregelaar
 "solar controller error bits; hypothesis, not established": "Foutbits zonneregelaar; hypothese, niet vastgesteld"
