@@ -1314,3 +1314,8 @@ solar controller error bits: Bity błędów regulatora solarnego
 "when a solar yield is used for the hot water; hypothesis, not established": "warunek wykorzystania uzysku solarnego do CWU; hipoteza, nieustalona"
 "use of a solar yield for the hot water": "wykorzystanie uzysku solarnego do CWU"
 "when a solar yield is used for the hot water": "warunek wykorzystania uzysku solarnego do CWU"
+"status of the third boiler": "stan trzeciego kotła"
+"status of the fourth boiler": "stan czwartego kotła"
+"burner load of the third boiler": "moc palnika trzeciego kotła"
+"burner load of the fourth boiler": "moc palnika czwartego kotła"
+"flame signal (info value i32)": "sygnał płomienia (wartość informacyjna i32)"

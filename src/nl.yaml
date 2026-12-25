@@ -1324,3 +1324,8 @@ solar controller error bits: Foutbits zonneregelaar
 "when a solar yield is used for the hot water; hypothesis, not established": "voorwaarde voor het gebruik van een zonneopbrengst voor het warm water; hypothese, niet vastgesteld"
 "use of a solar yield for the hot water": "gebruik van een zonneopbrengst voor het warm water"
 "when a solar yield is used for the hot water": "voorwaarde voor het gebruik van een zonneopbrengst voor het warm water"
+"status of the third boiler": "status van de derde condensatieketel"
+"status of the fourth boiler": "status van de vierde condensatieketel"
+"burner load of the third boiler": "brandervermogen van de derde condensatieketel"
+"burner load of the fourth boiler": "brandervermogen van de vierde condensatieketel"
+"flame signal (info value i32)": "vlamsignaal (installatiewaarde i32)"

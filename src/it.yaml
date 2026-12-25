@@ -1314,3 +1314,8 @@ solar controller error bits: Bit di errore regolatore solare
 "when a solar yield is used for the hot water; hypothesis, not established": "condizione di utilizzo di un apporto solare per l'acqua calda; ipotesi, non accertata"
 "use of a solar yield for the hot water": "utilizzo di un apporto solare per l'acqua calda"
 "when a solar yield is used for the hot water": "condizione di utilizzo di un apporto solare per l'acqua calda"
+"status of the third boiler": "stato della terza caldaia"
+"status of the fourth boiler": "stato della quarta caldaia"
+"burner load of the third boiler": "potenza bruciatore della terza caldaia"
+"burner load of the fourth boiler": "potenza bruciatore della quarta caldaia"
+"flame signal (info value i32)": "segnale di fiamma (valore info i32)"

@@ -5182,3 +5182,8 @@ solar controller error bits: Fehlerbits Solarregler
 "when a solar yield is used for the hot water; hypothesis, not established": "Bedingung für die Nutzung eines Solarertrags für das Warmwasser; Hypothese, nicht belegt"
 "use of a solar yield for the hot water": "Nutzung eines Solarertrags für das Warmwasser"
 "when a solar yield is used for the hot water": "Bedingung für die Nutzung eines Solarertrags für das Warmwasser"
+"status of the third boiler": "Status des dritten Brennwertgeräts"
+"status of the fourth boiler": "Status des vierten Brennwertgeräts"
+"burner load of the third boiler": "Brennerleistung des dritten Brennwertgeräts"
+"burner load of the fourth boiler": "Brennerleistung des vierten Brennwertgeräts"
+"flame signal (info value i32)": "Flammensignal (Anlagenwert i32)"

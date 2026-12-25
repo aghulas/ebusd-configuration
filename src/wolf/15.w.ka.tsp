@@ -150,6 +150,37 @@ namespace ka {
   @inherit(up2)
   model Boiler2Power is Power;
 
+  // Boilers C and D (masters 0x33 and 0x73): the telegrams of the first two, by the address tables. None is on
+  // record. Available only where the boiler answered the scan. Evidence: mixed-cascades.
+
+  /** status of the third boiler */
+  @passive
+  @qq(0x33)
+  @zz(0x10)
+  @conditionExt(Id.Id.mf, 0x38, "80")
+  model Boiler3Status is Wolf.Status;
+
+  /** burner load of the third boiler */
+  @passive
+  @qq(0x33)
+  @zz(0x10)
+  @conditionExt(Id.Id.mf, 0x38, "80")
+  model Boiler3Power is Power;
+
+  /** status of the fourth boiler */
+  @passive
+  @qq(0x73)
+  @zz(0x10)
+  @conditionExt(Id.Id.mf, 0x78, "80")
+  model Boiler4Status is Wolf.Status;
+
+  /** burner load of the fourth boiler */
+  @passive
+  @qq(0x73)
+  @zz(0x10)
+  @conditionExt(Id.Id.mf, 0x78, "80")
+  model Boiler4Power is Power;
+
   /** error status, 0 when no error is pending */
   @ext(0x5c, 0x01, 0x00)
   @Ebus.example("value 0", "50 22 5c 01 00", "00 00")
