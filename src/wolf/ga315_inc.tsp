@@ -24,12 +24,13 @@ namespace Ga315_inc {
   // --- Heating-specialist parameters in EEPROM (50 00, area 2), read only ---
   // The vendor tool's table for this software starts the block at 0x17 and ends it with a check
   // byte at 0x3c, computed as on the WTC-GB; a dump of one WTC 25-A from 0x00 confirms that byte.
-  // Only P20, P30, P31, P36, P37, P41, P42 and P43 were compared with the display. The place and the
-  // coding of the others are those of the vendor tool: on a simulated 03.15 automat with the dump of
-  // that WTC 25-A, and with two more sets of bytes, it showed each of them as predicted. They stand
+  // Compared with that boiler's display: P20, P30, P31, P36, P37, P41, P42 and P43. Two more WTC 25-A, beside their
+  // panels or recorded settings, add P11, P13 to P15, P17, P21 to P23, P32 to P35, P38 to P40, P45, P50 to P53, P70 and
+  // P72. Not compared: P18, P44, P71, A7, A8, A9, A12, A13. The place and the coding are those of the vendor tool: on a
+  // simulated 03.15 automat with the dump of that WTC 25-A, and with two more sets of bytes, it showed each as predicted. They stand
   // after the fields a message had before, so that those keep their position; what lies in front
   // of them is read by InstallerParameters15 and 16. The requests df b2 1b, e3 b2 27 and f7 b2 33
-  // were seen answered by that boiler, the others were not.
+  // were seen answered by that boiler, all the requests of this block by a third one.
   // P31 at 0x17, the first byte of the block. It equalled the display (44 °C) on that boiler,
   // where a room-led control moves P31 several times a day, so it may change between reads.
   // This four-byte request was not sent by the reporter, whose dump does not say how it was read.
