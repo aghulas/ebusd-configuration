@@ -432,6 +432,28 @@ type = "room"
 circuits = ["fs4"]
 label = { en = "Heating circuit 4", fr = "Circuit de chauffage 4", de = "Heizkreis 4", nl = "Stookkring 4", pl = "Obieg grzewczy 4", it = "Circuito di riscaldamento 4" }
 
+# Circuits 5 to 8 at the room-unit addresses 3c, 7c, fc, 24: labels in the pattern of circuit 4, provisional: not yet read
+# by the owner. Evidence: room-units-5-to-8.
+[devices.room5]
+type = "room"
+circuits = ["fs5"]
+label = { en = "Heating circuit 5", fr = "Circuit de chauffage 5", de = "Heizkreis 5", nl = "Stookkring 5", pl = "Obieg grzewczy 5", it = "Circuito di riscaldamento 5" }
+
+[devices.room6]
+type = "room"
+circuits = ["fs6"]
+label = { en = "Heating circuit 6", fr = "Circuit de chauffage 6", de = "Heizkreis 6", nl = "Stookkring 6", pl = "Obieg grzewczy 6", it = "Circuito di riscaldamento 6" }
+
+[devices.room7]
+type = "room"
+circuits = ["fs7"]
+label = { en = "Heating circuit 7", fr = "Circuit de chauffage 7", de = "Heizkreis 7", nl = "Stookkring 7", pl = "Obieg grzewczy 7", it = "Circuito di riscaldamento 7" }
+
+[devices.room8]
+type = "room"
+circuits = ["fs8"]
+label = { en = "Heating circuit 8", fr = "Circuit de chauffage 8", de = "Heizkreis 8", nl = "Stookkring 8", pl = "Obieg grzewczy 8", it = "Circuito di riscaldamento 8" }
+
 # WRSol 2.0 solar controller (tem/15..wrsol.SW2522, manufacturer TEM; from 3.4.0): its own type.
 # Circuit wrsol from 3.7.0, sol up to 3.6.x (every entry below names its sol message in
 # renamed_from): sol did not say which solar device, and a Kromschröder WCM-SOL module answers at
@@ -4132,7 +4154,7 @@ hypothesis = "h494"
 evidence = ["automat-statistics-inventory", "bc-fault-counters"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "LegionellaSolar"
 kind = "setting"
 menu = "settings"
@@ -4142,7 +4164,7 @@ hypothesis = "h495"
 evidence = ["remaining-automat-memory"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "CircWithLegionella"
 kind = "setting"
 menu = "settings"
@@ -4162,7 +4184,7 @@ hypothesis = "h497"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SolarYieldDHW"
 kind = "setting"
 menu = "settings"
@@ -4172,7 +4194,7 @@ hypothesis = "h531"
 evidence = ["legionella-solar-circulation-2026-12-25"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SolarYieldDHWCondition"
 kind = "setting"
 menu = "settings"
@@ -6442,7 +6464,7 @@ hypothesis = "h422"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4", "em2", "em3"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8", "em2", "em3"]
 message = "DHWSwitchDiff"
 kind = "setting"
 menu = "settings"
@@ -6518,7 +6540,7 @@ hypothesis = "h441"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWSetpointEnable"
 kind = "state"
 menu = "info"
@@ -6528,7 +6550,7 @@ hypothesis = "h432"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWCircuit"
 kind = "state"
 menu = "info"
@@ -6538,7 +6560,7 @@ hypothesis = "h433"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "LegionellaStartTime"
 kind = "setting"
 menu = "settings"
@@ -6546,7 +6568,7 @@ label = { en = "Legionella start time", fr = "Heure anti-légionelle", de = "Leg
 evidence = ["legionella-start-time-room-units", "register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "Presence"
 kind = "state"
 menu = "info"
@@ -7937,7 +7959,7 @@ evidence = ["sol-identification"]
 # heating module answers at 1c and only the messages of its part are read (wtc60-sw1200-third-party-log).
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SolarSetpointReduction"
 kind = "setting"
 menu = "settings"
@@ -7945,7 +7967,7 @@ label = { en = "Setpoint reduction with solar yield", fr = "Abaissement de consi
 evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "PowerDemand"
 kind = "live"
 menu = "info"
@@ -7954,7 +7976,7 @@ fields = "powerdemand_fs"
 evidence = ["heat-demand", "on-site-displays-2026-11-29", "service-tool-pass-2026-11-29", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "HeatDemandTemp"
 kind = "live"
 menu = "info"
@@ -7962,7 +7984,7 @@ label = { en = "Requested flow temperature", fr = "Température de départ deman
 evidence = ["room-units-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SupplyHCSetTemp"
 kind = "live"
 menu = "info"
@@ -7970,7 +7992,7 @@ label = { en = "Flow setpoint", fr = "Consigne de température départ", de = "V
 evidence = ["room-units-reads", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "OutsideTemp"
 kind = "live"
 menu = "info"
@@ -7978,7 +8000,7 @@ label = { en = "Outside temperature", fr = "Température extérieure", de = "Au�
 evidence = ["room-units-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "OutsideWeightedTemp"
 kind = "live"
 menu = "info"
@@ -7986,7 +8008,7 @@ label = { en = "Weighted outside temperature", fr = "Température extérieure po
 evidence = ["room-units-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "RoomSetpointTemp"
 kind = "live"
 menu = "info"
@@ -7994,7 +8016,7 @@ label = { en = "Room setpoint in effect", fr = "Consigne d'ambiance en vigueur",
 evidence = ["survey-reads", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "OutsideMixedTemp"
 kind = "live"
 menu = "info"
@@ -8003,7 +8025,7 @@ evidence = ["survey-reads", "larger-cascades"]
 absent = -100.0
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "HeatingCircuitType"
 kind = "setting"
 menu = "control"
@@ -8011,7 +8033,7 @@ label = { en = "Heating circuit type", fr = "Type de circuit de chauffage", de =
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ReducedOperation"
 kind = "setting"
 menu = "control"
@@ -8019,7 +8041,7 @@ label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Abse
 evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "BuildingConstruction"
 kind = "setting"
 menu = "control"
@@ -8027,7 +8049,7 @@ label = { en = "Building construction", fr = "Type de construction", de = "Bauwe
 evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "raw-probe-2026-12-16", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "OperatingMode"
 kind = "setting"
 menu = "settings"
@@ -8035,7 +8057,7 @@ label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsar
 evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29", "larger-cascades", "vendor-tool-against-new-data", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "VersionMajor"
 kind = "diagnostic"
 menu = "info"
@@ -8043,7 +8065,7 @@ label = { en = "Software version, major part", fr = "Version du logiciel, partie
 evidence = ["survey-reads", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "VersionMinor"
 kind = "diagnostic"
 menu = "info"
@@ -8051,7 +8073,7 @@ label = { en = "Software version, minor part", fr = "Version du logiciel, partie
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWLoadingPriority"
 kind = "setting"
 menu = "settings"
@@ -8059,7 +8081,7 @@ label = { en = "Hot water priority (stored)", fr = "Priorité ECS (mémorisée)"
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWSetbackTemp"
 kind = "setting"
 menu = "settings"
@@ -8067,7 +8089,7 @@ label = { en = "Reduced hot water setpoint (stored)", fr = "Consigne ECS réduit
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWMaxTemp"
 kind = "setting"
 menu = "settings"
@@ -8075,7 +8097,7 @@ label = { en = "Maximum hot water temperature (stored)", fr = "Température ECS 
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWLegionellaDay"
 kind = "setting"
 menu = "settings"
@@ -8083,7 +8105,7 @@ label = { en = "Legionella day (stored)", fr = "Jour anti-légionelle (mémoris�
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "LegionellaCirculationTime"
 kind = "setting"
 menu = "settings"
@@ -8091,7 +8113,7 @@ label = { en = "Circulation time with legionella (stored)", fr = "Temps de circu
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "HistorySelector"
 renamed_from = "{circuit}/ErrorId"
 kind = "diagnostic"
@@ -8100,7 +8122,7 @@ label = { en = "History selector (entry shown)", fr = "Sélecteur de l'historiqu
 evidence = ["survey-reads", "vendor-tool-write-tests-2026-12-19", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ErrorCode"
 kind = "diagnostic"
 menu = "info"
@@ -8108,7 +8130,7 @@ label = { en = "Fault code of the entry", fr = "Code défaut de l'entrée", de =
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ErrorType"
 kind = "diagnostic"
 menu = "info"
@@ -8116,7 +8138,7 @@ label = { en = "Fault type of the entry", fr = "Type de défaut de l'entrée", d
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ErrorDevice"
 kind = "diagnostic"
 menu = "info"
@@ -8124,7 +8146,7 @@ label = { en = "Origin of the entry", fr = "Origine du défaut de l'entrée", de
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ErrorMinute"
 kind = "diagnostic"
 menu = "info"
@@ -8132,7 +8154,7 @@ label = { en = "Fault minute", fr = "Minute du défaut", de = "Minute des Fehler
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ErrorHour"
 kind = "diagnostic"
 menu = "info"
@@ -8140,7 +8162,7 @@ label = { en = "Fault hour", fr = "Heure du défaut", de = "Stunde des Fehlers",
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ErrorDay"
 kind = "diagnostic"
 menu = "info"
@@ -8148,7 +8170,7 @@ label = { en = "Fault day of the month", fr = "Jour du mois du défaut", de = "T
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ErrorMonth"
 kind = "diagnostic"
 menu = "info"
@@ -8156,7 +8178,7 @@ label = { en = "Fault month", fr = "Mois du défaut", de = "Monat des Fehlers", 
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ErrorYear"
 kind = "diagnostic"
 menu = "info"
@@ -8164,7 +8186,7 @@ label = { en = "Fault year", fr = "Année du défaut", de = "Jahr des Fehlers", 
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "LegionellaSetpoint"
 kind = "setting"
 menu = "settings"
@@ -8172,7 +8194,7 @@ label = { en = "Legionella setpoint (stored)", fr = "Consigne anti-légionelle (
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SummerTimeStartDay"
 kind = "setting"
 menu = "settings"
@@ -8180,7 +8202,7 @@ label = { en = "Summer time start, day", fr = "Début heure d'été, jour", de =
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SummerTimeStartMonth"
 kind = "setting"
 menu = "settings"
@@ -8188,7 +8210,7 @@ label = { en = "Summer time start, month", fr = "Début heure d'été, mois", de
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SummerTimeEndDay"
 kind = "setting"
 menu = "settings"
@@ -8196,7 +8218,7 @@ label = { en = "Summer time end, day", fr = "Fin heure d'été, jour", de = "Som
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SummerTimeEndMonth"
 kind = "setting"
 menu = "settings"
@@ -8204,7 +8226,7 @@ label = { en = "Summer time end, month", fr = "Fin heure d'été, mois", de = "S
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SystemDay"
 kind = "diagnostic"
 menu = "info"
@@ -8212,7 +8234,7 @@ label = { en = "Clock, day of the month", fr = "Horloge, jour du mois", de = "Uh
 evidence = ["raw-probe-2026-12-01", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SystemMonth"
 kind = "diagnostic"
 menu = "info"
@@ -8220,7 +8242,7 @@ label = { en = "Clock, month", fr = "Horloge, mois", de = "Uhr, Monat", nl = "Kl
 evidence = ["raw-probe-2026-12-01", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SystemYear"
 kind = "diagnostic"
 menu = "info"
@@ -8228,7 +8250,7 @@ label = { en = "Clock, year", fr = "Horloge, année", de = "Uhr, Jahr", nl = "Kl
 evidence = ["raw-probe-2026-12-01", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SystemHour"
 kind = "diagnostic"
 menu = "info"
@@ -8236,7 +8258,7 @@ label = { en = "Clock, hour", fr = "Horloge, heure", de = "Uhr, Stunde", nl = "K
 evidence = ["raw-probe-2026-12-01", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SystemMinute"
 kind = "diagnostic"
 menu = "info"
@@ -8244,7 +8266,7 @@ label = { en = "Clock, minute", fr = "Horloge, minute", de = "Uhr, Minute", nl =
 evidence = ["raw-probe-2026-12-01", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "RoomTemp"
 kind = "live"
 menu = "info"
@@ -8252,7 +8274,7 @@ label = { en = "Room temperature", fr = "Température ambiante", de = "Raumtempe
 evidence = ["room-units-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "InputH1Function"
 kind = "setting"
 menu = "settings"
@@ -8260,7 +8282,7 @@ label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion E
 evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "WTCDelay"
 kind = "setting"
 menu = "settings"
@@ -8268,7 +8290,7 @@ label = { en = "Boiler delay", fr = "Temporisation chaudière", de = "Verzögeru
 evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ScreedDryingFunction"
 kind = "setting"
 menu = "settings"
@@ -8276,7 +8298,7 @@ label = { en = "Screed drying", fr = "Séchage de chape", de = "Estrichtrocknung
 evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "CurrentStartOptimisation"
 kind = "live"
 menu = "info"
@@ -8284,7 +8306,7 @@ label = { en = "Current start optimisation", fr = "Optimisation d'enclenchement 
 evidence = ["start-optimisation-and-p32", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ErrorStatus"
 kind = "diagnostic"
 menu = "info"
@@ -8292,7 +8314,7 @@ label = { en = "Fault code", fr = "Code de défaut", de = "Störcode", nl = "Sto
 evidence = ["outputs-and-faults-history", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "RoomNormalTemp"
 kind = "setting"
 menu = "settings"
@@ -8300,7 +8322,7 @@ label = { en = "Normal room temperature", fr = "Température ambiante normale", 
 evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "RoomSetbackTemp"
 kind = "setting"
 menu = "settings"
@@ -8308,7 +8330,7 @@ label = { en = "Setback room temperature", fr = "Température ambiante réduite"
 evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "RoomFrostProtectionTemp"
 kind = "setting"
 menu = "settings"
@@ -8316,7 +8338,7 @@ label = { en = "Frost protection room temperature", fr = "Température ambiante 
 evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "GradientCurve"
 kind = "setting"
 menu = "settings"
@@ -8324,7 +8346,7 @@ label = { en = "Heating curve gradient", fr = "Pente de la courbe de chauffe", d
 evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SummerWinterChangeOverTemp"
 kind = "setting"
 menu = "settings"
@@ -8332,7 +8354,7 @@ label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de 
 evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SupplyMaxTemp"
 kind = "setting"
 menu = "flow"
@@ -8340,7 +8362,7 @@ label = { en = "Maximum flow temperature", fr = "Température de départ maximal
 evidence = ["settings-writes", "room-units-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SupplyMinTemp"
 kind = "setting"
 menu = "flow"
@@ -8348,7 +8370,7 @@ label = { en = "Minimum flow temperature", fr = "Température de départ minimal
 evidence = ["settings-writes", "room-units-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWSetpoint"
 kind = "setting"
 menu = "settings"
@@ -8356,7 +8378,7 @@ label = { en = "Hot water setpoint", fr = "Consigne de température ECS", de = "
 evidence = ["settings-writes", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "BoilerMCBoostTemp"
 kind = "setting"
 menu = "flow"
@@ -8364,7 +8386,7 @@ label = { en = "Boiler boost offset", fr = "Surélévation de température chaud
 evidence = ["settings-writes", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "SwitchOnRuntime"
 kind = "setting"
 menu = "control"
@@ -8372,7 +8394,7 @@ label = { en = "Optimised switch-on lead time", fr = "Durée d'anticipation de l
 evidence = ["settings-writes", "room-units-reads", "switchonruntime-quarter-hours", "service-tool-pass-2026-11-29", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "HolidayTempLevel"
 kind = "setting"
 menu = "settings"
@@ -8380,7 +8402,7 @@ label = { en = "Holiday temperature level", fr = "Niveau de température pendant
 evidence = ["choice-date-program-writes", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "ControlVariation"
 kind = "setting"
 menu = "control"
@@ -8388,7 +8410,7 @@ label = { en = "Control variation", fr = "Variante de régulation", de = "Regelv
 evidence = ["room-units-control-variation", "service-tool-control-variation-decouple-max", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "HolidayStartDay"
 kind = "setting"
 menu = "settings"
@@ -8396,7 +8418,7 @@ label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Ur
 evidence = ["holiday-dates", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "HolidayStartMonth"
 kind = "setting"
 menu = "settings"
@@ -8404,7 +8426,7 @@ label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "
 evidence = ["holiday-dates", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "HolidayStartYear"
 renamed_from = "{circuit}/HolidayStartThird"
 kind = "setting"
@@ -8413,7 +8435,7 @@ label = { en = "Holiday start year", fr = "Année de début des vacances", de = 
 evidence = ["holiday-dates", "on-site-displays-2026-11-29", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "HolidayEndDay"
 kind = "setting"
 menu = "settings"
@@ -8421,7 +8443,7 @@ label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubs
 evidence = ["holiday-dates", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "HolidayEndMonth"
 kind = "setting"
 menu = "settings"
@@ -8429,7 +8451,7 @@ label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlau
 evidence = ["holiday-dates", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "HolidayEndYear"
 renamed_from = "{circuit}/HolidayEndThird"
 kind = "setting"
@@ -8438,7 +8460,7 @@ label = { en = "Holiday end year", fr = "Année de fin des vacances", de = "Urla
 evidence = ["holiday-dates", "on-site-displays-2026-11-29", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "RoomSensorConfig"
 kind = "setting"
 menu = "control"
@@ -8446,7 +8468,7 @@ label = { en = "Room sensor", fr = "Sonde d'ambiance", de = "Raumfühler", nl = 
 evidence = ["ebusd-test-session-2026-12-18", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 pattern = "HCProgram(?P<p>1)(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
 count = 21
 kind = "program_slot"
@@ -8459,7 +8481,7 @@ fields = "slot"
 evidence = ["room-units-programs", "choice-date-program-writes", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 pattern = "HCProgram(?P<p>2)(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
 count = 21
 kind = "program_slot"
@@ -8472,7 +8494,7 @@ fields = "slot"
 evidence = ["room-units-programs", "choice-date-program-writes", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 pattern = "HCProgram(?P<p>3)(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
 count = 21
 kind = "program_slot"
@@ -8485,7 +8507,7 @@ fields = "slot"
 evidence = ["room-units-programs", "choice-date-program-writes", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 pattern = "DHWProgram(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
 count = 21
 kind = "program_slot"
@@ -8499,7 +8521,7 @@ fields = "slot"
 evidence = ["room-units-programs", "choice-date-program-writes", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs4"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 pattern = "CircProgram(?P<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?P<slot>[1-3])"
 count = 21
 kind = "program_slot"
@@ -8894,7 +8916,7 @@ source = "system manager manual 83258404, p. 66, menu Date; service tool form, r
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["fs1", "fs2", "fs3", "fs4", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "RoomNormalTemp"
 code = "P112"
 scheme = "wcm-fs-2"
@@ -8902,7 +8924,7 @@ source = "room unit and module manual 83277504, p. 32, menu Réglage#1; service 
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["fs1", "fs2", "fs3", "fs4", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "RoomSetbackTemp"
 code = "P113"
 scheme = "wcm-fs-2"
@@ -8910,7 +8932,7 @@ source = "room unit and module manual 83277504, p. 32, menu Réglage#1; service 
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["fs1", "fs2", "fs3", "fs4", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "RoomFrostProtectionTemp"
 code = "P118"
 scheme = "wcm-fs-2"
@@ -9709,7 +9731,7 @@ source = "room unit and module manual 83277504, p. 36 and p. 52-53, installer me
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["em2", "em3", "fs4", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["em2", "em3", "fs4", "fs5", "fs6", "fs7", "fs8", "em4", "em5", "em6", "em7", "em8"]
 message = "VersionMajor"
 code = "P341"
 scheme = "wcm-fs-2"
@@ -10011,7 +10033,7 @@ reason = "display"
 note = "P313 and P526 expected for the own circuit of a unit; these screens were not opened on the unit for circuit 3"
 
 [[vendor_open]]
-circuits = ["fs4", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8", "em4", "em5", "em6", "em7", "em8"]
 messages = ["GradientCurve", "SummerWinterChangeOverTemp"]
 reason = "display"
 note = "P117 and P119 expected, as on the unit for circuit 3 (service tool form, 3.7.0); no unit for circuits 4 to 8 was read"
@@ -10023,7 +10045,7 @@ reason = "mismatch"
 note = "571 (Variante ECS, 83258404 p. 94) is the hydraulic position of the hot-water tank, another register in the service tool's form; the direct-circuit menus have no hot-water priority"
 
 [[vendor_open]]
-circuits = ["fs2", "fs4", "em2", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs2", "fs4", "fs5", "fs6", "fs7", "fs8", "em2", "em4", "em5", "em6", "em7", "em8"]
 messages = ["OperatingMode"]
 reason = "display"
 note = "candidate P111: the service tool's form numbers register 274 111 for the unit's own circuit (fs1, fs3, em3 from 3.7.0) and gives no number for the second circuit of a unit for circuits 1 and 2, whose Réglage#2 (83277504 p. 32) has no mode; Fct Chauffage#2 of a module shows 111 (p. 98). A screen of that unit settles fs2 and em2"

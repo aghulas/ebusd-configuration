@@ -10,7 +10,7 @@ using Ebus.Str;
 
 namespace Wolf;
 
-// The room units of heating circuits 1 to 4 (35, 75, f5, 1c), written once. Each circuit file picks its
+// The room units of heating circuits 1 to 8 (35, 75, f5, 1c, 3c, 7c, fc, 24), written once. Each circuit file picks its
 // parts in a union: what differs between the units is the choice of parts, and the few messages left
 // in the circuit file. The parts are copied into the CSV of each circuit.
 

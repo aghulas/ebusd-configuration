@@ -5187,3 +5187,7 @@ solar controller error bits: Fehlerbits Solarregler
 "burner load of the third boiler": "Brennerleistung des dritten Brennwertgeräts"
 "burner load of the fourth boiler": "Brennerleistung des vierten Brennwertgeräts"
 "flame signal (info value i32)": "Flammensignal (Anlagenwert i32)"
+"heat demand of heating circuit 5, sent to master 0xf1 (the cascade manager where one is fitted)": "Wärmeanforderung des Heizkreises 5, an Master 0xf1 gesendet (den Kaskadenmanager, wo einer eingebaut ist)"
+"heat demand of heating circuit 6, sent to master 0xf1 (the cascade manager where one is fitted)": "Wärmeanforderung des Heizkreises 6, an Master 0xf1 gesendet (den Kaskadenmanager, wo einer eingebaut ist)"
+"heat demand of heating circuit 7, sent to master 0xf1 (the cascade manager where one is fitted)": "Wärmeanforderung des Heizkreises 7, an Master 0xf1 gesendet (den Kaskadenmanager, wo einer eingebaut ist)"
+"heat demand of heating circuit 8, sent to master 0xf1 (the cascade manager where one is fitted)": "Wärmeanforderung des Heizkreises 8, an Master 0xf1 gesendet (den Kaskadenmanager, wo einer eingebaut ist)"

@@ -1329,3 +1329,7 @@ solar controller error bits: Foutbits zonneregelaar
 "burner load of the third boiler": "brandervermogen van de derde condensatieketel"
 "burner load of the fourth boiler": "brandervermogen van de vierde condensatieketel"
 "flame signal (info value i32)": "vlamsignaal (installatiewaarde i32)"
+"heat demand of heating circuit 5, sent to master 0xf1 (the cascade manager where one is fitted)": "warmtevraag van stookkring 5, naar master 0xf1 gestuurd (de cascademanager, waar er een ingebouwd is)"
+"heat demand of heating circuit 6, sent to master 0xf1 (the cascade manager where one is fitted)": "warmtevraag van stookkring 6, naar master 0xf1 gestuurd (de cascademanager, waar er een ingebouwd is)"
+"heat demand of heating circuit 7, sent to master 0xf1 (the cascade manager where one is fitted)": "warmtevraag van stookkring 7, naar master 0xf1 gestuurd (de cascademanager, waar er een ingebouwd is)"
+"heat demand of heating circuit 8, sent to master 0xf1 (the cascade manager where one is fitted)": "warmtevraag van stookkring 8, naar master 0xf1 gestuurd (de cascademanager, waar er een ingebouwd is)"

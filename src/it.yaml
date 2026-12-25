@@ -1319,3 +1319,7 @@ solar controller error bits: Bit di errore regolatore solare
 "burner load of the third boiler": "potenza bruciatore della terza caldaia"
 "burner load of the fourth boiler": "potenza bruciatore della quarta caldaia"
 "flame signal (info value i32)": "segnale di fiamma (valore info i32)"
+"heat demand of heating circuit 5, sent to master 0xf1 (the cascade manager where one is fitted)": "richiesta di calore del circuito di riscaldamento 5, inviata al master 0xf1 (il gestore di cascata, dove installato)"
+"heat demand of heating circuit 6, sent to master 0xf1 (the cascade manager where one is fitted)": "richiesta di calore del circuito di riscaldamento 6, inviata al master 0xf1 (il gestore di cascata, dove installato)"
+"heat demand of heating circuit 7, sent to master 0xf1 (the cascade manager where one is fitted)": "richiesta di calore del circuito di riscaldamento 7, inviata al master 0xf1 (il gestore di cascata, dove installato)"
+"heat demand of heating circuit 8, sent to master 0xf1 (the cascade manager where one is fitted)": "richiesta di calore del circuito di riscaldamento 8, inviata al master 0xf1 (il gestore di cascata, dove installato)"

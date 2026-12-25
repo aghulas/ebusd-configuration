@@ -1319,3 +1319,7 @@ solar controller error bits: Bity błędów regulatora solarnego
 "burner load of the third boiler": "moc palnika trzeciego kotła"
 "burner load of the fourth boiler": "moc palnika czwartego kotła"
 "flame signal (info value i32)": "sygnał płomienia (wartość informacyjna i32)"
+"heat demand of heating circuit 5, sent to master 0xf1 (the cascade manager where one is fitted)": "zapotrzebowanie na ciepło obiegu grzewczego 5, wysyłane do mastera 0xf1 (menedżera kaskady, jeśli jest zamontowany)"
+"heat demand of heating circuit 6, sent to master 0xf1 (the cascade manager where one is fitted)": "zapotrzebowanie na ciepło obiegu grzewczego 6, wysyłane do mastera 0xf1 (menedżera kaskady, jeśli jest zamontowany)"
+"heat demand of heating circuit 7, sent to master 0xf1 (the cascade manager where one is fitted)": "zapotrzebowanie na ciepło obiegu grzewczego 7, wysyłane do mastera 0xf1 (menedżera kaskady, jeśli jest zamontowany)"
+"heat demand of heating circuit 8, sent to master 0xf1 (the cascade manager where one is fitted)": "zapotrzebowanie na ciepło obiegu grzewczego 8, wysyłane do mastera 0xf1 (menedżera kaskady, jeśli jest zamontowany)"
