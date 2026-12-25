@@ -350,6 +350,22 @@ type = "gas_boiler_a"
 circuits = ["ga12_4", "ga315_4"]
 label = { en = "Boiler 4 (WTC-A)", fr = "Chaudière 4 (WTC-A)", de = "Kessel 4 (WTC-A)", nl = "Ketel 4 (WTC-A)", pl = "Kocioł 4 (WTC-A)", it = "Caldaia 4 (WTC-A)" }
 
+# Boiler E (f8) of a cascade without a system manager. Labels provisional: not yet read by the owner. Evidence: boiler-e.
+[devices.boiler5]
+type = "boiler"
+circuits = ["bc5"]
+label = { en = "Boiler 5", fr = "Chaudière 5", de = "Kessel 5", nl = "Ketel 5", pl = "Kocioł 5", it = "Caldaia 5" }
+
+[devices.oil-boiler-5]
+type = "oil_boiler"
+circuits = ["ob_5"]
+label = { en = "Boiler 5 (WTC-OB)", fr = "Chaudière 5 (WTC-OB)", de = "Kessel 5 (WTC-OB)", nl = "Ketel 5 (WTC-OB)", pl = "Kocioł 5 (WTC-OB)", it = "Caldaia 5 (WTC-OB)" }
+
+[devices.gas-boiler-a-5]
+type = "gas_boiler_a"
+circuits = ["ga12_5", "ga315_5"]
+label = { en = "Boiler 5 (WTC-A)", fr = "Chaudière 5 (WTC-A)", de = "Kessel 5 (WTC-A)", nl = "Ketel 5 (WTC-A)", pl = "Kocioł 5 (WTC-A)", it = "Caldaia 5 (WTC-A)" }
+
 [devices.manager]
 type = "manager"
 circuits = ["ka", "em1"]
@@ -1697,7 +1713,7 @@ hypothesis = "h022"
 evidence = ["ebusd-test-session-2026-12-19"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatDHWDemand"
 kind = "diagnostic"
 menu = "process"
@@ -1708,7 +1724,7 @@ hypothesis = "h026"
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatHeatingRelease"
 kind = "diagnostic"
 menu = "process"
@@ -1719,7 +1735,7 @@ hypothesis = "h027"
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatFaultCode"
 kind = "diagnostic"
 menu = "process"
@@ -1730,7 +1746,7 @@ hypothesis = "h028"
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatDHWTemp"
 kind = "diagnostic"
 menu = "process"
@@ -1741,7 +1757,7 @@ hypothesis = "h029"
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatStandby"
 kind = "diagnostic"
 menu = "info"
@@ -1752,7 +1768,7 @@ hypothesis = "h031"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatDemandBits"
 kind = "diagnostic"
 menu = "info"
@@ -1763,7 +1779,7 @@ hypothesis = "h032"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatReleaseBits"
 kind = "diagnostic"
 menu = "info"
@@ -1774,7 +1790,7 @@ hypothesis = "h033"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatInputs"
 kind = "diagnostic"
 menu = "info"
@@ -1785,7 +1801,7 @@ hypothesis = "h034"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatChangeoverValve"
 kind = "diagnostic"
 menu = "info"
@@ -1796,7 +1812,7 @@ hypothesis = "h035"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatOutputs"
 kind = "diagnostic"
 menu = "info"
@@ -1807,7 +1823,7 @@ hypothesis = "h036"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatIgnition"
 kind = "diagnostic"
 menu = "info"
@@ -1818,7 +1834,7 @@ hypothesis = "h037"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSeparatorByte"
 kind = "diagnostic"
 menu = "info"
@@ -1829,7 +1845,7 @@ hypothesis = "h038"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatOutsideTemp"
 kind = "diagnostic"
 menu = "info"
@@ -1840,7 +1856,7 @@ hypothesis = "h039"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFlueGasTemp"
 kind = "diagnostic"
 menu = "info"
@@ -1851,7 +1867,7 @@ hypothesis = "h040"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSupplyTempB12"
 kind = "diagnostic"
 menu = "info"
@@ -1862,7 +1878,7 @@ hypothesis = "h041"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatBufferTemp"
 kind = "diagnostic"
 menu = "info"
@@ -1873,7 +1889,7 @@ hypothesis = "h042"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSupplyTemp"
 kind = "diagnostic"
 menu = "info"
@@ -1884,7 +1900,7 @@ hypothesis = "h043"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatIonisation"
 kind = "diagnostic"
 menu = "info"
@@ -1895,7 +1911,7 @@ hypothesis = "h445"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatGasSignal"
 kind = "diagnostic"
 menu = "info"
@@ -1906,7 +1922,7 @@ hypothesis = "h446"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFaultCode"
 kind = "diagnostic"
 menu = "info"
@@ -1917,7 +1933,7 @@ hypothesis = "h447"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatDHWTemp"
 kind = "diagnostic"
 menu = "info"
@@ -1928,7 +1944,7 @@ hypothesis = "h448"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSetpoints"
 kind = "diagnostic"
 menu = "info"
@@ -1939,7 +1955,7 @@ hypothesis = "h449"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFanSpeed"
 kind = "diagnostic"
 menu = "info"
@@ -1950,7 +1966,7 @@ hypothesis = "h450"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFanPWM"
 kind = "diagnostic"
 menu = "info"
@@ -1961,7 +1977,7 @@ hypothesis = "h451"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatStandby"
 kind = "diagnostic"
 menu = "info"
@@ -1972,7 +1988,7 @@ hypothesis = "h044"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatDemandBits"
 kind = "diagnostic"
 menu = "info"
@@ -1983,7 +1999,7 @@ hypothesis = "h045"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatReleaseBits"
 kind = "diagnostic"
 menu = "info"
@@ -1994,7 +2010,7 @@ hypothesis = "h046"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatInputs"
 kind = "diagnostic"
 menu = "info"
@@ -2005,7 +2021,7 @@ hypothesis = "h047"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatChangeoverValve"
 kind = "diagnostic"
 menu = "info"
@@ -2016,7 +2032,7 @@ hypothesis = "h048"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatOutputs"
 kind = "diagnostic"
 menu = "info"
@@ -2027,7 +2043,7 @@ hypothesis = "h049"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatIgnition"
 kind = "diagnostic"
 menu = "info"
@@ -2038,7 +2054,7 @@ hypothesis = "h050"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSeparatorByte"
 kind = "diagnostic"
 menu = "info"
@@ -2049,7 +2065,7 @@ hypothesis = "h051"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatOutsideTemp"
 kind = "diagnostic"
 menu = "info"
@@ -2060,7 +2076,7 @@ hypothesis = "h052"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFlueGasTemp"
 kind = "diagnostic"
 menu = "info"
@@ -2071,7 +2087,7 @@ hypothesis = "h053"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatBufferTemp"
 kind = "diagnostic"
 menu = "info"
@@ -2082,7 +2098,7 @@ hypothesis = "h054"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSupplyTemp"
 kind = "diagnostic"
 menu = "info"
@@ -2093,7 +2109,7 @@ hypothesis = "h055"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatIonisation"
 kind = "diagnostic"
 menu = "info"
@@ -2104,7 +2120,7 @@ hypothesis = "h452"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFaultCode"
 kind = "diagnostic"
 menu = "info"
@@ -2115,7 +2131,7 @@ hypothesis = "h453"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatDHWTemp"
 kind = "diagnostic"
 menu = "info"
@@ -2126,7 +2142,7 @@ hypothesis = "h454"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSetpoints"
 kind = "diagnostic"
 menu = "info"
@@ -2137,7 +2153,7 @@ hypothesis = "h455"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFanSpeed"
 kind = "diagnostic"
 menu = "info"
@@ -2148,7 +2164,7 @@ hypothesis = "h456"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFanPWM"
 kind = "diagnostic"
 menu = "info"
@@ -2170,7 +2186,7 @@ fields = "powerdemand"
 evidence = ["heat-demand", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "SupplyTemp"
 kind = "live"
 menu = "info_sensors"
@@ -2178,7 +2194,7 @@ label = { en = "Flow temperature (i35)", fr = "Température de départ (i35)", d
 evidence = ["bc-info-values", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "ReturnTemp"
 kind = "live"
 menu = "info_sensors"
@@ -2186,7 +2202,7 @@ label = { en = "Return temperature (i37)", fr = "Température retour (i37)", de 
 evidence = ["bc-info-values", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "FlueGasTemp"
 kind = "live"
 menu = "info_sensors"
@@ -2194,7 +2210,7 @@ label = { en = "Flue gas temperature (i31)", fr = "Température des fumées (i31
 evidence = ["bc-info-values", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "OutsideTemp"
 absent = -40.0
 kind = "live"
@@ -2203,7 +2219,7 @@ label = { en = "Outside temperature (i33)", fr = "Température extérieure (i33)
 evidence = ["bc-info-values", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "DHWTemp"
 absent = -40.0
 kind = "live"
@@ -2212,7 +2228,7 @@ label = { en = "Hot water temperature (i34)", fr = "Température ECS (i34)", de 
 evidence = ["bc-info-values", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "HydraulicSeparatorTemp"
 absent = -40.0
 kind = "live"
@@ -2229,7 +2245,7 @@ label = { en = "Flow temperature differential", fr = "Différentiel de températ
 evidence = ["start-optimisation-and-p32"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "SoftwareVersionCPU"
 kind = "diagnostic"
 menu = "info_system"
@@ -2238,7 +2254,7 @@ poll = "on_demand"
 evidence = ["bc-info-values", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "SoftwareVersionCUI"
 kind = "diagnostic"
 menu = "info_system"
@@ -2247,7 +2263,7 @@ poll = "on_demand"
 evidence = ["bc-info-values", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "BurnerServiceHours"
 kind = "counter"
 menu = "info_system"
@@ -2255,7 +2271,7 @@ label = { en = "Burner hours since the last service (i46)", fr = "Heures brûleu
 evidence = ["bc-counters", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Temperatures"
 kind = "live"
 menu = "process"
@@ -2265,7 +2281,7 @@ poll = "cyclic"
 evidence = ["bc-live-values", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Operation"
 kind = "live"
 menu = "process"
@@ -2275,7 +2291,7 @@ poll = "cyclic"
 evidence = ["bc-live-values", "bc-live-value-units", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "FanOperation"
 kind = "live"
 menu = "process"
@@ -2285,7 +2301,7 @@ poll = "cyclic"
 evidence = ["boiler-firing-values", "on-site-displays-2026-11-29", "bc-live-value-units", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Inputs"
 kind = "diagnostic"
 menu = "process"
@@ -2294,7 +2310,7 @@ fields = "inputs"
 evidence = ["automat-statistics-inventory", "service-tool-log", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Outputs"
 kind = "diagnostic"
 menu = "process"
@@ -2303,7 +2319,7 @@ fields = "outputs"
 evidence = ["automat-statistics-inventory", "boiler-firing-values", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Counters"
 kind = "counter"
 menu = "statistics"
@@ -2323,7 +2339,7 @@ alternate = { message = "Counters", field = "burnerhours", part = "whole" }
 evidence = ["register-survey-findings", "automat-statistics-inventory"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "EventCounters"
 kind = "counter"
 menu = "statistics"
@@ -2333,7 +2349,7 @@ poll = "on_demand"
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters1"
 kind = "setting"
 menu = "specialist"
@@ -2343,7 +2359,7 @@ poll = "on_demand"
 evidence = ["bc-installer-parameters", "on-site-displays-2026-11-29", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters2"
 kind = "setting"
 menu = "specialist"
@@ -2353,7 +2369,7 @@ poll = "on_demand"
 evidence = ["bc-installer-parameters", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters3"
 kind = "setting"
 menu = "specialist"
@@ -2363,7 +2379,7 @@ poll = "on_demand"
 evidence = ["bc-installer-parameters", "on-site-displays-2026-11-29", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters4"
 kind = "setting"
 menu = "specialist"
@@ -2373,7 +2389,7 @@ poll = "on_demand"
 evidence = ["bc-installer-parameters", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters5"
 kind = "setting"
 menu = "specialist"
@@ -2383,7 +2399,7 @@ poll = "on_demand"
 evidence = ["bc-installer-parameters", "on-site-displays-2026-11-29", "bc-parameter-block-check-byte", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "ManufacturerSettings1"
 kind = "diagnostic"
 menu = "specialist"
@@ -2393,7 +2409,7 @@ poll = "on_demand"
 evidence = ["boiler-manufacturer-settings", "ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "ManufacturerSettings2"
 kind = "diagnostic"
 menu = "specialist"
@@ -2403,7 +2419,7 @@ poll = "on_demand"
 evidence = ["boiler-manufacturer-settings", "ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters6"
 kind = "setting"
 menu = "specialist"
@@ -2413,7 +2429,7 @@ poll = "on_demand"
 evidence = ["bc-packed-parameters", "bc-installer-parameters", "on-site-displays-2026-11-29", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters7"
 kind = "setting"
 menu = "specialist"
@@ -2423,7 +2439,7 @@ poll = "on_demand"
 evidence = ["bc-packed-parameters", "bc-installer-parameters", "on-site-displays-2026-11-29", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters8"
 kind = "setting"
 menu = "specialist"
@@ -2433,7 +2449,7 @@ poll = "on_demand"
 evidence = ["bc-packed-parameters-simulator-2026-12-24", "bc-packed-parameters", "bc-installer-parameters", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters9"
 kind = "setting"
 menu = "specialist"
@@ -2443,7 +2459,7 @@ poll = "on_demand"
 evidence = ["bc-packed-parameters-simulator-2026-12-24", "bc-packed-parameters", "bc-installer-parameters", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 pattern = "FaultCounters(?P<n>[1-7])"
 count = 7
 kind = "counter"
@@ -2456,7 +2472,7 @@ poll = "on_demand"
 evidence = ["bc-fault-counters", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "FaultHistoryPointer"
 kind = "diagnostic"
 menu = "faults"
@@ -2466,7 +2482,7 @@ poll = "on_demand"
 evidence = ["bc-fault-history", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 pattern = "FaultHistorySlot(?P<n>[1-6])"
 count = 6
 kind = "diagnostic"
@@ -2484,7 +2500,7 @@ evidence = ["bc-fault-history", "larger-cascades"]
 # Labels accepted by the owner of the project on 2026-12-14 (codes from manual 83314005, p. 45).
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "SupplyTemp"
 kind = "live"
 menu = "info_sensors"
@@ -2492,7 +2508,7 @@ label = { en = "Flow temperature (i30)", fr = "Température de départ (i30)", d
 evidence = ["wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ReturnTemp"
 kind = "live"
 menu = "info_sensors"
@@ -2503,7 +2519,7 @@ evidence = ["wtc-ob-third-party-reads"]
 # the owner the same day.
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "SensorValues"
 kind = "live"
 menu = "info_sensors"
@@ -2515,7 +2531,7 @@ evidence = ["wtc-ob-third-party-reads", "wtc-ob-xram-reads", "ha-discovery-press
 # by the owner the same day.
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "PumpLoad"
 kind = "live"
 menu = "info_sensors"
@@ -2527,7 +2543,7 @@ evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
 # 2026-12-15, accepted by the owner the same day (evidence/terms.md).
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "Load"
 kind = "live"
 menu = "info"
@@ -2535,7 +2551,7 @@ label = { en = "Burner load (i11)", fr = "Puissance du brûleur (i11)", de = "Le
 evidence = ["wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "OutsideWeightedTemp"
 kind = "live"
 menu = "info"
@@ -2543,7 +2559,7 @@ label = { en = "Weighted outside temperature (i12)", fr = "Température extérie
 evidence = ["wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "HeatDemandTemp"
 kind = "live"
 menu = "info"
@@ -2551,7 +2567,7 @@ label = { en = "Flow setpoint (i13)", fr = "Consigne de température départ (i1
 evidence = ["wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FlueGasTemp"
 kind = "live"
 menu = "info_sensors"
@@ -2559,7 +2575,7 @@ label = { en = "Flue gas temperature (i31)", fr = "Température des fumées (i31
 evidence = ["wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "OutsideTemp"
 kind = "live"
 menu = "info_sensors"
@@ -2567,7 +2583,7 @@ label = { en = "Outside temperature (i33)", fr = "Température extérieure (i33)
 evidence = ["wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "DHWTemp"
 kind = "live"
 menu = "info_sensors"
@@ -2575,7 +2591,7 @@ label = { en = "Hot-water temperature (i34)", fr = "Température ECS (i34)", de 
 evidence = ["wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "PumpStatus"
 kind = "state"
 menu = "info"
@@ -2583,7 +2599,7 @@ label = { en = "Pump (register 466)", fr = "Circulateur (registre 466)", de = "P
 evidence = ["wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ErrorStatus"
 kind = "state"
 menu = "info"
@@ -2591,7 +2607,7 @@ label = { en = "Fault code", fr = "Code défaut", de = "Fehlercode", nl = "Foutc
 evidence = ["wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "SupplyMaxTemp"
 kind = "setting"
 menu = "specialist"
@@ -2611,7 +2627,7 @@ evidence = ["wtc-ob-third-party-reads"]
 # Parameters: labels proposed 2026-12-14, accepted by the owner 2026-12-14.
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FlueGasSafetyTemp"
 kind = "setting"
 menu = "specialist"
@@ -2620,7 +2636,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerLoadStage1"
 kind = "setting"
 menu = "specialist"
@@ -2629,7 +2645,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerLoadStage2"
 kind = "setting"
 menu = "specialist"
@@ -2638,7 +2654,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "WaterPressureMin"
 renamed_from = "ob/SystemPressureMin"
 kind = "setting"
@@ -2648,7 +2664,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table", "ha-discovery-pressure-names"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "PostPurgeTime"
 kind = "setting"
 menu = "specialist"
@@ -2657,7 +2673,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "IgnitionThreshold"
 kind = "setting"
 menu = "specialist"
@@ -2666,7 +2682,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FanSpeedStage2"
 kind = "setting"
 menu = "specialist"
@@ -2675,7 +2691,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FanSpeedStage1"
 kind = "setting"
 menu = "specialist"
@@ -2684,7 +2700,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "InstallerParameters1"
 kind = "setting"
 menu = "specialist"
@@ -2694,7 +2710,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "InstallerParameters2"
 kind = "setting"
 menu = "specialist"
@@ -2704,7 +2720,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "InstallerParameters3"
 kind = "setting"
 menu = "specialist"
@@ -2714,7 +2730,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "InstallerParameters4"
 kind = "setting"
 menu = "specialist"
@@ -2726,7 +2742,7 @@ evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 # Manufacturer parameters: labels proposed 2026-12-14, accepted by the owner 2026-12-14.
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA17"
 kind = "diagnostic"
 menu = "specialist"
@@ -2735,7 +2751,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA23"
 kind = "diagnostic"
 menu = "specialist"
@@ -2744,7 +2760,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA24"
 kind = "diagnostic"
 menu = "specialist"
@@ -2753,7 +2769,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA25"
 kind = "diagnostic"
 menu = "specialist"
@@ -2762,7 +2778,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA26"
 kind = "diagnostic"
 menu = "specialist"
@@ -2771,7 +2787,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA27"
 kind = "diagnostic"
 menu = "specialist"
@@ -2780,7 +2796,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA28"
 kind = "diagnostic"
 menu = "specialist"
@@ -2789,7 +2805,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA32"
 kind = "diagnostic"
 menu = "specialist"
@@ -2798,7 +2814,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA35"
 kind = "diagnostic"
 menu = "specialist"
@@ -2807,7 +2823,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA36"
 kind = "diagnostic"
 menu = "specialist"
@@ -2816,7 +2832,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA37"
 kind = "diagnostic"
 menu = "specialist"
@@ -2825,7 +2841,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA38"
 kind = "diagnostic"
 menu = "specialist"
@@ -2834,7 +2850,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA39"
 kind = "diagnostic"
 menu = "specialist"
@@ -2843,7 +2859,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA41"
 kind = "diagnostic"
 menu = "specialist"
@@ -2852,7 +2868,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA43"
 kind = "diagnostic"
 menu = "specialist"
@@ -2864,7 +2880,7 @@ evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 # owner the same day.
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "OperatingStatistics1"
 kind = "counter"
 menu = "statistics"
@@ -2874,7 +2890,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics", "report-issue-9"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "OperatingStatistics2"
 kind = "counter"
 menu = "statistics"
@@ -2889,7 +2905,7 @@ evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
 # read. The metadata file publishes them under `alternates`, not `messages`.
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerStartsRemainder"
 kind = "counter"
 menu = "statistics"
@@ -2899,7 +2915,7 @@ alternate = { message = "OperatingStatistics2", field = "burnerstarts", part = "
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerStartsThousands"
 kind = "counter"
 menu = "statistics"
@@ -2909,7 +2925,7 @@ alternate = { message = "OperatingStatistics2", field = "burnerstarts", part = "
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerHoursRemainder"
 kind = "counter"
 menu = "statistics"
@@ -2919,7 +2935,7 @@ alternate = { message = "OperatingStatistics1", field = "burnerhours", part = "r
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerHoursThousands"
 kind = "counter"
 menu = "statistics"
@@ -2929,7 +2945,7 @@ alternate = { message = "OperatingStatistics1", field = "burnerhours", part = "t
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "OilConsumptionThousands"
 kind = "counter"
 menu = "statistics"
@@ -2939,7 +2955,7 @@ alternate = { message = "OperatingStatistics1", field = "oilconsumption", part =
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "OilConsumptionRemainder"
 kind = "counter"
 menu = "statistics"
@@ -2949,7 +2965,7 @@ alternate = { message = "OperatingStatistics1", field = "oilconsumption", part =
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerServiceHours"
 kind = "counter"
 menu = "statistics"
@@ -2969,7 +2985,7 @@ alternate = { message = "Status", field = "operatingphase", part = "whole" }
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob_2", "ob_3", "ob_4"]
+circuits = ["ob_2", "ob_3", "ob_4", "ob_5"]
 message = "OperatingPhaseRegister"
 kind = "state"
 menu = "info"
@@ -2988,7 +3004,7 @@ alternate = { message = "Status", field = "flame", part = "whole" }
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob_2", "ob_3", "ob_4"]
+circuits = ["ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FlameSignal"
 kind = "state"
 menu = "info"
@@ -2997,7 +3013,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-18b-owner-reads", "mixed-cascades"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "SupplyTempRegister"
 kind = "live"
 menu = "info_sensors"
@@ -3007,7 +3023,7 @@ alternate = { message = "SupplyTemp", field = "value", part = "whole" }
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounters12"
 kind = "counter"
 menu = "statistics"
@@ -3017,7 +3033,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultHistoryPointer"
 kind = "diagnostic"
 menu = "faults"
@@ -3030,7 +3046,7 @@ evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics"]
 # Each entry is read in two telegrams: FaultHistoryEntry<n>Values holds bytes 4 to 15 of entry n
 # and is part of it (part_of), not a member of the group of its own.
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 pattern = "FaultHistoryEntry(?P<n>[1-9]|1[0-6])"
 count = 16
 kind = "diagnostic"
@@ -3045,7 +3061,7 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob-history-statistics", "report-issue-9"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 pattern = "FaultHistoryEntry(?P<n>[1-9]|1[0-6])Values"
 count = 16
 kind = "diagnostic"
@@ -3072,7 +3088,7 @@ fields = "ga_status"
 evidence = ["wtc45a-third-party-data", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads", "boiler-status-byte6", "wtc15a-sw1200-third-party-reads"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "InstallerParameters"
 kind = "setting"
 menu = "specialist"
@@ -3081,7 +3097,7 @@ fields = "ga12_installerparameters"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "InstallerParameters2"
 kind = "setting"
 menu = "specialist"
@@ -3090,7 +3106,7 @@ fields = "ga12_installerparameters2"
 evidence = ["wtc45a-third-party-data", "vendor-tool-against-new-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "InstallerParameters3"
 kind = "setting"
 menu = "specialist"
@@ -3101,7 +3117,7 @@ evidence = ["wtc45a-third-party-data", "vendor-tool-against-new-data"]
 # P31 and P41 of the WTC 25-A read from EEPROM (InstallerParameters0 and InstallerParameters4,
 # after 3.5.0): the labels accepted for the same parameters of 08.w.ga12.
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "InstallerParameters0"
 kind = "setting"
 menu = "specialist"
@@ -3110,7 +3126,7 @@ fields = "ga315_installerparameters0"
 evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "InstallerParameters4"
 kind = "setting"
 menu = "specialist"
@@ -3119,7 +3135,7 @@ fields = "ga315_installerparameters4"
 evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "InstallerParameters5"
 kind = "setting"
 menu = "specialist"
@@ -3128,7 +3144,7 @@ fields = "ga315_installerparameters5"
 evidence = ["second-installation-ebus2mqtt", "vendor-tool-against-new-data", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "InstallerParameters"
 kind = "setting"
 menu = "specialist"
@@ -3137,7 +3153,7 @@ fields = "ga315_installerparameters"
 evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "wtc25a-sw0315-third-party-reads", "vendor-tool-wtc-a-settings-coding-2026-12-24"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "InstallerParameters2"
 kind = "setting"
 menu = "specialist"
@@ -3146,7 +3162,7 @@ fields = "ga315_installerparameters2"
 evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "InstallerParameters3"
 kind = "setting"
 menu = "specialist"
@@ -3155,7 +3171,7 @@ fields = "ga315_installerparameters3"
 evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables", "vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "InstallerParameters15"
 kind = "setting"
 menu = "specialist"
@@ -3164,7 +3180,7 @@ fields = "ga315_installerparameters15"
 evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "InstallerParameters16"
 kind = "setting"
 menu = "specialist"
@@ -3173,7 +3189,7 @@ fields = "ga315_installerparameters16"
 evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "SupplyMinTemp"
 kind = "setting"
 menu = "specialist"
@@ -3181,7 +3197,7 @@ label = { en = "Minimum flow temperature (P30)", fr = "Température de départ m
 evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "OutsideTempCorrection"
 kind = "setting"
 menu = "specialist"
@@ -3224,7 +3240,7 @@ evidence = ["wtc15a-sw0306-third-party-reads", "third-party-forum-and-repositori
 # 03.06 automat are on no record: hypothesis.
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "InstallerParameters8"
 kind = "setting"
 menu = "specialist"
@@ -3233,7 +3249,7 @@ fields = "ga12_installerparameters8"
 evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "InstallerParameters9"
 kind = "setting"
 menu = "specialist"
@@ -3242,7 +3258,7 @@ fields = "ga12_installerparameters9"
 evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "InstallerParameters10"
 kind = "setting"
 menu = "specialist"
@@ -3251,7 +3267,7 @@ fields = "ga12_installerparameters10"
 evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "InstallerParameters11"
 kind = "setting"
 menu = "specialist"
@@ -3309,7 +3325,7 @@ evidence = ["wtc15a-sw0306-total-counters"]
 # --- batch 11 (h458 to h497), and two counters -----------------------------------------------
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters1"
 kind = "counter"
 menu = "info"
@@ -3321,7 +3337,7 @@ hypothesis = "h458"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters2"
 kind = "counter"
 menu = "info"
@@ -3333,7 +3349,7 @@ hypothesis = "h459"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters3"
 kind = "counter"
 menu = "info"
@@ -3345,7 +3361,7 @@ hypothesis = "h460"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters4"
 kind = "counter"
 menu = "info"
@@ -3357,7 +3373,7 @@ hypothesis = "h461"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters5"
 kind = "counter"
 menu = "info"
@@ -3369,7 +3385,7 @@ hypothesis = "h462"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters6"
 kind = "counter"
 menu = "info"
@@ -3381,7 +3397,7 @@ hypothesis = "h463"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters7"
 kind = "counter"
 menu = "info"
@@ -3393,7 +3409,7 @@ hypothesis = "h464"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatServiceHours"
 kind = "counter"
 menu = "info"
@@ -3405,7 +3421,7 @@ hypothesis = "h465"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatEventCounters"
 kind = "counter"
 menu = "info"
@@ -3417,7 +3433,7 @@ hypothesis = "h466"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "TotalCounters"
 kind = "counter"
 menu = "info"
@@ -3429,7 +3445,7 @@ hypothesis = "h467"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "UserSettings"
 kind = "setting"
 menu = "specialist"
@@ -3441,7 +3457,7 @@ hypothesis = "h468"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters1"
 kind = "counter"
 menu = "info"
@@ -3453,7 +3469,7 @@ hypothesis = "h469"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters2"
 kind = "counter"
 menu = "info"
@@ -3465,7 +3481,7 @@ hypothesis = "h470"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters3"
 kind = "counter"
 menu = "info"
@@ -3477,7 +3493,7 @@ hypothesis = "h471"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters4"
 kind = "counter"
 menu = "info"
@@ -3489,7 +3505,7 @@ hypothesis = "h472"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters5"
 kind = "counter"
 menu = "info"
@@ -3501,7 +3517,7 @@ hypothesis = "h473"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters6"
 kind = "counter"
 menu = "info"
@@ -3513,7 +3529,7 @@ hypothesis = "h474"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters7"
 kind = "counter"
 menu = "info"
@@ -3525,7 +3541,7 @@ hypothesis = "h475"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatServiceHours"
 kind = "counter"
 menu = "info"
@@ -3537,7 +3553,7 @@ hypothesis = "h476"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatEventCounters"
 kind = "counter"
 menu = "info"
@@ -3549,7 +3565,7 @@ hypothesis = "h477"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "TotalCounters"
 kind = "counter"
 menu = "info"
@@ -3561,7 +3577,7 @@ hypothesis = "h478"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "UserSettings"
 kind = "setting"
 menu = "specialist"
@@ -3573,7 +3589,7 @@ hypothesis = "h479"
 evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup1"
 kind = "counter"
 menu = "statistics"
@@ -3585,7 +3601,7 @@ hypothesis = "h480"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup2"
 kind = "counter"
 menu = "statistics"
@@ -3597,7 +3613,7 @@ hypothesis = "h481"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup3"
 kind = "counter"
 menu = "statistics"
@@ -3609,7 +3625,7 @@ hypothesis = "h482"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup4"
 kind = "counter"
 menu = "statistics"
@@ -3621,7 +3637,7 @@ hypothesis = "h483"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup5"
 kind = "counter"
 menu = "statistics"
@@ -3633,7 +3649,7 @@ hypothesis = "h484"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup6"
 kind = "counter"
 menu = "statistics"
@@ -3645,7 +3661,7 @@ hypothesis = "h485"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup7"
 kind = "counter"
 menu = "statistics"
@@ -3657,7 +3673,7 @@ hypothesis = "h486"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup8"
 kind = "counter"
 menu = "statistics"
@@ -3669,7 +3685,7 @@ hypothesis = "h487"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup9"
 kind = "counter"
 menu = "statistics"
@@ -3681,7 +3697,7 @@ hypothesis = "h488"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup10"
 kind = "counter"
 menu = "statistics"
@@ -3693,7 +3709,7 @@ hypothesis = "h489"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup11"
 kind = "counter"
 menu = "statistics"
@@ -3705,7 +3721,7 @@ hypothesis = "h490"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup12"
 kind = "counter"
 menu = "statistics"
@@ -3717,7 +3733,7 @@ hypothesis = "h491"
 evidence = ["wtc-ob-history-statistics", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "StartStatistics"
 kind = "counter"
 menu = "statistics"
@@ -3729,7 +3745,7 @@ hypothesis = "h492"
 evidence = ["automat-statistics-inventory", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "UserSettings"
 kind = "setting"
 menu = "specialist"
@@ -3741,7 +3757,7 @@ hypothesis = "h493"
 evidence = ["wtc-eeprom-0300-2026-12-19"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryPointer"
 kind = "diagnostic"
 menu = "faults"
@@ -3752,7 +3768,7 @@ hypothesis = "h498"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryPointer"
 kind = "diagnostic"
 menu = "faults"
@@ -3763,7 +3779,7 @@ hypothesis = "h499"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry1"
 kind = "diagnostic"
 menu = "faults"
@@ -3774,7 +3790,7 @@ hypothesis = "h500"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry2"
 kind = "diagnostic"
 menu = "faults"
@@ -3785,7 +3801,7 @@ hypothesis = "h501"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry3"
 kind = "diagnostic"
 menu = "faults"
@@ -3796,7 +3812,7 @@ hypothesis = "h502"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry4"
 kind = "diagnostic"
 menu = "faults"
@@ -3807,7 +3823,7 @@ hypothesis = "h503"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry5"
 kind = "diagnostic"
 menu = "faults"
@@ -3818,7 +3834,7 @@ hypothesis = "h504"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry6"
 kind = "diagnostic"
 menu = "faults"
@@ -3829,7 +3845,7 @@ hypothesis = "h505"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry1"
 kind = "diagnostic"
 menu = "faults"
@@ -3840,7 +3856,7 @@ hypothesis = "h506"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry2"
 kind = "diagnostic"
 menu = "faults"
@@ -3851,7 +3867,7 @@ hypothesis = "h507"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry3"
 kind = "diagnostic"
 menu = "faults"
@@ -3862,7 +3878,7 @@ hypothesis = "h508"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry4"
 kind = "diagnostic"
 menu = "faults"
@@ -3873,7 +3889,7 @@ hypothesis = "h509"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry5"
 kind = "diagnostic"
 menu = "faults"
@@ -3884,7 +3900,7 @@ hypothesis = "h510"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry6"
 kind = "diagnostic"
 menu = "faults"
@@ -3895,7 +3911,7 @@ hypothesis = "h511"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "ManufacturerSettings1"
 kind = "diagnostic"
 menu = "specialist"
@@ -3906,7 +3922,7 @@ hypothesis = "h512"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "ManufacturerSettings1"
 kind = "diagnostic"
 menu = "specialist"
@@ -3917,7 +3933,7 @@ hypothesis = "h513"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "ManufacturerSettings2"
 kind = "diagnostic"
 menu = "specialist"
@@ -3928,7 +3944,7 @@ hypothesis = "h514"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "ManufacturerSettings2"
 kind = "diagnostic"
 menu = "specialist"
@@ -3939,7 +3955,7 @@ hypothesis = "h515"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "UserSettings"
 kind = "setting"
 menu = "specialist"
@@ -3950,7 +3966,7 @@ hypothesis = "h516"
 evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "InstallerParametersA"
 kind = "setting"
 menu = "specialist"
@@ -3961,7 +3977,7 @@ hypothesis = "h517"
 evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatInputs"
 kind = "diagnostic"
 menu = "info"
@@ -3972,7 +3988,7 @@ hypothesis = "h518"
 evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatOutputs"
 kind = "diagnostic"
 menu = "info"
@@ -3983,7 +3999,7 @@ hypothesis = "h519"
 evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatPumpOutputs"
 kind = "diagnostic"
 menu = "info"
@@ -3994,7 +4010,7 @@ hypothesis = "h520"
 evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatFanSpeed"
 kind = "diagnostic"
 menu = "info"
@@ -4005,7 +4021,7 @@ hypothesis = "h521"
 evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatSupplySetpoint"
 kind = "diagnostic"
 menu = "info"
@@ -4016,7 +4032,7 @@ hypothesis = "h522"
 evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatCycleLock"
 kind = "diagnostic"
 menu = "info"
@@ -4027,7 +4043,7 @@ hypothesis = "h523"
 evidence = ["boiler-code-reading-2026-12-25", "survey-reads"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatCycleLock"
 kind = "diagnostic"
 menu = "info"
@@ -4038,7 +4054,7 @@ hypothesis = "h524"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatCycleLock"
 kind = "diagnostic"
 menu = "info"
@@ -4049,7 +4065,7 @@ hypothesis = "h525"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatDHWSetpoint"
 kind = "diagnostic"
 menu = "info"
@@ -4060,7 +4076,7 @@ hypothesis = "h526"
 evidence = ["boiler-code-reading-2026-12-25", "survey-reads"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatIonisationSetpoint"
 kind = "diagnostic"
 menu = "info"
@@ -4071,7 +4087,7 @@ hypothesis = "h527"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatPumpSignal"
 kind = "diagnostic"
 menu = "info"
@@ -4082,7 +4098,7 @@ hypothesis = "h528"
 evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatIonisationSetpoint"
 kind = "diagnostic"
 menu = "info"
@@ -4093,7 +4109,7 @@ hypothesis = "h529"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatPumpSignal"
 kind = "diagnostic"
 menu = "info"
@@ -4104,7 +4120,7 @@ hypothesis = "h530"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "ErrorEventCounters"
 kind = "counter"
 menu = "statistics"
@@ -4166,7 +4182,7 @@ hypothesis = "h532"
 evidence = ["legionella-solar-circulation-2026-12-25"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "BurnerHoursAtService"
 kind = "counter"
 menu = "statistics"
@@ -6540,7 +6556,7 @@ hypothesis = "h435"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerStartsPair"
 kind = "counter"
 menu = "statistics"
@@ -6551,7 +6567,7 @@ alternate = { message = "OperatingStatistics2", field = "burnerstarts", part = "
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerHoursPair"
 kind = "counter"
 menu = "statistics"
@@ -6562,7 +6578,7 @@ alternate = { message = "OperatingStatistics1", field = "burnerhours", part = "w
 evidence = ["wtc-ob-18b-owner-reads"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "OilConsumptionPair"
 kind = "counter"
 menu = "statistics"
@@ -9070,7 +9086,7 @@ source = "room unit and module manual 83277504, p. 39, menu ECS; service tool fo
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "SupplyTemp"
 code = "i35"
 scheme = "wtc-gb"
@@ -9078,7 +9094,7 @@ source = "boiler manual 83251704, p. 46, menu Info"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "ReturnTemp"
 code = "i37"
 scheme = "wtc-gb"
@@ -9086,7 +9102,7 @@ source = "boiler manual 83251704, p. 47, menu Info"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "FlueGasTemp"
 code = "i31"
 scheme = "wtc-gb"
@@ -9094,7 +9110,7 @@ source = "boiler manual 83251704, p. 46, menu Info"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "OutsideTemp"
 code = "i33"
 scheme = "wtc-gb"
@@ -9102,7 +9118,7 @@ source = "boiler manual 83251704, p. 46, menu Info"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "DHWTemp"
 code = "i34"
 scheme = "wtc-gb"
@@ -9110,7 +9126,7 @@ source = "boiler manual 83251704, p. 46, menu Info"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "HydraulicSeparatorTemp"
 code = "i39"
 scheme = "wtc-gb"
@@ -9126,7 +9142,7 @@ source = "boiler manual 83251704, p. 47, menu Paramètres; WCM-COM register list
 evidence = "start-optimisation-and-p32"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "SoftwareVersionCPU"
 code = "i44"
 scheme = "wtc-gb"
@@ -9134,7 +9150,7 @@ source = "boiler manual 83251704, p. 47, menu Info"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "SoftwareVersionCUI"
 code = "i45"
 scheme = "wtc-gb"
@@ -9142,7 +9158,7 @@ source = "boiler manual 83251704, p. 47, menu Info"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "BurnerServiceHours"
 code = "i46"
 scheme = "wtc-gb"
@@ -9150,7 +9166,7 @@ source = "boiler manual 83251704, p. 47, menu Info"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Counters"
 field = "burnerstarts"
 code = "i42"
@@ -9159,7 +9175,7 @@ source = "boiler manual 83251704, p. 47, menu Info; service tool form, memory re
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Counters"
 field = "burnerhours"
 code = "i43"
@@ -9168,7 +9184,7 @@ source = "boiler manual 83251704, p. 47, menu Info; service tool form, memory re
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Operation"
 field = "load"
 code = "i11"
@@ -9177,7 +9193,7 @@ source = "boiler manual 83251704, p. 46, menu Info; service tool form, memory re
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Operation"
 field = "ionisation"
 code = "i32"
@@ -9186,7 +9202,7 @@ source = "boiler manual 83251704, p. 46, menu Info; service tool form, memory re
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Temperatures"
 field = "fluegastemp"
 code = "i31"
@@ -9195,7 +9211,7 @@ source = "boiler manual 83251704, p. 46, menu Info; service tool form, memory re
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters1"
 field = "supplymaxtemp"
 code = "P31"
@@ -9204,7 +9220,7 @@ source = "boiler manual 83251704, p. 49, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters1"
 field = "supplymintemp"
 code = "P30"
@@ -9213,7 +9229,7 @@ source = "boiler manual 83251704, p. 49, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters1"
 field = "specialleveltemp"
 code = "P18"
@@ -9222,7 +9238,7 @@ source = "boiler manual 83251704, p. 49, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters1"
 field = "serviceinterval"
 code = "P70"
@@ -9231,7 +9247,7 @@ source = "boiler manual 83251704, p. 51, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters1"
 field = "ignitionload"
 code = "P35"
@@ -9240,7 +9256,7 @@ source = "boiler manual 83251704, p. 49, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters2"
 field = "fluegassafetytemp"
 code = "P33"
@@ -9249,7 +9265,7 @@ source = "boiler manual 83251704, p. 49, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters2"
 field = "loadmin"
 code = "P36"
@@ -9258,7 +9274,7 @@ source = "boiler manual 83251704, p. 50, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters2"
 field = "loadmaxheating"
 code = "P37"
@@ -9267,7 +9283,7 @@ source = "boiler manual 83251704, p. 50, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters2"
 field = "pumploadmin"
 code = "P44"
@@ -9276,7 +9292,7 @@ source = "boiler manual 83251704, p. 50, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters2"
 field = "pumploadmax"
 code = "P45"
@@ -9285,7 +9301,7 @@ source = "boiler manual 83251704, p. 50, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters3"
 field = "flowreturndifftemp"
 code = "P48"
@@ -9294,7 +9310,7 @@ source = "boiler manual 83251704, p. 51, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters3"
 field = "pumprunonheating"
 code = "P41"
@@ -9303,7 +9319,7 @@ source = "boiler manual 83251704, p. 50, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters3"
 field = "dhwboosttemp"
 code = "P50"
@@ -9312,7 +9328,7 @@ source = "boiler manual 83251704, p. 51, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters4"
 field = "loadmaxdhw"
 code = "P38"
@@ -9321,7 +9337,7 @@ source = "boiler manual 83251704, p. 50, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters4"
 field = "pumploaddhw"
 code = "P46"
@@ -9330,7 +9346,7 @@ source = "boiler manual 83251704, p. 50, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters4"
 field = "pumprunondhw"
 code = "P42"
@@ -9339,7 +9355,7 @@ source = "boiler manual 83251704, p. 50, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "InstallerParameters5"
 field = "boileraddress"
 code = "P12"
@@ -9572,7 +9588,7 @@ source = "system manager manual 83258404, p. 67 and p. 110, menu System info, fa
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "Operation"
 field = "pumpspeed"
 code = "i22"
@@ -9907,7 +9923,7 @@ source = "system manager display, screen 513 Conf WCM-KA, read 2026-11-29 with t
 evidence = "vendor-codes"
 
 [[vendor_code]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "FanOperation"
 field = "fanspeedactual"
 code = "i23"
@@ -10197,7 +10213,7 @@ status = "accepted"
 89 = { codes = ["W89"], label = { en = "Remote temperature control failed", fr = "Pilotage à distance des températures défaillant", de = "Temperaturfernsteuerung fehlerhaft", nl = "Fout bij afstandssturing temperatuur", pl = "Usterka zdalnego sterowania temperaturą", it = "Regolazione remota della temperatura guasta" } }
 
 [[vendor_code_list_use]]
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 messages = ["FaultHistorySlot1", "FaultHistorySlot2", "FaultHistorySlot3", "FaultHistorySlot4", "FaultHistorySlot5", "FaultHistorySlot6"]
 field = "number"
 lists = ["wtc-gb-faults"]
@@ -10220,7 +10236,7 @@ evidence = "vendor-codes"
 # The fault-history entries of the oil automat: bits 0-6 of byte 0 are the number, bit 7 (field
 # kind) the letter. Not on ob/ErrorStatus, whose coding on the oil automat is not known.
 [[vendor_code_list_use]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 messages = ["FaultHistoryEntry1", "FaultHistoryEntry2", "FaultHistoryEntry3", "FaultHistoryEntry4", "FaultHistoryEntry5", "FaultHistoryEntry6", "FaultHistoryEntry7", "FaultHistoryEntry8", "FaultHistoryEntry9", "FaultHistoryEntry10", "FaultHistoryEntry11", "FaultHistoryEntry12", "FaultHistoryEntry13", "FaultHistoryEntry14", "FaultHistoryEntry15", "FaultHistoryEntry16"]
 field = "number"
 lists = ["wtc-ob-faults"]

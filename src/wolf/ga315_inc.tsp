@@ -18,7 +18,7 @@ namespace Wolf;
 // second one, and the settings of a third one beside its panel (third-party data). Read only. Evidence: second-installation-ebus2mqtt,
 // automat-firmware-tables, wtc25a-sw0315-third-party-reads,
 // vendor-tool-wtc-a-settings-coding-2026-12-24.
-// Written once for every boiler address: 08 and, in a cascade, the addresses of boilers B to D. A
+// Written once for every boiler address: 08 and, in a cascade, the addresses of boilers B to E. A
 // circuit file lists this part; what depends on the bus address (status broadcast, heat demand) is there.
 namespace Ga315_inc {
   // --- Heating-specialist parameters in EEPROM (50 00, area 2), read only ---

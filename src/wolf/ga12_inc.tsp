@@ -16,7 +16,7 @@ namespace Wolf;
 // 08..hc, which is not meant for this boiler. Established on one WTC 45-A, a single boiler
 // without system manager (third-party data: a passive capture and three memory dumps around
 // changes made on the panel). Read only. Evidence: wtc45a-third-party-data.
-// Written once for every boiler address: 08 and, in a cascade, the addresses of boilers B to D. A
+// Written once for every boiler address: 08 and, in a cascade, the addresses of boilers B to E. A
 // circuit file lists this part; what depends on the bus address (status broadcast, heat demand) is there.
 namespace Ga12_inc {
   // --- Heating-specialist parameters in EEPROM (50 00, area 2), read only ---

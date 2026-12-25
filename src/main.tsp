@@ -105,3 +105,7 @@ import "./wolf/78.w.ga315_4.SW0315.tsp";
 import "./wolf/78.w.ob_4.HW5103.tsp";
 import "./wolf/broadcast.tsp";
 import "./wolf/f5.w.fs3.tsp";
+import "./wolf/f8.w.bc5.SW1104.tsp";
+import "./wolf/f8.w.ga12_5.SW1200.tsp";
+import "./wolf/f8.w.ga315_5.SW0315.tsp";
+import "./wolf/f8.w.ob_5.HW5103.tsp";

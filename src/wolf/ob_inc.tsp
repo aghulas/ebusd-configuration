@@ -120,7 +120,7 @@ model OilFaultHistoryValues {
 // wtc-ob-third-party-reads, oil-series-vendor-table for where the vendor tool reads each
 // parameter, wtc-ob-history-statistics for the statistics and the fault history, and
 // wtc-ob-xram-reads for the XRAM block.
-// Written once for every boiler address: 08 and, in a cascade, the addresses of boilers B to D. A
+// Written once for every boiler address: 08 and, in a cascade, the addresses of boilers B to E. A
 // circuit file lists this part; what depends on the bus address (status broadcast, heat demand) is there.
 namespace Ob_inc {
   /** power */
