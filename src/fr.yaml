@@ -1338,3 +1338,7 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "signal of the heating pump of the boiler automat, RAM 0xdc; hypothesis, not established": "signal du circulateur de chauffage de l'automate de la chaudière, RAM 0xdc ; hypothèse, non établie"
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xc4; hypothesis, not established": "consigne d'ionisation en vigueur, brute de l'automate de la chaudière, RAM 0xc4 ; hypothèse, non établie"
 "signal of the heating pump of the boiler automat, RAM 0xb3; hypothesis, not established": "signal du circulateur de chauffage de l'automate de la chaudière, RAM 0xb3 ; hypothèse, non établie"
+"use of a solar yield for the hot water; hypothesis, not established": "utilisation d'un apport solaire pour l'eau chaude ; hypothèse, non établie"
+"when a solar yield is used for the hot water; hypothesis, not established": "condition d'utilisation d'un apport solaire pour l'eau chaude ; hypothèse, non établie"
+"use of a solar yield for the hot water": "utilisation d'un apport solaire pour l'eau chaude"
+"when a solar yield is used for the hot water": "condition d'utilisation d'un apport solaire pour l'eau chaude"

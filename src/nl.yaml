@@ -1320,3 +1320,7 @@ solar controller error bits: Foutbits zonneregelaar
 "signal of the heating pump of the boiler automat, RAM 0xdc; hypothesis, not established": "signaal van de verwarmingspomp van de branderautomaat, RAM 0xdc; hypothese, niet vastgesteld"
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xc4; hypothesis, not established": "geldende ionisatie-instelwaarde, ruw van de branderautomaat, RAM 0xc4; hypothese, niet vastgesteld"
 "signal of the heating pump of the boiler automat, RAM 0xb3; hypothesis, not established": "signaal van de verwarmingspomp van de branderautomaat, RAM 0xb3; hypothese, niet vastgesteld"
+"use of a solar yield for the hot water; hypothesis, not established": "gebruik van een zonneopbrengst voor het warm water; hypothese, niet vastgesteld"
+"when a solar yield is used for the hot water; hypothesis, not established": "voorwaarde voor het gebruik van een zonneopbrengst voor het warm water; hypothese, niet vastgesteld"
+"use of a solar yield for the hot water": "gebruik van een zonneopbrengst voor het warm water"
+"when a solar yield is used for the hot water": "voorwaarde voor het gebruik van een zonneopbrengst voor het warm water"

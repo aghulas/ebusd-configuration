@@ -94,6 +94,12 @@ Sun = { en = "Sunday", fr = "dimanche", de = "Sonntag", nl = "zondag", pl = "Nie
 [values]
 # Hypotheses (level NOT_YET_CONFIRMED, docs/test-channel.md of the workbench): entries of the value
 # lists of hypothesis messages, as the vendor service tool's forms name them; provisional
+DHWNormal = { en = "Hot water normal", fr = "Eau chaude normale", de = "Warmwasser normal", nl = "Warm water normaal", pl = "CWU normalna", it = "Acqua calda normale" }
+DHWMax = { en = "Hot water maximal", fr = "Eau chaude maximale", de = "Warmwasser maximal", nl = "Warm water maximaal", pl = "CWU maksymalna", it = "Acqua calda massima" }
+Never = { en = "Never", fr = "Jamais", de = "Nie", nl = "Nooit", pl = "Nigdy", it = "Mai" }
+DemandCovered = { en = "When the demand is covered", fr = "Besoin couvert", de = "Bei Deckung", nl = "Bij dekking", pl = "Przy pokryciu zapotrzebowania", it = "A fabbisogno coperto" }
+OverTemperature = { en = "At overtemperature", fr = "En surchauffe", de = "Bei Übertemperatur", nl = "Bij overtemperatuur", pl = "Przy nadmiernej temperaturze", it = "In sovratemperatura" }
+Both = { en = "Both", fr = "Les deux", de = "Beides", nl = "Beide", pl = "Oba", it = "Entrambi" }
 StandbyFrostProtection = { en = "Standby with frost protection", fr = "Veille avec protection hors-gel", de = "Standby mit Frostschutz", nl = "Stand-by met vorstbeveiliging", pl = "Czuwanie z ochroną przed zamarzaniem", it = "Standby con protezione antigelo" }
 SetbackLevel = { en = "Setback level", fr = "Niveau réduit", de = "Absenkniveau", nl = "Verlaagd niveau", pl = "Poziom obniżony", it = "Livello ridotto", provisional = true }
 HeatSourceLock = { en = "Heat source lock", fr = "Blocage du générateur", de = "Wärmeerzeugersperre", nl = "Blokkering warmteopwekker", pl = "Blokada źródła ciepła", it = "Blocco del generatore di calore" }
@@ -4084,6 +4090,26 @@ label = { en = "Solar recovery during legionella protection", fr = "Récupérati
 status = "hypothesis"
 hypothesis = "h497"
 evidence = ["register-survey-findings"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4"]
+message = "SolarYieldDHW"
+kind = "setting"
+menu = "settings"
+label = { en = "Solar yield, hot water", fr = "Apport solaire, eau chaude", de = "Solarertrag Warmwasser", nl = "Zonneopbrengst warm water", pl = "Uzysk solarny, CWU", it = "Apporto solare, acqua calda" }
+status = "hypothesis"
+hypothesis = "h531"
+evidence = ["legionella-solar-circulation-2026-12-25"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4"]
+message = "SolarYieldDHWCondition"
+kind = "setting"
+menu = "settings"
+label = { en = "Condition of the solar yield, hot water", fr = "Condition de l'apport solaire, eau chaude", de = "Bedingung Solarertrag Warmwasser", nl = "Voorwaarde zonneopbrengst warm water", pl = "Warunek uzysku solarnego, CWU", it = "Condizione apporto solare, acqua calda" }
+status = "hypothesis"
+hypothesis = "h532"
+evidence = ["legionella-solar-circulation-2026-12-25"]
 
 [[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]

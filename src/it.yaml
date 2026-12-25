@@ -1310,3 +1310,7 @@ solar controller error bits: Bit di errore regolatore solare
 "signal of the heating pump of the boiler automat, RAM 0xdc; hypothesis, not established": "segnale della pompa di riscaldamento della centralina caldaia, RAM 0xdc; ipotesi, non accertata"
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xc4; hypothesis, not established": "setpoint di ionizzazione in vigore, valore grezzo della centralina caldaia, RAM 0xc4; ipotesi, non accertata"
 "signal of the heating pump of the boiler automat, RAM 0xb3; hypothesis, not established": "segnale della pompa di riscaldamento della centralina caldaia, RAM 0xb3; ipotesi, non accertata"
+"use of a solar yield for the hot water; hypothesis, not established": "utilizzo di un apporto solare per l'acqua calda; ipotesi, non accertata"
+"when a solar yield is used for the hot water; hypothesis, not established": "condizione di utilizzo di un apporto solare per l'acqua calda; ipotesi, non accertata"
+"use of a solar yield for the hot water": "utilizzo di un apporto solare per l'acqua calda"
+"when a solar yield is used for the hot water": "condizione di utilizzo di un apporto solare per l'acqua calda"

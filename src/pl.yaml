@@ -1310,3 +1310,7 @@ solar controller error bits: Bity błędów regulatora solarnego
 "signal of the heating pump of the boiler automat, RAM 0xdc; hypothesis, not established": "sygnał pompy obiegu grzewczego automatu kotła, RAM 0xdc; hipoteza, nieustalona"
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xc4; hypothesis, not established": "obowiązująca zadana wartość jonizacji, surowa automatu kotła, RAM 0xc4; hipoteza, nieustalona"
 "signal of the heating pump of the boiler automat, RAM 0xb3; hypothesis, not established": "sygnał pompy obiegu grzewczego automatu kotła, RAM 0xb3; hipoteza, nieustalona"
+"use of a solar yield for the hot water; hypothesis, not established": "wykorzystanie uzysku solarnego do CWU; hipoteza, nieustalona"
+"when a solar yield is used for the hot water; hypothesis, not established": "warunek wykorzystania uzysku solarnego do CWU; hipoteza, nieustalona"
+"use of a solar yield for the hot water": "wykorzystanie uzysku solarnego do CWU"
+"when a solar yield is used for the hot water": "warunek wykorzystania uzysku solarnego do CWU"

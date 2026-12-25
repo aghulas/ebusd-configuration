@@ -108,6 +108,14 @@ namespace Room_inc {
   @auth("NOT_YET_CONFIRMED")
   model LegionellaSolar is Wolf.HcLegionellaSolar;
 
+  /** use of a solar yield for the hot water; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model SolarYieldDHW is Wolf.HcSolarYieldDHW;
+
+  /** when a solar yield is used for the hot water; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model SolarYieldDHWCondition is Wolf.HcSolarYieldDHWCondition;
+
   /** circulation pump during the legionella protection of a room unit; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model CircWithLegionella is Wolf.HcUnitCircWithLegionella;

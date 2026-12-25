@@ -1706,3 +1706,32 @@ model HcGa315AutomatPumpSignal {
   @unit("%")
   Value: UCH;
 }
+
+enum _solarYieldDHW {
+  Off: 0,
+  DHWNormal: 1,
+  DHWMax: 2,
+}
+
+/** use of a solar yield for the hot water */
+@values(_solarYieldDHW)
+scalar solarYieldDHW extends UIN;
+
+enum _solarYieldDHWCondition {
+  Never: 0,
+  DemandCovered: 512,
+  OverTemperature: 1024,
+  Both: 1536,
+}
+
+/** when a solar yield is used for the hot water */
+@values(_solarYieldDHWCondition)
+scalar solarYieldDHWCondition extends UIN;
+
+/** use of a solar yield for the hot water, register 1712 */
+@ext(0x7a, 0xb0, 0x06)
+model HcSolarYieldDHW is CrcRead<solarYieldDHW>;
+
+/** when a solar yield is used for the hot water, register 1713 */
+@ext(0x26, 0xb1, 0x06)
+model HcSolarYieldDHWCondition is CrcRead<solarYieldDHWCondition>;

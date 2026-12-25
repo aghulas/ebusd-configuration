@@ -5178,3 +5178,7 @@ solar controller error bits: Fehlerbits Solarregler
 "signal of the heating pump of the boiler automat, RAM 0xdc; hypothesis, not established": "Signal der Heizkreispumpe des Feuerungsautomaten, RAM 0xdc; Hypothese, nicht belegt"
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xc4; hypothesis, not established": "wirksamer Ionisationssollwert, Rohwert des Feuerungsautomaten, RAM 0xc4; Hypothese, nicht belegt"
 "signal of the heating pump of the boiler automat, RAM 0xb3; hypothesis, not established": "Signal der Heizkreispumpe des Feuerungsautomaten, RAM 0xb3; Hypothese, nicht belegt"
+"use of a solar yield for the hot water; hypothesis, not established": "Nutzung eines Solarertrags für das Warmwasser; Hypothese, nicht belegt"
+"when a solar yield is used for the hot water; hypothesis, not established": "Bedingung für die Nutzung eines Solarertrags für das Warmwasser; Hypothese, nicht belegt"
+"use of a solar yield for the hot water": "Nutzung eines Solarertrags für das Warmwasser"
+"when a solar yield is used for the hot water": "Bedingung für die Nutzung eines Solarertrags für das Warmwasser"
