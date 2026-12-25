@@ -90,8 +90,7 @@ namespace Room_changeover_read_inc {
   /** outside temperature of the summer / winter changeover; -40.0 = off */
   @wcrc(0x16, 0x01)
   @inherit(crcr)
-  @Ebus.example("value 14.5", "50 22 25 16 01", "91 00")
-  @Ebus.example("value -40.0", "50 22 25 16 01", "70 fe")
+  @Ebus.example("value 20.0", "50 22 25 16 01", "c8 00")
   model SummerWinterChangeOverTemp {
     value: otemp10;
   }
