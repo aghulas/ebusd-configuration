@@ -1078,14 +1078,6 @@ model HcBcErrorEventCounters {
   UnknownFaultCode: UIN;
 }
 
-/** solar recovery during the legionella protection, register 5105 */
-@ext(0x4b, 0xf1, 0x13)
-model HcLegionellaSolar is CrcRead<onoff16>;
-
-/** circulation pump during the legionella protection of a room unit, register 5107 */
-@ext(0xf3, 0xf3, 0x13)
-model HcUnitCircWithLegionella is CrcRead<onoff16>;
-
 /** place of the newest entry of the fault history of the boiler automat, EEPROM 0x13c */
 @inherit(memr)
 @ext(0x08, 0x06, 0x01, 0x02, 0x3c)

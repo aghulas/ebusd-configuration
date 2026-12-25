@@ -4159,9 +4159,7 @@ message = "LegionellaSolar"
 kind = "setting"
 menu = "settings"
 label = { en = "Solar recovery during legionella protection", fr = "Récupération solaire pendant l'anti-légionelle", de = "Solarnutzung während des Legionellenschutzes", nl = "Zonnebenutting tijdens legionellenbescherming", pl = "Wykorzystanie solarne podczas ochrony przed legionellą", it = "Uso solare durante la protezione antilegionella" }
-status = "hypothesis"
-hypothesis = "h495"
-evidence = ["remaining-automat-memory"]
+evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
@@ -4169,9 +4167,7 @@ message = "CircWithLegionella"
 kind = "setting"
 menu = "settings"
 label = { en = "Circulation during legionella protection", fr = "Circulation ECS pendant la fonction anti-légionelle", de = "Zirkulation während der Legionellenschutzfunktion", nl = "Circulatie tijdens de legionellenbeschermingsfunctie", pl = "Cyrkulacja podczas ochrony przed legionellą", it = "Ricircolo durante la protezione antilegionella" }
-status = "hypothesis"
-hypothesis = "h496"
-evidence = ["remaining-automat-memory"]
+evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings"]
 
 [[entry]]
 circuits = ["ka"]
@@ -4179,9 +4175,7 @@ message = "LegionellaSolar"
 kind = "setting"
 menu = "dhw"
 label = { en = "Solar recovery during legionella protection", fr = "Récupération solaire pendant l'anti-légionelle", de = "Solarnutzung während des Legionellenschutzes", nl = "Zonnebenutting tijdens legionellenbescherming", pl = "Wykorzystanie solarne podczas ochrony przed legionellą", it = "Uso solare durante la protezione antilegionella" }
-status = "hypothesis"
-hypothesis = "h497"
-evidence = ["register-survey-findings"]
+evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]

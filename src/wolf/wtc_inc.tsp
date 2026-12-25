@@ -3065,3 +3065,11 @@ model BurnerHoursAtService {
   @unit("h")
   value: UIR;
 }
+
+/** solar recovery during the legionella protection, register 5105 */
+@ext(0x4b, 0xf1, 0x13)
+model LegionellaSolar is CrcRead<onoff16>;
+
+/** circulation pump during the legionella protection of a room unit, register 5107 */
+@ext(0xf3, 0xf3, 0x13)
+model UnitCircWithLegionella is CrcRead<onoff16>;
