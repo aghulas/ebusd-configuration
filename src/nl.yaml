@@ -1090,7 +1090,7 @@ solar controller error bits: Foutbits zonneregelaar
 "fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71; hypothesis, not established": "ventilatortoerental, gewenst en actueel van de branderautomaat, RAM 0x70 en 0x71; hypothese, niet vastgesteld"
 "actual fan speed": "actueel ventilatortoerental"
 "fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established": "PWM-signaal van de ventilator van de branderautomaat, RAM 0x77; hypothese, niet vastgesteld"
-"fan PWM signal, raw, 255 = 100 %": "PWM-signaal van de ventilator, ruw, 255 = 100 %"
+"fan PWM signal, raw, 0.4 % a step": "PWM-signaal van de ventilator, ruw, 0,4 % per stap"
 "number of entries of code 66": "aantal vermeldingen van code 66"
 "number of entries of code 65": "aantal vermeldingen van code 65"
 "number of entries of code 64": "aantal vermeldingen van code 64"

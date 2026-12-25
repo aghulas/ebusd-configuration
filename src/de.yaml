@@ -4948,7 +4948,7 @@ solar controller error bits: Fehlerbits Solarregler
 "hot-water setpoint": "Warmwassersollwert"
 "fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71; hypothesis, not established": "Gebläsedrehzahl, Soll und Ist des Feuerungsautomaten, RAM 0x70 und 0x71; Hypothese, nicht belegt"
 "fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established": "PWM-Signal des Gebläses des Feuerungsautomaten, RAM 0x77; Hypothese, nicht belegt"
-"fan PWM signal, raw, 255 = 100 %": "PWM-Signal des Gebläses, roh, 255 = 100 %"
+"fan PWM signal, raw, 0.4 % a step": "PWM-Signal des Gebläses, roh, 0,4 % je Schritt"
 "number of entries of code 66": "Anzahl der Einträge des Codes 66"
 "number of entries of code 65": "Anzahl der Einträge des Codes 65"
 "number of entries of code 64": "Anzahl der Einträge des Codes 64"

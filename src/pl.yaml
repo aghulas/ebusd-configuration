@@ -1080,7 +1080,7 @@ solar controller error bits: Bity błędów regulatora solarnego
 "fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71; hypothesis, not established": "prędkość wentylatora, zadana i rzeczywista automatu kotła, RAM 0x70 i 0x71; hipoteza, nieustalona"
 "actual fan speed": "rzeczywista prędkość wentylatora"
 "fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established": "sygnał PWM wentylatora automatu kotła, RAM 0x77; hipoteza, nieustalona"
-"fan PWM signal, raw, 255 = 100 %": "sygnał PWM wentylatora, surowy, 255 = 100 %"
+"fan PWM signal, raw, 0.4 % a step": "sygnał PWM wentylatora, surowy, 0,4 % na krok"
 "number of entries of code 66": "liczba wystąpień kodu 66"
 "number of entries of code 65": "liczba wystąpień kodu 65"
 "number of entries of code 64": "liczba wystąpień kodu 64"

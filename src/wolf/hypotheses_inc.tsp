@@ -613,7 +613,7 @@ model HcGaAutomatFanSpeed {
 @inherit(memr)
 @ext(0x2b, 0x01, 0x77)
 model HcGaAutomatFanPWM {
-  /** fan PWM signal, raw, 255 = 100 % */
+  /** fan PWM signal, raw, 0.4 % a step */
   FanPWM: U1L;
 }
 
@@ -1628,7 +1628,7 @@ model HcObAutomatSupplySetpoint {
 
 /** burner cycle lock of the boiler automat, XRAM 0xf0b3 and 0xf0b4 */
 @inherit(memr)
-@ext(0xfb, 0x06, 0xf0, 0x13, 0xb3)
+@ext(0xe7, 0x13, 0xb3)
 model HcBcAutomatCycleLock {
   /** burner cycle lock */
   @unit("min")
@@ -1638,7 +1638,7 @@ model HcBcAutomatCycleLock {
 
 /** burner cycle lock of the boiler automat, XRAM 0xf05a and 0xf05b */
 @inherit(memr)
-@ext(0x12, 0x06, 0xf0, 0x13, 0x5a)
+@ext(0x0e, 0x13, 0x5a)
 model HcGa12AutomatCycleLock {
   /** burner cycle lock */
   @unit("min")
@@ -1648,7 +1648,7 @@ model HcGa12AutomatCycleLock {
 
 /** burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09 */
 @inherit(memr)
-@ext(0x00, 0x06, 0xff, 0x13, 0x08)
+@ext(0x5c, 0x13, 0x08)
 model HcGa315AutomatCycleLock {
   /** burner cycle lock */
   @unit("min")
