@@ -2731,9 +2731,19 @@ poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
-circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+circuits = ["ob"]
 message = "WaterPressureMin"
 renamed_from = "ob/SystemPressureMin"
+kind = "setting"
+menu = "specialist"
+label = { en = "Minimum system pressure (P39)", fr = "Pression minimale de l'installation (P39)", de = "Minimaler Anlagendruck (P39)", nl = "Minimale installatiedruk (P39)", pl = "Minimalne ciśnienie w instalacji (P39)", it = "Pressione minima impianto (P39)" }
+poll = "on_demand"
+evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table", "ha-discovery-pressure-names"]
+
+# the same setting in the circuits of 4.7.0, which never had another name
+[[entry]]
+circuits = ["ob_2", "ob_3", "ob_4", "ob_5"]
+message = "WaterPressureMin"
 kind = "setting"
 menu = "specialist"
 label = { en = "Minimum system pressure (P39)", fr = "Pression minimale de l'installation (P39)", de = "Minimaler Anlagendruck (P39)", nl = "Minimale installatiedruk (P39)", pl = "Minimalne ciśnienie w instalacji (P39)", it = "Pressione minima impianto (P39)" }
