@@ -186,6 +186,7 @@ namespace bc1 {
   model InstallerParameters8 is Wolf.InstallerParameters8;
 
   /** heating-specialist parameters P13, P16 and P17, EEPROM 0x47 and 0x48, on a boiler without flue gas damper */
+  @condition(InstallerParameters8.FirstByte, "0")
   @condition(InstallerParameters8.FlueGasDamper, "0")
   model InstallerParameters9 is Wolf.InstallerParameters9;
 

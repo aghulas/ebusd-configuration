@@ -543,6 +543,10 @@ model memr {
   FirstByte: UCH;
 }
 
+/** Memory read as memr, for a message that declares FirstByte itself, so that a condition can test it. */
+@base(MF, 0x00)
+model memrBare {}
+
 /**
  * Hot-water switching difference P51 of a WTC-A automat in K (08.w.ga306, 08.w.ga12), as the panel shows it.
  * The vendor tool's table 0003362 stores minus three minus the panel value in three bits: raw 2
@@ -1893,9 +1897,15 @@ enum _boilerInputH2Function {
 }
 
 /** Heating-specialist parameters that share a byte, EEPROM 0x4b to 0x4e, and the byte 0x23. */
-@inherit(memr)
+@inherit(memrBare)
 @ext(0xf3, 0x32, 0x4b, 0x02, 0x23)
 model InstallerParameters8 {
+  // Same field as in memr, declared here because a condition can only name a field of its own model.
+  // The conditions of InstallerParameters9 test it: an answer that is not valid (the number of bytes asked
+  // for, then zeros) would read as "no flue gas damper".
+  /** first answer byte: 0, or the number of bytes asked for when the data read 0 */
+  FirstByte: UCH;
+
   // EEPROM 0x4b, bits 6 and 7; the low bits are P47.
   /** mode of the pump control (parameter P43) */
   @values(_pumpControlMode)
@@ -1912,7 +1922,7 @@ model InstallerParameters8 {
   @values(_gasTypeGb)
   GasType: BI1;
 
-  // The condition of InstallerParameters9 tests this field.
+  // The second condition of InstallerParameters9 tests this field.
   /** flue gas damper (parameter P11) */
   @values(_onoff)
   FlueGasDamper: BI2;
