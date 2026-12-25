@@ -1699,6 +1699,87 @@ model HcGa315AutomatPumpSignal {
   Value: UCH;
 }
 
+/** flow temperature B12 of the boiler automat, RAM 0x7d */
+@inherit(memr)
+@ext(0x21, 0x01, 0x7d)
+model HcGa12AutomatSupplyTempB12 {
+  /** flow temperature, NTC sensor B12 */
+  SupplyTempB12: temp0s;
+}
+
+/** gas signal of the boiler automat, RAM 0x79 and 0x7a */
+@inherit(memr)
+@ext(0x95, 0x11, 0x79)
+model HcGa12AutomatGasSignal {
+  /** gas signal, high byte first */
+  @unit("%")
+  @divisor(60)
+  GasSignal: UIR;
+}
+
+/** burner load of the boiler automat, XRAM 0xf059 */
+@inherit(memr)
+@ext(0xbd, 0x03, 0x59)
+model HcGa12AutomatLoad {
+  /** burner load */
+  @unit("%")
+  Load: UCH;
+}
+
+/** range of the pump signal of the boiler automat, RAM 0xb2 and 0xb3 */
+@inherit(memr)
+@ext(0x5e, 0x11, 0xb2)
+model HcGa12AutomatPumpSignalRange {
+  /** lowest pump signal */
+  @unit("%")
+  Lowest: UCH;
+
+  /** highest pump signal */
+  @unit("%")
+  Highest: UCH;
+}
+
+/** burner load of the boiler automat, XRAM 0xff07 */
+@inherit(memr)
+@ext(0xe3, 0x03, 0x07)
+model HcGa315AutomatLoad {
+  /** burner load */
+  @unit("%")
+  Load: UCH;
+}
+
+/** range of the pump signal of the boiler automat, RAM 0x89 and 0x8a */
+@inherit(memr)
+@ext(0x65, 0x11, 0x89)
+model HcGa315AutomatPumpSignalRange {
+  /** lowest pump signal */
+  @unit("%")
+  Lowest: SCH;
+
+  /** highest pump signal */
+  @unit("%")
+  Highest: UCH;
+}
+
+/** water jacket temperature (info value i29) of the boiler automat, XRAM 0xe31a */
+@inherit(memr)
+@ext(0x06, 0x06, 0xe3, 0x03, 0x1a)
+model HcObAutomatWaterJacketTemp {
+  /** water jacket temperature */
+  @unit("°C")
+  Value: SCH;
+}
+
+/** outlet temperature B12 (info value i35) of the boiler automat, XRAM 0xe3d2 and 0xe3d3 */
+@inherit(memr)
+@ext(0x7e, 0x06, 0xe3, 0x13, 0xd2)
+model HcObAutomatOutletTemp {
+  /** outlet temperature B12 */
+  @unit("°C")
+  @divisor(10)
+  Value: SIN;
+}
+
 enum _solarYieldDHW {
   Off: 0,
   DHWNormal: 1,

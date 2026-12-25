@@ -981,6 +981,40 @@ value = { label = { en = "Ionisation setpoint in force, raw", fr = "Consigne d'i
 include = "memory"
 value = { label = { en = "Signal of the heating pump", fr = "Signal du circulateur de chauffage", de = "Signal der Heizkreispumpe", nl = "Signaal van de verwarmingspomp", pl = "Sygnał pompy obiegu grzewczego", it = "Segnale della pompa di riscaldamento" } }
 
+[fields.ga12_automatsupplytempb12]
+include = "memory"
+supplytempb12 = { label = { en = "Flow temperature B12", fr = "Température de départ B12", de = "Vorlauftemperatur B12", nl = "Vertrektemperatuur B12", pl = "Temperatura zasilania B12", it = "Temperatura di mandata B12" } }
+
+[fields.ga12_automatgassignal]
+include = "memory"
+gassignal = { label = { en = "Gas signal", fr = "Signal de gaz", de = "Gassignal", nl = "Gassignaal", pl = "Sygnał gazu", it = "Segnale gas" } }
+
+[fields.ga12_automatload]
+include = "memory"
+load = { label = { en = "Burner load", fr = "Charge du brûleur", de = "Brennerleistung", nl = "Branderbelasting", pl = "Moc palnika", it = "Potenza del bruciatore" } }
+
+[fields.ga12_automatpumpsignalrange]
+include = "memory"
+lowest = { label = { en = "Lowest pump signal", fr = "Signal minimal du circulateur", de = "Kleinstes Pumpensignal", nl = "Laagste pompsignaal", pl = "Najniższy sygnał pompy", it = "Segnale minimo della pompa" } }
+highest = { label = { en = "Highest pump signal", fr = "Signal maximal du circulateur", de = "Größtes Pumpensignal", nl = "Hoogste pompsignaal", pl = "Najwyższy sygnał pompy", it = "Segnale massimo della pompa" } }
+
+[fields.ga315_automatload]
+include = "memory"
+load = { label = { en = "Burner load", fr = "Charge du brûleur", de = "Brennerleistung", nl = "Branderbelasting", pl = "Moc palnika", it = "Potenza del bruciatore" } }
+
+[fields.ga315_automatpumpsignalrange]
+include = "memory"
+lowest = { label = { en = "Lowest pump signal", fr = "Signal minimal du circulateur", de = "Kleinstes Pumpensignal", nl = "Laagste pompsignaal", pl = "Najniższy sygnał pompy", it = "Segnale minimo della pompa" } }
+highest = { label = { en = "Highest pump signal", fr = "Signal maximal du circulateur", de = "Größtes Pumpensignal", nl = "Hoogste pompsignaal", pl = "Najwyższy sygnał pompy", it = "Segnale massimo della pompa" } }
+
+[fields.ob_automatwaterjackettemp]
+include = "memory"
+value = { label = { en = "Water jacket temperature", fr = "Température de l'enveloppe d'eau", de = "Wassertaschentemperatur", nl = "Temperatuur van de watermantel", pl = "Temperatura płaszcza wodnego", it = "Temperatura della camicia d'acqua" } }
+
+[fields.ob_automatoutlettemp]
+include = "memory"
+value = { label = { en = "Outlet temperature B12", fr = "Température de sortie B12", de = "Austrittstemperatur B12", nl = "Uitlaattemperatuur B12", pl = "Temperatura wylotowa B12", it = "Temperatura di uscita B12" } }
+
 [fields.ob_faultcountergroup]
 include = "memory"
 "fault(?P<n>\\d+)" = { label = { en = "Fault F{n} counter", fr = "Compteur du défaut F{n}", de = "Zähler des Fehlers F{n}", nl = "Teller van fout F{n}", pl = "Licznik usterki F{n}", it = "Contatore guasto F{n}" } }
@@ -4140,6 +4174,94 @@ fields = "ga315_automatpumpsignal"
 status = "hypothesis"
 hypothesis = "h530"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatSupplyTempB12"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flow temperature B12 (automat)", fr = "Température de départ B12 (automate)", de = "Vorlauftemperatur B12 (Automat)", nl = "Vertrektemperatuur B12 (automaat)", pl = "Temperatura zasilania B12 (automat)", it = "Temperatura di mandata B12 (centralina)" }
+fields = "ga12_automatsupplytempb12"
+status = "hypothesis"
+hypothesis = "h533"
+evidence = ["wtc-a-1200-windows-simulated-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatGasSignal"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Gas signal (automat)", fr = "Signal de gaz (automate)", de = "Gassignal (Automat)", nl = "Gassignaal (automaat)", pl = "Sygnał gazu (automat)", it = "Segnale gas (centralina)" }
+fields = "ga12_automatgassignal"
+status = "hypothesis"
+hypothesis = "h534"
+evidence = ["wtc-a-1200-windows-simulated-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatLoad"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Burner load (automat)", fr = "Charge du brûleur (automate)", de = "Brennerleistung (Automat)", nl = "Branderbelasting (automaat)", pl = "Moc palnika (automat)", it = "Potenza del bruciatore (centralina)" }
+fields = "ga12_automatload"
+status = "hypothesis"
+hypothesis = "h535"
+evidence = ["wtc-a-1200-windows-simulated-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatPumpSignalRange"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Range of the pump signal (automat)", fr = "Plage du signal du circulateur (automate)", de = "Bereich des Pumpensignals (Automat)", nl = "Bereik van het pompsignaal (automaat)", pl = "Zakres sygnału pompy (automat)", it = "Campo del segnale della pompa (centralina)" }
+fields = "ga12_automatpumpsignalrange"
+status = "hypothesis"
+hypothesis = "h536"
+evidence = ["wtc-a-1200-windows-simulated-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatLoad"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Burner load (automat)", fr = "Charge du brûleur (automate)", de = "Brennerleistung (Automat)", nl = "Branderbelasting (automaat)", pl = "Moc palnika (automat)", it = "Potenza del bruciatore (centralina)" }
+fields = "ga315_automatload"
+status = "hypothesis"
+hypothesis = "h537"
+evidence = ["wtc-a-0315-windows-simulated-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatPumpSignalRange"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Range of the pump signal (automat)", fr = "Plage du signal du circulateur (automate)", de = "Bereich des Pumpensignals (Automat)", nl = "Bereik van het pompsignaal (automaat)", pl = "Zakres sygnału pompy (automat)", it = "Campo del segnale della pompa (centralina)" }
+fields = "ga315_automatpumpsignalrange"
+status = "hypothesis"
+hypothesis = "h538"
+evidence = ["wtc-a-0315-windows-simulated-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatWaterJacketTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Water jacket temperature (automat)", fr = "Température de l'enveloppe d'eau (automate)", de = "Wassertaschentemperatur (Automat)", nl = "Temperatuur van de watermantel (automaat)", pl = "Temperatura płaszcza wodnego (automat)", it = "Temperatura della camicia d'acqua (centralina)" }
+fields = "ob_automatwaterjackettemp"
+status = "hypothesis"
+hypothesis = "h539"
+evidence = ["wtc-ob-0410-windows-simulated-2026-12-25", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatOutletTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Outlet temperature B12 (automat)", fr = "Température de sortie B12 (automate)", de = "Austrittstemperatur B12 (Automat)", nl = "Uitlaattemperatuur B12 (automaat)", pl = "Temperatura wylotowa B12 (automat)", it = "Temperatura di uscita B12 (centralina)" }
+fields = "ob_automatoutlettemp"
+status = "hypothesis"
+hypothesis = "h540"
+evidence = ["wtc-ob-0410-windows-simulated-2026-12-25", "wtc-ob-third-party-reads"]
 
 [[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]

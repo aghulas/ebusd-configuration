@@ -514,4 +514,12 @@ namespace Ga315_inc {
   /** signal of the heating pump of the boiler automat, RAM 0xb3; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatPumpSignal is Wolf.HcGa315AutomatPumpSignal;
+
+  /** burner load of the boiler automat, XRAM 0xff07; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatLoad is Wolf.HcGa315AutomatLoad;
+
+  /** range of the pump signal of the boiler automat, RAM 0x89 and 0x8a; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatPumpSignalRange is Wolf.HcGa315AutomatPumpSignalRange;
 }

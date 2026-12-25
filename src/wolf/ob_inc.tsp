@@ -221,9 +221,9 @@ namespace Ob_inc {
     /** combustion air temperature (info value i37) */
     CombustionAirTemp: oilTemp;
 
-    // XRAM 0xe31a: the vendor table names it after a water-pocket temperature sensor; it read
-    // 0xd8 (-40 as a signed byte) on the tested boiler, possibly what an absent sensor reads.
-    // Meaning not established.
+    // XRAM 0xe31a: the water jacket temperature in the vendor tool (info value i29); it read 0xd8
+    // (-40 as a signed byte) on the tested boiler, possibly what an absent sensor reads. Read on its
+    // own as the hypothesis AutomatWaterJacketTemp.
     ign1: IGN;
 
     /** system pressure (info value i19); moves by 0.1 to 0.2 bar with the pump on or off, so a step of that size is no leak */
@@ -966,6 +966,14 @@ namespace Ob_inc {
   /** flow setpoint in force of the boiler automat, XRAM 0xe462 and 0xe463; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatSupplySetpoint is Wolf.HcObAutomatSupplySetpoint;
+
+  /** water jacket temperature (info value i29) of the boiler automat, XRAM 0xe31a; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatWaterJacketTemp is Wolf.HcObAutomatWaterJacketTemp;
+
+  /** outlet temperature B12 (info value i35) of the boiler automat, XRAM 0xe3d2 and 0xe3d3; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatOutletTemp is Wolf.HcObAutomatOutletTemp;
 }
 
 // The phase and the flame by register, for the boilers of a cascade: the status broadcast is the manager's there, and

@@ -462,4 +462,20 @@ namespace Ga12_inc {
   /** signal of the heating pump of the boiler automat, RAM 0xdc; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatPumpSignal is Wolf.HcGa12AutomatPumpSignal;
+
+  /** flow temperature B12 of the boiler automat, RAM 0x7d; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatSupplyTempB12 is Wolf.HcGa12AutomatSupplyTempB12;
+
+  /** gas signal of the boiler automat, RAM 0x79 and 0x7a; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatGasSignal is Wolf.HcGa12AutomatGasSignal;
+
+  /** burner load of the boiler automat, XRAM 0xf059; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatLoad is Wolf.HcGa12AutomatLoad;
+
+  /** range of the pump signal of the boiler automat, RAM 0xb2 and 0xb3; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatPumpSignalRange is Wolf.HcGa12AutomatPumpSignalRange;
 }
