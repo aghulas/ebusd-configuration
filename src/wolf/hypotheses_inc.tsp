@@ -1085,3 +1085,624 @@ model HcLegionellaSolar is CrcRead<onoff16>;
 /** circulation pump during the legionella protection of a room unit, register 5107 */
 @ext(0xf3, 0xf3, 0x13)
 model HcUnitCircWithLegionella is CrcRead<onoff16>;
+
+/** place of the newest entry of the fault history of the boiler automat, EEPROM 0x13c */
+@inherit(memr)
+@ext(0x08, 0x06, 0x01, 0x02, 0x3c)
+model HcGaFaultHistoryPointer {
+  /** number of the newest entry, 1 to 6 */
+  Newest: UCH;
+}
+
+/** fault history, entry 1, in memory order of the boiler automat, EEPROM 0x100 to 0x109 */
+@inherit(memr)
+@ext(0x74, 0x06, 0x01, 0x92, 0x00)
+model HcGaFaultHistoryEntry1 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** fault history, entry 2, in memory order of the boiler automat, EEPROM 0x10a to 0x113 */
+@inherit(memr)
+@ext(0x7e, 0x06, 0x01, 0x92, 0x0a)
+model HcGaFaultHistoryEntry2 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** fault history, entry 3, in memory order of the boiler automat, EEPROM 0x114 to 0x11d */
+@inherit(memr)
+@ext(0x60, 0x06, 0x01, 0x92, 0x14)
+model HcGaFaultHistoryEntry3 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** fault history, entry 4, in memory order of the boiler automat, EEPROM 0x11e to 0x127 */
+@inherit(memr)
+@ext(0x6a, 0x06, 0x01, 0x92, 0x1e)
+model HcGaFaultHistoryEntry4 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** fault history, entry 5, in memory order of the boiler automat, EEPROM 0x128 to 0x131 */
+@inherit(memr)
+@ext(0x5c, 0x06, 0x01, 0x92, 0x28)
+model HcGaFaultHistoryEntry5 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** fault history, entry 6, in memory order of the boiler automat, EEPROM 0x132 to 0x13b */
+@inherit(memr)
+@ext(0x46, 0x06, 0x01, 0x92, 0x32)
+model HcGaFaultHistoryEntry6 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** manufacturer settings (S codes, 1/2) of the boiler automat, EEPROM 0x01 to 0x0a */
+@inherit(memr)
+@ext(0xf9, 0x92, 0x01)
+model HcGaManufacturerSettings1 {
+  /** S0 option byte, raw */
+  Options: UCH;
+
+  /** S24 load reduction with liquid gas, raw */
+  GasReduction: BI0_4;
+
+  /** S3 post-purge time, raw: seconds less 0.1 */
+  PostPurgeTime: BI4_4;
+
+  /** S2 flame stabilisation time, raw: seconds less 5.1 */
+  StabilisationTime: BI0_4;
+
+  /** S17 adaptation of the ionisation controller, raw */
+  ControllerAdaptation: BI4_4;
+
+  /** S10 pre- and post-purge speed, raw */
+  PurgeSpeed: UCH;
+
+  /** S23 load increase at the bottom in a cascade, raw */
+  CascadeIncreaseLow: BI0_4;
+
+  /** S27 safety time, raw */
+  SafetyTime: BI4_4;
+
+  /** S8 upper limit of the maximum fan speed */
+  @unit("1/min")
+  @factor(30)
+  SpeedMaxLimit: UCH;
+
+  /** S25 start gradient of the ionisation setpoint, raw */
+  StartGradient: BI0_3;
+
+  /** S28 ionisation threshold at the end of the stabilisation, raw */
+  StabilisationThreshold: BI3_5;
+
+  /** S6 cut-out temperature of the flow */
+  @unit("°C")
+  SupplyCutOutTemp: UCH;
+
+  /** S26 ionisation limit for half the gradient, raw */
+  HalfGradientLimit: UCH;
+
+  /** S29 load increase at the top in a cascade */
+  @unit("1/min")
+  @factor(30)
+  CascadeIncreaseHigh: BI0_5;
+
+  /** S22 tolerance of the ionisation signal, raw */
+  IonisationTolerance: BI5_3;
+}
+
+/** manufacturer settings (S codes, 2/2) of the boiler automat, EEPROM 0x0b to 0x14 */
+@inherit(memr)
+@ext(0xf3, 0x92, 0x0b)
+model HcGaManufacturerSettings2 {
+  /** S19 linear coefficient of the gas valve */
+  GasValveLinear: SCH;
+
+  /** S20 quadratic coefficient of the gas valve */
+  GasValveQuadratic: UCH;
+
+  /** S11 proportional part of the fan controller */
+  FanControllerP: UCH;
+
+  /** S12 integral part of the fan controller */
+  FanControllerI: UCH;
+
+  /** S13 adaptation of the fan controller */
+  FanAdaptation: BI0_4;
+
+  /** S14 start signal of the fan, raw */
+  FanStartSignal: BI4_4;
+
+  /** S32 load ramp up, raw */
+  LoadRampUp: BI0_2;
+
+  /** S30 load limit when modulating up */
+  @unit("1/min")
+  @factor(120)
+  LoadLimitUp: BI2_6;
+
+  /** S33 load ramp down, raw */
+  LoadRampDown: BI0_2;
+
+  /** S31 load limit when modulating down */
+  @unit("1/min")
+  @factor(120)
+  LoadLimitDown: BI2_6;
+
+  /** S21 tolerance of the gas valve, raw */
+  GasValveTolerance: UCH;
+
+  /** S4 minimum speed, raw */
+  SpeedMin: UCH;
+
+  ign1: IGN;
+}
+
+/** end-user settings of the boiler automat, EEPROM 0xc3 to 0xca */
+@inherit(memr)
+@ext(0x8f, 0x72, 0xc3)
+model HcObUserSettings {
+  /** season of operation: 0 summer, 1 winter */
+  SummerWinter: UCH;
+
+  /** byte the tool does not show */
+  Ukn1: UCH;
+
+  /** flow setpoint, normal operation */
+  @unit("°C")
+  SupplySetpointNormal: SCH;
+
+  /** flow setpoint, setback operation */
+  @unit("°C")
+  SupplySetpointSetback: SCH;
+
+  /** room setpoint, normal operation */
+  @unit("°C")
+  RoomSetpointNormal: SCH;
+
+  /** room setpoint, setback operation */
+  @unit("°C")
+  RoomSetpointSetback: SCH;
+
+  /** summer/winter changeover temperature */
+  @unit("°C")
+  SummerWinterTemp: SCH;
+
+  /** hot-water setpoint of the automat */
+  @unit("°C")
+  DHWSetpoint: SCH;
+}
+
+/** system parameters A4 to A40 of the boiler automat, EEPROM 0xa1 to 0xaa */
+@inherit(memr)
+@ext(0x59, 0x92, 0xa1)
+model HcObInstallerParametersA {
+  /** A15 largest difference between flow and return */
+  @unit("K")
+  SpreadMax: UCH;
+
+  /** A16 largest gradient at the water jacket, raw: scale differs by version */
+  GradientMax: UCH;
+
+  /** A18 difference that ends the cycle lock, 2 for none */
+  @unit("K")
+  CycleLockEndDiff: UCH;
+
+  /** A5 point where stage 2 switches on, raw */
+  Stage2On: SCH;
+
+  /** A4 point where stage 2 switches off */
+  @unit("%")
+  Stage2Off: SCH;
+
+  /** A21 output during the forced part load, stage 1 or 2 */
+  PartLoadStage: UCH;
+
+  /** A22 period of the forced part load */
+  @unit("s")
+  PartLoadTime: UCH;
+
+  /** A40 run time of the diverter valve */
+  @unit("s")
+  @divisor(10)
+  DiverterRunTime: UCH;
+
+  /** A6 symmetric difference for hot water and buffer */
+  @unit("K")
+  DHWBufferDiff: UCH;
+
+  /** A7 lowest pump output */
+  @unit("%")
+  PumpOutputMin: UCH;
+}
+
+/** inputs of the boiler automat, XRAM 0xe1fe */
+@inherit(memr)
+@ext(0xc6, 0x06, 0xe1, 0x03, 0xfe)
+model HcObAutomatInputs {
+  /** input H1 */
+  @values(_onoff)
+  InputH1: BI0;
+
+  /** input H2 */
+  @values(_onoff)
+  InputH2: BI1;
+}
+
+/** burner inputs and outputs of the boiler automat, XRAM 0xe31d and 0xe31e */
+@inherit(memr)
+@ext(0xb1, 0x06, 0xe3, 0x13, 0x1d)
+model HcObAutomatOutputs {
+  /** solenoid valve 1 */
+  @values(_onoff)
+  SolenoidValve1: BI0;
+
+  /** solenoid valve 2 */
+  @values(_onoff)
+  SolenoidValve2: BI1;
+
+  /** release by the oil temperature */
+  @values(_onoff)
+  OilTempRelease: BI3;
+
+  /** air pressure switch */
+  @values(_onoff)
+  AirPressureSwitch: BI4;
+
+  /** flame signal */
+  @values(_onoff)
+  Flame: BI5;
+
+  /** alarm of the boiler pump */
+  @values(_onoff)
+  PumpAlarm: BI6;
+
+  /** anti-siphon valve */
+  @values(_onoff)
+  AntiSiphonValve: BI1;
+
+  /** ignition output */
+  @values(_onoff)
+  IgnitionOutput: BI4;
+
+  /** oil gear pump */
+  @values(_onoff)
+  OilPump: BI5;
+
+  /** nozzle heater */
+  @values(_onoff)
+  NozzleHeater: BI6;
+
+  /** fan output */
+  @values(_onoff)
+  Fan: BI7;
+}
+
+/** pump and relay outputs of the boiler automat, XRAM 0xe246 */
+@inherit(memr)
+@ext(0xe6, 0x06, 0xe2, 0x03, 0x46)
+model HcObAutomatPumpOutputs {
+  /** internal heating pump */
+  @values(_onoff)
+  HeatingPump: BI0;
+
+  /** output MFA2 */
+  @values(_onoff)
+  OutputMFA2: BI3;
+
+  /** output MFA1 */
+  @values(_onoff)
+  OutputMFA1: BI4;
+
+  /** output VA */
+  @values(_onoff)
+  OutputVA: BI5;
+}
+
+/** actual fan speed of the boiler automat, XRAM 0xe312 and 0xe313 */
+@inherit(memr)
+@ext(0xbe, 0x06, 0xe3, 0x13, 0x12)
+model HcObAutomatFanSpeed {
+  /** fan speed */
+  @unit("1/min")
+  Value: UIN;
+}
+
+/** flow setpoint in force of the boiler automat, XRAM 0xe462 and 0xe463 */
+@inherit(memr)
+@ext(0x1e, 0x06, 0xe4, 0x13, 0x62)
+model HcObAutomatSupplySetpoint {
+  /** flow setpoint in force */
+  @unit("°C")
+  @divisor(10)
+  Value: SIN;
+}
+
+/** burner cycle lock of the boiler automat, XRAM 0xf0b3 and 0xf0b4 */
+@inherit(memr)
+@ext(0xfb, 0x06, 0xf0, 0x13, 0xb3)
+model HcBcAutomatCycleLock {
+  /** burner cycle lock */
+  @unit("min")
+  @divisor(60)
+  Value: UIR;
+}
+
+/** burner cycle lock of the boiler automat, XRAM 0xf05a and 0xf05b */
+@inherit(memr)
+@ext(0x12, 0x06, 0xf0, 0x13, 0x5a)
+model HcGa12AutomatCycleLock {
+  /** burner cycle lock */
+  @unit("min")
+  @divisor(60)
+  Value: UIR;
+}
+
+/** burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09 */
+@inherit(memr)
+@ext(0x00, 0x06, 0xff, 0x13, 0x08)
+model HcGa315AutomatCycleLock {
+  /** burner cycle lock */
+  @unit("min")
+  @divisor(60)
+  Value: UIR;
+}
+
+/** hot-water setpoint in force of the boiler automat, RAM 0x6f */
+@inherit(memr)
+@ext(0x33, 0x01, 0x6f)
+model HcBcAutomatDHWSetpoint {
+  /** hot-water setpoint in force */
+  @unit("°C")
+  Value: SCH;
+}
+
+/** ionisation setpoint in force, raw of the boiler automat, RAM 0xed */
+@inherit(memr)
+@ext(0xb1, 0x01, 0xed)
+model HcGa12AutomatIonisationSetpoint {
+  /** ionisation setpoint in force, raw */
+  Value: UCH;
+}
+
+/** signal of the heating pump of the boiler automat, RAM 0xdc */
+@inherit(memr)
+@ext(0x80, 0x01, 0xdc)
+model HcGa12AutomatPumpSignal {
+  /** signal of the heating pump */
+  @unit("%")
+  Value: UCH;
+}
+
+/** ionisation setpoint in force, raw of the boiler automat, RAM 0xc4 */
+@inherit(memr)
+@ext(0x98, 0x01, 0xc4)
+model HcGa315AutomatIonisationSetpoint {
+  /** ionisation setpoint in force, raw */
+  Value: UCH;
+}
+
+/** signal of the heating pump of the boiler automat, RAM 0xb3 */
+@inherit(memr)
+@ext(0xef, 0x01, 0xb3)
+model HcGa315AutomatPumpSignal {
+  /** signal of the heating pump */
+  @unit("%")
+  Value: UCH;
+}

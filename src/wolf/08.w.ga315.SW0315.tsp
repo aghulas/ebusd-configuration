@@ -489,4 +489,52 @@ namespace ga315 {
   /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model UserSettings is Wolf.HcGaUserSettings;
+
+  /** place of the newest entry of the fault history of the boiler automat, EEPROM 0x13c; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultHistoryPointer is Wolf.HcGaFaultHistoryPointer;
+
+  /** fault history, entry 1, in memory order of the boiler automat, EEPROM 0x100 to 0x109; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultHistoryEntry1 is Wolf.HcGaFaultHistoryEntry1;
+
+  /** fault history, entry 2, in memory order of the boiler automat, EEPROM 0x10a to 0x113; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultHistoryEntry2 is Wolf.HcGaFaultHistoryEntry2;
+
+  /** fault history, entry 3, in memory order of the boiler automat, EEPROM 0x114 to 0x11d; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultHistoryEntry3 is Wolf.HcGaFaultHistoryEntry3;
+
+  /** fault history, entry 4, in memory order of the boiler automat, EEPROM 0x11e to 0x127; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultHistoryEntry4 is Wolf.HcGaFaultHistoryEntry4;
+
+  /** fault history, entry 5, in memory order of the boiler automat, EEPROM 0x128 to 0x131; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultHistoryEntry5 is Wolf.HcGaFaultHistoryEntry5;
+
+  /** fault history, entry 6, in memory order of the boiler automat, EEPROM 0x132 to 0x13b; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model FaultHistoryEntry6 is Wolf.HcGaFaultHistoryEntry6;
+
+  /** manufacturer settings (S codes, 1/2) of the boiler automat, EEPROM 0x01 to 0x0a; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ManufacturerSettings1 is Wolf.HcGaManufacturerSettings1;
+
+  /** manufacturer settings (S codes, 2/2) of the boiler automat, EEPROM 0x0b to 0x14; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ManufacturerSettings2 is Wolf.HcGaManufacturerSettings2;
+
+  /** burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatCycleLock is Wolf.HcGa315AutomatCycleLock;
+
+  /** ionisation setpoint in force, raw of the boiler automat, RAM 0xc4; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatIonisationSetpoint is Wolf.HcGa315AutomatIonisationSetpoint;
+
+  /** signal of the heating pump of the boiler automat, RAM 0xb3; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatPumpSignal is Wolf.HcGa315AutomatPumpSignal;
 }

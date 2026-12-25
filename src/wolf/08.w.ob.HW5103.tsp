@@ -1045,4 +1045,32 @@ namespace ob {
   /** shut-offs, warm and cold starts of the oil automat, EEPROM 0x336 to 0x33d; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model StartStatistics is Wolf.HcObStartStatistics;
+
+  /** end-user settings of the boiler automat, EEPROM 0xc3 to 0xca; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model UserSettings is Wolf.HcObUserSettings;
+
+  /** system parameters A4 to A40 of the boiler automat, EEPROM 0xa1 to 0xaa; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model InstallerParametersA is Wolf.HcObInstallerParametersA;
+
+  /** inputs of the boiler automat, XRAM 0xe1fe; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatInputs is Wolf.HcObAutomatInputs;
+
+  /** burner inputs and outputs of the boiler automat, XRAM 0xe31d and 0xe31e; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatOutputs is Wolf.HcObAutomatOutputs;
+
+  /** pump and relay outputs of the boiler automat, XRAM 0xe246; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatPumpOutputs is Wolf.HcObAutomatPumpOutputs;
+
+  /** actual fan speed of the boiler automat, XRAM 0xe312 and 0xe313; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatFanSpeed is Wolf.HcObAutomatFanSpeed;
+
+  /** flow setpoint in force of the boiler automat, XRAM 0xe462 and 0xe463; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model AutomatSupplySetpoint is Wolf.HcObAutomatSupplySetpoint;
 }

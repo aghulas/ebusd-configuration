@@ -462,6 +462,10 @@ source = "boiler manual 83053005 (WTC 15-A to 32-A), Info mode, operating phases
 label = { en = "Heating specialist parameters", fr = "Paramètres chauffagiste", de = "Parameter der Fachmann-Ebene", nl = "Parameters van het vakmanmenu", pl = "Parametry serwisowe", it = "Parametri del tecnico" }
 source = "boiler manual 83053005 (WTC 15-A to 32-A), parameter list, pp. 42-44"
 
+[menus.gas_boiler_a.faults]
+label = { en = "Fault history", fr = "Mémoire de défauts", de = "Fehlerspeicher", nl = "Foutgeheugen", pl = "Pamięć błędów", it = "Memoria guasti" }
+source = "service tool, fault history of the WTC-A window"
+
 [menus.manager.process]
 label = { en = "Process values", fr = "Valeurs instantanées", de = "Prozesswerte", nl = "Proceswaarden", pl = "Wartości procesowe", it = "Valori di processo" }
 source = "service tool, tab 'Process values' of the system manager"
@@ -755,6 +759,147 @@ summerwinterflag = { label = { en = "Summer/winter flag", fr = "Indicateur été
 dhwsetpoint = { label = { en = "Hot-water setpoint", fr = "Consigne d'eau chaude", de = "Warmwassersollwert", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda" } }
 roomsetpointnormal = { label = { en = "Room setpoint, normal", fr = "Consigne d'ambiance, normal", de = "Raumsollwert, normal", nl = "Gewenste ruimtetemperatuur, normaal", pl = "Zadana temperatura pomieszczenia, normalna", it = "Setpoint ambiente, normale" } }
 roomsetpointsetback = { label = { en = "Room setpoint, setback", fr = "Consigne d'ambiance, réduit", de = "Raumsollwert, Absenkung", nl = "Gewenste ruimtetemperatuur, verlaagd", pl = "Zadana temperatura pomieszczenia, obniżona", it = "Setpoint ambiente, ridotto" } }
+
+[fields.ga_faulthistorypointer]
+include = "memory"
+newest = { label = { en = "Number of the newest entry, 1 to 6", fr = "Numéro de l'entrée la plus récente, 1 à 6", de = "Nummer des neuesten Eintrags, 1 bis 6", nl = "Nummer van de nieuwste vermelding, 1 tot 6", pl = "Numer najnowszego wpisu, 1 do 6", it = "Numero della voce più recente, da 1 a 6" } }
+
+[fields.ga_faulthistoryentry]
+include = "memory"
+number = { label = { en = "Fault number, 0 for an empty entry", fr = "Numéro du défaut, 0 pour une entrée vide", de = "Fehlernummer, 0 bei leerem Eintrag", nl = "Foutnummer, 0 bij een lege vermelding", pl = "Numer usterki, 0 dla pustego wpisu", it = "Numero del guasto, 0 per una voce vuota" } }
+operatingphase = { label = { en = "Operating phase at the fault, raw", fr = "Phase de fonctionnement au moment du défaut, brute", de = "Betriebsphase beim Fehler, Rohwert", nl = "Bedrijfsfase bij de fout, ruw", pl = "Faza pracy przy usterce, surowa", it = "Fase di funzionamento al guasto, valore grezzo" } }
+divertervalvebit = { label = { en = "Diverter valve at the fault, raw", fr = "Vanne d'inversion au moment du défaut, brute", de = "Umschaltventil beim Fehler, Rohwert", nl = "Omschakelklep bij de fout, ruw", pl = "Zawór przełączający przy usterce, surowy", it = "Valvola deviatrice al guasto, valore grezzo" } }
+loadbyte = { label = { en = "Load at the fault, raw", fr = "Charge au moment du défaut, brute", de = "Leistung beim Fehler, Rohwert", nl = "Belasting bij de fout, ruw", pl = "Moc przy usterce, surowa", it = "Carico al guasto, valore grezzo" } }
+burnerruntime = { label = { en = "Burner run time before the fault, 255 for longer", fr = "Durée de marche du brûleur avant le défaut, 255 au-delà", de = "Brennerlaufzeit vor dem Fehler, 255 bei längerer Zeit", nl = "Branderlooptijd vóór de fout, 255 indien langer", pl = "Czas pracy palnika przed usterką, 255 gdy dłuższy", it = "Durata di marcia del bruciatore prima del guasto, 255 se maggiore" } }
+supplytemp = { label = { en = "Flow temperature at the fault", fr = "Température de départ au moment du défaut", de = "Vorlauftemperatur beim Fehler", nl = "Vertrektemperatuur bij de fout", pl = "Temperatura zasilania przy usterce", it = "Temperatura di mandata al guasto" } }
+fluegastemp = { label = { en = "Flue gas temperature at the fault", fr = "Température des fumées au moment du défaut", de = "Abgastemperatur beim Fehler", nl = "Rookgastemperatuur bij de fout", pl = "Temperatura spalin przy usterce", it = "Temperatura fumi al guasto" } }
+ionisation = { label = { en = "Ionisation signal at the fault, raw", fr = "Signal d'ionisation au moment du défaut, brut", de = "Ionisationssignal beim Fehler, Rohwert", nl = "Ionisatiesignaal bij de fout, ruw", pl = "Sygnał jonizacji przy usterce, surowy", it = "Segnale di ionizzazione al guasto, valore grezzo" } }
+outsidetemp = { label = { en = "Outside temperature at the fault, -40 without a sensor", fr = "Température extérieure au moment du défaut, -40 sans sonde", de = "Außentemperatur beim Fehler, -40 ohne Fühler", nl = "Buitentemperatuur bij de fout, -40 zonder voeler", pl = "Temperatura zewnętrzna przy usterce, -40 bez czujnika", it = "Temperatura esterna al guasto, -40 senza sonda" } }
+dhwtemp = { label = { en = "Hot-water temperature at the fault, -40 without a sensor", fr = "Température d'eau chaude au moment du défaut, -40 sans sonde", de = "Warmwassertemperatur beim Fehler, -40 ohne Fühler", nl = "Warmwatertemperatuur bij de fout, -40 zonder voeler", pl = "Temperatura CWU przy usterce, -40 bez czujnika", it = "Temperatura acqua calda al guasto, -40 senza sonda" } }
+gassignalbyte = { label = { en = "Gas valve signal at the fault, raw", fr = "Signal de la vanne gaz au moment du défaut, brut", de = "Gasventilsignal beim Fehler, Rohwert", nl = "Gasklepsignaal bij de fout, ruw", pl = "Sygnał zaworu gazowego przy usterce, surowy", it = "Segnale valvola gas al guasto, valore grezzo" } }
+
+[fields.ga_manufacturersettings1]
+include = "memory"
+options = { label = { en = "S0 option byte, raw", fr = "S0 octet d'options, brut", de = "S0 Optionsbyte, Rohwert", nl = "S0 optiebyte, ruw", pl = "S0 bajt opcji, surowy", it = "S0 byte opzioni, valore grezzo" } }
+gasreduction = { label = { en = "S24 load reduction with liquid gas, raw", fr = "S24 réduction de charge au gaz liquide, brute", de = "S24 Lastabsenkung bei Flüssiggas, Rohwert", nl = "S24 belastingsverlaging bij vloeibaar gas, ruw", pl = "S24 obniżenie mocy przy gazie płynnym, surowe", it = "S24 riduzione del carico con GPL, valore grezzo" } }
+postpurgetime = { label = { en = "S3 post-purge time, raw: seconds less 0.1", fr = "S3 durée de post-ventilation, brute : secondes moins 0,1", de = "S3 Nachspülzeit, Rohwert: Sekunden minus 0,1", nl = "S3 naspoeltijd, ruw: seconden min 0,1", pl = "S3 czas przewietrzania końcowego, surowy: sekundy minus 0,1", it = "S3 tempo di postventilazione, valore grezzo: secondi meno 0,1" } }
+stabilisationtime = { label = { en = "S2 flame stabilisation time, raw: seconds less 5.1", fr = "S2 durée de stabilisation de la flamme, brute : secondes moins 5,1", de = "S2 Flammenstabilisierungszeit, Rohwert: Sekunden minus 5,1", nl = "S2 vlamstabilisatietijd, ruw: seconden min 5,1", pl = "S2 czas stabilizacji płomienia, surowy: sekundy minus 5,1", it = "S2 tempo di stabilizzazione fiamma, valore grezzo: secondi meno 5,1" } }
+controlleradaptation = { label = { en = "S17 adaptation of the ionisation controller, raw", fr = "S17 adaptation du régulateur d'ionisation, brute", de = "S17 Anpassung des Ionisationsreglers, Rohwert", nl = "S17 aanpassing van de ionisatieregelaar, ruw", pl = "S17 adaptacja regulatora jonizacji, surowa", it = "S17 adattamento del regolatore di ionizzazione, valore grezzo" } }
+purgespeed = { label = { en = "S10 pre- and post-purge speed, raw", fr = "S10 vitesse de pré- et post-ventilation, brute", de = "S10 Vor- und Nachspüldrehzahl, Rohwert", nl = "S10 voor- en naspoeltoerental, ruw", pl = "S10 prędkość przewietrzania wstępnego i końcowego, surowa", it = "S10 velocità di pre- e postventilazione, valore grezzo" } }
+cascadeincreaselow = { label = { en = "S23 load increase at the bottom in a cascade, raw", fr = "S23 relèvement de charge en bas de plage en cascade, brut", de = "S23 untere Lastanhebung in der Kaskade, Rohwert", nl = "S23 onderste belastingsverhoging in cascade, ruw", pl = "S23 podwyższenie mocy dolnej w kaskadzie, surowe", it = "S23 aumento del carico minimo in cascata, valore grezzo" } }
+safetytime = { label = { en = "S27 safety time, raw", fr = "S27 temps de sécurité, brut", de = "S27 Sicherheitszeit, Rohwert", nl = "S27 veiligheidstijd, ruw", pl = "S27 czas bezpieczeństwa, surowy", it = "S27 tempo di sicurezza, valore grezzo" } }
+speedmaxlimit = { label = { en = "S8 upper limit of the maximum fan speed", fr = "S8 limite supérieure de la vitesse maximale du ventilateur", de = "S8 Obergrenze der maximalen Gebläsedrehzahl", nl = "S8 bovengrens van het maximale ventilatortoerental", pl = "S8 górna granica maksymalnej prędkości wentylatora", it = "S8 limite superiore della velocità massima del ventilatore" } }
+startgradient = { label = { en = "S25 start gradient of the ionisation setpoint, raw", fr = "S25 pente de départ de la consigne d'ionisation, brute", de = "S25 Startgradient des Ionisationssollwerts, Rohwert", nl = "S25 startgradiënt van de ionisatie-instelwaarde, ruw", pl = "S25 gradient początkowy zadanej jonizacji, surowy", it = "S25 gradiente iniziale del setpoint di ionizzazione, valore grezzo" } }
+stabilisationthreshold = { label = { en = "S28 ionisation threshold at the end of the stabilisation, raw", fr = "S28 seuil d'ionisation en fin de stabilisation, brut", de = "S28 Ionisationsschwelle am Ende der Stabilisierung, Rohwert", nl = "S28 ionisatiedrempel aan het einde van de stabilisatie, ruw", pl = "S28 próg jonizacji na końcu stabilizacji, surowy", it = "S28 soglia di ionizzazione a fine stabilizzazione, valore grezzo" } }
+supplycutouttemp = { label = { en = "S6 cut-out temperature of the flow", fr = "S6 température de coupure du départ", de = "S6 Abschalttemperatur Vorlauf", nl = "S6 uitschakeltemperatuur vertrek", pl = "S6 temperatura wyłączenia zasilania", it = "S6 temperatura di disinserimento mandata" } }
+halfgradientlimit = { label = { en = "S26 ionisation limit for half the gradient, raw", fr = "S26 limite d'ionisation pour la demi-pente, brute", de = "S26 Ionisationsgrenze für halben Gradienten, Rohwert", nl = "S26 ionisatiegrens voor halve gradiënt, ruw", pl = "S26 granica jonizacji dla połowy gradientu, surowa", it = "S26 limite di ionizzazione per metà gradiente, valore grezzo" } }
+cascadeincreasehigh = { label = { en = "S29 load increase at the top in a cascade", fr = "S29 relèvement de charge en haut de plage en cascade", de = "S29 obere Lastanhebung in der Kaskade", nl = "S29 bovenste belastingsverhoging in cascade", pl = "S29 podwyższenie mocy górnej w kaskadzie", it = "S29 aumento del carico massimo in cascata" } }
+ionisationtolerance = { label = { en = "S22 tolerance of the ionisation signal, raw", fr = "S22 tolérance du signal d'ionisation, brute", de = "S22 Toleranz des Ionisationssignals, Rohwert", nl = "S22 tolerantie van het ionisatiesignaal, ruw", pl = "S22 tolerancja sygnału jonizacji, surowa", it = "S22 tolleranza del segnale di ionizzazione, valore grezzo" } }
+
+[fields.ga_manufacturersettings2]
+include = "memory"
+gasvalvelinear = { label = { en = "S19 linear coefficient of the gas valve", fr = "S19 coefficient linéaire de la vanne gaz", de = "S19 linearer Koeffizient des Gasventils", nl = "S19 lineaire coëfficiënt van de gasklep", pl = "S19 współczynnik liniowy zaworu gazowego", it = "S19 coefficiente lineare della valvola gas" } }
+gasvalvequadratic = { label = { en = "S20 quadratic coefficient of the gas valve", fr = "S20 coefficient quadratique de la vanne gaz", de = "S20 quadratischer Koeffizient des Gasventils", nl = "S20 kwadratische coëfficiënt van de gasklep", pl = "S20 współczynnik kwadratowy zaworu gazowego", it = "S20 coefficiente quadratico della valvola gas" } }
+fancontrollerp = { label = { en = "S11 proportional part of the fan controller", fr = "S11 part proportionnelle du régulateur du ventilateur", de = "S11 P-Anteil des Gebläsereglers", nl = "S11 proportioneel deel van de ventilatorregelaar", pl = "S11 część proporcjonalna regulatora wentylatora", it = "S11 parte proporzionale del regolatore del ventilatore" } }
+fancontrolleri = { label = { en = "S12 integral part of the fan controller", fr = "S12 part intégrale du régulateur du ventilateur", de = "S12 I-Anteil des Gebläsereglers", nl = "S12 integrerend deel van de ventilatorregelaar", pl = "S12 część całkująca regulatora wentylatora", it = "S12 parte integrale del regolatore del ventilatore" } }
+fanadaptation = { label = { en = "S13 adaptation of the fan controller", fr = "S13 adaptation du régulateur du ventilateur", de = "S13 Anpassung des Gebläsereglers", nl = "S13 aanpassing van de ventilatorregelaar", pl = "S13 adaptacja regulatora wentylatora", it = "S13 adattamento del regolatore del ventilatore" } }
+fanstartsignal = { label = { en = "S14 start signal of the fan, raw", fr = "S14 signal de départ du ventilateur, brut", de = "S14 Startsignal des Gebläses, Rohwert", nl = "S14 startsignaal van de ventilator, ruw", pl = "S14 sygnał startowy wentylatora, surowy", it = "S14 segnale di avvio del ventilatore, valore grezzo" } }
+loadrampup = { label = { en = "S32 load ramp up, raw", fr = "S32 rampe de montée de charge, brute", de = "S32 Lastrampe aufwärts, Rohwert", nl = "S32 belastingshelling omhoog, ruw", pl = "S32 rampa mocy w górę, surowa", it = "S32 rampa di carico in salita, valore grezzo" } }
+loadlimitup = { label = { en = "S30 load limit when modulating up", fr = "S30 limite de charge en modulation montante", de = "S30 Lastgrenze beim Aufmodulieren", nl = "S30 belastingsgrens bij opmoduleren", pl = "S30 granica mocy przy modulacji w górę", it = "S30 limite di carico in modulazione crescente" } }
+loadrampdown = { label = { en = "S33 load ramp down, raw", fr = "S33 rampe de descente de charge, brute", de = "S33 Lastrampe abwärts, Rohwert", nl = "S33 belastingshelling omlaag, ruw", pl = "S33 rampa mocy w dół, surowa", it = "S33 rampa di carico in discesa, valore grezzo" } }
+loadlimitdown = { label = { en = "S31 load limit when modulating down", fr = "S31 limite de charge en modulation descendante", de = "S31 Lastgrenze beim Abmodulieren", nl = "S31 belastingsgrens bij afmoduleren", pl = "S31 granica mocy przy modulacji w dół", it = "S31 limite di carico in modulazione decrescente" } }
+gasvalvetolerance = { label = { en = "S21 tolerance of the gas valve, raw", fr = "S21 tolérance de la vanne gaz, brute", de = "S21 Toleranz des Gasventils, Rohwert", nl = "S21 tolerantie van de gasklep, ruw", pl = "S21 tolerancja zaworu gazowego, surowa", it = "S21 tolleranza della valvola gas, valore grezzo" } }
+speedmin = { label = { en = "S4 minimum speed, raw", fr = "S4 vitesse minimale, brute", de = "S4 Mindestdrehzahl, Rohwert", nl = "S4 minimaal toerental, ruw", pl = "S4 prędkość minimalna, surowa", it = "S4 velocità minima, valore grezzo" } }
+
+[fields.ob_usersettings]
+include = "memory"
+summerwinter = { label = { en = "Season of operation: 0 summer, 1 winter", fr = "Saison de fonctionnement : 0 été, 1 hiver", de = "Betriebsart: 0 Sommer, 1 Winter", nl = "Bedrijfsseizoen: 0 zomer, 1 winter", pl = "Sezon pracy: 0 lato, 1 zima", it = "Stagione di funzionamento: 0 estate, 1 inverno" } }
+ukn1 = { label = { en = "Byte the tool does not show", fr = "Octet que l'outil ne montre pas", de = "Byte, das das Werkzeug nicht zeigt", nl = "Byte die het hulpprogramma niet toont", pl = "Bajt niepokazywany przez narzędzie", it = "Byte che lo strumento non mostra" } }
+supplysetpointnormal = { label = { en = "Flow setpoint, normal operation", fr = "Consigne de départ, régime normal", de = "Vorlaufsollwert, Normalbetrieb", nl = "Gewenste vertrektemperatuur, normaal bedrijf", pl = "Zadana temperatura zasilania, tryb normalny", it = "Setpoint di mandata, funzionamento normale" } }
+supplysetpointsetback = { label = { en = "Flow setpoint, setback operation", fr = "Consigne de départ, régime réduit", de = "Vorlaufsollwert, Absenkbetrieb", nl = "Gewenste vertrektemperatuur, verlaagd bedrijf", pl = "Zadana temperatura zasilania, tryb obniżony", it = "Setpoint di mandata, funzionamento ridotto" } }
+roomsetpointnormal = { label = { en = "Room setpoint, normal operation", fr = "Consigne d'ambiance, régime normal", de = "Raumsollwert, Normalbetrieb", nl = "Gewenste ruimtetemperatuur, normaal bedrijf", pl = "Zadana temperatura pomieszczenia, tryb normalny", it = "Setpoint ambiente, funzionamento normale" } }
+roomsetpointsetback = { label = { en = "Room setpoint, setback operation", fr = "Consigne d'ambiance, régime réduit", de = "Raumsollwert, Absenkbetrieb", nl = "Gewenste ruimtetemperatuur, verlaagd bedrijf", pl = "Zadana temperatura pomieszczenia, tryb obniżony", it = "Setpoint ambiente, funzionamento ridotto" } }
+summerwintertemp = { label = { en = "Summer/winter changeover temperature", fr = "Température de commutation été/hiver", de = "Umschalttemperatur Sommer/Winter", nl = "Omschakeltemperatuur zomer/winter", pl = "Temperatura przełączania lato/zima", it = "Temperatura di commutazione estate/inverno" } }
+dhwsetpoint = { label = { en = "Hot-water setpoint of the automat", fr = "Consigne d'eau chaude de l'automate", de = "Warmwassersollwert des Automaten", nl = "Gewenste warmwatertemperatuur van de automaat", pl = "Zadana temperatura CWU automatu", it = "Setpoint acqua calda della centralina" } }
+
+[fields.ob_installerparametersa]
+include = "memory"
+spreadmax = { label = { en = "A15 largest difference between flow and return", fr = "A15 écart maximal entre départ et retour", de = "A15 größte Differenz zwischen Vorlauf und Rücklauf", nl = "A15 grootste verschil tussen vertrek en retour", pl = "A15 największa różnica między zasilaniem a powrotem", it = "A15 differenza massima tra mandata e ritorno" } }
+gradientmax = { label = { en = "A16 largest gradient at the water jacket, raw: scale differs by version", fr = "A16 gradient maximal à la chemise d'eau, brut : échelle selon la version", de = "A16 größter Gradient am Wassermantel, Rohwert: Skala je Version", nl = "A16 grootste gradiënt aan de watermantel, ruw: schaal per versie", pl = "A16 największy gradient na płaszczu wodnym, surowy: skala zależna od wersji", it = "A16 gradiente massimo alla camicia d'acqua, valore grezzo: scala secondo la versione" } }
+cyclelockenddiff = { label = { en = "A18 difference that ends the cycle lock, 2 for none", fr = "A18 écart qui termine l'anti-court-cycle, 2 pour aucun", de = "A18 Differenz, die die Taktsperre beendet, 2 für keine", nl = "A18 verschil dat de cyclusblokkering beëindigt, 2 voor geen", pl = "A18 różnica kończąca blokadę taktowania, 2 gdy brak", it = "A18 differenza che termina il blocco cicli, 2 per nessuna" } }
+stage2on = { label = { en = "A5 point where stage 2 switches on, raw", fr = "A5 seuil d'enclenchement de l'allure 2, brut", de = "A5 Einschaltpunkt Stufe 2, Rohwert", nl = "A5 inschakelpunt trap 2, ruw", pl = "A5 próg włączenia stopnia 2, surowy", it = "A5 soglia di inserimento stadio 2, valore grezzo" } }
+stage2off = { label = { en = "A4 point where stage 2 switches off", fr = "A4 seuil de coupure de l'allure 2", de = "A4 Ausschaltpunkt Stufe 2", nl = "A4 uitschakelpunt trap 2", pl = "A4 próg wyłączenia stopnia 2", it = "A4 soglia di disinserimento stadio 2" } }
+partloadstage = { label = { en = "A21 output during the forced part load, stage 1 or 2", fr = "A21 puissance pendant la charge partielle forcée, allure 1 ou 2", de = "A21 Leistung bei Zwangsteillast, Stufe 1 oder 2", nl = "A21 vermogen tijdens gedwongen deellast, trap 1 of 2", pl = "A21 moc przy wymuszonym obciążeniu częściowym, stopień 1 lub 2", it = "A21 potenza durante il carico parziale forzato, stadio 1 o 2" } }
+partloadtime = { label = { en = "A22 period of the forced part load", fr = "A22 durée de la charge partielle forcée", de = "A22 Dauer der Zwangsteillast", nl = "A22 duur van de gedwongen deellast", pl = "A22 czas wymuszonego obciążenia częściowego", it = "A22 durata del carico parziale forzato" } }
+diverterruntime = { label = { en = "A40 run time of the diverter valve", fr = "A40 temps de course de la vanne d'inversion", de = "A40 Laufzeit des Umschaltventils", nl = "A40 looptijd van de omschakelklep", pl = "A40 czas przebiegu zaworu przełączającego", it = "A40 tempo di corsa della valvola deviatrice" } }
+dhwbufferdiff = { label = { en = "A6 symmetric difference for hot water and buffer", fr = "A6 différentiel symétrique pour l'eau chaude et le tampon", de = "A6 symmetrische Differenz für Warmwasser und Puffer", nl = "A6 symmetrisch verschil voor warm water en buffer", pl = "A6 różnica symetryczna dla CWU i bufora", it = "A6 differenziale simmetrico per acqua calda e accumulo" } }
+pumpoutputmin = { label = { en = "A7 lowest pump output", fr = "A7 puissance minimale du circulateur", de = "A7 kleinste Pumpenleistung", nl = "A7 laagste pompvermogen", pl = "A7 najmniejsza moc pompy", it = "A7 potenza minima della pompa" } }
+
+[fields.ob_automatinputs]
+include = "memory"
+inputh1 = { label = { en = "Input H1", fr = "Entrée H1", de = "Eingang H1", nl = "Ingang H1", pl = "Wejście H1", it = "Ingresso H1" } }
+inputh2 = { label = { en = "Input H2", fr = "Entrée H2", de = "Eingang H2", nl = "Ingang H2", pl = "Wejście H2", it = "Ingresso H2" } }
+
+[fields.ob_automatoutputs]
+include = "memory"
+solenoidvalve1 = { label = { en = "Solenoid valve 1", fr = "Électrovanne 1", de = "Magnetventil 1", nl = "Magneetklep 1", pl = "Zawór elektromagnetyczny 1", it = "Elettrovalvola 1" } }
+solenoidvalve2 = { label = { en = "Solenoid valve 2", fr = "Électrovanne 2", de = "Magnetventil 2", nl = "Magneetklep 2", pl = "Zawór elektromagnetyczny 2", it = "Elettrovalvola 2" } }
+oiltemprelease = { label = { en = "Release by the oil temperature", fr = "Libération par la température du fioul", de = "Freigabe durch die Öltemperatur", nl = "Vrijgave door de olietemperatuur", pl = "Zwolnienie przez temperaturę oleju", it = "Consenso dalla temperatura del gasolio" } }
+airpressureswitch = { label = { en = "Air pressure switch", fr = "Pressostat d'air", de = "Luftdruckwächter", nl = "Luchtdrukschakelaar", pl = "Czujnik ciśnienia powietrza", it = "Pressostato aria" } }
+flame = { label = { en = "Flame signal", fr = "Signal de flamme", de = "Flammensignal", nl = "Vlamsignaal", pl = "Sygnał płomienia", it = "Segnale di fiamma" } }
+pumpalarm = { label = { en = "Alarm of the boiler pump", fr = "Alarme du circulateur de chaudière", de = "Alarm der Kesselpumpe", nl = "Alarm van de ketelpomp", pl = "Alarm pompy kotła", it = "Allarme della pompa caldaia" } }
+antisiphonvalve = { label = { en = "Anti-siphon valve", fr = "Vanne anti-siphon", de = "Antiheberventil", nl = "Antihevelklep", pl = "Zawór antysyfonowy", it = "Valvola antisifone" } }
+ignitionoutput = { label = { en = "Ignition output", fr = "Sortie d'allumage", de = "Ausgang Zündung", nl = "Uitgang ontsteking", pl = "Wyjście zapłonu", it = "Uscita accensione" } }
+oilpump = { label = { en = "Oil gear pump", fr = "Pompe fioul à engrenages", de = "Öl-Zahnradpumpe", nl = "Olietandwielpomp", pl = "Pompa olejowa zębata", it = "Pompa gasolio a ingranaggi" } }
+nozzleheater = { label = { en = "Nozzle heater", fr = "Réchauffeur de gicleur", de = "Düsenheizung", nl = "Sproeierverwarming", pl = "Podgrzewacz dyszy", it = "Riscaldatore ugello" } }
+fan = { label = { en = "Fan output", fr = "Sortie du ventilateur", de = "Ausgang Gebläse", nl = "Uitgang ventilator", pl = "Wyjście wentylatora", it = "Uscita ventilatore" } }
+
+[fields.ob_automatpumpoutputs]
+include = "memory"
+heatingpump = { label = { en = "Internal heating pump", fr = "Circulateur de chauffage interne", de = "Interne Heizkreispumpe", nl = "Interne verwarmingspomp", pl = "Wewnętrzna pompa obiegu grzewczego", it = "Pompa riscaldamento interna" } }
+outputmfa2 = { label = { en = "Output MFA2", fr = "Sortie MFA2", de = "Ausgang MFA2", nl = "Uitgang MFA2", pl = "Wyjście MFA2", it = "Uscita MFA2" } }
+outputmfa1 = { label = { en = "Output MFA1", fr = "Sortie MFA1", de = "Ausgang MFA1", nl = "Uitgang MFA1", pl = "Wyjście MFA1", it = "Uscita MFA1" } }
+outputva = { label = { en = "Output VA", fr = "Sortie VA", de = "Ausgang VA", nl = "Uitgang VA", pl = "Wyjście VA", it = "Uscita VA" } }
+
+[fields.ob_automatfanspeed]
+include = "memory"
+value = { label = { en = "Fan speed", fr = "Vitesse du ventilateur", de = "Gebläsedrehzahl", nl = "Ventilatortoerental", pl = "Prędkość wentylatora", it = "Velocità del ventilatore" } }
+
+[fields.ob_automatsupplysetpoint]
+include = "memory"
+value = { label = { en = "Flow setpoint in force", fr = "Consigne de départ en vigueur", de = "Wirksamer Vorlaufsollwert", nl = "Geldende gewenste vertrektemperatuur", pl = "Obowiązująca zadana temperatura zasilania", it = "Setpoint di mandata in vigore" } }
+
+[fields.bc_automatcyclelock]
+include = "memory"
+value = { label = { en = "Burner cycle lock", fr = "Anti-court-cycle du brûleur", de = "Brennertaktsperre", nl = "Branderblokkering tegen pendelen", pl = "Blokada taktowania palnika", it = "Blocco cicli del bruciatore" } }
+
+[fields.ga12_automatcyclelock]
+include = "memory"
+value = { label = { en = "Burner cycle lock", fr = "Anti-court-cycle du brûleur", de = "Brennertaktsperre", nl = "Branderblokkering tegen pendelen", pl = "Blokada taktowania palnika", it = "Blocco cicli del bruciatore" } }
+
+[fields.ga315_automatcyclelock]
+include = "memory"
+value = { label = { en = "Burner cycle lock", fr = "Anti-court-cycle du brûleur", de = "Brennertaktsperre", nl = "Branderblokkering tegen pendelen", pl = "Blokada taktowania palnika", it = "Blocco cicli del bruciatore" } }
+
+[fields.bc_automatdhwsetpoint]
+include = "memory"
+value = { label = { en = "Hot-water setpoint in force", fr = "Consigne d'eau chaude en vigueur", de = "Wirksamer Warmwassersollwert", nl = "Geldende gewenste warmwatertemperatuur", pl = "Obowiązująca zadana temperatura CWU", it = "Setpoint acqua calda in vigore" } }
+
+[fields.ga12_automationisationsetpoint]
+include = "memory"
+value = { label = { en = "Ionisation setpoint in force, raw", fr = "Consigne d'ionisation en vigueur, brute", de = "Wirksamer Ionisationssollwert, Rohwert", nl = "Geldende ionisatie-instelwaarde, ruw", pl = "Obowiązująca zadana wartość jonizacji, surowa", it = "Setpoint di ionizzazione in vigore, valore grezzo" } }
+
+[fields.ga12_automatpumpsignal]
+include = "memory"
+value = { label = { en = "Signal of the heating pump", fr = "Signal du circulateur de chauffage", de = "Signal der Heizkreispumpe", nl = "Signaal van de verwarmingspomp", pl = "Sygnał pompy obiegu grzewczego", it = "Segnale della pompa di riscaldamento" } }
+
+[fields.ga315_automationisationsetpoint]
+include = "memory"
+value = { label = { en = "Ionisation setpoint in force, raw", fr = "Consigne d'ionisation en vigueur, brute", de = "Wirksamer Ionisationssollwert, Rohwert", nl = "Geldende ionisatie-instelwaarde, ruw", pl = "Obowiązująca zadana wartość jonizacji, surowa", it = "Setpoint di ionizzazione in vigore, valore grezzo" } }
+
+[fields.ga315_automatpumpsignal]
+include = "memory"
+value = { label = { en = "Signal of the heating pump", fr = "Signal du circulateur de chauffage", de = "Signal der Heizkreispumpe", nl = "Signaal van de verwarmingspomp", pl = "Sygnał pompy obiegu grzewczego", it = "Segnale della pompa di riscaldamento" } }
 
 [fields.ob_faultcountergroup]
 include = "memory"
@@ -3534,6 +3679,369 @@ poll = "on_demand"
 status = "hypothesis"
 hypothesis = "h493"
 evidence = ["wtc-eeprom-0300-2026-12-19"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultHistoryPointer"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Place of the newest entry of the fault history (automat)", fr = "Place de l'entrée la plus récente de la mémoire de défauts (automate)", de = "Platz des neuesten Eintrags im Fehlerspeicher (Automat)", nl = "Plaats van de nieuwste vermelding in het foutgeheugen (automaat)", pl = "Miejsce najnowszego wpisu pamięci usterek (automat)", it = "Posizione della voce più recente della memoria guasti (centralina)" }
+fields = "ga_faulthistorypointer"
+status = "hypothesis"
+hypothesis = "h498"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultHistoryPointer"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Place of the newest entry of the fault history (automat)", fr = "Place de l'entrée la plus récente de la mémoire de défauts (automate)", de = "Platz des neuesten Eintrags im Fehlerspeicher (Automat)", nl = "Plaats van de nieuwste vermelding in het foutgeheugen (automaat)", pl = "Miejsce najnowszego wpisu pamięci usterek (automat)", it = "Posizione della voce più recente della memoria guasti (centralina)" }
+fields = "ga_faulthistorypointer"
+status = "hypothesis"
+hypothesis = "h499"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultHistoryEntry1"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 1, in memory order (automat)", fr = "Mémoire de défauts, entrée 1, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 1, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 1, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 1, w kolejności pamięci (automat)", it = "Memoria guasti, voce 1, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h500"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultHistoryEntry2"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 2, in memory order (automat)", fr = "Mémoire de défauts, entrée 2, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 2, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 2, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 2, w kolejności pamięci (automat)", it = "Memoria guasti, voce 2, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h501"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultHistoryEntry3"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 3, in memory order (automat)", fr = "Mémoire de défauts, entrée 3, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 3, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 3, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 3, w kolejności pamięci (automat)", it = "Memoria guasti, voce 3, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h502"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultHistoryEntry4"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 4, in memory order (automat)", fr = "Mémoire de défauts, entrée 4, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 4, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 4, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 4, w kolejności pamięci (automat)", it = "Memoria guasti, voce 4, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h503"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultHistoryEntry5"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 5, in memory order (automat)", fr = "Mémoire de défauts, entrée 5, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 5, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 5, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 5, w kolejności pamięci (automat)", it = "Memoria guasti, voce 5, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h504"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "FaultHistoryEntry6"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 6, in memory order (automat)", fr = "Mémoire de défauts, entrée 6, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 6, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 6, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 6, w kolejności pamięci (automat)", it = "Memoria guasti, voce 6, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h505"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultHistoryEntry1"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 1, in memory order (automat)", fr = "Mémoire de défauts, entrée 1, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 1, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 1, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 1, w kolejności pamięci (automat)", it = "Memoria guasti, voce 1, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h506"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultHistoryEntry2"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 2, in memory order (automat)", fr = "Mémoire de défauts, entrée 2, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 2, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 2, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 2, w kolejności pamięci (automat)", it = "Memoria guasti, voce 2, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h507"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultHistoryEntry3"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 3, in memory order (automat)", fr = "Mémoire de défauts, entrée 3, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 3, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 3, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 3, w kolejności pamięci (automat)", it = "Memoria guasti, voce 3, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h508"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultHistoryEntry4"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 4, in memory order (automat)", fr = "Mémoire de défauts, entrée 4, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 4, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 4, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 4, w kolejności pamięci (automat)", it = "Memoria guasti, voce 4, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h509"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultHistoryEntry5"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 5, in memory order (automat)", fr = "Mémoire de défauts, entrée 5, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 5, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 5, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 5, w kolejności pamięci (automat)", it = "Memoria guasti, voce 5, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h510"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "FaultHistoryEntry6"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 6, in memory order (automat)", fr = "Mémoire de défauts, entrée 6, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 6, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 6, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 6, w kolejności pamięci (automat)", it = "Memoria guasti, voce 6, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h511"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "ManufacturerSettings1"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer settings (S codes, 1/2) (automat)", fr = "Réglages constructeur (codes S, 1/2) (automate)", de = "Herstellereinstellungen (S-Codes, 1/2) (Automat)", nl = "Fabrikantinstellingen (S-codes, 1/2) (automaat)", pl = "Ustawienia producenta (kody S, 1/2) (automat)", it = "Impostazioni costruttore (codici S, 1/2) (centralina)" }
+fields = "ga_manufacturersettings1"
+status = "hypothesis"
+hypothesis = "h512"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "ManufacturerSettings1"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer settings (S codes, 1/2) (automat)", fr = "Réglages constructeur (codes S, 1/2) (automate)", de = "Herstellereinstellungen (S-Codes, 1/2) (Automat)", nl = "Fabrikantinstellingen (S-codes, 1/2) (automaat)", pl = "Ustawienia producenta (kody S, 1/2) (automat)", it = "Impostazioni costruttore (codici S, 1/2) (centralina)" }
+fields = "ga_manufacturersettings1"
+status = "hypothesis"
+hypothesis = "h513"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "ManufacturerSettings2"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer settings (S codes, 2/2) (automat)", fr = "Réglages constructeur (codes S, 2/2) (automate)", de = "Herstellereinstellungen (S-Codes, 2/2) (Automat)", nl = "Fabrikantinstellingen (S-codes, 2/2) (automaat)", pl = "Ustawienia producenta (kody S, 2/2) (automat)", it = "Impostazioni costruttore (codici S, 2/2) (centralina)" }
+fields = "ga_manufacturersettings2"
+status = "hypothesis"
+hypothesis = "h514"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "ManufacturerSettings2"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer settings (S codes, 2/2) (automat)", fr = "Réglages constructeur (codes S, 2/2) (automate)", de = "Herstellereinstellungen (S-Codes, 2/2) (Automat)", nl = "Fabrikantinstellingen (S-codes, 2/2) (automaat)", pl = "Ustawienia producenta (kody S, 2/2) (automat)", it = "Impostazioni costruttore (codici S, 2/2) (centralina)" }
+fields = "ga_manufacturersettings2"
+status = "hypothesis"
+hypothesis = "h515"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "UserSettings"
+kind = "setting"
+menu = "specialist"
+label = { en = "End-user settings (automat)", fr = "Réglages utilisateur (automate)", de = "Benutzereinstellungen (Automat)", nl = "Gebruikersinstellingen (automaat)", pl = "Nastawy użytkownika (automat)", it = "Impostazioni utente (centralina)" }
+fields = "ob_usersettings"
+status = "hypothesis"
+hypothesis = "h516"
+evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "InstallerParametersA"
+kind = "setting"
+menu = "specialist"
+label = { en = "System parameters A4 to A40 (automat)", fr = "Paramètres système A4 à A40 (automate)", de = "Systemparameter A4 bis A40 (Automat)", nl = "Systeemparameters A4 tot A40 (automaat)", pl = "Parametry systemowe A4 do A40 (automat)", it = "Parametri di sistema A4 a A40 (centralina)" }
+fields = "ob_installerparametersa"
+status = "hypothesis"
+hypothesis = "h517"
+evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "AutomatInputs"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Inputs (automat)", fr = "Entrées (automate)", de = "Eingänge (Automat)", nl = "Ingangen (automaat)", pl = "Wejścia (automat)", it = "Ingressi (centralina)" }
+fields = "ob_automatinputs"
+status = "hypothesis"
+hypothesis = "h518"
+evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "AutomatOutputs"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Burner inputs and outputs (automat)", fr = "Entrées et sorties du brûleur (automate)", de = "Ein- und Ausgänge des Brenners (Automat)", nl = "In- en uitgangen van de brander (automaat)", pl = "Wejścia i wyjścia palnika (automat)", it = "Ingressi e uscite del bruciatore (centralina)" }
+fields = "ob_automatoutputs"
+status = "hypothesis"
+hypothesis = "h519"
+evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "AutomatPumpOutputs"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Pump and relay outputs (automat)", fr = "Sorties circulateur et relais (automate)", de = "Pumpen- und Relaisausgänge (Automat)", nl = "Pomp- en relaisuitgangen (automaat)", pl = "Wyjścia pompy i przekaźników (automat)", it = "Uscite pompa e relè (centralina)" }
+fields = "ob_automatpumpoutputs"
+status = "hypothesis"
+hypothesis = "h520"
+evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "AutomatFanSpeed"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Actual fan speed (automat)", fr = "Vitesse réelle du ventilateur (automate)", de = "Tatsächliche Gebläsedrehzahl (Automat)", nl = "Werkelijk ventilatortoerental (automaat)", pl = "Rzeczywista prędkość wentylatora (automat)", it = "Velocità effettiva del ventilatore (centralina)" }
+fields = "ob_automatfanspeed"
+status = "hypothesis"
+hypothesis = "h521"
+evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["ob"]
+message = "AutomatSupplySetpoint"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flow setpoint in force (automat)", fr = "Consigne de départ en vigueur (automate)", de = "Wirksamer Vorlaufsollwert (Automat)", nl = "Geldende gewenste vertrektemperatuur (automaat)", pl = "Obowiązująca zadana temperatura zasilania (automat)", it = "Setpoint di mandata in vigore (centralina)" }
+fields = "ob_automatsupplysetpoint"
+status = "hypothesis"
+hypothesis = "h522"
+evidence = ["boiler-code-reading-2026-12-25", "wtc-ob-third-party-reads"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "AutomatCycleLock"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Burner cycle lock (automat)", fr = "Anti-court-cycle du brûleur (automate)", de = "Brennertaktsperre (Automat)", nl = "Branderblokkering tegen pendelen (automaat)", pl = "Blokada taktowania palnika (automat)", it = "Blocco cicli del bruciatore (centralina)" }
+fields = "bc_automatcyclelock"
+status = "hypothesis"
+hypothesis = "h523"
+evidence = ["boiler-code-reading-2026-12-25", "survey-reads"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatCycleLock"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Burner cycle lock (automat)", fr = "Anti-court-cycle du brûleur (automate)", de = "Brennertaktsperre (Automat)", nl = "Branderblokkering tegen pendelen (automaat)", pl = "Blokada taktowania palnika (automat)", it = "Blocco cicli del bruciatore (centralina)" }
+fields = "ga12_automatcyclelock"
+status = "hypothesis"
+hypothesis = "h524"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatCycleLock"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Burner cycle lock (automat)", fr = "Anti-court-cycle du brûleur (automate)", de = "Brennertaktsperre (Automat)", nl = "Branderblokkering tegen pendelen (automaat)", pl = "Blokada taktowania palnika (automat)", it = "Blocco cicli del bruciatore (centralina)" }
+fields = "ga315_automatcyclelock"
+status = "hypothesis"
+hypothesis = "h525"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "AutomatDHWSetpoint"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Hot-water setpoint in force (automat)", fr = "Consigne d'eau chaude en vigueur (automate)", de = "Wirksamer Warmwassersollwert (Automat)", nl = "Geldende gewenste warmwatertemperatuur (automaat)", pl = "Obowiązująca zadana temperatura CWU (automat)", it = "Setpoint acqua calda in vigore (centralina)" }
+fields = "bc_automatdhwsetpoint"
+status = "hypothesis"
+hypothesis = "h526"
+evidence = ["boiler-code-reading-2026-12-25", "survey-reads"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatIonisationSetpoint"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Ionisation setpoint in force, raw (automat)", fr = "Consigne d'ionisation en vigueur, brute (automate)", de = "Wirksamer Ionisationssollwert, Rohwert (Automat)", nl = "Geldende ionisatie-instelwaarde, ruw (automaat)", pl = "Obowiązująca zadana wartość jonizacji, surowa (automat)", it = "Setpoint di ionizzazione in vigore, valore grezzo (centralina)" }
+fields = "ga12_automationisationsetpoint"
+status = "hypothesis"
+hypothesis = "h527"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12"]
+message = "AutomatPumpSignal"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Signal of the heating pump (automat)", fr = "Signal du circulateur de chauffage (automate)", de = "Signal der Heizkreispumpe (Automat)", nl = "Signaal van de verwarmingspomp (automaat)", pl = "Sygnał pompy obiegu grzewczego (automat)", it = "Segnale della pompa di riscaldamento (centralina)" }
+fields = "ga12_automatpumpsignal"
+status = "hypothesis"
+hypothesis = "h528"
+evidence = ["boiler-code-reading-2026-12-25", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatIonisationSetpoint"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Ionisation setpoint in force, raw (automat)", fr = "Consigne d'ionisation en vigueur, brute (automate)", de = "Wirksamer Ionisationssollwert, Rohwert (Automat)", nl = "Geldende ionisatie-instelwaarde, ruw (automaat)", pl = "Obowiązująca zadana wartość jonizacji, surowa (automat)", it = "Setpoint di ionizzazione in vigore, valore grezzo (centralina)" }
+fields = "ga315_automationisationsetpoint"
+status = "hypothesis"
+hypothesis = "h529"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+
+[[entry]]
+circuits = ["ga315"]
+message = "AutomatPumpSignal"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Signal of the heating pump (automat)", fr = "Signal du circulateur de chauffage (automate)", de = "Signal der Heizkreispumpe (Automat)", nl = "Signaal van de verwarmingspomp (automaat)", pl = "Sygnał pompy obiegu grzewczego (automat)", it = "Segnale della pompa di riscaldamento (centralina)" }
+fields = "ga315_automatpumpsignal"
+status = "hypothesis"
+hypothesis = "h530"
+evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]
