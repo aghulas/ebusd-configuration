@@ -42,7 +42,7 @@ namespace em1 {
   @Ebus.example("value 15.5", "50 22 58 08 00", "9b 00")
   model RoomSetbackTemp {
     // 10.0 to 21.5: no range here, a bound of an integer type cannot be fractional
-    value: temp10;
+    value: otemp10;
   }
 
   /** room temperature setpoint of the frost protection */
@@ -63,7 +63,7 @@ namespace em1 {
   model GradientCurve {
     // 2.5 to 40.0: no range here, for the same reason
     @divisor(10)
-    value: UIN;
+    value: SIN;
   }
 
   /** outside temperature of the summer / winter changeover; -40.0 = off */
@@ -126,7 +126,7 @@ namespace em1 {
   /** day of the month */
   @ext(0x85, 0x22, 0x01)
   @Ebus.example("value 18", "50 22 85 22 01", "12 00")
-  model SystemDay is CrcRead<UIN>;
+  model SystemDay is CrcRead<SIN>;
 
   /** month */
   @ext(0xd9, 0x23, 0x01)
@@ -136,7 +136,7 @@ namespace em1 {
   /** year */
   @ext(0x11, 0x24, 0x01)
   @Ebus.example("value 26", "50 22 11 24 01", "1a 00")
-  model SystemYear is CrcRead<UIN>;
+  model SystemYear is CrcRead<SIN>;
 
   // Hour, minute and second of the clock: values of the time of day, without the unit of a
   // duration.
@@ -144,17 +144,17 @@ namespace em1 {
   /** hour */
   @ext(0x4d, 0x25, 0x01)
   @Ebus.example("value 15", "50 22 4d 25 01", "0f 00")
-  model SystemHour is CrcRead<UIN>;
+  model SystemHour is CrcRead<SIN>;
 
   /** minute */
   @ext(0xa9, 0x26, 0x01)
   @Ebus.example("value 26", "50 22 a9 26 01", "1a 00")
-  model SystemMinute is CrcRead<UIN>;
+  model SystemMinute is CrcRead<SIN>;
 
   /** second */
   @ext(0xf5, 0x27, 0x01)
   @Ebus.example("value 59", "50 22 f5 27 01", "3b 00")
-  model SystemSecond is CrcRead<UIN>;
+  model SystemSecond is CrcRead<SIN>;
 
   // --- Weekly circulation program, read and written (from the address of ebusd): three
   // switch-time slots per day ---
@@ -409,37 +409,37 @@ namespace em1 {
   /** selected fault-log entry (0 = most recent) */
   @ext(0xab, 0x9a, 0x0b)
   @Ebus.example("value 0", "50 22 ab 9a 0b", "00 00")
-  model HistorySelector is CrcRead<UIN>;
+  model HistorySelector is CrcRead<SIN>;
 
   /** fault code of the selected entry */
   @ext(0xf7, 0x9b, 0x0b)
   @Ebus.example("value 0", "50 22 f7 9b 0b", "00 00")
-  model ErrorCode is CrcRead<UIN>;
+  model ErrorCode is CrcRead<SIN>;
 
   /** fault type of the selected entry */
   @ext(0x3f, 0x9c, 0x0b)
   @Ebus.example("value 10", "50 22 3f 9c 0b", "0a 00")
-  model ErrorType is CrcRead<UIN>;
+  model ErrorType is CrcRead<SIN>;
 
   /** device that raised the selected entry */
   @ext(0x63, 0x9d, 0x0b)
   @Ebus.example("value 1", "50 22 63 9d 0b", "01 00")
-  model ErrorDevice is CrcRead<UIN>;
+  model ErrorDevice is CrcRead<SIN>;
 
   /** fault minute */
   @ext(0xdb, 0x9f, 0x0b)
   @Ebus.example("value 30", "50 22 db 9f 0b", "1e 00")
-  model ErrorMinute is CrcRead<UIN>;
+  model ErrorMinute is CrcRead<SIN>;
 
   /** fault hour */
   @ext(0xc7, 0xa0, 0x0b)
   @Ebus.example("value 3", "50 22 c7 a0 0b", "03 00")
-  model ErrorHour is CrcRead<UIN>;
+  model ErrorHour is CrcRead<SIN>;
 
   /** fault day of the month */
   @ext(0x9b, 0xa1, 0x0b)
   @Ebus.example("value 7", "50 22 9b a1 0b", "07 00")
-  model ErrorDay is CrcRead<UIN>;
+  model ErrorDay is CrcRead<SIN>;
 
   /** fault month */
   @ext(0x7f, 0xa2, 0x0b)
@@ -449,5 +449,5 @@ namespace em1 {
   /** fault year */
   @ext(0x23, 0xa3, 0x0b)
   @Ebus.example("value 26", "50 22 23 a3 0b", "1a 00")
-  model ErrorYear is CrcRead<UIN>;
+  model ErrorYear is CrcRead<SIN>;
 }

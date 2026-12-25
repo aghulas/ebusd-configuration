@@ -158,9 +158,12 @@ namespace Ob_inc {
   @Ebus.example("panel 9 (whole degrees)", "50 22 7e 0c 0a", "60 00")
   model OutsideWeightedTemp is Wolf.OutsideWeightedTemp;
 
+  // The register number of the room units' HeatDemandTemp, unsigned: 0x8000 is their "no value", and no
+  // oil boiler has been seen to answer it.
   /** flow setpoint (info value i13) */
+  @ext(0xb8, 0x02, 0x00)
   @Ebus.example("panel 49", "50 22 b8 02 00", "ea 01")
-  model HeatDemandTemp is Wolf.HeatDemandTemp;
+  model HeatDemandTemp is CrcRead<temp10>;
 
   /** flue gas temperature (info value i31) */
   @Ebus.example(

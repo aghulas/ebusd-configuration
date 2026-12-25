@@ -20,12 +20,12 @@ enum _DHWOperation {
 // values of Sliding and Parallel are not established.
 /** hot water loading with priority over the heating circuit, in parallel with it, or sliding */
 @values(_DHWOperation)
-scalar DHWOperation extends UIN;
+scalar DHWOperation extends SIN;
 
 /** boiler load in whole percent, two bytes */
 @unit("%")
 @maxValue(100)
-scalar loadPercent extends UIN;
+scalar loadPercent extends SIN;
 
 enum _outputFunction {
   Fault: 0,
@@ -39,7 +39,7 @@ enum _outputFunction {
 // ebusd-test-session-2026-12-18 of the workbench). MFA 1 and VA list 0 to 3, MFA 2 also 4.
 /** function of a configurable output of the system manager */
 @values(_outputFunction)
-scalar outputFunction extends UIN;
+scalar outputFunction extends SIN;
 
 enum _inputH1Function {
   HeatingRelease: 0,
@@ -50,7 +50,7 @@ enum _inputH1Function {
 
 /** function of the H1 input of the system manager */
 @values(_inputH1Function)
-scalar inputH1Function extends UIN;
+scalar inputH1Function extends SIN;
 
 enum _inputN1Signal {
   Voltage2To10: 0,
@@ -59,7 +59,7 @@ enum _inputN1Signal {
 
 /** signal of the N1 analogue input: 2 to 10 V or 4 to 20 mA */
 @values(_inputN1Signal)
-scalar inputN1Signal extends UIN;
+scalar inputN1Signal extends SIN;
 
 enum _sequenceChange {
   Sequence1: 0,
@@ -70,7 +70,7 @@ enum _sequenceChange {
 
 /** how the cascade changes the boiler sequence */
 @values(_sequenceChange)
-scalar sequenceChange extends UIN;
+scalar sequenceChange extends SIN;
 
 // The register-read template (crcr / CrcRead) and otemp10 are shared from wtc_inc.tsp.
 
@@ -185,7 +185,7 @@ namespace ka {
   /** error status, 0 when no error is pending */
   @ext(0x5c, 0x01, 0x00)
   @Ebus.example("value 0", "50 22 5c 01 00", "00 00")
-  model ErrorStatus is CrcRead<UIN>;
+  model ErrorStatus is CrcRead<SIN>;
 
   /** state of the multifunction output MFA 1 */
   model OutputMFA1State is Wolf.OutputMFA1State;
@@ -196,7 +196,7 @@ namespace ka {
   /** heat demand of the heating circuit */
   @ext(0xb8, 0x02, 0x00)
   @Ebus.example("value 35.7", "50 22 b8 02 00", "65 01")
-  model HeatDemandTemp is CrcRead<temp10>;
+  model HeatDemandTemp is CrcRead<otemp10>;
 
   /** domestic hot water setpoint */
   @ext(0xe4, 0x03, 0x00)
@@ -231,24 +231,24 @@ namespace ka {
   /** firmware version, major part */
   @ext(0x45, 0x99, 0x01)
   @Ebus.example("value 266", "50 22 45 99 01", "0a 01")
-  model VersionMajor is CrcRead<UIN>;
+  model VersionMajor is CrcRead<SIN>;
 
   /** firmware version, minor part */
   @ext(0xa1, 0x9a, 0x01)
   @Ebus.example("value 18", "50 22 a1 9a 01", "12 00")
-  model VersionMinor is CrcRead<UIN>;
+  model VersionMinor is CrcRead<SIN>;
 
   // Heating-circuit and hot-water settings, read side only (writes are a separate lot).
 
   /** normal room temperature setpoint */
   @ext(0x70, 0x05, 0x00)
   @Ebus.example("value 21.5", "50 22 70 05 00", "d7 00")
-  model RoomNormalTemp is CrcRead<temp10>;
+  model RoomNormalTemp is CrcRead<otemp10>;
 
   /** setback room temperature setpoint */
   @ext(0x58, 0x08, 0x00)
   @Ebus.example("value 16.0", "50 22 58 08 00", "a0 00")
-  model RoomSetbackTemp is CrcRead<temp10>;
+  model RoomSetbackTemp is CrcRead<otemp10>;
 
   /** priority of the hot water loading over the heating circuit */
   @ext(0xd8, 0x23, 0x00)
@@ -258,7 +258,7 @@ namespace ka {
   /** current burner modulation */
   @ext(0x48, 0x2c, 0x00)
   @Ebus.example("value 8", "50 22 48 2c 00", "08 00")
-  model ModulationStatus is CrcRead<percent>;
+  model ModulationStatus is CrcRead<percent16>;
 
   // Read 10.0. A lead, one source: the KA manual's parameter 576 "hot water boost", the boiler
   // flow temperature above the hot-water setpoint while loading, 10.0 to 30.0 K (83258404 p. 98).
@@ -479,7 +479,7 @@ namespace ka {
   /** day of the start of summer time (parameter 593) */
   @ext(0x09, 0xde, 0xfd)
   @Ebus.example("value 29", "50 22 09 de fd", "1d 00")
-  model SummerTimeStartDay is CrcRead<UIN>;
+  model SummerTimeStartDay is CrcRead<SIN>;
 
   /** month of the start of summer time (parameter 593) */
   @ext(0x55, 0xdf, 0xfd)
@@ -489,7 +489,7 @@ namespace ka {
   /** day of the end of summer time (parameter 594) */
   @ext(0x49, 0xe0, 0xfd)
   @Ebus.example("value 25", "50 22 49 e0 fd", "19 00")
-  model SummerTimeEndDay is CrcRead<UIN>;
+  model SummerTimeEndDay is CrcRead<SIN>;
 
   /** month of the end of summer time (parameter 594) */
   @ext(0x15, 0xe1, 0xfd)
@@ -538,7 +538,7 @@ namespace ka {
   /** reduced hot-water setpoint (parameter 573) */
   @ext(0x12, 0x8a, 0x02)
   @Ebus.example("value 8.0", "50 22 12 8a 02", "50 00")
-  model DHWSetbackTemp is CrcRead<temp10>;
+  model DHWSetbackTemp is CrcRead<otemp10>;
 
   // Quarter hours since midnight in the low byte (34 is 08:30), the high byte 0: a time of day.
   /** start time of the legionella protection (parameter 581) */
@@ -561,7 +561,7 @@ namespace ka {
   /** maximum hot water setpoint (Engineer DHW, register 385) */
   @ext(0xad, 0x81, 0x01)
   @Ebus.example("value 60.0", "50 22 ad 81 01", "58 02")
-  model DHWMaxTemp is CrcRead<temp10>;
+  model DHWMaxTemp is CrcRead<otemp10>;
 
   /** maximum boiler load for hot water (Engineer DHW, register 5106) */
   @ext(0xaf, 0xf2, 0x13)

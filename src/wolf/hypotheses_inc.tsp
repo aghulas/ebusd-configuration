@@ -24,12 +24,12 @@ namespace Wolf;
 /** voltage in tenths of a volt */
 @unit("V")
 @divisor(10)
-scalar volt10 extends UIN;
+scalar volt10 extends SIN;
 
 /** current in tenths of a milliampere */
 @unit("mA")
 @divisor(10)
-scalar milliamp10 extends UIN;
+scalar milliamp10 extends SIN;
 
 enum _voltageOutputState {
   ManualOff: 0,
@@ -40,7 +40,7 @@ enum _voltageOutputState {
 
 /** state of a switched output, manual or automatic */
 @values(_voltageOutputState)
-scalar voltageOutputState extends UIN;
+scalar voltageOutputState extends SIN;
 
 /** buffer temperature at the top (vendor form, register 118) */
 @ext(0x60, 0x76, 0x00)
@@ -423,7 +423,7 @@ enum _presenceOverride {
 
 /** presence override of a room unit */
 @values(_presenceOverride)
-scalar presenceOverride extends UIN;
+scalar presenceOverride extends SIN;
 
 /** maximum hot-water load of the boiler automat (P38, register 345) */
 @ext(0xcd, 0x59, 0x01)
@@ -439,7 +439,7 @@ model HcModuleDHWTemp is CrcRead<otemp10>;
 
 /** PWM signal of a module's mixer-circuit pump, in % (vendor form, register 645): 0 while a pump switched in steps runs */
 @ext(0x82, 0x85, 0x02)
-model HcMixerPumpPWM is CrcRead<percent>;
+model HcMixerPumpPWM is CrcRead<percent16>;
 
 /** state of the hot-water charging pump of a module (vendor form, register 83) */
 @ext(0x2c, 0x53, 0x00)
@@ -1776,7 +1776,7 @@ enum _solarYieldDHW {
 
 /** use of a solar yield for the hot water */
 @values(_solarYieldDHW)
-scalar solarYieldDHW extends UIN;
+scalar solarYieldDHW extends SIN;
 
 enum _solarYieldDHWCondition {
   Never: 0,
@@ -1787,7 +1787,7 @@ enum _solarYieldDHWCondition {
 
 /** when a solar yield is used for the hot water */
 @values(_solarYieldDHWCondition)
-scalar solarYieldDHWCondition extends UIN;
+scalar solarYieldDHWCondition extends SIN;
 
 /** use of a solar yield for the hot water, register 1712 */
 @ext(0x7a, 0xb0, 0x06)
@@ -1806,7 +1806,7 @@ enum _hcCascadeBoiler {
 
 /** boiler of a cascade of up to four, by its letter; C and D by the order of the list, not seen on a display */
 @values(_hcCascadeBoiler)
-scalar hcCascadeBoiler extends UIN;
+scalar hcCascadeBoiler extends SIN;
 
 /** boiler sequence 1, third position, register 64972 */
 @ext(0x01, 0xcc, 0xfd)

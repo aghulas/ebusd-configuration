@@ -58,7 +58,7 @@ namespace Room_circuit_inc {
   model GradientCurve {
     // 2.5 to 40.0: no range here, a bound of an integer type cannot be fractional
     @divisor(10)
-    value: UIN;
+    value: SIN;
   }
 }
 
@@ -105,7 +105,7 @@ namespace Room_level_inc {
   @Ebus.example("value 13.5", "50 22 58 08 00", "87 00")
   model RoomSetbackTemp {
     // 10.0 to 21.5: no range here, a bound of an integer type cannot be fractional
-    value: temp10;
+    value: otemp10;
   }
 
   /** room temperature setpoint of the frost protection */
@@ -553,13 +553,13 @@ namespace Room_plain_inc {
   )
   model HolidayStart {
     @fills(HolidayStartDay)
-    day: UIN;
+    day: SIN;
 
     @fills(HolidayStartMonth)
-    month: UIN;
+    month: SIN;
 
     @fills(HolidayStartYear)
-    year: UIN;
+    year: SIN;
   }
 
   /** holiday end date, three registers read in one telegram, distributed to day/month/year */
@@ -572,13 +572,13 @@ namespace Room_plain_inc {
   )
   model HolidayEnd {
     @fills(HolidayEndDay)
-    day: UIN;
+    day: SIN;
 
     @fills(HolidayEndMonth)
-    month: UIN;
+    month: SIN;
 
     @fills(HolidayEndYear)
-    year: UIN;
+    year: SIN;
   }
 }
 
@@ -1305,7 +1305,7 @@ namespace Room_fb_inc {
   @ext(0x10, 0x01, 0x02)
   @inherit(svcr)
   model FbSwitchOnAdvance {
-    value: minutes;
+    value: minutes16;
   }
 
   /** correction of the room sensor of a remote control; hypothesis, not established */

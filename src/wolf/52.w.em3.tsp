@@ -91,7 +91,7 @@ namespace em3 {
   @Ebus.example("value 21.0", "50 22 58 08 00", "d2 00")
   model RoomSetbackTemp {
     // 10.0 to 21.5: no range here, a bound of an integer type cannot be fractional
-    value: temp10;
+    value: otemp10;
   }
 
   /** room temperature setpoint of the frost protection */
@@ -112,7 +112,7 @@ namespace em3 {
   model GradientCurve {
     // 2.5 to 40.0: no range here, a bound of an integer type cannot be fractional
     @divisor(10)
-    value: UIN;
+    value: SIN;
   }
 
   /** outside temperature of the summer / winter changeover; -40.0 = off */

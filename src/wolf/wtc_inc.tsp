@@ -52,7 +52,7 @@ model CrcSetting<T> {
 
 /** flow temperature the heating circuit requests from the heat source */
 @ext(0xb8, 0x02, 0x00)
-model HeatDemandTemp is CrcRead<temp10>;
+model HeatDemandTemp is CrcRead<otemp10>;
 
 /** flow setpoint of the heating circuit */
 @ext(0x2c, 0x04, 0x00)
@@ -83,11 +83,11 @@ model RoomThermostatTemp is CrcRead<otemp10>;
 
 /** software version, major part (327 for the room unit 327.26, 372 for the module 372.03) */
 @ext(0x45, 0x99, 0x01)
-model UnitVersionMajor is CrcRead<UIN>;
+model UnitVersionMajor is CrcRead<SIN>;
 
 /** software version, minor part */
 @ext(0xa1, 0x9a, 0x01)
-model UnitVersionMinor is CrcRead<UIN>;
+model UnitVersionMinor is CrcRead<SIN>;
 
 // Hot-water settings as the room unit stores them (parameters 133, 343 / 423, 601, 605, 609).
 // Where the system manager prepares the hot water, the values in use are the manager's.
@@ -98,11 +98,11 @@ model UnitDHWLoadingPriority is CrcRead<DHWOperation>;
 
 /** reduced hot-water setpoint (parameter 133) */
 @ext(0x12, 0x8a, 0x02)
-model UnitDHWSetbackTemp is CrcRead<temp10>;
+model UnitDHWSetbackTemp is CrcRead<otemp10>;
 
 /** maximum hot-water temperature (parameter 601) */
 @ext(0xad, 0x81, 0x01)
-model UnitDHWMaxTemp is CrcRead<temp10>;
+model UnitDHWMaxTemp is CrcRead<otemp10>;
 
 /** day of the legionella protection (parameter 605) */
 @ext(0x5d, 0x01, 0x01)
@@ -110,7 +110,7 @@ model UnitDHWLegionellaDay is CrcRead<legionellaDay>;
 
 /** running time of the circulation pump during the legionella protection (parameter 609) */
 @ext(0x29, 0xb1, 0x09)
-model UnitLegionellaCirculationTime is CrcRead<seconds>;
+model UnitLegionellaCirculationTime is CrcRead<seconds16>;
 
 // Fault log of the room unit, the same registers as on the system manager's circuit: the
 // selector picks the entry (0 = most recent); the vendor tool's History tab writes it 0 to 9
@@ -119,31 +119,31 @@ model UnitLegionellaCirculationTime is CrcRead<seconds>;
 
 /** selected fault-log entry (0 = most recent) */
 @ext(0xab, 0x9a, 0x0b)
-model UnitHistorySelector is CrcRead<UIN>;
+model UnitHistorySelector is CrcRead<SIN>;
 
 /** fault code of the selected entry */
 @ext(0xf7, 0x9b, 0x0b)
-model UnitErrorCode is CrcRead<UIN>;
+model UnitErrorCode is CrcRead<SIN>;
 
 /** fault type of the selected entry */
 @ext(0x3f, 0x9c, 0x0b)
-model UnitErrorType is CrcRead<UIN>;
+model UnitErrorType is CrcRead<SIN>;
 
 /** device that raised the selected entry */
 @ext(0x63, 0x9d, 0x0b)
-model UnitErrorDevice is CrcRead<UIN>;
+model UnitErrorDevice is CrcRead<SIN>;
 
 /** fault minute */
 @ext(0xdb, 0x9f, 0x0b)
-model UnitErrorMinute is CrcRead<UIN>;
+model UnitErrorMinute is CrcRead<SIN>;
 
 /** fault hour */
 @ext(0xc7, 0xa0, 0x0b)
-model UnitErrorHour is CrcRead<UIN>;
+model UnitErrorHour is CrcRead<SIN>;
 
 /** fault day of the month */
 @ext(0x9b, 0xa1, 0x0b)
-model UnitErrorDay is CrcRead<UIN>;
+model UnitErrorDay is CrcRead<SIN>;
 
 /** fault month */
 @ext(0x7f, 0xa2, 0x0b)
@@ -151,7 +151,7 @@ model UnitErrorMonth is CrcRead<month>;
 
 /** fault year */
 @ext(0x23, 0xa3, 0x0b)
-model UnitErrorYear is CrcRead<UIN>;
+model UnitErrorYear is CrcRead<SIN>;
 
 // Third group of survey reads (approved by the owner on 2026-11-19, see evidence).
 
@@ -189,7 +189,7 @@ model EventCounters {
 
 /** day of the start of summer time (parameter 153) */
 @ext(0x09, 0xde, 0xfd)
-model UnitSummerTimeStartDay is CrcRead<UIN>;
+model UnitSummerTimeStartDay is CrcRead<SIN>;
 
 /** month of the start of summer time (parameter 153) */
 @ext(0x55, 0xdf, 0xfd)
@@ -197,7 +197,7 @@ model UnitSummerTimeStartMonth is CrcRead<month>;
 
 /** day of the end of summer time (parameter 154) */
 @ext(0x49, 0xe0, 0xfd)
-model UnitSummerTimeEndDay is CrcRead<UIN>;
+model UnitSummerTimeEndDay is CrcRead<SIN>;
 
 /** month of the end of summer time (parameter 154) */
 @ext(0x15, 0xe1, 0xfd)
@@ -217,7 +217,7 @@ model UnitSystemWeekday is CrcRead<weekday>;
 
 /** clock of the room unit, day of the month */
 @ext(0x85, 0x22, 0x01)
-model UnitSystemDay is CrcRead<UIN>;
+model UnitSystemDay is CrcRead<SIN>;
 
 /** clock of the room unit, month */
 @ext(0xd9, 0x23, 0x01)
@@ -225,19 +225,19 @@ model UnitSystemMonth is CrcRead<month>;
 
 /** clock of the room unit, year on two digits */
 @ext(0x11, 0x24, 0x01)
-model UnitSystemYear is CrcRead<UIN>;
+model UnitSystemYear is CrcRead<SIN>;
 
 /** clock of the room unit, hour */
 @ext(0x4d, 0x25, 0x01)
-model UnitSystemHour is CrcRead<UIN>;
+model UnitSystemHour is CrcRead<SIN>;
 
 /** clock of the room unit, minute */
 @ext(0xa9, 0x26, 0x01)
-model UnitSystemMinute is CrcRead<UIN>;
+model UnitSystemMinute is CrcRead<SIN>;
 
 /** hot water setpoint of the legionella protection, as the room unit stores it (parameter 606) */
 @ext(0x3d, 0x87, 0x05)
-model UnitLegionellaSetpoint is CrcRead<temp10>;
+model UnitLegionellaSetpoint is CrcRead<otemp10>;
 
 /** state of the mixer-circuit pump of the heating module */
 @ext(0x70, 0x52, 0x00)
@@ -267,7 +267,7 @@ model H1Status is CrcRead<onoff16>;
 
 /** return temperature of the hot-water circulation below which its pump runs (parameter 610) */
 @ext(0xcc, 0xa9, 0x04)
-model CirculationReturnSetTemp is CrcRead<temp10>;
+model CirculationReturnSetTemp is CrcRead<otemp10>;
 
 /** mixer parameter of the heating module (parameter 365 / 425) */
 @ext(0x61, 0x8f, 0x01)
@@ -321,22 +321,22 @@ model OperatingMode is CrcRead<operatingMode>;
 
 /** normal room temperature setpoint */
 @ext(0x70, 0x05, 0x00)
-model RoomNormalTemp is CrcRead<temp10>;
+model RoomNormalTemp is CrcRead<otemp10>;
 
 /** setback room temperature setpoint */
 @ext(0x58, 0x08, 0x00)
-model RoomSetbackTemp is CrcRead<temp10>;
+model RoomSetbackTemp is CrcRead<otemp10>;
 
 /** room temperature setpoint of the frost protection */
 @ext(0x96, 0x14, 0x0a)
-model RoomFrostProtectionTemp is CrcRead<temp10>;
+model RoomFrostProtectionTemp is CrcRead<otemp10>;
 
 /** steepness of the heating curve */
 @inherit(crcr)
 @ext(0xcd, 0x0e, 0x01)
 model GradientCurve {
   @divisor(10)
-  value: UIN;
+  value: SIN;
 }
 
 /** outside temperature of the summer / winter changeover; -40.0 = off */
@@ -345,11 +345,11 @@ model SummerWinterChangeOverTemp is CrcRead<otemp10>;
 
 /** maximum flow temperature */
 @ext(0x64, 0x28, 0x00)
-model SupplyMaxTemp is CrcRead<temp10>;
+model SupplyMaxTemp is CrcRead<otemp10>;
 
 /** minimum flow temperature */
 @ext(0x81, 0x2b, 0x01)
-model SupplyMinTemp is CrcRead<temp10>;
+model SupplyMinTemp is CrcRead<otemp10>;
 
 /** lead time of the optimised switch-on */
 @ext(0xb1, 0x10, 0x01)
@@ -367,7 +367,7 @@ enum _roomUnitInputH1Function {
 
 /** function of input H1 of a room unit */
 @values(_roomUnitInputH1Function)
-scalar roomUnitInputH1Function extends UIN;
+scalar roomUnitInputH1Function extends SIN;
 
 enum _screedDrying {
   DryingOff: 0,
@@ -378,7 +378,7 @@ enum _screedDrying {
 
 /** screed drying function of a heating circuit */
 @values(_screedDrying)
-scalar screedDrying extends UIN;
+scalar screedDrying extends SIN;
 
 enum _pumpSpeedVariant {
   ByOperatingLevel: 0,
@@ -387,7 +387,7 @@ enum _pumpSpeedVariant {
 
 /** how the speed of a heating-circuit pump is set */
 @values(_pumpSpeedVariant)
-scalar pumpSpeedVariant extends UIN;
+scalar pumpSpeedVariant extends SIN;
 
 /** function of input H1 (register 2651) */
 @ext(0x7e, 0x5b, 0x0a)
@@ -401,7 +401,7 @@ enum _moduleInputH1Function {
 
 /** function of input H1 of a heating module */
 @values(_moduleInputH1Function)
-scalar moduleInputH1Function extends UIN;
+scalar moduleInputH1Function extends SIN;
 
 /** hot-water switching differential of a room unit or module (P602, register 320), below the setpoint */
 @ext(0x79, 0x40, 0x01)
@@ -409,7 +409,7 @@ model UnitDHWSwitchDiff is CrcRead<diff10>;
 
 /** maximum hot-water charging time of a module (P604, register 384), 0 = off */
 @ext(0xf1, 0x80, 0x01)
-model ModuleMaxDHWChargingTime is CrcRead<minutes>;
+model ModuleMaxDHWChargingTime is CrcRead<minutes16>;
 
 /** function of input H1 of a module (P402, register 2661) */
 @ext(0x3e, 0x65, 0x0a)
@@ -417,7 +417,7 @@ model ModuleInputH1Function is CrcRead<moduleInputH1Function>;
 
 /** delay WTC (register 1556) */
 @ext(0x9a, 0x14, 0x06)
-model WTCDelay is CrcRead<seconds>;
+model WTCDelay is CrcRead<seconds16>;
 
 /** screed drying function (register 282) */
 @ext(0x51, 0x1a, 0x01)
@@ -426,7 +426,7 @@ model ScreedDryingFunction is CrcRead<screedDrying>;
 // Minutes: raw 20 is 20 min on the display (161). The vendor form divides by 5 to index a list.
 /** switch-on advance (register 2418) */
 @ext(0x45, 0x72, 0x09)
-model SwitchOnAdvance is CrcRead<minutes>;
+model SwitchOnAdvance is CrcRead<minutes16>;
 
 /** frost protection temperature of a module (P466 / P426, register 2560) */
 @ext(0x0a, 0x00, 0x0a)
@@ -434,15 +434,15 @@ model FrostProtectionTemp is CrcRead<otemp10>;
 
 /** maximum pump speed of a module (register 303) */
 @ext(0xad, 0x2f, 0x01)
-model PumpSpeedMax is CrcRead<percent>;
+model PumpSpeedMax is CrcRead<percent16>;
 
 /** minimum pump speed of a module (register 304) */
 @ext(0x8d, 0x30, 0x01)
-model PumpSpeedMin is CrcRead<percent>;
+model PumpSpeedMin is CrcRead<percent16>;
 
 /** screed drying day of a module (register 2578) */
 @ext(0x02, 0x12, 0x0a)
-model ScreedDryingDay is CrcRead<UIN>;
+model ScreedDryingDay is CrcRead<SIN>;
 
 // Tenths of a kelvin: 1.0, 2.0 and 3.0 K; 0 is "day off", -1.0 (f6 ff) is "off".
 /** room thermostat function of a heating circuit (register 2588) */
@@ -455,7 +455,7 @@ model SolarSetpointReduction is CrcRead<excess10>;
 
 /** proportional room influence (register 271) */
 @ext(0x91, 0x0f, 0x01)
-model RoomInfluenceP is CrcRead<UIN>;
+model RoomInfluenceP is CrcRead<SIN>;
 
 /** adaptation of the heating curve (register 277) */
 @ext(0xc1, 0x15, 0x01)
@@ -483,7 +483,7 @@ model OutputVAState is CrcRead<onoff16>;
 
 /** fault code of the room unit, 0 when no fault is pending (register 1) */
 @ext(0x5c, 0x01, 0x00)
-model RoomUnitErrorStatus is CrcRead<UIN>;
+model RoomUnitErrorStatus is CrcRead<SIN>;
 
 /** outside temperature below which the frost protection starts */
 @ext(0xb2, 0xbe, 0x02)
@@ -1968,7 +1968,13 @@ model InstallerParameters9 {
   FunctionMFA1: BI0_4;
 }
 
-// Signed tenths: outside sensors, and registers that answer -100.0 when no sensor is fitted.
+// Registers of the system manager, the modules and the room units: signed 16 bit, although most
+// values are never negative. Such a device answers 0x8000 for a register it does not have or a
+// value it does not hold; ebusd takes that as "no value" for SIN only, and shows 32768 or 3276.8
+// for UIN. UIN stays for a setting with a range (0x8000 is refused there) and for a register that
+// answers 0xffff (CurrentStartOptimisation).
+
+// Signed tenths. A sensor register answers -100.0 when no sensor is fitted.
 /** temperature */
 @unit("°C")
 @divisor(10)
@@ -1979,15 +1985,28 @@ scalar otemp10 extends SIN;
 @divisor(10)
 scalar diff10 extends SIN;
 
-// Unsigned: a difference that is never negative.
+// Never negative; signed for the "no value" of the device, see otemp10.
 /** temperature difference */
 @unit("K")
 @divisor(10)
-scalar excess10 extends UIN;
+scalar excess10 extends SIN;
 
 /** seconds */
 @unit("s")
 scalar seconds extends UIN;
+
+// The three below: percent, minutes and seconds with the "no value" of these devices, see otemp10.
+/** percent */
+@unit("%")
+scalar percent16 extends SIN;
+
+/** minutes */
+@unit("min")
+scalar minutes16 extends SIN;
+
+/** seconds */
+@unit("s")
+scalar seconds16 extends SIN;
 
 enum _enabled {
   Enabled: 0,
@@ -2006,7 +2025,7 @@ enum _weekday {
 
 /** day of the week */
 @values(_weekday)
-scalar weekday extends UIN;
+scalar weekday extends SIN;
 
 enum _month {
   January: 1,
@@ -2025,7 +2044,7 @@ enum _month {
 
 /** month of the year */
 @values(_month)
-scalar month extends UIN;
+scalar month extends SIN;
 
 /**
  * One switch-time slot of a weekly program (read side): a start ("from") and stop ("to")
@@ -2511,7 +2530,7 @@ enum _onoff {
 
 /** off or on */
 @values(_onoff)
-scalar onoff16 extends UIN;
+scalar onoff16 extends SIN;
 
 enum _legionellaDay {
   off: 0,
@@ -2526,7 +2545,7 @@ enum _legionellaDay {
 
 /** day of the week, or off */
 @values(_legionellaDay)
-scalar legionellaDay extends UIN;
+scalar legionellaDay extends SIN;
 
 enum _circuitType {
   FloorBaseHeating: 0,
@@ -2539,7 +2558,7 @@ enum _circuitType {
 
 /** heating circuit type */
 @values(_circuitType)
-scalar circuitType extends UIN;
+scalar circuitType extends SIN;
 
 enum _operatingMode {
   Standby: 1,
@@ -2560,7 +2579,7 @@ enum _operatingMode {
 
 /** operating mode of a heating circuit */
 @values(_operatingMode)
-scalar operatingMode extends UIN;
+scalar operatingMode extends SIN;
 
 // Settings of a heating circuit the vendor service tool reads with `09 02` on the room unit's
 // screens (evidence ebusd-test-session-2026-12-18 of the workbench): each answers the same by
@@ -2568,11 +2587,11 @@ scalar operatingMode extends UIN;
 
 /** normal flow temperature setpoint (vendor form, register 297) */
 @ext(0x39, 0x29, 0x01)
-model NormalSupplyTemp is CrcRead<temp10>;
+model NormalSupplyTemp is CrcRead<otemp10>;
 
 /** setback flow temperature setpoint (vendor form, register 298) */
 @ext(0xdd, 0x2a, 0x01)
-model SetbackSupplyTemp is CrcRead<temp10>;
+model SetbackSupplyTemp is CrcRead<otemp10>;
 
 enum _roomSensor {
   ExternalRoomSensor: 1,
@@ -2582,7 +2601,7 @@ enum _roomSensor {
 
 /** room temperature sensor of a room unit */
 @values(_roomSensor)
-scalar roomSensor extends UIN;
+scalar roomSensor extends SIN;
 
 /** room temperature sensor the room unit uses (vendor form: configuration FS, register 16) */
 @ext(0xb0, 0x10, 0x00)
@@ -2595,7 +2614,7 @@ enum _pumpControl {
 
 /** control of a heating-circuit pump */
 @values(_pumpControl)
-scalar pumpControl extends UIN;
+scalar pumpControl extends SIN;
 
 /** control of the heating-circuit pump (vendor form: pump, register 857) */
 @ext(0xcf, 0x59, 0x03)
@@ -2609,7 +2628,7 @@ enum _solarYieldHC {
 
 /** use of a solar yield by a heating circuit */
 @values(_solarYieldHC)
-scalar solarYieldHC extends UIN;
+scalar solarYieldHC extends SIN;
 
 /** use of a solar yield by the heating circuit (vendor form, register 1710) */
 @ext(0x06, 0xae, 0x06)
@@ -2622,7 +2641,7 @@ enum _cascadeBoiler {
 
 /** boiler of the cascade, by its letter */
 @values(_cascadeBoiler)
-scalar cascadeBoiler extends UIN;
+scalar cascadeBoiler extends SIN;
 
 enum _holidayLevel {
   Antifreeze: 0,
@@ -2631,11 +2650,11 @@ enum _holidayLevel {
 
 /** temperature level during a holiday period */
 @values(_holidayLevel)
-scalar holidayLevel extends UIN;
+scalar holidayLevel extends SIN;
 
 /** temperature level of the reduced periods of a heating circuit (same list as the holiday level) */
 @values(_holidayLevel)
-scalar reducedOperation extends UIN;
+scalar reducedOperation extends SIN;
 
 enum _buildingConstruction {
   Heavy: 0,
@@ -2644,7 +2663,7 @@ enum _buildingConstruction {
 
 /** building construction */
 @values(_buildingConstruction)
-scalar buildingConstruction extends UIN;
+scalar buildingConstruction extends SIN;
 
 // Order of the values as the vendor service tool lists them; the manual of the room unit lists
 // "room" before "outside and room".
@@ -2657,7 +2676,7 @@ enum _controlVariation {
 
 /** control variation of a heating circuit */
 @values(_controlVariation)
-scalar controlVariation extends UIN;
+scalar controlVariation extends SIN;
 
 // Phases 0 to 8 as the WTC-GB manual (83251704 p. 44) and the vendor's gateway (83272304 p. 45)
 // list them; the gateway gives fault codes from 11 in the same value (see evidence).

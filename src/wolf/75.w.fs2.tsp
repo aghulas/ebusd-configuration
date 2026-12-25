@@ -50,7 +50,7 @@ namespace fs2 {
   /** setback room temperature setpoint, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1 */
   @ext(0x58, 0x08, 0x00)
   @Ebus.example("value 13.5", "50 22 58 08 00", "87 00")
-  model RoomSetbackTemp is CrcRead<temp10>;
+  model RoomSetbackTemp is CrcRead<otemp10>;
 
   /** room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1 */
   @ext(0x96, 0x14, 0x0a)
