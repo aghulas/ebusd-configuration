@@ -243,6 +243,21 @@ model UnitLegionellaSetpoint is CrcRead<temp10>;
 @ext(0x70, 0x52, 0x00)
 model MixerPump is CrcRead<onoff16>;
 
+// Read beside HcMode of the same module during a heating run: equal to its valveopening and
+// valveclosing at rest, while opening and while closing, on both modules.
+/** mixer motor of the heating module opening */
+@ext(0x5c, 0x56, 0x00)
+model MixerOpening is CrcRead<onoff16>;
+
+/** mixer motor of the heating module closing */
+@ext(0x00, 0x57, 0x00)
+model MixerClosing is CrcRead<onoff16>;
+
+// Only 0 was read, with --- on the panel (off); the unit is that of the vendor's register list.
+/** burner short-cycle lock of the boiler automat (P34) */
+@ext(0x9d, 0x43, 0x01)
+model ShortCycleLock is CrcRead<minutes>;
+
 // Read 1 while the contact on the input was closed and 0 while it was open. With the function
 // of H1 set to standby (parameter 401), the closed contact put the circuits of the room unit
 // in standby at the frost protection setpoint.

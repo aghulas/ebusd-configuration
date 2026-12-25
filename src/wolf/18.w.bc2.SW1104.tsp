@@ -278,11 +278,11 @@ namespace bc2 {
   model AutomatDHWTemp is Wolf.HcAutomatDHWTemp;
 
   // --- register reads of the WCM-COM list (evidence wcm-com), answered in the register survey of
-  // 2026-11-19 on both test boilers: hypotheses h421 and h422 of the workbench ---
+  // 2026-11-19 on both test boilers: h421 (confirmed) and hypothesis h422 of the workbench ---
 
-  /** short-cycle lock of the boiler automat (P34), in minutes; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model ShortCycleLock is Wolf.HcShortCycleLock;
+  /** burner short-cycle lock (parameter P34): 0 where the panel shows --- */
+  @Ebus.example("value 0", "50 22 9d 43 01", "00 00")
+  model ShortCycleLock is Wolf.ShortCycleLock;
 
   /** maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")

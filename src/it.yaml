@@ -284,9 +284,9 @@ state of the variable output VA: stato dell'uscita variabile VA
 "adaptation of the heating curve, off or on": "adattamento della curva climatica, spento o acceso"
 "correction of the outside sensor": "correzione della sonda esterna"
 "how the speed of the heating-circuit pump is set": "come viene impostata la velocità della pompa del circuito di riscaldamento"
-mixer motor opening; hypothesis, not established: motore della miscelatrice in apertura; ipotesi, non accertata
-mixer motor closing; hypothesis, not established: motore della miscelatrice in chiusura; ipotesi, non accertata
-"speed of the mixer-circuit pump (PWM signal), in %; hypothesis, not established": "velocità della pompa del circuito miscelato (segnale PWM), in %; ipotesi, non accertata"
+mixer motor opening: motore della miscelatrice in apertura
+mixer motor closing: motore della miscelatrice in chiusura
+"PWM signal of the mixer-circuit pump, in %, 0 with a pump switched in steps; hypothesis, not established": "segnale PWM della pompa del circuito miscelato, in %, 0 con una pompa a gradini; ipotesi, non accertata"
 "state of the hot-water charging pump at the module; hypothesis, not established": "stato della pompa di carica dell'acqua calda sul modulo; ipotesi, non accertata"
 "state of the circulation pump at the module; hypothesis, not established": "stato della pompa di ricircolo sul modulo; ipotesi, non accertata"
 state of the module's switched output, manual or automatic, off or on; hypothesis, not established: stato dell'uscita commutata del modulo, manuale o automatico, spento o acceso; ipotesi, non accertata
@@ -963,7 +963,6 @@ use of a solar yield by the heating circuit: utilizzo di un apporto solare da pa
 "burner starts since reset (info value I40)": "avviamenti bruciatore dall'azzeramento (valore info I40)"
 "burner operating hours since reset (info value I41)": "ore di funzionamento bruciatore dall'azzeramento (valore info I41)"
 "flow temperature differential of the boiler automat (P32), in K": "differenziale della temperatura di mandata dell'automa caldaia (P32), in K"
-"short-cycle lock of the boiler automat (P34), in minutes; hypothesis, not established": "blocco dei cicli brevi dell'automa caldaia (P34), in minuti; ipotesi, non accertata"
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "carico massimo per l'acqua calda dell'automa caldaia (P38), in %; ipotesi, non accertata"
 "hot-water switching differential (P602), below the setpoint": "differenziale di commutazione dell'acqua calda (P602), sotto il setpoint"
 "frost protection temperature of the heating circuit (P466 / P426)": "temperatura antigelo del circuito di riscaldamento (P466 / P426)"

@@ -66,14 +66,6 @@ model HcInputH1State is CrcRead<onoff16>;
 @ext(0x36, 0x8e, 0x0a)
 model HcOutputMFA2State is CrcRead<onoff16>;
 
-/** mixer motor opening (vendor form, register 86) */
-@ext(0x5c, 0x56, 0x00)
-model HcMixerOpening is CrcRead<onoff16>;
-
-/** mixer motor closing (vendor form, register 87) */
-@ext(0x00, 0x57, 0x00)
-model HcMixerClosing is CrcRead<onoff16>;
-
 /** state of the module's switched output (vendor form, register 65019) */
 @ext(0x45, 0xfb, 0xfd)
 model HcVoltageOutputState is CrcRead<voltageOutputState>;
@@ -433,10 +425,6 @@ enum _presenceOverride {
 @values(_presenceOverride)
 scalar presenceOverride extends UIN;
 
-/** short-cycle lock of the boiler automat (P34, register 323) */
-@ext(0x9d, 0x43, 0x01)
-model HcShortCycleLock is CrcRead<minutes>;
-
 /** maximum hot-water load of the boiler automat (P38, register 345) */
 @ext(0xcd, 0x59, 0x01)
 model HcMaxDHWLoad is CrcRead<percent10>;
@@ -449,7 +437,7 @@ model HcCirculationTemp is CrcRead<otemp10>;
 @ext(0xcc, 0x0e, 0x00)
 model HcModuleDHWTemp is CrcRead<otemp10>;
 
-/** speed of a module's mixer-circuit pump, in % (vendor form, register 645) */
+/** PWM signal of a module's mixer-circuit pump, in % (vendor form, register 645): 0 while a pump switched in steps runs */
 @ext(0x82, 0x85, 0x02)
 model HcMixerPumpPWM is CrcRead<percent>;
 

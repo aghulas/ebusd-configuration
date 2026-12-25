@@ -22,15 +22,13 @@ namespace em3 {
   @auth("NOT_YET_CONFIRMED")
   model DHWTemp is Wolf.HcModuleDHWTemp;
 
-  /** mixer motor opening; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model MixerOpening is Wolf.HcMixerOpening;
+  /** mixer motor opening */
+  model MixerOpening is Wolf.MixerOpening;
 
-  /** mixer motor closing; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model MixerClosing is Wolf.HcMixerClosing;
+  /** mixer motor closing */
+  model MixerClosing is Wolf.MixerClosing;
 
-  /** speed of the mixer-circuit pump (PWM signal), in %; hypothesis, not established */
+  /** PWM signal of the mixer-circuit pump, in %, 0 with a pump switched in steps; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model MixerPumpPWM is Wolf.HcMixerPumpPWM;
 

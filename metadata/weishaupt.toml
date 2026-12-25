@@ -1734,9 +1734,7 @@ message = "MixerOpening"
 kind = "state"
 menu = "info"
 label = { en = "Mixer opening", fr = "Vanne mélangeuse ouvre", de = "Mischer auf", nl = "Mengklep open", pl = "Zawór mieszający otwiera", it = "Miscelatrice in apertura" }
-status = "hypothesis"
-hypothesis = "h019"
-evidence = ["ebusd-test-session-2026-12-19"]
+evidence = ["heating-run-readings-2026-12-25", "ebusd-test-session-2026-12-19"]
 
 [[entry]]
 circuits = ["em2", "em3"]
@@ -1744,9 +1742,7 @@ message = "MixerClosing"
 kind = "state"
 menu = "info"
 label = { en = "Mixer closing", fr = "Vanne mélangeuse ferme", de = "Mischer zu", nl = "Mengklep dicht", pl = "Zawór mieszający zamyka", it = "Miscelatrice in chiusura" }
-status = "hypothesis"
-hypothesis = "h020"
-evidence = ["ebusd-test-session-2026-12-19"]
+evidence = ["heating-run-readings-2026-12-25", "ebusd-test-session-2026-12-19"]
 
 [[entry]]
 circuits = ["em2", "em3"]
@@ -6630,9 +6626,7 @@ message = "ShortCycleLock"
 kind = "setting"
 menu = "specialist"
 label = { en = "Short-cycle lock", fr = "Blocage anti-cyclage", de = "Taktsperre", nl = "Cyclusblokkering", pl = "Blokada krótkich cykli", it = "Blocco anticiclo breve" }
-status = "hypothesis"
-hypothesis = "h421"
-evidence = ["register-survey-findings"]
+evidence = ["heating-run-readings-2026-12-25", "register-survey-findings"]
 
 [[entry]]
 circuits = ["bc1", "bc2"]
@@ -6705,10 +6699,10 @@ circuits = ["em2", "em3"]
 message = "MixerPumpPWM"
 kind = "state"
 menu = "info"
-label = { en = "Mixer circuit pump speed", fr = "Vitesse de la pompe du circuit mélangé", de = "Drehzahl Mischer-Heizkreispumpe", nl = "Toerental mengkraan-stookkringpomp", pl = "Prędkość pompy obiegu z zaworem mieszającym", it = "Velocità pompa circuito miscelato" }
+label = { en = "Mixer circuit pump, PWM signal", fr = "Pompe du circuit mélangé, signal PWM", de = "Mischer-Heizkreispumpe, PWM-Signal", nl = "Mengkraan-stookkringpomp, PWM-signaal", pl = "Pompa obiegu z zaworem mieszającym, sygnał PWM", it = "Pompa circuito miscelato, segnale PWM" }
 status = "hypothesis"
 hypothesis = "h439"
-evidence = ["register-survey-findings"]
+evidence = ["register-survey-findings", "heating-run-readings-2026-12-25"]
 
 [[entry]]
 circuits = ["em2", "em3"]
@@ -9534,6 +9528,14 @@ field = "loadmin"
 code = "P36"
 scheme = "wtc-gb"
 source = "boiler manual 83251704, p. 50, menu Parameters"
+evidence = "vendor-codes"
+
+[[vendor_code]]
+circuits = ["bc1", "bc2"]
+message = "ShortCycleLock"
+code = "P34"
+scheme = "wtc-gb"
+source = "boiler manual 83251704, p. 47, menu Parameters"
 evidence = "vendor-codes"
 
 [[vendor_code]]

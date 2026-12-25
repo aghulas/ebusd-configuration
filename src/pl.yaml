@@ -284,9 +284,9 @@ state of the variable output VA: stan wyjścia zmiennego VA
 "adaptation of the heating curve, off or on": "adaptacja krzywej grzewczej, wył. lub zał."
 "correction of the outside sensor": "korekta czujnika zewnętrznego"
 "how the speed of the heating-circuit pump is set": "sposób ustawiania prędkości pompy obiegu grzewczego"
-mixer motor opening; hypothesis, not established: silnik zaworu mieszającego otwiera; hipoteza, nieustalona
-mixer motor closing; hypothesis, not established: silnik zaworu mieszającego zamyka; hipoteza, nieustalona
-"speed of the mixer-circuit pump (PWM signal), in %; hypothesis, not established": "prędkość pompy obiegu z zaworem mieszającym (sygnał PWM), w %; hipoteza, nieustalona"
+mixer motor opening: silnik zaworu mieszającego otwiera
+mixer motor closing: silnik zaworu mieszającego zamyka
+"PWM signal of the mixer-circuit pump, in %, 0 with a pump switched in steps; hypothesis, not established": "sygnał PWM pompy obiegu z zaworem mieszającym, w %, 0 przy pompie przełączanej stopniowo; hipoteza, nieustalona"
 "state of the hot-water charging pump at the module; hypothesis, not established": "stan pompy ładującej CWU na module; hipoteza, nieustalona"
 "state of the circulation pump at the module; hypothesis, not established": "stan pompy cyrkulacyjnej na module; hipoteza, nieustalona"
 state of the module's switched output, manual or automatic, off or on; hypothesis, not established: stan wyjścia przełączanego modułu, ręcznie lub automatycznie, wył. lub zał.; hipoteza, nieustalona
@@ -963,7 +963,6 @@ use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego prze
 "burner starts since reset (info value I40)": "starty palnika od resetu (wartość informacyjna I40)"
 "burner operating hours since reset (info value I41)": "godziny pracy palnika od resetu (wartość informacyjna I41)"
 "flow temperature differential of the boiler automat (P32), in K": "różnica temperatury zasilania automatu kotła (P32), w K"
-"short-cycle lock of the boiler automat (P34), in minutes; hypothesis, not established": "blokada krótkich cykli automatu kotła (P34), w minutach; hipoteza, nieustalona"
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "maksymalne obciążenie CWU automatu kotła (P38), w %; hipoteza, nieustalona"
 "hot-water switching differential (P602), below the setpoint": "histereza CWU (P602), poniżej wartości zadanej"
 "frost protection temperature of the heating circuit (P466 / P426)": "temperatura ochrony przed zamarzaniem obiegu grzewczego (P466 / P426)"
