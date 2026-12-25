@@ -2455,7 +2455,7 @@ poll = "on_demand"
 evidence = ["bc-installer-parameters", "on-site-displays-2026-11-29", "bc-parameter-block-check-byte", "larger-cascades"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
+circuits = ["bc1", "bc2"]
 message = "ManufacturerSettings1"
 kind = "diagnostic"
 menu = "specialist"
@@ -2465,7 +2465,19 @@ poll = "on_demand"
 evidence = ["boiler-manufacturer-settings", "ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
+circuits = ["bc3", "bc4", "bc5"]
+message = "ManufacturerSettings1"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer settings (S codes, 1/2)", fr = "Réglages constructeur (codes S, 1/2)", de = "Herstellereinstellungen (S-Codes, 1/2)", nl = "Fabrikantinstellingen (S-codes, 1/2)", pl = "Ustawienia producenta (kody S, 1/2)", it = "Impostazioni costruttore (codici S, 1/2)" }
+fields = "manufacturersettings1"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h545"
+evidence = ["confirmed-hypotheses-bus-answers-2026-12-25", "larger-cascades"]
+
+[[entry]]
+circuits = ["bc1", "bc2"]
 message = "ManufacturerSettings2"
 kind = "diagnostic"
 menu = "specialist"
@@ -2473,6 +2485,18 @@ label = { en = "Manufacturer settings (S codes, 2/2)", fr = "Réglages construct
 fields = "manufacturersettings2"
 poll = "on_demand"
 evidence = ["boiler-manufacturer-settings", "ebusd-test-session-2026-12-18"]
+
+[[entry]]
+circuits = ["bc3", "bc4", "bc5"]
+message = "ManufacturerSettings2"
+kind = "diagnostic"
+menu = "specialist"
+label = { en = "Manufacturer settings (S codes, 2/2)", fr = "Réglages constructeur (codes S, 2/2)", de = "Herstellereinstellungen (S-Codes, 2/2)", nl = "Fabrikantinstellingen (S-codes, 2/2)", pl = "Ustawienia producenta (kody S, 2/2)", it = "Impostazioni costruttore (codici S, 2/2)" }
+fields = "manufacturersettings2"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h546"
+evidence = ["confirmed-hypotheses-bus-answers-2026-12-25", "larger-cascades"]
 
 [[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
@@ -4276,7 +4300,7 @@ hypothesis = "h494"
 evidence = ["automat-statistics-inventory", "bc-fault-counters"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+circuits = ["fs1", "fs2", "fs3"]
 message = "LegionellaSolar"
 kind = "setting"
 menu = "settings"
@@ -4284,12 +4308,32 @@ label = { en = "Solar recovery during legionella protection", fr = "Récupérati
 evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "LegionellaSolar"
+kind = "setting"
+menu = "settings"
+label = { en = "Solar recovery during legionella protection", fr = "Récupération solaire pendant l'anti-légionelle", de = "Solarnutzung während des Legionellenschutzes", nl = "Zonnebenutting tijdens legionellenbescherming", pl = "Wykorzystanie solarne podczas ochrony przed legionellą", it = "Uso solare durante la protezione antilegionella" }
+status = "hypothesis"
+hypothesis = "h543"
+evidence = ["confirmed-hypotheses-bus-answers-2026-12-25", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
 message = "CircWithLegionella"
 kind = "setting"
 menu = "settings"
 label = { en = "Circulation during legionella protection", fr = "Circulation ECS pendant la fonction anti-légionelle", de = "Zirkulation während der Legionellenschutzfunktion", nl = "Circulatie tijdens de legionellenbeschermingsfunctie", pl = "Cyrkulacja podczas ochrony przed legionellą", it = "Ricircolo durante la protezione antilegionella" }
 evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "CircWithLegionella"
+kind = "setting"
+menu = "settings"
+label = { en = "Circulation during legionella protection", fr = "Circulation ECS pendant la fonction anti-légionelle", de = "Zirkulation während der Legionellenschutzfunktion", nl = "Circulatie tijdens de legionellenbeschermingsfunctie", pl = "Cyrkulacja podczas ochrony przed legionellą", it = "Ricircolo durante la protezione antilegionella" }
+status = "hypothesis"
+hypothesis = "h544"
+evidence = ["confirmed-hypotheses-bus-answers-2026-12-25", "larger-cascades"]
 
 [[entry]]
 circuits = ["ka"]
@@ -6580,12 +6624,22 @@ hypothesis = "h422"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8", "em2", "em3"]
+circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
 message = "DHWSwitchDiff"
 kind = "setting"
 menu = "settings"
 label = { en = "Hot water switching differential", fr = "Différentiel de commutation ECS", de = "Warmwasser-Schaltdifferenz", nl = "Warmwater-schakeldifferentieel", pl = "Histereza CWU", it = "Differenziale di commutazione ACS" }
 evidence = ["module-hot-water-settings", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "DHWSwitchDiff"
+kind = "setting"
+menu = "settings"
+label = { en = "Hot water switching differential", fr = "Différentiel de commutation ECS", de = "Warmwasser-Schaltdifferenz", nl = "Warmwater-schakeldifferentieel", pl = "Histereza CWU", it = "Differenziale di commutazione ACS" }
+status = "hypothesis"
+hypothesis = "h541"
+evidence = ["confirmed-hypotheses-bus-answers-2026-12-25", "larger-cascades"]
 
 [[entry]]
 circuits = ["em2", "em3"]
@@ -6676,12 +6730,22 @@ hypothesis = "h433"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+circuits = ["fs1", "fs2", "fs3"]
 message = "LegionellaStartTime"
 kind = "setting"
 menu = "settings"
 label = { en = "Legionella start time", fr = "Heure anti-légionelle", de = "Legionellen Zeitpunkt", nl = "Legionellen tijdstip", pl = "Godzina ochrony przed legionellą", it = "Ora di inizio antilegionella" }
 evidence = ["legionella-start-time-room-units", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "LegionellaStartTime"
+kind = "setting"
+menu = "settings"
+label = { en = "Legionella start time", fr = "Heure anti-légionelle", de = "Legionellen Zeitpunkt", nl = "Legionellen tijdstip", pl = "Godzina ochrony przed legionellą", it = "Ora di inizio antilegionella" }
+status = "hypothesis"
+hypothesis = "h542"
+evidence = ["confirmed-hypotheses-bus-answers-2026-12-25", "larger-cascades"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]

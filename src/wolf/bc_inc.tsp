@@ -116,11 +116,14 @@ namespace Bc_inc {
   model InstallerParameters9 is Wolf.InstallerParameters9;
 
   // --- Manufacturer settings (S codes), EEPROM 0x02 to 0x17, raw values, read only ---
+  // Read on boilers A and B; no boiler C, D or E has answered them: hypotheses (h545, h546).
 
-  /** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values */
+  /** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
   model ManufacturerSettings1 is Wolf.ManufacturerSettings1;
 
-  /** manufacturer settings of the boiler automat (S codes), EEPROM 0x0e to 0x17, raw values */
+  /** manufacturer settings of the boiler automat (S codes), EEPROM 0x0e to 0x17, raw values; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
   model ManufacturerSettings2 is Wolf.ManufacturerSettings2;
 
   // --- Fault counters, EEPROM 0x0196 to 0x01d7 ---

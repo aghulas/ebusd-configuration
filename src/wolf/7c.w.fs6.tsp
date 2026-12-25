@@ -41,6 +41,16 @@ namespace fs6 {
       "6800-7199",
       ">7299"
     )
+    unread: Room_unread_inc,
+
+    @condition(
+      Id.Id.sw,
+      "<=2299",
+      "2400-3199",
+      "3300-6699",
+      "6800-7199",
+      ">7299"
+    )
     dates: Room_date_inc,
 
     @condition(

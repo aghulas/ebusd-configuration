@@ -98,39 +98,16 @@ namespace Room_level_inc {
   }
 }
 
-// Read side of a room unit, same on every circuit.
-namespace Room_inc {
-  // Hypotheses (hypotheses/records.toml of the workbench, h432, h433, h435): read-only messages
-  // whose meaning comes from the vendor service tool's forms, not from a display comparison.
-  // Level NOT_YET_CONFIRMED: hidden from a client without that level.
-
+// Hot-water settings whose coding was shown by the vendor tool on the simulator, for the circuits whose room
+// unit answered these registers (35, 75, f5). Read only.
+namespace Room_read_inc {
   // Both states shown and written by the vendor tool on the simulator, 0 answered by real devices
   // (evidence legionella-solar-circulation-2026-12-25). Read only.
   /** solar recovery during the legionella protection */
   model LegionellaSolar is Wolf.LegionellaSolar;
 
-  /** use of a solar yield for the hot water; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model SolarYieldDHW is Wolf.HcSolarYieldDHW;
-
-  /** when a solar yield is used for the hot water; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model SolarYieldDHWCondition is Wolf.HcSolarYieldDHWCondition;
-
   /** circulation pump during the legionella protection of a room unit */
   model CircWithLegionella is Wolf.UnitCircWithLegionella;
-
-  /** enables the hot-water setpoints, off or on; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model DHWSetpointEnable is Wolf.HcDHWSetpointEnable;
-
-  /** set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model DHWCircuit is Wolf.HcCircuitFlags;
-
-  /** presence override of the room unit, present or absent; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model Presence is Wolf.HcPresence;
 
   /** hot-water switching differential (P602), below the setpoint */
   model DHWSwitchDiff is Wolf.UnitDHWSwitchDiff;
@@ -147,6 +124,53 @@ namespace Room_inc {
     @maxLength(1)
     ign: IGN;
   }
+}
+
+// The same requests for circuits 4 to 8. No device at their addresses has answered these registers, which the
+// rule for a coding from the vendor tool asks for: hypotheses (h541 to h544).
+namespace Room_unread_inc {
+  /** solar recovery during the legionella protection; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model LegionellaSolar is Wolf.LegionellaSolar;
+
+  /** circulation pump during the legionella protection of a room unit; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model CircWithLegionella is Wolf.UnitCircWithLegionella;
+
+  /** hot-water switching differential (P602), below the setpoint; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model DHWSwitchDiff is Wolf.UnitDHWSwitchDiff;
+
+  /** start time of the legionella protection (P607), in quarter hours since midnight; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model LegionellaStartTime is Room_read_inc.LegionellaStartTime;
+}
+
+// Read side of a room unit, same on every circuit.
+namespace Room_inc {
+  // Hypotheses (hypotheses/records.toml of the workbench, h432, h433, h435): read-only messages
+  // whose meaning comes from the vendor service tool's forms, not from a display comparison.
+  // Level NOT_YET_CONFIRMED: hidden from a client without that level.
+
+  /** use of a solar yield for the hot water; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model SolarYieldDHW is Wolf.HcSolarYieldDHW;
+
+  /** when a solar yield is used for the hot water; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model SolarYieldDHWCondition is Wolf.HcSolarYieldDHWCondition;
+
+  /** enables the hot-water setpoints, off or on; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model DHWSetpointEnable is Wolf.HcDHWSetpointEnable;
+
+  /** set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model DHWCircuit is Wolf.HcCircuitFlags;
+
+  /** presence override of the room unit, present or absent; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model Presence is Wolf.HcPresence;
 
   // Values of the heating circuit, read side only.
 

@@ -14,6 +14,7 @@ namespace fs2 {
   /** parts shared by the room units */
   union _includes {
     Room_circuit_inc,
+    Room_read_inc,
     Room_inc,
     Room_plain_inc,
     Room_write_inc,
