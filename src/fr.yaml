@@ -1370,3 +1370,7 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "start time of the legionella protection (P607), in quarter hours since midnight; hypothesis, not established": "heure de début de la protection anti-légionelles (P607), en quarts d'heure depuis minuit ; hypothèse, non établie"
 "manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values; hypothesis, not established": "réglages constructeur de l'automate de la chaudière (codes S), EEPROM 0x02 à 0x0d, valeurs brutes ; hypothèse, non établie"
 "manufacturer settings of the boiler automat (S codes), EEPROM 0x0e to 0x17, raw values; hypothesis, not established": "réglages constructeur de l'automate de la chaudière (codes S), EEPROM 0x0e à 0x17, valeurs brutes ; hypothèse, non établie"
+"boiler sequence 1, third position; hypothesis, not established": "ordre d'enclenchement des chaudières 1, troisième position ; hypothèse, non établie"
+"boiler sequence 1, fourth position; hypothesis, not established": "ordre d'enclenchement des chaudières 1, quatrième position ; hypothèse, non établie"
+"boiler sequence 2, third position; hypothesis, not established": "ordre d'enclenchement des chaudières 2, troisième position ; hypothèse, non établie"
+"boiler sequence 2, fourth position; hypothesis, not established": "ordre d'enclenchement des chaudières 2, quatrième position ; hypothèse, non établie"

@@ -1808,3 +1808,30 @@ model HcSolarYieldDHW is CrcRead<solarYieldDHW>;
 /** when a solar yield is used for the hot water, register 1713 */
 @ext(0x26, 0xb1, 0x06)
 model HcSolarYieldDHWCondition is CrcRead<solarYieldDHWCondition>;
+
+enum _hcCascadeBoiler {
+  A: 0,
+  B: 1,
+  C: 2,
+  D: 3,
+}
+
+/** boiler of a cascade of up to four, by its letter; C and D by the order of the list, not seen on a display */
+@values(_hcCascadeBoiler)
+scalar hcCascadeBoiler extends UIN;
+
+/** boiler sequence 1, third position, register 64972 */
+@ext(0x01, 0xcc, 0xfd)
+model HcBoilerSequence1Third is CrcRead<hcCascadeBoiler>;
+
+/** boiler sequence 1, fourth position, register 64973 */
+@ext(0x5d, 0xcd, 0xfd)
+model HcBoilerSequence1Fourth is CrcRead<hcCascadeBoiler>;
+
+/** boiler sequence 2, third position, register 64982 */
+@ext(0x51, 0xd6, 0xfd)
+model HcBoilerSequence2Third is CrcRead<hcCascadeBoiler>;
+
+/** boiler sequence 2, fourth position, register 64983 */
+@ext(0x0d, 0xd7, 0xfd)
+model HcBoilerSequence2Fourth is CrcRead<hcCascadeBoiler>;

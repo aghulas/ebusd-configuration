@@ -517,6 +517,24 @@ namespace ka {
   @ext(0xb5, 0xd5, 0xfd)
   model BoilerSequence2Second is CrcRead<cascadeBoiler>;
 
+  // Places 3 and 4 of both sequences: the manager of an installation with two boilers answered C and D (2 and 3).
+
+  /** boiler sequence 1, third position; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model BoilerSequence1Third is Wolf.HcBoilerSequence1Third;
+
+  /** boiler sequence 1, fourth position; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model BoilerSequence1Fourth is Wolf.HcBoilerSequence1Fourth;
+
+  /** boiler sequence 2, third position; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model BoilerSequence2Third is Wolf.HcBoilerSequence2Third;
+
+  /** boiler sequence 2, fourth position; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model BoilerSequence2Fourth is Wolf.HcBoilerSequence2Fourth;
+
   /** reduced hot-water setpoint (parameter 573) */
   @ext(0x12, 0x8a, 0x02)
   @Ebus.example("value 8.0", "50 22 12 8a 02", "50 00")

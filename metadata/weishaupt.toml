@@ -180,6 +180,8 @@ Room = { en = "Room temperature", fr = "Ambiance", de = "Raumgeführt", nl = "Ru
 # boiler of a cascade sequence
 A = { en = "Boiler A", fr = "Chaudière A", de = "Kessel A", nl = "Ketel A", pl = "Kocioł A", it = "Caldaia A" }
 B = { en = "Boiler B", fr = "Chaudière B", de = "Kessel B", nl = "Ketel B", pl = "Kocioł B", it = "Caldaia B" }
+C = { en = "Boiler C", fr = "Chaudière C", de = "Kessel C", nl = "Ketel C", pl = "Kocioł C", it = "Caldaia C" }
+D = { en = "Boiler D", fr = "Chaudière D", de = "Kessel D", nl = "Ketel D", pl = "Kocioł D", it = "Caldaia D" }
 # heating circuit type (room unit manual 83277504, p. 48)
 FloorBaseHeating = { en = "Floor base heating", fr = "Réchauffage de base plancher", de = "Fußbodenerwärmung", nl = "Vloeropwarming", pl = "Wygrzewanie podstawowe podłogi", it = "Riscaldamento di base del pavimento" }
 FloorHeating = { en = "Underfloor heating", fr = "Plancher chauffant", de = "Fußbodenheizung", nl = "Vloerverwarming", pl = "Ogrzewanie podłogowe", it = "Riscaldamento a pavimento" }
@@ -6884,6 +6886,46 @@ kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence 2, second", fr = "Ordre des chaudières 2, deuxième", de = "Kesselfolge 2, zweite Stelle", nl = "Ketelvolgorde 2, tweede positie", pl = "Kolejność kotłów 2, drugi", it = "Sequenza caldaie 2, seconda" }
 evidence = ["survey-reads"]
+
+[[entry]]
+circuits = ["ka"]
+message = "BoilerSequence1Third"
+kind = "setting"
+menu = "cascade"
+label = { en = "Boiler sequence 1, third", fr = "Ordre des chaudières 1, troisième", de = "Kesselfolge 1, dritte Stelle", nl = "Ketelvolgorde 1, derde positie", pl = "Kolejność kotłów 1, trzeci", it = "Sequenza caldaie 1, terza" }
+status = "hypothesis"
+hypothesis = "h547"
+evidence = ["register-survey-findings", "larger-cascades"]
+
+[[entry]]
+circuits = ["ka"]
+message = "BoilerSequence1Fourth"
+kind = "setting"
+menu = "cascade"
+label = { en = "Boiler sequence 1, fourth", fr = "Ordre des chaudières 1, quatrième", de = "Kesselfolge 1, vierte Stelle", nl = "Ketelvolgorde 1, vierde positie", pl = "Kolejność kotłów 1, czwarty", it = "Sequenza caldaie 1, quarta" }
+status = "hypothesis"
+hypothesis = "h548"
+evidence = ["register-survey-findings", "larger-cascades"]
+
+[[entry]]
+circuits = ["ka"]
+message = "BoilerSequence2Third"
+kind = "setting"
+menu = "cascade"
+label = { en = "Boiler sequence 2, third", fr = "Ordre des chaudières 2, troisième", de = "Kesselfolge 2, dritte Stelle", nl = "Ketelvolgorde 2, derde positie", pl = "Kolejność kotłów 2, trzeci", it = "Sequenza caldaie 2, terza" }
+status = "hypothesis"
+hypothesis = "h549"
+evidence = ["register-survey-findings", "larger-cascades"]
+
+[[entry]]
+circuits = ["ka"]
+message = "BoilerSequence2Fourth"
+kind = "setting"
+menu = "cascade"
+label = { en = "Boiler sequence 2, fourth", fr = "Ordre des chaudières 2, quatrième", de = "Kesselfolge 2, vierte Stelle", nl = "Ketelvolgorde 2, vierde positie", pl = "Kolejność kotłów 2, czwarty", it = "Sequenza caldaie 2, quarta" }
+status = "hypothesis"
+hypothesis = "h550"
+evidence = ["register-survey-findings", "larger-cascades"]
 
 [[entry]]
 circuits = ["ka"]
