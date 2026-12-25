@@ -94,6 +94,7 @@ Sun = { en = "Sunday", fr = "dimanche", de = "Sonntag", nl = "zondag", pl = "Nie
 [values]
 # Hypotheses (level NOT_YET_CONFIRMED, docs/test-channel.md of the workbench): entries of the value
 # lists of hypothesis messages, as the vendor service tool's forms name them; provisional
+# Solar yield for the hot water, h531 and h532 (2026-12-25): provisional as well
 DHWNormal = { en = "Hot water normal", fr = "Eau chaude normale", de = "Warmwasser normal", nl = "Warm water normaal", pl = "CWU normalna", it = "Acqua calda normale" }
 DHWMax = { en = "Hot water maximal", fr = "Eau chaude maximale", de = "Warmwasser maximal", nl = "Warm water maximaal", pl = "CWU maksymalna", it = "Acqua calda massima" }
 Never = { en = "Never", fr = "Jamais", de = "Nie", nl = "Nooit", pl = "Nigdy", it = "Mai" }
@@ -765,6 +766,8 @@ summerwinterflag = { label = { en = "Summer/winter flag", fr = "Indicateur été
 dhwsetpoint = { label = { en = "Hot-water setpoint", fr = "Consigne d'eau chaude", de = "Warmwassersollwert", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda" } }
 roomsetpointnormal = { label = { en = "Room setpoint, normal", fr = "Consigne d'ambiance, normal", de = "Raumsollwert, normal", nl = "Gewenste ruimtetemperatuur, normaal", pl = "Zadana temperatura pomieszczenia, normalna", it = "Setpoint ambiente, normale" } }
 roomsetpointsetback = { label = { en = "Room setpoint, setback", fr = "Consigne d'ambiance, réduit", de = "Raumsollwert, Absenkung", nl = "Gewenste ruimtetemperatuur, verlaagd", pl = "Zadana temperatura pomieszczenia, obniżona", it = "Setpoint ambiente, ridotto" } }
+
+# Batch 12: h498 to h532. Labels provisional: not yet read by the owner.
 
 [fields.ga_faulthistorypointer]
 include = "memory"
