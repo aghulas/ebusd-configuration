@@ -23,6 +23,7 @@ outside temperature of the summer / winter changeover: temperatura zewnętrzna p
 steepness of the heating curve: nachylenie krzywej grzewczej
 lead time of the optimised switch-on, in minutes (steps of 15); 0 = off: wyprzedzenie optymalizacji załączenia, w minutach (co 15); 0 = wył.
 operating mode: tryb pracy
+"operating mode; in the answer of the system manager, the number of a boiler's fault or warning while it is pending (57 seen)": "tryb pracy; w odpowiedzi menedżera systemu numer usterki lub ostrzeżenia kotła, dopóki trwa (zaobserwowano 57)"
 flow temperature of the heating circuit: temperatura zasilania obiegu grzewczego
 flow setpoint of the heating circuit: zadana temperatura zasilania obiegu grzewczego
 actual flow temperature: rzeczywista temperatura zasilania
@@ -416,7 +417,7 @@ the manager requests power from at least one boiler: menedżer żąda mocy od co
 hot-water load of the manager: ładowanie CWU przez menedżera
 set during the cutoff of a warning W12 (phase 12), seen once: ustawiony podczas wyłączenia z powodu ostrzeżenia W12 (faza 12), widziany raz
 heating release from input H1: zezwolenie ogrzewania z wejścia H1
-"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge; while the error bit is set, the number of the fault or warning (36 and 80 seen)": "faza pracy palnika; w kotle WTC-A (WTC 15-A do 32-A, instrukcja producenta) 7 i 8 to kontrole zaworów gazowych V1 i V2, a 9 to przewietrzanie końcowe; gdy bit usterki jest ustawiony, numer usterki lub ostrzeżenia (zaobserwowano 36 i 80)"
+"burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge; while the error bit is set, the number of the fault or warning (36, 57 and 80 seen)": "faza pracy palnika; w kotle WTC-A (WTC 15-A do 32-A, instrukcja producenta) 7 i 8 to kontrole zaworów gazowych V1 i V2, a 9 to przewietrzanie końcowe; gdy bit usterki jest ustawiony, numer usterki lub ostrzeżenia (zaobserwowano 36, 57 i 80)"
 on a WTC-GB equal to Pump; on a single gas boiler WTC 25-A or 45-A on while the burner fires, not a circulation pump (seen on two other installations): w WTC-GB równy Pump; w pojedynczym kotle gazowym WTC 25-A lub 45-A zał., gdy palnik pracuje, a nie pompa cyrkulacyjna (widziane w dwóch innych instalacjach)
 storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one: temperatura zasobnika; nie ustalono, który to czujnik (bufor B10 lub B11 w WTC-A); niedostępna bez czujnika
 

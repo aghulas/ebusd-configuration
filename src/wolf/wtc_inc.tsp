@@ -2756,7 +2756,7 @@ model Status {
   // Fault numbers: a boiler with F36 sent 36 while register 1 of the manager and of the room
   // units read 36. A fault of the manager itself (181) sets the error bit of the broadcast and
   // leaves the phase alone. Evidence: outputs-and-faults-history.
-  /** burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge; while the error bit is set, the number of the fault or warning (36 and 80 seen) */
+  /** burner operating phase; on a WTC-A boiler (WTC 15-A to 32-A, vendor manual) 7 and 8 are the checks of gas valves V1 and V2 and 9 the post-purge; while the error bit is set, the number of the fault or warning (36, 57 and 80 seen) */
   OperatingPhase: operatingPhase;
 
   Ukn2_1: BI0;
@@ -3027,7 +3027,9 @@ model HcMode {
   // position, and a name here would move those of the answer.
   @out @maxLength(1) ign2: IGN;
 
-  /** operating mode */
+  // Boiler 1 with warning or fault 57: the answer of the manager (em1) held 57, those of the
+  // two heating modules 0. Evidence: em-hcmode.
+  /** operating mode; in the answer of the system manager, the number of a boiler's fault or warning while it is pending (57 seen) */
   @in Opmode: UCH;
 
   @in @values(_onoff) Pump: BI0;
