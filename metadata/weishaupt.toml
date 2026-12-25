@@ -4781,7 +4781,8 @@ message = "SummerWinterChangeOverTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
-evidence = ["settings-writes", "heating-modules-reads"]
+evidence = ["settings-writes", "heating-modules-reads", "changeover-off"]
+off = -40.0
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
@@ -5076,7 +5077,8 @@ message = "SummerWinterChangeOverTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
-evidence = ["settings-writes", "heating-modules-reads"]
+evidence = ["settings-writes", "heating-modules-reads", "changeover-off"]
+off = -40.0
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
@@ -5171,7 +5173,8 @@ message = "SummerWinterChangeOverTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
-evidence = ["settings-writes", "heating-modules-reads"]
+evidence = ["settings-writes", "heating-modules-reads", "changeover-off"]
+off = -40.0
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
@@ -5180,7 +5183,8 @@ message = "SummerWinterChangeOverTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
-evidence = ["settings-writes", "heating-modules-reads", "larger-cascades"]
+evidence = ["settings-writes", "heating-modules-reads", "larger-cascades", "changeover-off"]
+off = -40.0
 
 [[entry]]
 circuits = ["em3"]
@@ -5371,7 +5375,8 @@ menu = "settings"
 label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
 status = "hypothesis"
 hypothesis = "h307"
-evidence = ["remote-control-registers"]
+evidence = ["remote-control-registers", "changeover-off"]
+off = -40.0
 
 [[entry]]
 circuits = ["fs1", "fs2"]
@@ -7419,7 +7424,8 @@ message = "SummerWinterChangeOverTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
-evidence = ["settings-writes", "room-units-reads"]
+evidence = ["settings-writes", "room-units-reads", "changeover-off"]
+off = -40.0
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
@@ -7577,7 +7583,8 @@ message = "SummerWinterChangeOverTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
-evidence = ["settings-writes", "room-units-reads"]
+evidence = ["settings-writes", "room-units-reads", "changeover-off"]
+off = -40.0
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
@@ -7679,7 +7686,8 @@ message = "SummerWinterChangeOverTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
-evidence = ["settings-writes", "room-units-reads"]
+evidence = ["settings-writes", "room-units-reads", "changeover-off"]
+off = -40.0
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
@@ -8586,7 +8594,8 @@ message = "SummerWinterChangeOverTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer / winter changeover", fr = "Commutation été/hiver", de = "Sommer/Winter Umschaltung", nl = "Zomer/winter-omschakeling", pl = "Przełączanie lato / zima", it = "Commutazione estate / inverno" }
-evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log"]
+evidence = ["settings-writes", "room-units-reads", "wtc60-sw1200-third-party-log", "changeover-off"]
+off = -40.0
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]

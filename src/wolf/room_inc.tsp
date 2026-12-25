@@ -60,16 +60,40 @@ namespace Room_circuit_inc {
     @divisor(10)
     value: UIN;
   }
+}
 
-  /** outside temperature of the summer / winter changeover */
+// The summer / winter changeover of the units whose settings are written (circuits 1 to 3): "off" is read, not written.
+// Both fields are named "value" in the CSV.
+namespace Room_changeover_inc {
+  /** outside temperature of the summer / winter changeover; -40.0 = off */
   @wcrc(0x16, 0x01)
   @inherit(crcr)
   @Ebus.example("value 14.5", "50 22 25 16 01", "91 00")
+  @Ebus.example("value -40.0", "50 22 25 16 01", "70 fe")
   model SummerWinterChangeOverTemp {
+    @in(false)
+    @minValue(-40)
+    @maxValue(30)
+    @step(0.5)
+    value: otemp10;
+
+    @out(true)
     @minValue(8)
     @maxValue(30)
     @step(0.5)
-    value: temp10;
+    Value: otemp10;
+  }
+}
+
+// The same register where nothing is written (circuits 4 to 8): no range.
+namespace Room_changeover_read_inc {
+  /** outside temperature of the summer / winter changeover; -40.0 = off */
+  @wcrc(0x16, 0x01)
+  @inherit(crcr)
+  @Ebus.example("value 14.5", "50 22 25 16 01", "91 00")
+  @Ebus.example("value -40.0", "50 22 25 16 01", "70 fe")
+  model SummerWinterChangeOverTemp {
+    value: otemp10;
   }
 }
 
@@ -1212,12 +1236,12 @@ namespace Room_fb_inc {
     ...Room_circuit_inc.GradientCurve;
   }
 
-  /** outside temperature of the summer / winter changeover; hypothesis, not established */
+  /** outside temperature of the summer / winter changeover; -40.0 = off; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   @ext(0x16, 0x01, 0x02)
   @inherit(svcr)
   model FbSummerWinterChangeOverTemp {
-    ...Room_circuit_inc.SummerWinterChangeOverTemp;
+    ...Room_changeover_read_inc.SummerWinterChangeOverTemp;
   }
 
   /** maximum flow temperature; hypothesis, not established */
@@ -2151,11 +2175,11 @@ namespace Room_write_inc {
     ...Room_circuit_inc.GradientCurve;
   }
 
-  /** outside temperature of the summer / winter changeover */
+  /** outside temperature of the summer / winter changeover; -40.0 = off */
   @wcrc(0x16, 0x01)
   @inherit(crcw)
   model SummerWinterChangeOverTemp {
-    ...Room_circuit_inc.SummerWinterChangeOverTemp;
+    ...Room_changeover_inc.SummerWinterChangeOverTemp;
   }
 
   /** maximum flow temperature */

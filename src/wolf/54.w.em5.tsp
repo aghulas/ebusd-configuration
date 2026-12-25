@@ -31,7 +31,7 @@ namespace em5 {
   /** steepness of the heating curve */
   model GradientCurve is Wolf.GradientCurve;
 
-  /** outside temperature of the summer / winter changeover */
+  /** outside temperature of the summer / winter changeover; -40.0 = off */
   model SummerWinterChangeOverTemp is Wolf.SummerWinterChangeOverTemp;
 
   /** maximum flow temperature */

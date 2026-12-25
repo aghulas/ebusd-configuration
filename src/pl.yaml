@@ -19,7 +19,7 @@ normal room temperature setpoint: normalna zadana temperatura pomieszczenia
 setback room temperature setpoint: obniżona zadana temperatura pomieszczenia
 room temperature setpoint of the frost protection: zadana temperatura pomieszczenia ochrony przed zamarzaniem
 outside temperature below which the frost protection starts; 1.0 = off: temperatura zewnętrzna, poniżej której włącza się ochrona przed zamarzaniem; 1.0 = wył.
-outside temperature of the summer / winter changeover: temperatura zewnętrzna przełączania lato / zima
+"outside temperature of the summer / winter changeover; -40.0 = off": "temperatura zewnętrzna przełączania lato / zima; -40.0 = wył."
 steepness of the heating curve: nachylenie krzywej grzewczej
 lead time of the optimised switch-on, in minutes (steps of 15); 0 = off: wyprzedzenie optymalizacji załączenia, w minutach (co 15); 0 = wył.
 operating mode: tryb pracy
@@ -840,7 +840,7 @@ use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego prze
 "setback room temperature setpoint; hypothesis, not established": "obniżona zadana temperatura pomieszczenia; hipoteza, nieustalona"
 "room temperature setpoint of the frost protection; hypothesis, not established": "zadana temperatura pomieszczenia ochrony przed zamarzaniem; hipoteza, nieustalona"
 "steepness of the heating curve; hypothesis, not established": "nachylenie krzywej grzewczej; hipoteza, nieustalona"
-"outside temperature of the summer / winter changeover; hypothesis, not established": "temperatura zewnętrzna przełączania lato / zima; hipoteza, nieustalona"
+"outside temperature of the summer / winter changeover; -40.0 = off; hypothesis, not established": "temperatura zewnętrzna przełączania lato / zima; -40.0 = wył.; hipoteza, nieustalona"
 "maximum flow temperature; hypothesis, not established": "maksymalna temperatura zasilania; hipoteza, nieustalona"
 "minimum flow temperature; hypothesis, not established": "minimalna temperatura zasilania; hipoteza, nieustalona"
 "configured hot water setpoint; hypothesis, not established": "skonfigurowana zadana temperatura CWU; hipoteza, nieustalona"

@@ -339,9 +339,9 @@ model GradientCurve {
   value: UIN;
 }
 
-/** outside temperature of the summer / winter changeover */
+/** outside temperature of the summer / winter changeover; -40.0 = off */
 @ext(0x25, 0x16, 0x01)
-model SummerWinterChangeOverTemp is CrcRead<temp10>;
+model SummerWinterChangeOverTemp is CrcRead<otemp10>;
 
 /** maximum flow temperature */
 @ext(0x64, 0x28, 0x00)

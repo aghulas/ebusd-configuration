@@ -3885,7 +3885,7 @@ normal room temperature setpoint: Normal Raumtemperatur (Sollwert)
 setback room temperature setpoint: Absenk Raumtemperatur (Sollwert)
 room temperature setpoint of the frost protection: Raumfrosttemperatur (Sollwert des Frostschutzes)
 outside temperature below which the frost protection starts; 1.0 = off: "Frostgrenze: Außentemperatur, unter der der Frostschutz einsetzt; 1.0 = aus"
-outside temperature of the summer / winter changeover: Außentemperatur der Sommer/Winter Umschaltung
+"outside temperature of the summer / winter changeover; -40.0 = off": "Außentemperatur der Sommer/Winter Umschaltung; -40.0 = aus"
 steepness of the heating curve: Steilheit der Heizkennlinie
 operating mode: Betriebsart
 "operating mode; in the answer of the system manager, the number of a boiler's fault or warning while it is pending (57 seen)": "Betriebsart; in der Antwort des Kaskadenmanagers die Nummer der Störung oder Warnung eines Kessels, solange sie ansteht (57 gesehen)"
@@ -4709,7 +4709,7 @@ collector yield since the last reset of the partial counter: Kollektorertrag sei
 "setback room temperature setpoint; hypothesis, not established": "Absenk Raumtemperatur (Sollwert); Hypothese, nicht belegt"
 "room temperature setpoint of the frost protection; hypothesis, not established": "Raumfrosttemperatur (Sollwert des Frostschutzes); Hypothese, nicht belegt"
 "steepness of the heating curve; hypothesis, not established": "Steilheit der Heizkennlinie; Hypothese, nicht belegt"
-"outside temperature of the summer / winter changeover; hypothesis, not established": "Außentemperatur der Sommer/Winter Umschaltung; Hypothese, nicht belegt"
+"outside temperature of the summer / winter changeover; -40.0 = off; hypothesis, not established": "Außentemperatur der Sommer/Winter Umschaltung; -40.0 = aus; Hypothese, nicht belegt"
 "maximum flow temperature; hypothesis, not established": "maximale Vorlauftemperatur; Hypothese, nicht belegt"
 "minimum flow temperature; hypothesis, not established": "minimale Vorlauftemperatur; Hypothese, nicht belegt"
 "configured hot water setpoint; hypothesis, not established": "eingestellte Warmwasser-Solltemperatur; Hypothese, nicht belegt"

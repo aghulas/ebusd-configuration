@@ -22,7 +22,7 @@ normal room temperature setpoint: consigne de température ambiante normale
 setback room temperature setpoint: consigne de température ambiante réduite
 room temperature setpoint of the frost protection: consigne de température ambiante hors-gel
 outside temperature below which the frost protection starts; 1.0 = off: température extérieure limite de la protection hors-gel ; 1.0 = arrêt
-outside temperature of the summer / winter changeover: température extérieure de commutation été/hiver
+"outside temperature of the summer / winter changeover; -40.0 = off": "température extérieure de commutation été/hiver ; -40.0 = arrêt"
 steepness of the heating curve: pente de la courbe de chauffe
 "lead time of the optimised switch-on, in minutes (steps of 15); 0 = off": "durée d'anticipation de l'optimisation au démarrage, en minutes (par pas de 15) ; 0 = arrêt"
 operating mode: mode de fonctionnement
@@ -868,7 +868,7 @@ collector yield since the last reset of the partial counter: rendement du capteu
 "setback room temperature setpoint; hypothesis, not established": "consigne de température ambiante réduite ; hypothèse, non établie"
 "room temperature setpoint of the frost protection; hypothesis, not established": "consigne de température ambiante hors-gel ; hypothèse, non établie"
 "steepness of the heating curve; hypothesis, not established": "pente de la courbe de chauffe ; hypothèse, non établie"
-"outside temperature of the summer / winter changeover; hypothesis, not established": "température extérieure de commutation été/hiver ; hypothèse, non établie"
+"outside temperature of the summer / winter changeover; -40.0 = off; hypothesis, not established": "température extérieure de commutation été/hiver ; -40.0 = arrêt ; hypothèse, non établie"
 "maximum flow temperature; hypothesis, not established": "température de départ maximale ; hypothèse, non établie"
 "minimum flow temperature; hypothesis, not established": "température de départ minimale ; hypothèse, non établie"
 "configured hot water setpoint; hypothesis, not established": "consigne de température ECS réglée ; hypothèse, non établie"

@@ -18,6 +18,7 @@ namespace fs6 {
   /** parts a heating module answers too */
   union _includes {
     Room_circuit_inc,
+    Room_changeover_read_inc,
     Room_level_inc,
   }
 

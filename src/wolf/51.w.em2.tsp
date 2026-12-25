@@ -195,15 +195,22 @@ namespace em2 {
     value: UIN;
   }
 
-  /** outside temperature of the summer / winter changeover */
+  /** outside temperature of the summer / winter changeover; -40.0 = off */
   @wcrc(0x16, 0x01)
   @inherit(crcr, crcw)
   @Ebus.example("value 20.0", "50 22 25 16 01", "c8 00")
   model SummerWinterChangeOverTemp {
+    @in(false)
+    @minValue(-40)
+    @maxValue(30)
+    @step(0.5)
+    value: otemp10;
+
+    @out(true)
     @minValue(8)
     @maxValue(30)
     @step(0.5)
-    value: temp10;
+    Value: otemp10;
   }
 
   /** maximum flow temperature */

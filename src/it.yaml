@@ -19,7 +19,7 @@ normal room temperature setpoint: setpoint della temperatura ambiente normale
 setback room temperature setpoint: setpoint della temperatura ambiente ridotta
 room temperature setpoint of the frost protection: setpoint della temperatura ambiente della protezione antigelo
 outside temperature below which the frost protection starts; 1.0 = off: temperatura esterna al di sotto della quale si attiva la protezione antigelo; 1.0 = spento
-outside temperature of the summer / winter changeover: temperatura esterna della commutazione estate / inverno
+"outside temperature of the summer / winter changeover; -40.0 = off": "temperatura esterna della commutazione estate / inverno; -40.0 = spento"
 steepness of the heating curve: pendenza della curva climatica
 lead time of the optimised switch-on, in minutes (steps of 15); 0 = off: anticipo dell'accensione ottimizzata, in minuti (passi di 15); 0 = spento
 operating mode: modalità di funzionamento
@@ -840,7 +840,7 @@ use of a solar yield by the heating circuit: utilizzo di un apporto solare da pa
 "setback room temperature setpoint; hypothesis, not established": "setpoint della temperatura ambiente ridotta; ipotesi, non accertata"
 "room temperature setpoint of the frost protection; hypothesis, not established": "setpoint della temperatura ambiente della protezione antigelo; ipotesi, non accertata"
 "steepness of the heating curve; hypothesis, not established": "pendenza della curva climatica; ipotesi, non accertata"
-"outside temperature of the summer / winter changeover; hypothesis, not established": "temperatura esterna della commutazione estate / inverno; ipotesi, non accertata"
+"outside temperature of the summer / winter changeover; -40.0 = off; hypothesis, not established": "temperatura esterna della commutazione estate / inverno; -40.0 = spento; ipotesi, non accertata"
 "maximum flow temperature; hypothesis, not established": "temperatura di mandata massima; ipotesi, non accertata"
 "minimum flow temperature; hypothesis, not established": "temperatura di mandata minima; ipotesi, non accertata"
 "configured hot water setpoint; hypothesis, not established": "setpoint acqua calda sanitaria configurato; ipotesi, non accertata"

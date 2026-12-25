@@ -23,7 +23,8 @@ namespace Wolf;
 // the requests the reporter sent, byte for byte: keep their blocks and lengths. A memory read of
 // another area or length was not tried on this software, and a read of area 0 restarted that
 // automat. The others keep the area and the length of the first two and start at another address:
-// they have not been seen answered.
+// InstallerParameters12, 13 and TotalOperatingHours were answered on 2026-12-25 (third-party data), the rest
+// was not seen answered.
 namespace ga306 {
   // Message names: InstallerParameters6 and 7, since the metadata gives one meaning to a name
   // across the WTC-A files, and InstallerParameters / InstallerParameters2 read other parameters
@@ -157,8 +158,10 @@ namespace ga306 {
   // Eight more settings of the bytes InstallerParameters6 and 7 read, in messages of their own so
   // that those keep their fields. The coding is that of the vendor tool, which showed the expected
   // value for three sets of bytes on a simulated 03.06 automat; the bytes of this automat are in
-  // the answers above (0x19 to 0x2d) and decode inside the ranges of the tool. None was compared
-  // with the panel. Evidence: vendor-tool-wtc-a-settings-coding-2026-12-24.
+  // the answers above (0x19 to 0x2d) and decode inside the ranges of the tool. Both requests were answered on
+  // 2026-12-25: P11, P21, P22, P39 and P40 agree with the settings its owner had noted before, without a fresh reading
+  // of the panel; P44, P45 and P71 are hidden there, so not checked. Evidence:
+  // vendor-tool-wtc-a-settings-coding-2026-12-24, wtc15a-sw0306-third-party-reads.
   // P44: on a combi boiler (P60 to P62) the byte 0x2a has another use, not established here. How
   // the "off" of the manual is stored is not known.
 
@@ -166,6 +169,11 @@ namespace ga306 {
   @inherit(memr)
   @zz(0xf6)
   @ext(0xdd, 0xb2, 0x19)
+  @Ebus.example(
+    "P11 natural gas, P71 on, P21 1, P40 off",
+    "50 00 dd b2 19",
+    "00 ef 6e 82 54 54 54 43 1e 3c 62 0f 7f"
+  )
   model InstallerParameters12 {
     /** gas type (parameter P11) */
     @values(_gasType)
@@ -193,6 +201,11 @@ namespace ga306 {
   @inherit(memr)
   @zz(0xf6)
   @ext(0xe6, 0xb2, 0x22)
+  @Ebus.example(
+    "P45 60 %, P39 0.4 %, P44 4 K, P22 4.5",
+    "50 00 e6 b2 22",
+    "00 62 0f 7f 04 00 3c 50 51 34 0f 8f 09"
+  )
   model InstallerParameters13 {
     /** hot-water pump rating (parameter P45) */
     @factor(5)
@@ -312,12 +325,17 @@ namespace ga306 {
     value: UIN;
   }
 
-  // Three bytes from 0xeb, in the area and length of the answered reads; this request itself was not
-  // seen answered. The same bytes in the answers of TotalBurnerHours went up by 1294 in 1298 hours.
+  // Three bytes from 0xeb, in the area and length of the other reads; answered on 2026-12-25, 24 counts
+  // after 23 h 09 min. The same bytes in the answers of TotalBurnerHours went up by 1294 in 1298 hours.
   /** total operating hours, mains on */
   @inherit(memr)
   @zz(0xf6)
   @ext(0x2f, 0xb2, 0xeb)
+  @Ebus.example(
+    "174132 hours",
+    "50 00 2f b2 eb",
+    "00 34 a8 02 85 64 d7 03 04 ff ff ff ff"
+  )
   model TotalOperatingHours {
     @unit("h")
     value: U3N;
