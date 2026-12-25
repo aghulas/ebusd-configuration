@@ -94,7 +94,7 @@ Sun = { en = "Sunday", fr = "dimanche", de = "Sonntag", nl = "zondag", pl = "Nie
 [values]
 # Hypotheses (level NOT_YET_CONFIRMED, docs/test-channel.md of the workbench): entries of the value
 # lists of hypothesis messages, as the vendor service tool's forms name them; provisional
-# Solar yield for the hot water, h531 and h532 (2026-12-25): provisional as well
+# Solar yield for the hot water, h531 and h532 (2026-12-25): labels accepted by the owner on 2026-12-25
 DHWNormal = { en = "Hot water normal", fr = "Eau chaude normale", de = "Warmwasser normal", nl = "Warm water normaal", pl = "CWU normalna", it = "Acqua calda normale" }
 DHWMax = { en = "Hot water maximal", fr = "Eau chaude maximale", de = "Warmwasser maximal", nl = "Warm water maximaal", pl = "CWU maksymalna", it = "Acqua calda massima" }
 Never = { en = "Never", fr = "Jamais", de = "Nie", nl = "Nooit", pl = "Nigdy", it = "Mai" }
@@ -320,8 +320,8 @@ circuits = ["ga12", "ga315", "ga306"]
 label = { en = "Gas boiler WTC-A", fr = "Chaudière gaz WTC-A", de = "Gas-Brennwertkessel WTC-A", nl = "Gascondensatieketel WTC-A", pl = "Gazowy kocioł kondensacyjny WTC-A", it = "Caldaia a gas WTC-A" }
 
 # Boilers B to D of a cascade with another automat than the WTC-GB's (18, 38, 78). One device per boiler
-# number for the WTC-A files, since a scan loads one of them there. Labels provisional: not yet read by the
-# owner. Evidence: mixed-cascades.
+# number for the WTC-A files, since a scan loads one of them there. Labels accepted by the owner on 2026-12-25.
+# Evidence: mixed-cascades.
 [devices.oil-boiler-2]
 type = "oil_boiler"
 circuits = ["ob_2"]
@@ -352,7 +352,7 @@ type = "gas_boiler_a"
 circuits = ["ga12_4", "ga315_4"]
 label = { en = "Boiler 4 (WTC-A)", fr = "Chaudière 4 (WTC-A)", de = "Kessel 4 (WTC-A)", nl = "Ketel 4 (WTC-A)", pl = "Kocioł 4 (WTC-A)", it = "Caldaia 4 (WTC-A)" }
 
-# Boiler E (f8) of a cascade without a system manager. Labels provisional: not yet read by the owner. Evidence: boiler-e.
+# Boiler E (f8) of a cascade without a system manager. Labels accepted by the owner on 2026-12-25. Evidence: boiler-e.
 [devices.boiler5]
 type = "boiler"
 circuits = ["bc5"]
@@ -434,8 +434,7 @@ type = "room"
 circuits = ["fs4"]
 label = { en = "Heating circuit 4", fr = "Circuit de chauffage 4", de = "Heizkreis 4", nl = "Stookkring 4", pl = "Obieg grzewczy 4", it = "Circuito di riscaldamento 4" }
 
-# Circuits 5 to 8 at the room-unit addresses 3c, 7c, fc, 24: labels in the pattern of circuit 4, provisional: not yet read
-# by the owner. Evidence: room-units-5-to-8.
+# Circuits 5 to 8 at the room-unit addresses 3c, 7c, fc, 24: labels in the pattern of circuit 4, accepted by the owner on 2026-12-25. Evidence: room-units-5-to-8.
 [devices.room5]
 type = "room"
 circuits = ["fs5"]
@@ -840,7 +839,7 @@ dhwsetpoint = { label = { en = "Hot-water setpoint", fr = "Consigne d'eau chaude
 roomsetpointnormal = { label = { en = "Room setpoint, normal", fr = "Consigne d'ambiance, normal", de = "Raumsollwert, normal", nl = "Gewenste ruimtetemperatuur, normaal", pl = "Zadana temperatura pomieszczenia, normalna", it = "Setpoint ambiente, normale" } }
 roomsetpointsetback = { label = { en = "Room setpoint, setback", fr = "Consigne d'ambiance, réduit", de = "Raumsollwert, Absenkung", nl = "Gewenste ruimtetemperatuur, verlaagd", pl = "Zadana temperatura pomieszczenia, obniżona", it = "Setpoint ambiente, ridotto" } }
 
-# Batch 12: h498 to h532. Labels provisional: not yet read by the owner.
+# Batches 12 to 14: h498 to h552. Labels accepted by the owner on 2026-12-25.
 
 [fields.ga_faulthistorypointer]
 include = "memory"
@@ -1011,7 +1010,7 @@ highest = { label = { en = "Highest pump signal", fr = "Signal maximal du circul
 
 [fields.ob_automatwaterjackettemp]
 include = "memory"
-value = { label = { en = "Water jacket temperature", fr = "Température de l'enveloppe d'eau", de = "Wassertaschentemperatur", nl = "Temperatuur van de watermantel", pl = "Temperatura płaszcza wodnego", it = "Temperatura della camicia d'acqua" } }
+value = { label = { en = "Water jacket temperature", fr = "Température de la chemise d'eau", de = "Wassertaschentemperatur", nl = "Temperatuur van de watermantel", pl = "Temperatura płaszcza wodnego", it = "Temperatura della camicia d'acqua" } }
 
 [fields.ob_automatoutlettemp]
 include = "memory"
@@ -4272,7 +4271,7 @@ circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatWaterJacketTemp"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Water jacket temperature (automat)", fr = "Température de l'enveloppe d'eau (automate)", de = "Wassertaschentemperatur (Automat)", nl = "Temperatuur van de watermantel (automaat)", pl = "Temperatura płaszcza wodnego (automat)", it = "Temperatura della camicia d'acqua (centralina)" }
+label = { en = "Water jacket temperature (automat)", fr = "Température de la chemise d'eau (automate)", de = "Wassertaschentemperatur (Automat)", nl = "Temperatuur van de watermantel (automaat)", pl = "Temperatura płaszcza wodnego (automat)", it = "Temperatura della camicia d'acqua (centralina)" }
 fields = "ob_automatwaterjackettemp"
 status = "hypothesis"
 hypothesis = "h539"
