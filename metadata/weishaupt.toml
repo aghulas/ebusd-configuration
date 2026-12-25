@@ -5450,6 +5450,26 @@ evidence = ["remote-control-registers"]
 
 [[entry]]
 circuits = ["fs1", "fs2"]
+message = "FbSwitchOnAdvance"
+kind = "setting"
+menu = "settings"
+label = { en = "Switch-on advance", fr = "Avance à l'enclenchement", de = "Einschaltvorverlegung", nl = "Inschakelvervroeging", pl = "Wcześniejsze załączenie", it = "Anticipo di accensione" }
+status = "hypothesis"
+hypothesis = "h551"
+evidence = ["large-installations-simulated-2026-12-25", "remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbRoomSensorCorrection"
+kind = "setting"
+menu = "control"
+label = { en = "Room sensor correction", de = "Raumfühlerkorrektur", fr = "Correction de la sonde d’ambiance", nl = "Correctie ruimtetemperatuursensor", pl = "Korekta czujnika pokojowego", it = "Correzione della sonda ambiente" }
+status = "hypothesis"
+hypothesis = "h552"
+evidence = ["large-installations-simulated-2026-12-25", "remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
 message = "FbHCProgram1Mon1"
 kind = "program_slot"
 menu = "programs"

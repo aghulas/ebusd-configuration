@@ -1374,3 +1374,5 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "boiler sequence 1, fourth position; hypothesis, not established": "ordre d'enclenchement des chaudières 1, quatrième position ; hypothèse, non établie"
 "boiler sequence 2, third position; hypothesis, not established": "ordre d'enclenchement des chaudières 2, troisième position ; hypothèse, non établie"
 "boiler sequence 2, fourth position; hypothesis, not established": "ordre d'enclenchement des chaudières 2, quatrième position ; hypothèse, non établie"
+"switch-on advance of a remote control, in minutes, 0 = off; hypothesis, not established": "anticipation de l'enclenchement d'une commande à distance, en minutes, 0 = arrêt ; hypothèse, non établie"
+"correction of the room sensor of a remote control; hypothesis, not established": "correction de la sonde d'ambiance d'une commande à distance ; hypothèse, non établie"

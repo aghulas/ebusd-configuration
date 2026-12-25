@@ -1276,6 +1276,23 @@ namespace Room_fb_inc {
     ...Room_plain_inc.HolidayEndMonth;
   }
 
+  // The vendor tool takes 272 of a remote control in minutes, that of an FS 2.0 room unit in quarter hours.
+  /** switch-on advance of a remote control, in minutes, 0 = off; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x10, 0x01, 0x02)
+  @inherit(svcr)
+  model FbSwitchOnAdvance {
+    value: minutes;
+  }
+
+  /** correction of the room sensor of a remote control; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x09, 0x01, 0x02)
+  @inherit(svcr)
+  model FbRoomSensorCorrection {
+    value: diff10;
+  }
+
   /** heating program 1, Monday slot 1; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   @ext(0x10, 0x14, 0x02)
