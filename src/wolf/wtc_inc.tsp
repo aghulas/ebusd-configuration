@@ -2892,10 +2892,14 @@ model Status {
 // --- Gas boiler WTC 15-A to 45-A (WTC-A series), used by 08.w.ga12.SW1200 and 08.w.ga315.SW0315 ---
 
 // Phases of info value i10 of the WTC-A series: 0 to 9 as the manual of the WTC 15-A to 32-A
-// lists them (83053005 p. 41). Where the term is the one of the WTC-GB list (_operatingPhase) or
-// of the oil automat (_oilOperatingPhase), the name is the same. The status broadcast of these
-// boilers also carries phases above 9 that no manual names (12 to 14, 19): ebusd prints the
-// number. Evidence: broadcast-kastatus, wtc45a-third-party-data.
+// lists them (83053005 p. 41, 07/2005). Two later manuals of the series differ from phase 7 on: 7
+// is the check of the gas valve relays, 8 the post-purge, and there is no 9 (83247504 p. 52,
+// 09/2013, WTC 15-A and 25-A compact; 83240704 p. 44, 08/2020, WTC 45-A and 60-A). The one recorded
+// phase 8, on a WTC 45-A, fits the later list. Which list holds for which software is open, so the
+// names stay. Where the term is the one of the WTC-GB list (_operatingPhase) or of the oil automat
+// (_oilOperatingPhase), the name is the same. The status broadcast of these boilers also carries
+// phases above 9 that no manual names (12 to 14, 19): ebusd prints the number. Evidence:
+// broadcast-kastatus, wtc45a-third-party-data.
 enum _gasAOperatingPhase {
   BurnerOff: 0x00,
   StandbyCheckFan: 0x01,
