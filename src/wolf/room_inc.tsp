@@ -239,6 +239,28 @@ namespace Room_inc {
   @Ebus.example("value 45.8", "50 22 b8 02 00", "ca 01")
   model HeatDemandTemp is Wolf.HeatDemandTemp;
 
+  // Second paths to two bytes of the heat demand (PowerDemand), which ebusd receives and cannot ask for. A unit that handles
+  // the hot water itself, a WCM-FS 96.22 without a system manager, held the same values as its telegram through a scheduled
+  // change and a hot-water push. A unit behind a system manager answered 0x8000, no value. Evidence: ww-push-room-unit.
+
+  /** hot-water setpoint in force, on a room unit that handles the hot water itself; PowerDemand DHWSetTemp */
+  @auth("service")
+  @ext(0xe4, 0x03, 0x00)
+  @Ebus.example("normal period or push, 50.0", "50 22 e4 03 00", "f4 01")
+  @Ebus.example("reduced period, 40.0", "50 22 e4 03 00", "90 01")
+  model DHWSetValue is CrcRead<otemp10>;
+
+  /** circulation request, 3 off and 4 on, on a room unit that handles the hot water itself; PowerDemand Ukn2 */
+  @auth("service")
+  @ext(0x9a, 0x0f, 0x0a)
+  @Ebus.example("no request", "50 22 9a 0f 0a", "03 00")
+  @Ebus.example(
+    "circulation run of a hot-water push",
+    "50 22 9a 0f 0a",
+    "04 00"
+  )
+  model CirculationRequest is CrcRead<SIN>;
+
   /** outside temperature */
   @Ebus.example("value 15.0", "50 22 74 0c 00", "96 00")
   model OutsideTemp is Wolf.OutsideTemp;

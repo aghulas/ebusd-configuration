@@ -7875,6 +7875,24 @@ evidence = ["heat-demand", "on-site-displays-2026-11-29", "service-tool-pass-202
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
+message = "DHWSetValue"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Current hot water setpoint", fr = "Consigne de température ECS actuelle", de = "Aktuelle Warmwasser-Solltemperatur", nl = "Actuele gewenste warmwatertemperatuur", pl = "Aktualna zadana temperatura CWU", it = "Setpoint attuale acqua calda sanitaria" }
+alternate = { message = "PowerDemand", field = "dhwsettemp", part = "whole" }
+evidence = ["ww-push-room-unit"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "CirculationRequest"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Circulation request", fr = "Demande de circulation", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo" }
+alternate = { message = "PowerDemand", field = "ukn2", part = "whole" }
+evidence = ["ww-push-room-unit"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
 message = "HeatDemandTemp"
 kind = "live"
 menu = "info"
@@ -9286,6 +9304,24 @@ menu = "info"
 label = { en = "Heat demand to the cascade manager", fr = "Demande de chaleur au manager de cascade", de = "Wärmeanforderung an den Kaskadenmanager", nl = "Warmtevraag aan de cascademanager", pl = "Zapotrzebowanie na ciepło do menedżera kaskady", it = "Richiesta di calore al gestore di cascata" }
 fields = "powerdemand_fs"
 evidence = ["heat-demand", "on-site-displays-2026-11-29", "service-tool-pass-2026-11-29", "wtc60-sw1200-third-party-log"]
+
+[[entry]]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "DHWSetValue"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Current hot water setpoint", fr = "Consigne de température ECS actuelle", de = "Aktuelle Warmwasser-Solltemperatur", nl = "Actuele gewenste warmwatertemperatuur", pl = "Aktualna zadana temperatura CWU", it = "Setpoint attuale acqua calda sanitaria" }
+alternate = { message = "PowerDemand", field = "dhwsettemp", part = "whole" }
+evidence = ["ww-push-room-unit", "larger-cascades"]
+
+[[entry]]
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "CirculationRequest"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Circulation request", fr = "Demande de circulation", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo" }
+alternate = { message = "PowerDemand", field = "ukn2", part = "whole" }
+evidence = ["ww-push-room-unit", "larger-cascades"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
