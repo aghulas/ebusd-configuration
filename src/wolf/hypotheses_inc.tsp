@@ -426,9 +426,9 @@ model HcChargingPump is CrcRead<onoff16>;
 @ext(0x68, 0x64, 0x00)
 model HcCirculationPump is CrcRead<onoff16>;
 
-// Off / on up to 4.7.0. A room unit WCM-FS 96.22 without cascade manager answers 2, before and during
-// a hot-water push, three units 27.26 behind a manager answer 0: no plain off / on, so a number
-// without a value list (evidence ww-push-room-unit).
+// Off / on up to 4.7.0 (h432, refuted; now h553). A room unit WCM-FS 96.22 without cascade manager
+// answers 2, before and during a hot-water push, three units 27.26 behind a manager answer 0: no
+// plain off / on, so a number without a value list (evidence ww-push-room-unit).
 /** enabling of the hot-water setpoints of a room unit (register 2585), values not known */
 @ext(0xbe, 0x19, 0x0a)
 model HcDHWSetpointEnable is CrcRead<SIN>;

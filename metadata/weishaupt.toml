@@ -6766,7 +6766,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Hot water setpoint enabling, raw", fr = "Activation des consignes ECS, valeur brute", de = "Freigabe der Warmwasser-Sollwerte, Rohwert", nl = "Vrijgave warmwaterinstellingen, ruw", pl = "Zezwolenie na nastawy CWU, wartość surowa", it = "Abilitazione setpoint ACS, valore grezzo" }
 status = "hypothesis"
-hypothesis = "h432"
+hypothesis = "h553"
 evidence = ["register-survey-findings", "ww-push-room-unit"]
 
 [[entry]]

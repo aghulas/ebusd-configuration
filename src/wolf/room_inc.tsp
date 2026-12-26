@@ -171,7 +171,7 @@ namespace Room_unread_inc {
 
 // Read side of a room unit, same on every circuit.
 namespace Room_inc {
-  // Hypotheses (hypotheses/records.toml of the workbench, h432, h433, h435): read-only messages
+  // Hypotheses (hypotheses/records.toml of the workbench, h433, h435, h553): read-only messages
   // whose meaning comes from the vendor service tool's forms, not from a display comparison.
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
