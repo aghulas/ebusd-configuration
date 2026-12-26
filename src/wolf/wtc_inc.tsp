@@ -2926,6 +2926,10 @@ model GasAStatus {
   // On a WTC 45-A (software 12.00) phases 0, 6 and 8 were seen in three hours, 8 once, after
   // the flame and both gas valves went off and 30 s before phase 0; on a WTC 25-A (software
   // 03.15) also 19, while the burner was starting.
+  // Fault numbers: a WTC-GB sends the number of a fault here while its Error bit is set. An owner
+  // of a 03.15 says the same of his boiler (33, outside sensor), without the bytes; the bit that is
+  // Error there is Ukn2_8 below, never seen set on a WTC-A. A 04.10 sent 13, 14 and 16 with it
+  // clear, so a phase above 9 is not a fault by itself. Evidence: broadcast-kastatus.
   /** operating phase (info value i10) */
   @values(_gasAOperatingPhase)
   OperatingPhase: UCH;
