@@ -10584,11 +10584,15 @@ field = "number"
 lists = ["wtc-gb-faults"]
 evidence = "vendor-codes"
 
+# The fault fields of the manager and the room units hold the number of whatever boiler is
+# installed. by_boiler (from 4.7.1): the list of each device type; `lists` is what a client that
+# does not know the key reads.
 [[vendor_code_list_use]]
 circuits = ["em1", "fs1", "fs2", "fs3"]
 messages = ["ErrorCode"]
 field = "value"
 lists = ["wtc-gb-faults", "wcm-faults"]
+by_boiler = { boiler = "wtc-gb-faults", gas_boiler_a = "wtc-a-faults", oil_boiler = "wtc-ob-faults" }
 evidence = "vendor-codes"
 
 [[vendor_code_list_use]]
@@ -10596,6 +10600,7 @@ circuits = ["ka", "fs1", "fs2", "fs3"]
 messages = ["ErrorStatus"]
 field = "value"
 lists = ["wtc-gb-faults", "wcm-faults"]
+by_boiler = { boiler = "wtc-gb-faults", gas_boiler_a = "wtc-a-faults", oil_boiler = "wtc-ob-faults" }
 evidence = "vendor-codes"
 
 # The fault-history entries of the oil automat: bits 0-6 of byte 0 are the number, bit 7 (field
