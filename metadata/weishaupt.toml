@@ -101,6 +101,7 @@ Never = { en = "Never", fr = "Jamais", de = "Nie", nl = "Nooit", pl = "Nigdy", i
 DemandCovered = { en = "When the demand is covered", fr = "Besoin couvert", de = "Bei Deckung", nl = "Bij dekking", pl = "Przy pokryciu zapotrzebowania", it = "A fabbisogno coperto" }
 OverTemperature = { en = "At overtemperature", fr = "En surchauffe", de = "Bei Übertemperatur", nl = "Bij overtemperatuur", pl = "Przy nadmiernej temperaturze", it = "In sovratemperatura" }
 Both = { en = "Both", fr = "Les deux", de = "Beides", nl = "Beide", pl = "Oba", it = "Entrambi" }
+HeatExchanger = { en = "Heat exchanger function", fr = "Fonction échangeur", de = "Wärmetauscherfunktion", nl = "Warmtewisselaarfunctie", pl = "Funkcja wymiennika", it = "Funzione scambiatore" }
 StandbyFrostProtection = { en = "Standby with frost protection", fr = "Veille avec protection hors-gel", de = "Standby mit Frostschutz", nl = "Stand-by met vorstbeveiliging", pl = "Czuwanie z ochroną przed zamarzaniem", it = "Standby con protezione antigelo" }
 SetbackLevel = { en = "Setback level", fr = "Niveau réduit", de = "Absenkniveau", nl = "Verlaagd niveau", pl = "Poziom obniżony", it = "Livello ridotto", provisional = true }
 HeatSourceLock = { en = "Heat source lock", fr = "Blocage du générateur", de = "Wärmeerzeugersperre", nl = "Blokkering warmteopwekker", pl = "Blokada źródła ciepła", it = "Blocco del generatore di calore" }
@@ -311,13 +312,20 @@ circuits = ["ob"]
 label = { en = "Oil boiler WTC-OB", fr = "Chaudière fioul WTC-OB", de = "Öl-Brennwertkessel WTC-OB", nl = "Stookoliecondensatieketel WTC-OB", pl = "Olejowy kocioł kondensacyjny WTC-OB", it = "Caldaia a gasolio WTC-OB" }
 
 # Gas boilers of the WTC-A series (08.w.ga12.SW1200, 08.w.ga315.SW0315; from 3.1.0; and
-# 08.w.ga306.SW0306, from 4.0.0, whose reads go to the automat's second participant f6): one
-# device for the three files, since a scan loads one of them. Its own type: these automats give P42 another
+# 08.w.ga306.SW0306, from 4.0.0, whose reads go to the automat's second participant f6): one device
+# for the three files, since a scan loads one of them. Its own type: these automats give P42 another
 # meaning than the WTC-GB (minimum pump speed, where the WTC-GB has the hot-water pump run-on).
 # Labels accepted by the owner 2026-12-16.
 [devices.gas-boiler-a]
 type = "gas_boiler_a"
 circuits = ["ga12", "ga315", "ga306"]
+label = { en = "Gas boiler WTC-A", fr = "Chaudière gaz WTC-A", de = "Gas-Brennwertkessel WTC-A", nl = "Gascondensatieketel WTC-A", pl = "Gazowy kocioł kondensacyjny WTC-A", it = "Caldaia a gas WTC-A" }
+
+# The WTC-A automat of software 02.16 (08.w.ga216.SW0216, from 4.8.0). Its own type: versions before 3.0 number some faults
+# otherwise (evidence wtc-a-fault-codes), so it is no key of by_boiler below and a client shows the bare number.
+[devices.gas-boiler-a-early]
+type = "gas_boiler_a_early"
+circuits = ["ga216"]
 label = { en = "Gas boiler WTC-A", fr = "Chaudière gaz WTC-A", de = "Gas-Brennwertkessel WTC-A", nl = "Gascondensatieketel WTC-A", pl = "Gazowy kocioł kondensacyjny WTC-A", it = "Caldaia a gas WTC-A" }
 
 # Boilers B to D of a cascade with another automat than the WTC-GB's (18, 38, 78). One device per boiler
@@ -545,6 +553,19 @@ source = "boiler manual 83053005 (WTC 15-A to 32-A), parameter list, pp. 42-44"
 [menus.gas_boiler_a.faults]
 label = { en = "Fault history", fr = "Mémoire de défauts", de = "Fehlerspeicher", nl = "Foutgeheugen", pl = "Pamięć błędów", it = "Memoria guasti" }
 source = "service tool, fault history of the WTC-A window"
+
+# The automat 02.16: the same labels; the tabs of the vendor tool's window for this software.
+[menus.gas_boiler_a_early.info]
+label = { en = "Info", fr = "Info", de = "Info", nl = "Info", pl = "Info", it = "Info" }
+source = "service tool, tab 'Process values' of the boiler window of a 02.16"
+
+[menus.gas_boiler_a_early.specialist]
+label = { en = "Heating specialist parameters", fr = "Paramètres chauffagiste", de = "Parameter der Fachmann-Ebene", nl = "Parameters van het vakmanmenu", pl = "Parametry serwisowe", it = "Parametri del tecnico" }
+source = "service tool, tab 'Heating specialist' of the boiler window of a 02.16"
+
+[menus.gas_boiler_a_early.faults]
+label = { en = "Fault history", fr = "Mémoire de défauts", de = "Fehlerspeicher", nl = "Foutgeheugen", pl = "Pamięć błędów", it = "Memoria guasti" }
+source = "service tool, tab 'Error history' of the boiler window of a 02.16"
 
 [menus.manager.process]
 label = { en = "Process values", fr = "Valeurs instantanées", de = "Prozesswerte", nl = "Proceswaarden", pl = "Wartości procesowe", it = "Valori di processo" }
@@ -858,6 +879,48 @@ summerwintertemp = { label = { en = "Summer/winter changeover", fr = "Commutatio
 dhwsetpoint = { label = { en = "Hot-water setpoint", fr = "Consigne d'eau chaude", de = "Warmwassersollwert", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda" } }
 roomsetpointnormal = { label = { en = "Room setpoint, normal", fr = "Consigne d'ambiance, normal", de = "Raumsollwert, normal", nl = "Gewenste ruimtetemperatuur, normaal", pl = "Zadana temperatura pomieszczenia, normalna", it = "Setpoint ambiente, normale" } }
 roomsetpointsetback = { label = { en = "Room setpoint, setback", fr = "Consigne d'ambiance, réduit", de = "Raumsollwert, Absenkung", nl = "Gewenste ruimtetemperatuur, verlaagd", pl = "Zadana temperatura pomieszczenia, obniżona", it = "Setpoint ambiente, ridotto" } }
+
+[fields.ga216_circuitdemands]
+include = "memory"
+demand1 = { label = { en = "Heat demand, circuit 1", fr = "Demande de chaleur, circuit 1", de = "Wärmeanforderung, Heizkreis 1", nl = "Warmtevraag, circuit 1", pl = "Zapotrzebowanie na ciepło, obieg 1", it = "Richiesta di calore, circuito 1" } }
+demand2 = { label = { en = "Heat demand, circuit 2", fr = "Demande de chaleur, circuit 2", de = "Wärmeanforderung, Heizkreis 2", nl = "Warmtevraag, circuit 2", pl = "Zapotrzebowanie na ciepło, obieg 2", it = "Richiesta di calore, circuito 2" } }
+demand3 = { label = { en = "Heat demand, circuit 3", fr = "Demande de chaleur, circuit 3", de = "Wärmeanforderung, Heizkreis 3", nl = "Warmtevraag, circuit 3", pl = "Zapotrzebowanie na ciepło, obieg 3", it = "Richiesta di calore, circuito 3" } }
+demand4 = { label = { en = "Heat demand, circuit 4", fr = "Demande de chaleur, circuit 4", de = "Wärmeanforderung, Heizkreis 4", nl = "Warmtevraag, circuit 4", pl = "Zapotrzebowanie na ciepło, obieg 4", it = "Richiesta di calore, circuito 4" } }
+demand5 = { label = { en = "Heat demand, circuit 5", fr = "Demande de chaleur, circuit 5", de = "Wärmeanforderung, Heizkreis 5", nl = "Warmtevraag, circuit 5", pl = "Zapotrzebowanie na ciepło, obieg 5", it = "Richiesta di calore, circuito 5" } }
+demand6 = { label = { en = "Heat demand, circuit 6", fr = "Demande de chaleur, circuit 6", de = "Wärmeanforderung, Heizkreis 6", nl = "Warmtevraag, circuit 6", pl = "Zapotrzebowanie na ciepło, obieg 6", it = "Richiesta di calore, circuito 6" } }
+demand7 = { label = { en = "Heat demand, circuit 7", fr = "Demande de chaleur, circuit 7", de = "Wärmeanforderung, Heizkreis 7", nl = "Warmtevraag, circuit 7", pl = "Zapotrzebowanie na ciepło, obieg 7", it = "Richiesta di calore, circuito 7" } }
+demand8 = { label = { en = "Heat demand, circuit 8", fr = "Demande de chaleur, circuit 8", de = "Wärmeanforderung, Heizkreis 8", nl = "Warmtevraag, circuit 8", pl = "Zapotrzebowanie na ciepło, obieg 8", it = "Richiesta di calore, circuito 8" } }
+
+[fields.ga216_circuitstates]
+include = "memory"
+countdown1 = { label = { en = "Setpoint command countdown, circuit 1", fr = "Décompte de la consigne, circuit 1", de = "Countdown der Sollwertvorgabe, Heizkreis 1", nl = "Aftelling setpointopdracht, circuit 1", pl = "Odliczanie polecenia nastawy, obieg 1", it = "Conto alla rovescia setpoint, circuito 1" } }
+dhwrelease1 = { label = { en = "Hot-water release, circuit 1", fr = "Autorisation ECS, circuit 1", de = "Warmwasserfreigabe, Heizkreis 1", nl = "Vrijgave warm water, circuit 1", pl = "Zezwolenie na CWU, obieg 1", it = "Consenso ACS, circuito 1" } }
+heatingrelease1 = { label = { en = "Heating release, circuit 1", fr = "Autorisation chauffage, circuit 1", de = "Heizungsfreigabe, Heizkreis 1", nl = "Vrijgave verwarming, circuit 1", pl = "Zezwolenie na ogrzewanie, obieg 1", it = "Consenso riscaldamento, circuito 1" } }
+countdown2 = { label = { en = "Setpoint command countdown, circuit 2", fr = "Décompte de la consigne, circuit 2", de = "Countdown der Sollwertvorgabe, Heizkreis 2", nl = "Aftelling setpointopdracht, circuit 2", pl = "Odliczanie polecenia nastawy, obieg 2", it = "Conto alla rovescia setpoint, circuito 2" } }
+dhwrelease2 = { label = { en = "Hot-water release, circuit 2", fr = "Autorisation ECS, circuit 2", de = "Warmwasserfreigabe, Heizkreis 2", nl = "Vrijgave warm water, circuit 2", pl = "Zezwolenie na CWU, obieg 2", it = "Consenso ACS, circuito 2" } }
+heatingrelease2 = { label = { en = "Heating release, circuit 2", fr = "Autorisation chauffage, circuit 2", de = "Heizungsfreigabe, Heizkreis 2", nl = "Vrijgave verwarming, circuit 2", pl = "Zezwolenie na ogrzewanie, obieg 2", it = "Consenso riscaldamento, circuito 2" } }
+countdown3 = { label = { en = "Setpoint command countdown, circuit 3", fr = "Décompte de la consigne, circuit 3", de = "Countdown der Sollwertvorgabe, Heizkreis 3", nl = "Aftelling setpointopdracht, circuit 3", pl = "Odliczanie polecenia nastawy, obieg 3", it = "Conto alla rovescia setpoint, circuito 3" } }
+dhwrelease3 = { label = { en = "Hot-water release, circuit 3", fr = "Autorisation ECS, circuit 3", de = "Warmwasserfreigabe, Heizkreis 3", nl = "Vrijgave warm water, circuit 3", pl = "Zezwolenie na CWU, obieg 3", it = "Consenso ACS, circuito 3" } }
+heatingrelease3 = { label = { en = "Heating release, circuit 3", fr = "Autorisation chauffage, circuit 3", de = "Heizungsfreigabe, Heizkreis 3", nl = "Vrijgave verwarming, circuit 3", pl = "Zezwolenie na ogrzewanie, obieg 3", it = "Consenso riscaldamento, circuito 3" } }
+countdown4 = { label = { en = "Setpoint command countdown, circuit 4", fr = "Décompte de la consigne, circuit 4", de = "Countdown der Sollwertvorgabe, Heizkreis 4", nl = "Aftelling setpointopdracht, circuit 4", pl = "Odliczanie polecenia nastawy, obieg 4", it = "Conto alla rovescia setpoint, circuito 4" } }
+dhwrelease4 = { label = { en = "Hot-water release, circuit 4", fr = "Autorisation ECS, circuit 4", de = "Warmwasserfreigabe, Heizkreis 4", nl = "Vrijgave warm water, circuit 4", pl = "Zezwolenie na CWU, obieg 4", it = "Consenso ACS, circuito 4" } }
+heatingrelease4 = { label = { en = "Heating release, circuit 4", fr = "Autorisation chauffage, circuit 4", de = "Heizungsfreigabe, Heizkreis 4", nl = "Vrijgave verwarming, circuit 4", pl = "Zezwolenie na ogrzewanie, obieg 4", it = "Consenso riscaldamento, circuito 4" } }
+countdown5 = { label = { en = "Setpoint command countdown, circuit 5", fr = "Décompte de la consigne, circuit 5", de = "Countdown der Sollwertvorgabe, Heizkreis 5", nl = "Aftelling setpointopdracht, circuit 5", pl = "Odliczanie polecenia nastawy, obieg 5", it = "Conto alla rovescia setpoint, circuito 5" } }
+dhwrelease5 = { label = { en = "Hot-water release, circuit 5", fr = "Autorisation ECS, circuit 5", de = "Warmwasserfreigabe, Heizkreis 5", nl = "Vrijgave warm water, circuit 5", pl = "Zezwolenie na CWU, obieg 5", it = "Consenso ACS, circuito 5" } }
+heatingrelease5 = { label = { en = "Heating release, circuit 5", fr = "Autorisation chauffage, circuit 5", de = "Heizungsfreigabe, Heizkreis 5", nl = "Vrijgave verwarming, circuit 5", pl = "Zezwolenie na ogrzewanie, obieg 5", it = "Consenso riscaldamento, circuito 5" } }
+countdown6 = { label = { en = "Setpoint command countdown, circuit 6", fr = "Décompte de la consigne, circuit 6", de = "Countdown der Sollwertvorgabe, Heizkreis 6", nl = "Aftelling setpointopdracht, circuit 6", pl = "Odliczanie polecenia nastawy, obieg 6", it = "Conto alla rovescia setpoint, circuito 6" } }
+dhwrelease6 = { label = { en = "Hot-water release, circuit 6", fr = "Autorisation ECS, circuit 6", de = "Warmwasserfreigabe, Heizkreis 6", nl = "Vrijgave warm water, circuit 6", pl = "Zezwolenie na CWU, obieg 6", it = "Consenso ACS, circuito 6" } }
+heatingrelease6 = { label = { en = "Heating release, circuit 6", fr = "Autorisation chauffage, circuit 6", de = "Heizungsfreigabe, Heizkreis 6", nl = "Vrijgave verwarming, circuit 6", pl = "Zezwolenie na ogrzewanie, obieg 6", it = "Consenso riscaldamento, circuito 6" } }
+countdown7 = { label = { en = "Setpoint command countdown, circuit 7", fr = "Décompte de la consigne, circuit 7", de = "Countdown der Sollwertvorgabe, Heizkreis 7", nl = "Aftelling setpointopdracht, circuit 7", pl = "Odliczanie polecenia nastawy, obieg 7", it = "Conto alla rovescia setpoint, circuito 7" } }
+dhwrelease7 = { label = { en = "Hot-water release, circuit 7", fr = "Autorisation ECS, circuit 7", de = "Warmwasserfreigabe, Heizkreis 7", nl = "Vrijgave warm water, circuit 7", pl = "Zezwolenie na CWU, obieg 7", it = "Consenso ACS, circuito 7" } }
+heatingrelease7 = { label = { en = "Heating release, circuit 7", fr = "Autorisation chauffage, circuit 7", de = "Heizungsfreigabe, Heizkreis 7", nl = "Vrijgave verwarming, circuit 7", pl = "Zezwolenie na ogrzewanie, obieg 7", it = "Consenso riscaldamento, circuito 7" } }
+countdown8 = { label = { en = "Setpoint command countdown, circuit 8", fr = "Décompte de la consigne, circuit 8", de = "Countdown der Sollwertvorgabe, Heizkreis 8", nl = "Aftelling setpointopdracht, circuit 8", pl = "Odliczanie polecenia nastawy, obieg 8", it = "Conto alla rovescia setpoint, circuito 8" } }
+dhwrelease8 = { label = { en = "Hot-water release, circuit 8", fr = "Autorisation ECS, circuit 8", de = "Warmwasserfreigabe, Heizkreis 8", nl = "Vrijgave warm water, circuit 8", pl = "Zezwolenie na CWU, obieg 8", it = "Consenso ACS, circuito 8" } }
+heatingrelease8 = { label = { en = "Heating release, circuit 8", fr = "Autorisation chauffage, circuit 8", de = "Heizungsfreigabe, Heizkreis 8", nl = "Vrijgave verwarming, circuit 8", pl = "Zezwolenie na ogrzewanie, obieg 8", it = "Consenso riscaldamento, circuito 8" } }
+
+[fields.ga216_systemsetpoint]
+include = "memory"
+systemsetpoint = { label = { en = "System flow setpoint", fr = "Consigne de départ installation", de = "Vorlaufsollwert Anlage", nl = "Gewenste vertrektemperatuur installatie", pl = "Zadana temperatura zasilania instalacji", it = "Setpoint di mandata impianto" } }
 
 # Batches 12 to 14: h498 to h552. Labels accepted by the owner on 2026-12-25.
 
@@ -1420,6 +1483,516 @@ include = "memory"
 burnerstarts = { label = { en = "Burner starts since reset (I40)", fr = "Démarrages brûleur depuis la remise à zéro (I40)", de = "Brennerstarts seit Rücksetzung (I40)", nl = "Branderstarts sinds reset (I40)", pl = "Starty palnika od resetu (I40)", it = "Avviamenti bruciatore dall'azzeramento (I40)" } }
 burnerhours = { label = { en = "Burner hours since reset (I41)", fr = "Heures brûleur depuis la remise à zéro (I41)", de = "Brennerstunden seit Rücksetzung (I41)", nl = "Branderuren sinds reset (I41)", pl = "Godziny pracy palnika od resetu (I41)", it = "Ore bruciatore dall'azzeramento (I41)" } }
 
+# Gas boiler automat 02.16 (08.w.ga216.SW0216, from 4.8.0), read only. The labels are those of the
+# other WTC-A automats; new ones, all hidden, proposed 2026-12-26, not yet accepted by the owner: InstallerParameters17
+# and 18, the heating circuits, P16, P60, P61, P62 and the two flags of combi boilers. No list of fault codes: that of the WTC-A
+# holds from version 3.0 on.
+[[entry]]
+circuits = ["ga216"]
+message = "UserSettings"
+kind = "setting"
+menu = "specialist"
+label = { en = "User settings (automat)", fr = "Réglages utilisateur (automate)", de = "Benutzereinstellungen (Automat)", nl = "Gebruikersinstellingen (automaat)", pl = "Nastawy użytkownika (automat)", it = "Impostazioni utente (centralina)" }
+fields = "ga_usersettings"
+poll = "on_demand"
+evidence = ["wtc15a-sw0216-forum-reads", "wtc-a-user-settings-simulated-2026-12-26"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatStandby"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Standby flag (automat)", fr = "Indicateur de veille (automate)", de = "Standby-Kennung (Automat)", nl = "Standby-vlag (automaat)", pl = "Znacznik czuwania (automat)", it = "Indicatore di standby (centralina)" }
+fields = "ga_automatstandby"
+status = "hypothesis"
+hypothesis = "h579"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatDemandBits"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Demand bits (automat)", fr = "Bits de demande (automate)", de = "Anforderungsbits (Automat)", nl = "Aanvraagbits (automaat)", pl = "Bity żądań (automat)", it = "Bit di richiesta (centralina)" }
+fields = "ga_automatdemandbits"
+status = "hypothesis"
+hypothesis = "h580"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatReleaseBits"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Release bits (automat)", fr = "Bits de libération (automate)", de = "Freigabebits (Automat)", nl = "Vrijgavebits (automaat)", pl = "Bity zezwoleń (automat)", it = "Bit di abilitazione (centralina)" }
+fields = "ga216_automatreleasebits"
+status = "hypothesis"
+hypothesis = "h581"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatInputs"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Inputs (automat)", fr = "Entrées (automate)", de = "Eingänge (Automat)", nl = "Ingangen (automaat)", pl = "Wejścia (automat)", it = "Ingressi (centralina)" }
+fields = "ga_automatinputs"
+status = "hypothesis"
+hypothesis = "h582"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatChangeoverValve"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Changeover valve (automat)", fr = "Vanne d'inversion (automate)", de = "Umschaltventil (Automat)", nl = "Omschakelklep (automaat)", pl = "Zawór przełączający (automat)", it = "Valvola deviatrice (centralina)" }
+fields = "ga_automatchangeovervalve"
+status = "hypothesis"
+hypothesis = "h583"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatOutputs"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Outputs (automat)", fr = "Sorties (automate)", de = "Ausgänge (Automat)", nl = "Uitgangen (automaat)", pl = "Wyjścia (automat)", it = "Uscite (centralina)" }
+fields = "ga_automatoutputs"
+status = "hypothesis"
+hypothesis = "h584"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatIgnition"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Ignition (automat)", fr = "Allumage (automate)", de = "Zündung (Automat)", nl = "Ontsteking (automaat)", pl = "Zapłon (automat)", it = "Accensione (centralina)" }
+fields = "ga_automatignition"
+status = "hypothesis"
+hypothesis = "h585"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatOutsideTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Outside temperature (automat)", fr = "Température extérieure (automate)", de = "Außentemperatur (Automat)", nl = "Buitentemperatuur (automaat)", pl = "Temperatura zewnętrzna (automat)", it = "Temperatura esterna (centralina)" }
+fields = "ga_automatoutsidetemp"
+status = "hypothesis"
+hypothesis = "h586"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatFlueGasTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flue gas temperature (automat)", fr = "Température des fumées (automate)", de = "Abgastemperatur (Automat)", nl = "Rookgastemperatuur (automaat)", pl = "Temperatura spalin (automat)", it = "Temperatura fumi (centralina)" }
+fields = "ga_automatfluegastemp"
+status = "hypothesis"
+hypothesis = "h587"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatIonisation"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Ionisation signal (automat)", fr = "Signal d'ionisation (automate)", de = "Ionisationssignal (Automat)", nl = "Ionisatiesignaal (automaat)", pl = "Sygnał jonizacji (automat)", it = "Segnale di ionizzazione (centralina)" }
+fields = "ga_automationisation"
+status = "hypothesis"
+hypothesis = "h588"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatGasSignal"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Gas signal (automat)", fr = "Signal de gaz (automate)", de = "Gassignal (Automat)", nl = "Gassignaal (automaat)", pl = "Sygnał gazu (automat)", it = "Segnale gas (centralina)" }
+fields = "ga_automatgassignal"
+status = "hypothesis"
+hypothesis = "h589"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatFaultCode"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Current fault code (automat)", fr = "Code de défaut en cours (automate)", de = "Aktueller Störcode (Automat)", nl = "Actuele storingscode (automaat)", pl = "Bieżący kod usterki (automat)", it = "Codice guasto attuale (centralina)" }
+fields = "automat_faultcode"
+status = "hypothesis"
+hypothesis = "h590"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatSupplyTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flow temperature (automat)", fr = "Température de départ (automate)", de = "Vorlauftemperatur (Automat)", nl = "Vertrektemperatuur (automaat)", pl = "Temperatura zasilania (automat)", it = "Temperatura di mandata (centralina)" }
+fields = "ga_automatsupplytemp"
+status = "hypothesis"
+hypothesis = "h591"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatDHWTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Hot-water temperature (automat)", fr = "Température d'eau chaude (automate)", de = "Warmwassertemperatur (Automat)", nl = "Warmwatertemperatuur (automaat)", pl = "Temperatura CWU (automat)", it = "Temperatura acqua calda (centralina)" }
+fields = "ga_automatdhwtemp"
+status = "hypothesis"
+hypothesis = "h592"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatSetpoints"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Setpoints (automat)", fr = "Consignes (automate)", de = "Sollwerte (Automat)", nl = "Gewenste waarden (automaat)", pl = "Wartości zadane (automat)", it = "Setpoint (centralina)" }
+fields = "ga_automatsetpoints"
+status = "hypothesis"
+hypothesis = "h593"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatFanSpeed"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fan speed (automat)", fr = "Vitesse du ventilateur (automate)", de = "Gebläsedrehzahl (Automat)", nl = "Ventilatortoerental (automaat)", pl = "Prędkość wentylatora (automat)", it = "Velocità ventilatore (centralina)" }
+fields = "ga_automatfanspeed"
+status = "hypothesis"
+hypothesis = "h594"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatFanPWM"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fan PWM signal (automat)", fr = "Signal PWM du ventilateur (automate)", de = "PWM-Signal Gebläse (Automat)", nl = "PWM-signaal ventilator (automaat)", pl = "Sygnał PWM wentylatora (automat)", it = "Segnale PWM ventilatore (centralina)" }
+fields = "ga_automatfanpwm"
+status = "hypothesis"
+hypothesis = "h595"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatPumpSignalRange"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Range of the pump signal (automat)", fr = "Plage du signal du circulateur (automate)", de = "Bereich des Pumpensignals (Automat)", nl = "Bereik van het pompsignaal (automaat)", pl = "Zakres sygnału pompy (automat)", it = "Campo del segnale della pompa (centralina)" }
+fields = "ga315_automatpumpsignalrange"
+status = "hypothesis"
+hypothesis = "h596"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatPumpSignal"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Signal of the heating pump (automat)", fr = "Signal du circulateur de chauffage (automate)", de = "Signal der Heizkreispumpe (Automat)", nl = "Signaal van de verwarmingspomp (automaat)", pl = "Sygnał pompy obiegu grzewczego (automat)", it = "Segnale della pompa di riscaldamento (centralina)" }
+fields = "ga315_automatpumpsignal"
+status = "hypothesis"
+hypothesis = "h597"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatIonisationSetpoint"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Ionisation setpoint in force, raw (automat)", fr = "Consigne d'ionisation en vigueur, brute (automate)", de = "Wirksamer Ionisationssollwert, Rohwert (Automat)", nl = "Geldende ionisatie-instelwaarde, ruw (automaat)", pl = "Obowiązująca zadana wartość jonizacji, surowa (automat)", it = "Setpoint di ionizzazione in vigore, valore grezzo (centralina)" }
+fields = "ga315_automationisationsetpoint"
+status = "hypothesis"
+hypothesis = "h598"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatLoad"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Burner load (automat)", fr = "Charge du brûleur (automate)", de = "Brennerleistung (Automat)", nl = "Branderbelasting (automaat)", pl = "Moc palnika (automat)", it = "Potenza del bruciatore (centralina)" }
+fields = "ga315_automatload"
+status = "hypothesis"
+hypothesis = "h599"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatCycleLock"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Burner cycle lock (automat)", fr = "Anti-court-cycle du brûleur (automate)", de = "Brennertaktsperre (Automat)", nl = "Branderblokkering tegen pendelen (automaat)", pl = "Blokada taktowania palnika (automat)", it = "Blocco cicli del bruciatore (centralina)" }
+fields = "ga315_automatcyclelock"
+status = "hypothesis"
+hypothesis = "h600"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultCounters1"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 1", fr = "Compteurs de défauts 1", de = "Fehlerzähler 1", nl = "Foutentellers 1", pl = "Liczniki usterek 1", it = "Contatori guasti 1" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h601"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultCounters2"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 2", fr = "Compteurs de défauts 2", de = "Fehlerzähler 2", nl = "Foutentellers 2", pl = "Liczniki usterek 2", it = "Contatori guasti 2" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h602"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultCounters3"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 3", fr = "Compteurs de défauts 3", de = "Fehlerzähler 3", nl = "Foutentellers 3", pl = "Liczniki usterek 3", it = "Contatori guasti 3" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h603"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultCounters4"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 4", fr = "Compteurs de défauts 4", de = "Fehlerzähler 4", nl = "Foutentellers 4", pl = "Liczniki usterek 4", it = "Contatori guasti 4" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h604"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultCounters5"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 5", fr = "Compteurs de défauts 5", de = "Fehlerzähler 5", nl = "Foutentellers 5", pl = "Liczniki usterek 5", it = "Contatori guasti 5" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h605"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultCounters6"
+kind = "counter"
+menu = "info"
+label = { en = "Fault counters 6", fr = "Compteurs de défauts 6", de = "Fehlerzähler 6", nl = "Foutentellers 6", pl = "Liczniki usterek 6", it = "Contatori guasti 6" }
+fields = "faultcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h606"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatServiceHours"
+kind = "counter"
+menu = "info"
+label = { en = "Burner hours since service (automat)", fr = "Heures brûleur depuis l'entretien (automate)", de = "Brennerstunden seit Wartung (Automat)", nl = "Branderuren sinds onderhoud (automaat)", pl = "Godziny palnika od serwisu (automat)", it = "Ore bruciatore dalla manutenzione (centralina)" }
+fields = "ga_automatservicehours"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h607"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "AutomatEventCounters"
+kind = "counter"
+menu = "info"
+label = { en = "Counters of the day, mains switch-ons (automat)", fr = "Compteurs du jour, mises sous tension (automate)", de = "Tageszähler, Netz-Einschaltungen (Automat)", nl = "Dagtellers, netinschakelingen (automaat)", pl = "Liczniki dzienne, załączenia zasilania (automat)", it = "Contatori del giorno, inserimenti rete (centralina)" }
+fields = "ga_automateventcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h608"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "TotalCounters"
+kind = "counter"
+menu = "info"
+label = { en = "Total counters (automat)", fr = "Compteurs totaux (automate)", de = "Gesamtzähler (Automat)", nl = "Totaaltellers (automaat)", pl = "Liczniki całkowite (automat)", it = "Contatori totali (centralina)" }
+fields = "ga_totalcounters"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h609"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultHistoryPointer"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Place of the newest entry of the fault history (automat)", fr = "Place de l'entrée la plus récente de la mémoire de défauts (automate)", de = "Platz des neuesten Eintrags im Fehlerspeicher (Automat)", nl = "Plaats van de nieuwste vermelding in het foutgeheugen (automaat)", pl = "Miejsce najnowszego wpisu pamięci usterek (automat)", it = "Posizione della voce più recente della memoria guasti (centralina)" }
+fields = "ga_faulthistorypointer"
+status = "hypothesis"
+hypothesis = "h610"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultHistoryEntry1"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 1, in memory order (automat)", fr = "Mémoire de défauts, entrée 1, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 1, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 1, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 1, w kolejności pamięci (automat)", it = "Memoria guasti, voce 1, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h611"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultHistoryEntry2"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 2, in memory order (automat)", fr = "Mémoire de défauts, entrée 2, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 2, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 2, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 2, w kolejności pamięci (automat)", it = "Memoria guasti, voce 2, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h612"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultHistoryEntry3"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 3, in memory order (automat)", fr = "Mémoire de défauts, entrée 3, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 3, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 3, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 3, w kolejności pamięci (automat)", it = "Memoria guasti, voce 3, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h613"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultHistoryEntry4"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 4, in memory order (automat)", fr = "Mémoire de défauts, entrée 4, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 4, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 4, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 4, w kolejności pamięci (automat)", it = "Memoria guasti, voce 4, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h614"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultHistoryEntry5"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 5, in memory order (automat)", fr = "Mémoire de défauts, entrée 5, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 5, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 5, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 5, w kolejności pamięci (automat)", it = "Memoria guasti, voce 5, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h615"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "FaultHistoryEntry6"
+kind = "diagnostic"
+menu = "faults"
+label = { en = "Fault history, entry 6, in memory order (automat)", fr = "Mémoire de défauts, entrée 6, dans l'ordre de la mémoire (automate)", de = "Fehlerspeicher, Eintrag 6, in Speicherreihenfolge (Automat)", nl = "Foutgeheugen, vermelding 6, in geheugenvolgorde (automaat)", pl = "Pamięć usterek, wpis 6, w kolejności pamięci (automat)", it = "Memoria guasti, voce 6, in ordine di memoria (centralina)" }
+fields = "ga_faulthistoryentry"
+status = "hypothesis"
+hypothesis = "h616"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "InstallerParameters17"
+kind = "setting"
+menu = "specialist"
+label = { en = "Flow limits, ratings and pump", fr = "Limites de départ, puissances et circulateur", de = "Vorlaufgrenzen, Leistungen und Pumpe", nl = "Vertrekgrenzen, vermogens en pomp", pl = "Ograniczenia zasilania, moce i pompa", it = "Limiti di mandata, potenze e pompa" }
+fields = "ga216_installerparameters17"
+status = "hypothesis"
+hypothesis = "h617"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "InstallerParameters18"
+kind = "setting"
+menu = "specialist"
+label = { en = "Hot water, heating curve and outside sensor", fr = "ECS, courbe de chauffe et sonde extérieure", de = "Warmwasser, Heizkurve und Außenfühler", nl = "Warm water, stookcurve en buitenvoeler", pl = "CWU, krzywa grzewcza i czujnik zewnętrzny", it = "ACS, curva climatica e sonda esterna" }
+fields = "ga216_installerparameters18"
+status = "hypothesis"
+hypothesis = "h618"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "InstallerParameters19"
+kind = "setting"
+menu = "specialist"
+label = { en = "Frost protection, service interval, limits, inputs and outputs", fr = "Hors-gel, entretien, limites, entrées et sorties", de = "Frostschutz, Wartung, Grenzwerte, Ein- und Ausgänge", nl = "Vorstbeveiliging, onderhoud, grenswaarden, in- en uitgangen", pl = "Ochrona przed zamarzaniem, serwis, wartości graniczne, wejścia i wyjścia", it = "Antigelo, manutenzione, limiti, ingressi e uscite" }
+fields = "ga216_installerparameters19"
+status = "hypothesis"
+hypothesis = "h619"
+evidence = ["wtc15a-sw0216-forum-reads"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "CircuitDemands"
+kind = "state"
+menu = "info"
+label = { en = "Heat demand of the circuits (automat)", fr = "Demande de chaleur des circuits (automate)", de = "Wärmeanforderung der Heizkreise (Automat)", nl = "Warmtevraag van de circuits (automaat)", pl = "Zapotrzebowanie na ciepło obiegów (automat)", it = "Richiesta di calore dei circuiti (centralina)" }
+fields = "ga216_circuitdemands"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h622"
+evidence = ["wtc-a-user-settings-simulated-2026-12-26"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "CircuitStates"
+kind = "state"
+menu = "info"
+label = { en = "State of the circuits (automat)", fr = "État des circuits (automate)", de = "Zustand der Heizkreise (Automat)", nl = "Toestand van de circuits (automaat)", pl = "Stan obiegów (automat)", it = "Stato dei circuiti (centralina)" }
+fields = "ga216_circuitstates"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h623"
+evidence = ["wtc-a-user-settings-simulated-2026-12-26"]
+
+[[entry]]
+circuits = ["ga216"]
+message = "SystemSetpoint"
+kind = "state"
+menu = "info"
+label = { en = "System flow setpoint (automat)", fr = "Consigne de départ de l'installation (automate)", de = "Vorlaufsollwert der Anlage (Automat)", nl = "Gewenste vertrektemperatuur installatie (automaat)", pl = "Zadana temperatura zasilania instalacji (automat)", it = "Setpoint di mandata impianto (centralina)" }
+fields = "ga216_systemsetpoint"
+poll = "on_demand"
+status = "hypothesis"
+hypothesis = "h624"
+evidence = ["wtc-a-user-settings-simulated-2026-12-26"]
+
 # Stored settings of the WTC-A automats 12.00 and 03.06 (after 4.5.0). Labels accepted for the same
 # parameter of other boilers, with the number it has here (P44 is P47 there, P14 is P15, P15 is
 # P16). New, accepted by the owner on 2026-12-24: P35, P39, P72, A7, A8, A9, A12, A13, "MFA" and
@@ -1463,6 +2036,58 @@ functionva = { label = { en = "Function of VA (P14)", fr = "Fonction de VA (P14)
 [fields.ga12_installerparameters11]
 include = "memory"
 ebussupply = { label = { en = "eBUS supply (P71)", fr = "Alimentation eBUS (P71)", de = "eBUS-Speisung (P71)", nl = "eBus-voeding (P71)", pl = "Zasilanie eBUS (P71)", it = "Alimentazione eBUS (P71)" } }
+
+[fields.ga216_installerparameters17]
+include = "memory"
+supplymaxtemp = { label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)", de = "Maximale Vorlauftemperatur (P31)", nl = "Maximale vertrektemperatuur (P31)", pl = "Maksymalna temperatura zasilania (P31)", it = "Temperatura di mandata massima (P31)" } }
+supplyswitchdiff = { label = { en = "Flow switching difference (P32)", fr = "Différentiel de départ (P32)", de = "Schaltdifferenz Vorlauftemperatur (P32)", nl = "Schakeldifferentieel vertrektemperatuur (P32)", pl = "Histereza temperatury zasilania (P32)", it = "Differenziale di commutazione mandata (P32)" } }
+burnerblockingtime = { label = { en = "Burner short-cycle lock (P34)", fr = "Blocage anti-court-cycle du brûleur (P34)", de = "Brennertaktsperre (P34)", nl = "Uitstel van de branderstart (P34)", pl = "Blokada taktowania palnika (P34)", it = "Blocco cicli brevi bruciatore (P34)" } }
+gastype = { label = { en = "Gas type (P11)", fr = "Type de gaz (P11)", de = "Gasart (P11)", nl = "Gassoort (P11)", pl = "Rodzaj gazu (P11)", it = "Tipo di gas (P11)" } }
+loadmin = { label = { en = "Minimum boiler rating (P36)", fr = "Puissance minimale chaudière (P36)", de = "Minimale Leistung (P36)", nl = "Minimaal vermogen (P36)", pl = "Minimalna moc kotła (P36)", it = "Potenza minima caldaia (P36)" } }
+loadmaxheating = { label = { en = "Maximum rating, heating (P37)", fr = "Puissance maximale, chauffage (P37)", de = "Maximale Leistung Heizbetrieb (P37)", nl = "Maximaal vermogen verwarming (P37)", pl = "Maksymalna moc, ogrzewanie (P37)", it = "Potenza massima, riscaldamento (P37)" } }
+pumprunonheating = { label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)", pl = "Wybieg pompy, ogrzewanie (P41)", it = "Postcircolazione pompa, riscaldamento (P41)" } }
+buildingtype = { label = { en = "Building type (P21)", fr = "Type de bâtiment (P21)", de = "Bewertung Gebäude (P21)", nl = "Gebouwtype (P21)", pl = "Typ budynku (P21)", it = "Tipo di edificio (P21)" } }
+pumpcontinuous = { label = { en = "Pump continuous run (P40)", fr = "Circulateur en marche continue (P40)", de = "Pumpendauerlauf (P40)", nl = "Continue werking van de pomp (P40)", pl = "Praca ciągła pompy (P40)", it = "Pompa in funzionamento continuo (P40)" } }
+pumploadmin = { label = { en = "Minimum pump speed (P42)", fr = "Vitesse mini pompe (P42)", de = "Minimale Pumpendrehzahl (P42)", nl = "Minimaal pomptoerental (P42)", pl = "Minimalna prędkość pompy (P42)", it = "Velocità minima pompa (P42)" } }
+pumploadmax = { label = { en = "Maximum pump speed (P43)", fr = "Vitesse maxi pompe (P43)", de = "Maximale Pumpendrehzahl (P43)", nl = "Maximaal pomptoerental (P43)", pl = "Maksymalna prędkość pompy (P43)", it = "Velocità massima pompa (P43)" } }
+dhwswitchdiff = { label = { en = "Hot-water switching difference (P51)", fr = "Différentiel ECS (P51)", de = "Schaltdifferenz Warmwasser (P51)", nl = "Schakeldifferentieel warm water (P51)", pl = "Histereza CWU (P51)", it = "Differenziale di commutazione ACS (P51)" } }
+
+[fields.ga216_installerparameters18]
+include = "memory"
+dhwboosttemp = { label = { en = "Hot-water excess (P50)", fr = "Surélévation ECS (P50)", de = "Vorlaufüberhöhung bei Warmwasserladung (P50)", nl = "Temperatuurverhoging vertrek bij warmwaterlading (P50)", pl = "Podwyższenie zasilania przy ładowaniu CWU (P50)", it = "Sovratemperatura acqua calda sanitaria (P50)" } }
+loadmaxdhw = { label = { en = "Maximum rating, hot water (P38)", fr = "Puissance maximale, ECS (P38)", de = "Maximale Leistung Warmwasserbetrieb (P38)", nl = "Maximaal vermogen warm water (P38)", pl = "Maksymalna moc, CWU (P38)", it = "Potenza massima, acqua calda sanitaria (P38)" } }
+o2correction = { label = { en = "O2 correction (P39)", fr = "Correction O2 (P39)", de = "O2-Korrektur (P39)", nl = "O2-correctie (P39)", pl = "Korekta O2 (P39)", it = "Correzione O2 (P39)" } }
+dhwloadtimemax = { label = { en = "Maximum hot-water load time (P52)", fr = "Durée maximale de charge ECS (P52)", de = "Maximale Warmwasser-Ladezeit (P52)", nl = "Maximale warmwater-laadtijd (P52)", pl = "Maksymalny czas ładowania CWU (P52)", it = "Tempo massimo di carica ACS (P52)" } }
+comforttemp = { label = { en = "Comfort temperature, combi boiler (P60)", fr = "Température de confort, chaudière combinée (P60)", de = "Komforttemperatur, Kombigerät (P60)", nl = "Comforttemperatuur, combiketel (P60)", pl = "Temperatura komfortu, kocioł dwufunkcyjny (P60)", it = "Temperatura comfort, caldaia combinata (P60)" } }
+dhwsetbackreduction = { label = { en = "Hot-water setback reduction (P53)", fr = "Abaissement ECS en réduit (P53)", de = "Abzugswert Warmwasser im Absenkbetrieb (P53)", nl = "Verlaging warm water in verlaagde werking (P53)", pl = "Obniżenie CWU w trybie obniżonym (P53)", it = "Riduzione ACS in funzionamento ridotto (P53)" } }
+comforthysteresis = { label = { en = "Hysteresis, combi boiler (P61)", fr = "Hystérésis, chaudière combinée (P61)", de = "Hysterese, Kombigerät (P61)", nl = "Hysterese, combiketel (P61)", pl = "Histereza, kocioł dwufunkcyjny (P61)", it = "Isteresi, caldaia combinata (P61)" } }
+comfortbooster = { label = { en = "Booster function, combi boiler (P62)", fr = "Fonction booster, chaudière combinée (P62)", de = "Boosterfunktion, Kombigerät (P62)", nl = "Boosterfunctie, combiketel (P62)", pl = "Funkcja booster, kocioł dwufunkcyjny (P62)", it = "Funzione booster, caldaia combinata (P62)" } }
+gradientcurve = { label = { en = "Heating curve steepness (P22)", fr = "Pente de la courbe de chauffe (P22)", de = "Heizkurven-Steilheit (P22)", nl = "Stookcurves-steilheid (P22)", pl = "Nachylenie krzywej grzewczej (P22)", it = "Pendenza della curva climatica (P22)" } }
+outsidetempcorrection = { label = { en = "Outside sensor correction (P20)", fr = "Correction de la sonde extérieure (P20)", de = "Außenfühler-Korrektur (P20)", nl = "Buitenvoeler-correctie (P20)", pl = "Korekta czujnika zewnętrznego (P20)", it = "Correzione sonda esterna (P20)" } }
+
+[fields.ga216_installerparameters19]
+include = "memory"
+gasstartamount = { label = { en = "Start gas quantity (P35)", fr = "Quantité de gaz au démarrage (P35)", de = "Startgasmenge (P35)", nl = "Startgashoeveelheid (P35)", pl = "Ilość gazu startowego (P35)", it = "Quantità di gas all'avvio (P35)" } }
+functionh2 = { label = { en = "Function of H2 (P17)", fr = "Fonction de H2 (P17)", de = "Funktion Eingang H2 (P17)", nl = "Functie ingang H2 (P17)", pl = "Funkcja H2 (P17)", it = "Funzione di H2 (P17)" } }
+frostprotectiontemp = { label = { en = "Frost protection of the installation (P23)", fr = "Protection hors-gel de l'installation (P23)", de = "Anlagenfrostschutz (P23)", nl = "Vorstbeveiliging installatie (P23)", pl = "Ochrona instalacji przed zamarzaniem (P23)", it = "Protezione antigelo impianto (P23)" } }
+functionh1 = { label = { en = "Function of H1 (P15)", fr = "Fonction de H1 (P15)", de = "Funktion Eingang H1 (P15)", nl = "Functie ingang H1 (P15)", pl = "Funkcja H1 (P15)", it = "Funzione di H1 (P15)" } }
+heatexchangertime = { label = { en = "Heat exchanger time factor (P16)", fr = "Facteur de temps échangeur (P16)", de = "Zeitfaktor Wärmetauscher (P16)", nl = "Tijdfactor warmtewisselaar (P16)", pl = "Współczynnik czasu wymiennika (P16)", it = "Fattore di tempo scambiatore (P16)" } }
+specialleveltemp = { label = { en = "Special level, heating (P18)", fr = "Niveau spécial, chauffage (P18)", de = "Sonderniveau Heizbetrieb (P18)", nl = "Speciaal niveau verwarming (P18)", pl = "Poziom specjalny, ogrzewanie (P18)", it = "Livello speciale, riscaldamento (P18)" } }
+serviceinterval = { label = { en = "Service interval (P70)", fr = "Intervalle d'entretien (P70)", de = "Wartungsintervall (P70)", nl = "Onderhoudsinterval (P70)", pl = "Interwał serwisowy (P70)", it = "Intervallo di manutenzione (P70)" } }
+fluegassafetytemp = { label = { en = "Flue gas switch-off temperature (P33)", fr = "Température de coupure des fumées (P33)", de = "Abschalttemperatur Abgasweg (P33)", nl = "Uitschakeltemperatuur rookgasweg (P33)", pl = "Temperatura wyłączenia spalin (P33)", it = "Temperatura di spegnimento fumi (P33)" } }
+ignitionload = { label = { en = "Rating at ignition", fr = "Puissance à l'allumage", de = "Leistung bei Zündung", nl = "Vermogen bij ontsteking", pl = "Moc przy zapłonie", it = "Potenza all'accensione" } }
+supplymintemp = { label = { en = "Minimum flow temperature (P30)", fr = "Température de départ minimale (P30)", de = "Minimale Vorlauftemperatur (P30)", nl = "Minimale vertrektemperatuur (P30)", pl = "Minimalna temperatura zasilania (P30)", it = "Temperatura di mandata minima (P30)" } }
+flowfluegasspreadmax = { label = { en = "Maximum spread flow / flue gas (A7)", fr = "Écart maximal départ / fumées (A7)", de = "Maximale Differenz Vorlauf / Abgas (A7)", nl = "Maximaal verschil vertrek / rookgas (A7)", pl = "Maksymalna różnica zasilanie / spaliny (A7)", it = "Differenza massima mandata / fumi (A7)" } }
+functionmfa = { label = { en = "Function of MFA (P13)", fr = "Fonction de MFA (P13)", de = "Funktion variabler Ausgang MFA (P13)", nl = "Functie variabele uitgang MFA (P13)", pl = "Funkcja MFA (P13)", it = "Funzione di MFA (P13)" } }
+functionva = { label = { en = "Function of VA (P14)", fr = "Fonction de VA (P14)", de = "Funktion variabler Ausgang VA (P14)", nl = "Functie variabele uitgang VA (P14)", pl = "Funkcja VA (P14)", it = "Funzione di VA (P14)" } }
+
+[fields.ga216_automatreleasebits]
+include = "memory"
+heatingrelease = { label = { en = "Heating release", fr = "Libération du chauffage", de = "Heizungsfreigabe", nl = "Vrijgave verwarming", pl = "Zezwolenie na ogrzewanie", it = "Abilitazione riscaldamento" } }
+thfrsheating = { label = { en = "Flag ThFrS_HZ", fr = "Indicateur ThFrS_HZ", de = "Kennung ThFrS_HZ", nl = "Vlag ThFrS_HZ", pl = "Znacznik ThFrS_HZ", it = "Indicatore ThFrS_HZ" } }
+comfortflag = { label = { en = "Flag DL_Comfort", fr = "Indicateur DL_Comfort", de = "Kennbit DL_Comfort", nl = "Vlag DL_Comfort", pl = "Znacznik DL_Comfort", it = "Flag DL_Comfort" } }
+thfrsdhw = { label = { en = "Flag ThFrS_WW", fr = "Indicateur ThFrS_WW", de = "Kennung ThFrS_WW", nl = "Vlag ThFrS_WW", pl = "Znacznik ThFrS_WW", it = "Indicatore ThFrS_WW" } }
+drawoffflag = { label = { en = "Flag DL_Zapfen", fr = "Indicateur DL_Zapfen", de = "Kennbit DL_Zapfen", nl = "Vlag DL_Zapfen", pl = "Znacznik DL_Zapfen", it = "Flag DL_Zapfen" } }
 
 [fields.ga306_installerparameters12]
 include = "memory"

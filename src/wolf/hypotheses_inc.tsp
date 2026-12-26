@@ -1823,3 +1823,852 @@ model HcScreedCuringMaxDays is CrcRead<hcDays>;
 /** cooling days of the curing heating of the screed, register 2210 */
 @ext(0x7c, 0xa2, 0x08)
 model HcScreedCuringCoolingDays is CrcRead<hcDays>;
+
+// Batch 17 (h579 to h619): the boiler automat 02.16 (table 0002360 of the vendor tool), in 08.w.ga216.
+// Evidence wtc15a-sw0216-forum-reads. What differs from the later WTC-A automats has a template here.
+
+/** Gas type of a WTC-A automat 02.16 (parameter P11): the top bit of EEPROM 0x19. */
+enum _gasTypeGa216 {
+  liquefiedGas: 0,
+  naturalGas: 1,
+}
+
+/** Hot-water switching difference P51 of a WTC-A automat 02.16 in K: the byte is the size of a negative value. */
+enum _dhwSwitchDiffGa216 {
+  `-1`: 1,
+  `-2`: 2,
+  `-3`: 3,
+  `-4`: 4,
+  `-5`: 5,
+  `-6`: 6,
+  `-7`: 7,
+  `-8`: 8,
+  `-9`: 9,
+  `-10`: 10,
+}
+
+/** Hysteresis P61 of a combi boiler with the automat 02.16 in K: the raw value is the size of a negative one. */
+enum _comfortHysteresisGa216 {
+  `-15`: 15,
+  `-16`: 16,
+  `-17`: 17,
+  `-18`: 18,
+  `-19`: 19,
+  `-20`: 20,
+  `-21`: 21,
+  `-22`: 22,
+  `-23`: 23,
+  `-24`: 24,
+  `-25`: 25,
+  `-26`: 26,
+  `-27`: 27,
+  `-28`: 28,
+  `-29`: 29,
+  `-30`: 30,
+}
+
+/** Function of the input H1 (P15) of a WTC-A automat 02.16: 2 is the heat exchanger function. */
+enum _inputH1FunctionGa216 {
+  HeatingRelease: 0,
+  HeatingReducedNormal: 1,
+  HeatExchanger: 2,
+  StandbyFrostProtection: 3,
+}
+
+/** release bits of the boiler automat, RAM 0x22 */
+@inherit(memr)
+@ext(0x7e, 0x01, 0x22)
+model HcGa216AutomatReleaseBits {
+  /** heating release */
+  @values(_onoff)
+  HeatingRelease: BI2;
+
+  /** flag of the vendor symbol ThFrS_HZ (heating), meaning not known */
+  @values(_onoff)
+  ThFrSHeating: BI4;
+
+  /** flag of the vendor symbol DL_Comfort (combi boiler), meaning not known */
+  @values(_onoff)
+  ComfortFlag: BI5;
+
+  /** flag of the vendor symbol ThFrS_WW (hot water), meaning not known */
+  @values(_onoff)
+  ThFrSDHW: BI6;
+
+  /** flag of the vendor symbol DL_Zapfen (combi boiler), meaning not known */
+  @values(_onoff)
+  DrawOffFlag: BI7;
+}
+
+/** fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71 */
+@inherit(memr)
+@ext(0x9c, 0x11, 0x70)
+model HcGa216AutomatFanSpeed {
+  /** set fan speed */
+  @unit("1/min")
+  @factor(60)
+  FanSpeedSet: UCH;
+
+  /** actual fan speed */
+  @unit("1/min")
+  @factor(60)
+  FanSpeedActual: UCH;
+}
+
+/** fan PWM signal of the boiler automat, RAM 0x7c */
+@inherit(memr)
+@ext(0x20, 0x01, 0x7c)
+model HcGa216AutomatFanPWM {
+  /** fan PWM signal, raw, 0.4 % a step */
+  FanPWM: U1L;
+}
+
+/** burner load of the boiler automat, XRAM 0xff09 */
+@inherit(memr)
+@ext(0xed, 0x03, 0x09)
+model HcGa216AutomatLoad {
+  /** burner load */
+  @unit("%")
+  Load: UCH;
+}
+
+/** burner cycle lock of the boiler automat, XRAM 0xff0a and 0xff0b */
+@inherit(memr)
+@ext(0x5e, 0x13, 0x0a)
+model HcGa216AutomatCycleLock {
+  /** burner cycle lock */
+  @unit("min")
+  @divisor(60)
+  Value: UIR;
+}
+
+/** fault counters 1 of the boiler automat, codes 68 to 62, EEPROM 0xa7 to 0xb0 */
+@inherit(memr)
+@ext(0x5f, 0x92, 0xa7)
+model HcGa216FaultCounters1 {
+  /** number of entries of code 68 */
+  Code68: UIN;
+
+  /** number of entries of code 66 */
+  Code66: UIN;
+
+  /** number of entries of code 65 */
+  Code65: UIN;
+
+  /** number of entries of code 64 */
+  Code64: UIN;
+
+  /** number of entries of code 62 */
+  Code62: UIN;
+}
+
+/** fault counters 2 of the boiler automat, codes 61 to 44, EEPROM 0xb1 to 0xba */
+@inherit(memr)
+@ext(0x49, 0x92, 0xb1)
+model HcGa216FaultCounters2 {
+  /** number of entries of code 61 */
+  Code61: UIN;
+
+  /** number of entries of code 53 */
+  Code53: UIN;
+
+  /** number of entries of code 52 */
+  Code52: UIN;
+
+  /** number of entries of code 51 */
+  Code51: UIN;
+
+  /** number of entries of code 44 */
+  Code44: UIN;
+}
+
+/** fault counters 3 of the boiler automat, codes 43 to 36, EEPROM 0xbb to 0xc4 */
+@inherit(memr)
+@ext(0x43, 0x92, 0xbb)
+model HcGa216FaultCounters3 {
+  /** number of entries of code 43 */
+  Code43: UIN;
+
+  /** number of entries of code 42 */
+  Code42: UIN;
+
+  /** number of entries of code 41 */
+  Code41: UIN;
+
+  /** number of entries of code 37 */
+  Code37: UIN;
+
+  /** number of entries of code 36 */
+  Code36: UIN;
+}
+
+/** fault counters 4 of the boiler automat, codes 35 to 31, EEPROM 0xc5 to 0xce */
+@inherit(memr)
+@ext(0x3d, 0x92, 0xc5)
+model HcGa216FaultCounters4 {
+  /** number of entries of code 35 */
+  Code35: UIN;
+
+  /** number of entries of code 34 */
+  Code34: UIN;
+
+  /** number of entries of code 33 */
+  Code33: UIN;
+
+  /** number of entries of code 32 */
+  Code32: UIN;
+
+  /** number of entries of code 31 */
+  Code31: UIN;
+}
+
+/** fault counters 5 of the boiler automat, codes 24 to 16, EEPROM 0xcf to 0xd8 */
+@inherit(memr)
+@ext(0x37, 0x92, 0xcf)
+model HcGa216FaultCounters5 {
+  /** number of entries of code 24 */
+  Code24: UIN;
+
+  /** number of entries of code 23 */
+  Code23: UIN;
+
+  /** number of entries of code 22 */
+  Code22: UIN;
+
+  /** number of entries of code 21 */
+  Code21: UIN;
+
+  /** number of entries of code 16 */
+  Code16: UIN;
+}
+
+/** fault counters 6 of the boiler automat, codes 15 to 11, EEPROM 0xd9 to 0xe2 */
+@inherit(memr)
+@ext(0x21, 0x92, 0xd9)
+model HcGa216FaultCounters6 {
+  /** number of entries of code 15 */
+  Code15: UIN;
+
+  /** number of entries of code 14 */
+  Code14: UIN;
+
+  /** number of entries of code 13 */
+  Code13: UIN;
+
+  /** number of entries of code 12 */
+  Code12: UIN;
+
+  /** number of entries of code 11 */
+  Code11: UIN;
+}
+
+/** burner hours counted by the boiler automat since the last service, EEPROM 0xa3 to 0xa4 */
+@inherit(memr)
+@ext(0xab, 0x12, 0xa3)
+model HcGa216AutomatServiceHours {
+  @unit("h")
+  value: UIN;
+}
+
+/** counters of the day and mains switch-ons of the boiler automat, EEPROM 0xe3 to 0xe6 */
+@inherit(memr)
+@ext(0xd7, 0x32, 0xe3)
+model HcGa216AutomatEventCounters {
+  /** burner hours of the day (vendor symbol EEA_HBRONTAG) */
+  @unit("h")
+  BurnerHoursToday: UCH;
+
+  /** ignitions of the day, in steps of 4 (vendor symbol EEA_NZUENDTAG) */
+  @factor(4)
+  IgnitionsToday: UCH;
+
+  /** mains switch-ons (vendor symbol EEA_N_PON) */
+  PowerOnCount: UIN;
+}
+
+/** operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xee to 0xf5 */
+@inherit(memr)
+@ext(0xa2, 0x72, 0xee)
+model HcGa216TotalCounters {
+  /** hours with the mains on (vendor symbol EEA_H_PON) */
+  @unit("h")
+  OperatingHours: U3N;
+
+  /** burner hours (vendor symbol EEA_H_BON) */
+  @unit("h")
+  BurnerHours: UIN;
+
+  /** burner starts (vendor symbol EEA_N_ZUE) */
+  BurnerStarts: U3N;
+}
+
+/** place of the newest entry of the fault history of the boiler automat, EEPROM 0x9f */
+@inherit(memr)
+@ext(0x27, 0x02, 0x9f)
+model HcGa216FaultHistoryPointer {
+  /** number of the newest entry, 1 to 6 */
+  Newest: UCH;
+}
+
+/** fault history, entry 6, in memory order of the boiler automat, EEPROM 0x95 to 0x9e */
+@inherit(memr)
+@ext(0x6d, 0x92, 0x95)
+model HcGa216FaultHistoryEntry6 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** fault history, entry 5, in memory order of the boiler automat, EEPROM 0x8b to 0x94 */
+@inherit(memr)
+@ext(0x73, 0x92, 0x8b)
+model HcGa216FaultHistoryEntry5 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** fault history, entry 4, in memory order of the boiler automat, EEPROM 0x81 to 0x8a */
+@inherit(memr)
+@ext(0x79, 0x92, 0x81)
+model HcGa216FaultHistoryEntry4 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** fault history, entry 3, in memory order of the boiler automat, EEPROM 0x77 to 0x80 */
+@inherit(memr)
+@ext(0x8f, 0x92, 0x77)
+model HcGa216FaultHistoryEntry3 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** fault history, entry 2, in memory order of the boiler automat, EEPROM 0x6d to 0x76 */
+@inherit(memr)
+@ext(0x95, 0x92, 0x6d)
+model HcGa216FaultHistoryEntry2 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** fault history, entry 1, in memory order of the boiler automat, EEPROM 0x63 to 0x6c */
+@inherit(memr)
+@ext(0x9b, 0x92, 0x63)
+model HcGa216FaultHistoryEntry1 {
+  /** fault number, 0 for an empty entry */
+  Number: UCH;
+
+  /** operating phase at the fault, raw */
+  OperatingPhase: BI0_7;
+
+  /** diverter valve at the fault, raw */
+  DiverterValveBit: BI7;
+
+  /** load at the fault, raw */
+  LoadByte: UCH;
+
+  /** burner run time before the fault, 255 for longer */
+  @unit("s")
+  BurnerRunTime: UCH;
+
+  /** flow temperature at the fault */
+  @unit("°C")
+  SupplyTemp: SCH;
+
+  /** flue gas temperature at the fault */
+  @unit("°C")
+  FlueGasTemp: UCH;
+
+  /** ionisation signal at the fault, raw */
+  Ionisation: UCH;
+
+  /** outside temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  OutsideTemp: SCH;
+
+  /** hot-water temperature at the fault, -40 without a sensor */
+  @unit("°C")
+  DHWTemp: SCH;
+
+  /** gas valve signal at the fault, raw */
+  GasSignalByte: UCH;
+}
+
+/** heating-specialist parameters P11, P21, P31, P32, P34, P36, P37, P40, P41, P42, P43 and P51, EEPROM 0x17 to 0x22 */
+@inherit(memr)
+@ext(0xd3, 0xb2, 0x17)
+model HcGa216InstallerParameters17 {
+  /** maximum flow temperature (parameter P31) */
+  SupplyMaxTemp: temp0;
+
+  /** flow switching difference (parameter P32) */
+  @unit("K")
+  SupplySwitchDiff: UCH;
+
+  /** burner short-cycle lock (parameter P34) */
+  @unit("min")
+  BurnerBlockingTime: BI0_4;
+
+  /** gas type (parameter P11) */
+  @values(_gasTypeGa216)
+  GasType: BI7;
+
+  @maxLength(2)
+  ign1: IGN;
+
+  /** minimum boiler rating (parameter P36) */
+  @values(_ratingPercent)
+  @unit("%")
+  LoadMin: U1L;
+
+  @maxLength(1)
+  ign2: IGN;
+
+  /** maximum rating in heating operation (parameter P37) */
+  @values(_ratingPercent)
+  @unit("%")
+  LoadMaxHeating: U1L;
+
+  /** pump run-on time after heating operation (parameter P41) */
+  @unit("min")
+  PumpRunOnHeating: BI0_6;
+
+  /** building type, 0 or 1 (parameter P21) */
+  BuildingType: BI6;
+
+  /** continuous run of the pump in heating operation (parameter P40) */
+  @values(_onoff)
+  PumpContinuous: BI7;
+
+  /** minimum pump rating (parameter P42) */
+  PumpLoadMin: percent0;
+
+  /** maximum pump rating (parameter P43) */
+  PumpLoadMax: percent0;
+
+  /** hot-water switching difference (parameter P51), as the panel shows it */
+  @values(_dhwSwitchDiffGa216)
+  @unit("K")
+  DHWSwitchDiff: UCH;
+}
+
+/** heating-specialist parameters P20, P22, P38, P39, P50, P52, P53, P60, P61 and P62, EEPROM 0x23 to 0x2e */
+@inherit(memr)
+@ext(0xe7, 0xb2, 0x23)
+model HcGa216InstallerParameters18 {
+  /** flow temperature excess while the hot water is loaded (parameter P50) */
+  @unit("K")
+  DHWBoostTemp: UCH;
+
+  /** maximum rating in hot-water operation (parameter P38) */
+  @values(_ratingPercent)
+  @unit("%")
+  LoadMaxDHW: U1L;
+
+  /** O2 correction (parameter P39) */
+  @divisor(10)
+  @unit("%")
+  O2Correction: SCH;
+
+  @maxLength(1)
+  ign1: IGN;
+
+  /** maximum hot-water load time (parameter P52) */
+  @unit("min")
+  DHWLoadTimeMax: UCH;
+
+  @maxLength(2)
+  ign2: IGN;
+
+  /** comfort temperature of a combi boiler (parameter P60) */
+  ComfortTemp: temp0;
+
+  /** hot-water reduction in setback (parameter P53): the panel shows it negative, 15 is -15 K */
+  @values(_storageSetbackGa)
+  @unit("K")
+  DHWSetbackReduction: UCH;
+
+  /** hysteresis of a combi boiler (parameter P61), as the panel shows it */
+  @values(_comfortHysteresisGa216)
+  @unit("K")
+  ComfortHysteresis: BI0_7;
+
+  /** booster function of a combi boiler (parameter P62) */
+  @values(_onoff)
+  ComfortBooster: BI7;
+
+  /** steepness of the heating curve (parameter P22) */
+  @divisor(2)
+  GradientCurve: UCH;
+
+  /** outside sensor correction (parameter P20) */
+  OutsideTempCorrection: temp0sk;
+}
+
+/** heating-specialist parameters P13, P14, P15, P16, P17, P18, P23, P30, P33, P35, P70, A7 and the rating at ignition, EEPROM 0x30 to 0x3b */
+@inherit(memr)
+@ext(0xf4, 0xb2, 0x30)
+model HcGa216InstallerParameters19 {
+  /** start gas quantity at ignition (parameter P35) */
+  @divisor(2)
+  @unit("%")
+  GasStartAmount: UCH;
+
+  /** function of the input H2 (parameter P17) */
+  @values(_inputH2FunctionGa)
+  FunctionH2: BI0_3;
+
+  /** frost protection of the installation (parameter P23) */
+  @values(_frostProtectionGa)
+  @unit("°C")
+  FrostProtectionTemp: BI3_5;
+
+  /** function of the input H1 (parameter P15) */
+  @values(_inputH1FunctionGa216)
+  FunctionH1: BI0_3;
+
+  /** time factor of the heat exchanger function of the input H1 (parameter P16) */
+  @unit("min")
+  HeatExchangerTime: BI3_5;
+
+  /** special level in heating operation (parameter P18) */
+  SpecialLevelTemp: temp0;
+
+  /** service interval, in burner hours (parameter P70) */
+  @values(_serviceIntervalGa)
+  @unit("h")
+  ServiceInterval: UCH;
+
+  /** flue gas temperature at which the burner is switched off (parameter P33) */
+  FlueGasSafetyTemp: temp0;
+
+  // The number of this parameter is not established for this software (A8 on the later ones).
+  /** boiler rating at ignition */
+  @values(_ratingPercent)
+  @unit("%")
+  IgnitionLoad: U1L;
+
+  /** minimum flow temperature (parameter P30) */
+  SupplyMinTemp: temp0;
+
+  /** maximum spread between flow and flue gas temperature (parameter A7) */
+  @unit("K")
+  FlowFlueGasSpreadMax: UCH;
+
+  @maxLength(2)
+  ign1: IGN;
+
+  /** function of the output MFA (parameter P13) */
+  @values(_outputFunctionGa)
+  FunctionMFA: BI0_4;
+
+  /** function of the output VA (parameter P14) */
+  @values(_outputFunctionGa)
+  FunctionVA: BI4_4;
+}
+
+// --- Batch 17, second participant f6 of the automat 02.16: what the vendor tool's window of the heating circuits reads ---
+
+/** heat demand of heating circuits 1 to 8 in the boiler automat, XRAM 0xbb to 0xc2 */
+@inherit(memr)
+@ext(0xab, 0x73, 0xbb)
+model HcGa216CircuitDemands {
+  /** heat demand of heating circuit 1 */
+  Demand1: temp0;
+
+  /** heat demand of heating circuit 2 */
+  Demand2: temp0;
+
+  /** heat demand of heating circuit 3 */
+  Demand3: temp0;
+
+  /** heat demand of heating circuit 4 */
+  Demand4: temp0;
+
+  /** heat demand of heating circuit 5 */
+  Demand5: temp0;
+
+  /** heat demand of heating circuit 6 */
+  Demand6: temp0;
+
+  /** heat demand of heating circuit 7 */
+  Demand7: temp0;
+
+  /** heat demand of heating circuit 8 */
+  Demand8: temp0;
+}
+
+/** state of heating circuits 1 to 8 in the boiler automat, XRAM 0xac to 0xb3 */
+@inherit(memr)
+@ext(0xbc, 0x73, 0xac)
+model HcGa216CircuitStates {
+  /** setpoint command of heating circuit 1: 30 at the command, less one every half minute, 0 without a command */
+  Countdown1: BI0_5;
+
+  /** release of the hot water by heating circuit 1 */
+  @values(_onoff)
+  DHWRelease1: BI6;
+
+  /** release of heating by heating circuit 1 */
+  @values(_onoff)
+  HeatingRelease1: BI7;
+
+  /** setpoint command of heating circuit 2: 30 at the command, less one every half minute, 0 without a command */
+  Countdown2: BI0_5;
+
+  /** release of the hot water by heating circuit 2 */
+  @values(_onoff)
+  DHWRelease2: BI6;
+
+  /** release of heating by heating circuit 2 */
+  @values(_onoff)
+  HeatingRelease2: BI7;
+
+  /** setpoint command of heating circuit 3: 30 at the command, less one every half minute, 0 without a command */
+  Countdown3: BI0_5;
+
+  /** release of the hot water by heating circuit 3 */
+  @values(_onoff)
+  DHWRelease3: BI6;
+
+  /** release of heating by heating circuit 3 */
+  @values(_onoff)
+  HeatingRelease3: BI7;
+
+  /** setpoint command of heating circuit 4: 30 at the command, less one every half minute, 0 without a command */
+  Countdown4: BI0_5;
+
+  /** release of the hot water by heating circuit 4 */
+  @values(_onoff)
+  DHWRelease4: BI6;
+
+  /** release of heating by heating circuit 4 */
+  @values(_onoff)
+  HeatingRelease4: BI7;
+
+  /** setpoint command of heating circuit 5: 30 at the command, less one every half minute, 0 without a command */
+  Countdown5: BI0_5;
+
+  /** release of the hot water by heating circuit 5 */
+  @values(_onoff)
+  DHWRelease5: BI6;
+
+  /** release of heating by heating circuit 5 */
+  @values(_onoff)
+  HeatingRelease5: BI7;
+
+  /** setpoint command of heating circuit 6: 30 at the command, less one every half minute, 0 without a command */
+  Countdown6: BI0_5;
+
+  /** release of the hot water by heating circuit 6 */
+  @values(_onoff)
+  DHWRelease6: BI6;
+
+  /** release of heating by heating circuit 6 */
+  @values(_onoff)
+  HeatingRelease6: BI7;
+
+  /** setpoint command of heating circuit 7: 30 at the command, less one every half minute, 0 without a command */
+  Countdown7: BI0_5;
+
+  /** release of the hot water by heating circuit 7 */
+  @values(_onoff)
+  DHWRelease7: BI6;
+
+  /** release of heating by heating circuit 7 */
+  @values(_onoff)
+  HeatingRelease7: BI7;
+
+  /** setpoint command of heating circuit 8: 30 at the command, less one every half minute, 0 without a command */
+  Countdown8: BI0_5;
+
+  /** release of the hot water by heating circuit 8 */
+  @values(_onoff)
+  DHWRelease8: BI6;
+
+  /** release of heating by heating circuit 8 */
+  @values(_onoff)
+  HeatingRelease8: BI7;
+}
+
+/** flow setpoint of the whole system in the boiler automat, XRAM 0xc3 */
+@inherit(memr)
+@ext(0x27, 0x03, 0xc3)
+model HcGa216SystemSetpoint {
+  /** flow setpoint of the whole system */
+  SystemSetpoint: temp0;
+}
