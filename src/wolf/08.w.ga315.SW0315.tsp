@@ -88,6 +88,20 @@ namespace ga315 {
     DHWTemp: temp0s;
   }
 
+  // 32 beside I11 32 on the panel, one comparison, and 32 in a Status of the same burner run (evidence:
+  // wtc25a-sw0315-pump-and-load). The default page of the request is XRAM 0xff.
+  /** burner load of the boiler automat, XRAM 0xff07; Status Load */
+  @auth("service")
+  @inherit(memr)
+  @ext(0xe3, 0x03, 0x07)
+  @Ebus.example("burner off", "50 00 e3 03 07", "00 00")
+  @Ebus.example("panel I11 32, burner in operation", "50 00 e3 03 07", "00 20")
+  model AutomatLoad {
+    /** burner load */
+    @unit("%")
+    Load: UCH;
+  }
+
   // Shown and written by the vendor tool; the flow setpoints and the summer/winter flag are not in it, since the tool was
   // not seen sending them. Evidence: wtc-a-user-settings-simulated-2026-12-26.
   /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */

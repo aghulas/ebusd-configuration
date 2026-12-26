@@ -421,10 +421,41 @@ namespace Ga315_inc {
     BurnerStarts: U3N;
   }
 
+  // Lowest and highest signal the pump gets in heating operation: P42 and P43. P42 set from 40 to 45 at the panel of a
+  // WTC 25-A changed the first byte from 28 to 2d; 70 is P43 as InstallerParameters reads it. Evidence: wtc25a-sw0315-pump-and-load.
+  /** range of the pump signal of the boiler automat, RAM 0x89 and 0x8a */
+  @inherit(memr)
+  @ext(0x65, 0x11, 0x89)
+  @Ebus.example("P42 40 %, P43 70 %", "50 00 65 11 89", "00 28 46")
+  @Ebus.example("P42 set to 45 % at the panel", "50 00 65 11 89", "00 2d 46")
+  model AutomatPumpSignalRange {
+    /** lowest pump signal */
+    @unit("%")
+    Lowest: SCH;
+
+    /** highest pump signal */
+    @unit("%")
+    Highest: UCH;
+  }
+
+  // The signal sent to the pump, not a measured speed: P42 with the burner off, P43 with the burner on, 60 (P45)
+  // once, 0 once while the pump bit of AutomatOutputs was set.
+  /** signal of the heating pump of the boiler automat, RAM 0xb3 */
+  @inherit(memr)
+  @ext(0xef, 0x01, 0xb3)
+  @Ebus.example("P42 40 %, burner off", "50 00 ef 01 b3", "00 28")
+  @Ebus.example("P42 45 %, burner off", "50 00 ef 01 b3", "00 2d")
+  @Ebus.example("P43 70 %, burner on", "50 00 ef 01 b3", "00 46")
+  model AutomatPumpSignal {
+    /** signal of the heating pump */
+    @unit("%")
+    Value: UCH;
+  }
+
   // --- Memory reads whose meaning comes from the vendor service tool alone. The automat answers
   // 50 00 in the established reads of this file. One of them was answered on a real boiler and is
   // open in part: AutomatOutputs (the pump bit follows the pump; the two gas valves were only seen
-  // together, MFA and VA never on). No answer to the others is on record.
+  // together, MFA and VA never on). AutomatFanPWM was answered too, without a value beside it. No answer to the others is on record.
   // Hypotheses at the user level NOT_YET_CONFIRMED, records of the workbench ---
 
   /** standby flag of the boiler automat, RAM 0x20; hypothesis, not established */
@@ -562,21 +593,9 @@ namespace Ga315_inc {
   /** ionisation setpoint in force, raw of the boiler automat, RAM 0xc4; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatIonisationSetpoint is Wolf.HcGa315AutomatIonisationSetpoint;
-
-  /** signal of the heating pump of the boiler automat, RAM 0xb3; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatPumpSignal is Wolf.HcGa315AutomatPumpSignal;
-
-  /** burner load of the boiler automat, XRAM 0xff07; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatLoad is Wolf.HcGa315AutomatLoad;
-
-  /** range of the pump signal of the boiler automat, RAM 0x89 and 0x8a; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatPumpSignalRange is Wolf.HcGa315AutomatPumpSignalRange;
 }
 
-// Three temperatures the status broadcast carries too, for the boilers of a cascade: the broadcast is the
+// Three temperatures and the burner load the status broadcast carries too, for the boilers of a cascade: the broadcast is the
 // manager's there, and these reads are the one source. At 08 they are second paths to Status, in
 // 08.w.ga315.SW0315. No automat of this software was read at another address.
 namespace Ga315_sensors_inc {
@@ -594,6 +613,15 @@ namespace Ga315_sensors_inc {
   model AutomatSupplyTemp {
     /** flow temperature of the eSTB sensor */
     SupplyTemp: temp0s;
+  }
+
+  /** burner load of the boiler automat, XRAM 0xff07 */
+  @inherit(memr)
+  @ext(0xe3, 0x03, 0x07)
+  model AutomatLoad {
+    /** burner load */
+    @unit("%")
+    Load: UCH;
   }
 
   /** hot-water temperature of the boiler automat, RAM 0x6a */

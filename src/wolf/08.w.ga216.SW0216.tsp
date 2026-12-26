@@ -98,11 +98,11 @@ namespace ga216 {
 
   /** range of the pump signal of the boiler automat, RAM 0x89 and 0x8a; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
-  model AutomatPumpSignalRange is Wolf.HcGa315AutomatPumpSignalRange;
+  model AutomatPumpSignalRange is Wolf.HcGa216AutomatPumpSignalRange;
 
   /** signal of the heating pump of the boiler automat, RAM 0xb3; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
-  model AutomatPumpSignal is Wolf.HcGa315AutomatPumpSignal;
+  model AutomatPumpSignal is Wolf.HcGa216AutomatPumpSignal;
 
   /** ionisation setpoint in force, raw of the boiler automat, RAM 0xc4; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")

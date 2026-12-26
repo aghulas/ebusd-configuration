@@ -4885,9 +4885,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Signal of the heating pump (automat)", fr = "Signal du circulateur de chauffage (automate)", de = "Signal der Heizkreispumpe (Automat)", nl = "Signaal van de verwarmingspomp (automaat)", pl = "Sygnał pompy obiegu grzewczego (automat)", it = "Segnale della pompa di riscaldamento (centralina)" }
 fields = "ga315_automatpumpsignal"
-status = "hypothesis"
-hypothesis = "h530"
-evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+evidence = ["wtc25a-sw0315-pump-and-load", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -4934,15 +4932,23 @@ hypothesis = "h536"
 evidence = ["wtc-a-1200-windows-simulated-2026-12-25", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+circuits = ["ga315"]
 message = "AutomatLoad"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Burner load (automat)", fr = "Charge du brûleur (automate)", de = "Brennerleistung (Automat)", nl = "Branderbelasting (automaat)", pl = "Moc palnika (automat)", it = "Potenza del bruciatore (centralina)" }
 fields = "ga315_automatload"
-status = "hypothesis"
-hypothesis = "h537"
-evidence = ["wtc-a-0315-windows-simulated-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+alternate = { message = "Status", field = "load", part = "whole" }
+evidence = ["wtc25a-sw0315-pump-and-load"]
+
+[[entry]]
+circuits = ["ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatLoad"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Burner load (automat)", fr = "Charge du brûleur (automate)", de = "Brennerleistung (Automat)", nl = "Branderbelasting (automaat)", pl = "Moc palnika (automat)", it = "Potenza del bruciatore (centralina)" }
+fields = "ga315_automatload"
+evidence = ["wtc25a-sw0315-pump-and-load", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -4951,9 +4957,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Range of the pump signal (automat)", fr = "Plage du signal du circulateur (automate)", de = "Bereich des Pumpensignals (Automat)", nl = "Bereik van het pompsignaal (automaat)", pl = "Zakres sygnału pompy (automat)", it = "Campo del segnale della pompa (centralina)" }
 fields = "ga315_automatpumpsignalrange"
-status = "hypothesis"
-hypothesis = "h538"
-evidence = ["wtc-a-0315-windows-simulated-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+evidence = ["wtc25a-sw0315-pump-and-load", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
