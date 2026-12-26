@@ -249,7 +249,7 @@ namespace Room_inc {
   @Ebus.example("value Friday", "50 22 5d 01 01", "05 00")
   model DHWLegionellaDay is Wolf.UnitDHWLegionellaDay;
 
-  /** running time of the circulation pump during the legionella protection */
+  /** running time of the circulation pump during the legionella protection and at the start of a hot-water push */
   @Ebus.example("value 180", "50 22 29 b1 09", "b4 00")
   model LegionellaCirculationTime is Wolf.UnitLegionellaCirculationTime;
 

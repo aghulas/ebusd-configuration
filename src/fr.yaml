@@ -643,7 +643,7 @@ fault history slot 6: mémoire de défauts, emplacement 6
 "maximum hot-water temperature": "température ECS maximale"
 "mixer parameter": "paramètre de la vanne mélangeuse"
 "reduced hot-water setpoint": "consigne ECS réduite"
-"running time of the circulation pump during the legionella protection": "temps de fonctionnement de la pompe de circulation ECS pendant la fonction anti-légionelle"
+"running time of the circulation pump during the legionella protection and at the start of a hot-water push": "temps de fonctionnement de la pompe de circulation ECS pendant la fonction anti-légionelle et au début d'un push ECS"
 "software version, major part": "version du logiciel, partie principale"
 "software version, minor part": "version du logiciel, partie secondaire"
 "event counters: burner hours and ignitions of the day, switch-ons, resets, shut-offs": "compteurs d'événements : heures brûleur et allumages du jour, mises sous tension, réinitialisations, coupures"

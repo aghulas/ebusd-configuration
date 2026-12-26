@@ -4018,7 +4018,7 @@ reduced hot-water setpoint: Absenk Warmwasser-Solltemperatur
 start time of the legionella protection (parameter 581): Legionellen Zeitpunkt (Parameter 581)
 maximum hot-water temperature: maximale Warmwassertemperatur
 mixer parameter: Mischerparameter
-running time of the circulation pump during the legionella protection: Laufzeit der Zirkulationspumpe während der Legionellenschutzfunktion
+running time of the circulation pump during the legionella protection and at the start of a hot-water push: Laufzeit der Zirkulationspumpe während der Legionellenschutzfunktion und zu Beginn eines WW-Push
 state of the mixer-circuit pump: Zustand der Mischer-Heizkreispumpe
 "state of the H1 digital input: on while its contact is closed": "Zustand des Eingangs H1: ein, solange sein Kontakt geschlossen ist"
 circulation return temperature setpoint: Rücklauftemperatur Zirkulation (Sollwert)

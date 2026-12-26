@@ -182,7 +182,7 @@ start time of the legionella protection (parameter 581): "legionellen tijdstip: 
 maximum hot-water temperature: maximale warmwatertemperatuur
 mixer parameter: mengkraanparameter
 reduced hot-water setpoint: verlaagde gewenste warmwatertemperatuur
-running time of the circulation pump during the legionella protection: looptijd van de circulatiepomp tijdens de legionellenbeschermingsfunctie
+running time of the circulation pump during the legionella protection and at the start of a hot-water push: looptijd van de circulatiepomp tijdens de legionellenbeschermingsfunctie en aan het begin van een WW-push
 day of the start of summer time: dag van de start van de zomertijd
 month of the start of summer time: maand van de start van de zomertijd
 day of the end of summer time: dag van het einde van de zomertijd

@@ -180,7 +180,7 @@ start time of the legionella protection (parameter 581): godzina rozpoczęcia oc
 maximum hot-water temperature: maksymalna temperatura CWU
 mixer parameter: parametr zaworu mieszającego
 reduced hot-water setpoint: obniżona zadana temperatura CWU
-running time of the circulation pump during the legionella protection: czas pracy pompy cyrkulacyjnej podczas ochrony przed legionellą
+running time of the circulation pump during the legionella protection and at the start of a hot-water push: czas pracy pompy cyrkulacyjnej podczas ochrony przed legionellą i na początku funkcji WW-Push
 day of the start of summer time: dzień początku czasu letniego
 month of the start of summer time: miesiąc początku czasu letniego
 day of the end of summer time: dzień końca czasu letniego

@@ -108,7 +108,9 @@ model UnitDHWMaxTemp is CrcRead<otemp10>;
 @ext(0x5d, 0x01, 0x01)
 model UnitDHWLegionellaDay is CrcRead<legionellaDay>;
 
-/** running time of the circulation pump during the legionella protection (parameter 609) */
+// P609, shown by two values on a WCM-FS 96.22: 3:00 min read 180, 5:00 min read 300. It also times
+// the circulation request of a hot-water push started on the unit (evidence ww-push-room-unit).
+/** running time of the circulation pump during the legionella protection and at the start of a hot-water push (parameter 609) */
 @ext(0x29, 0xb1, 0x09)
 model UnitLegionellaCirculationTime is CrcRead<seconds16>;
 

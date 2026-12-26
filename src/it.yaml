@@ -180,7 +180,7 @@ start time of the legionella protection (parameter 581): ora di inizio della pro
 maximum hot-water temperature: temperatura ACS massima
 mixer parameter: parametro della miscelatrice
 reduced hot-water setpoint: setpoint ACS ridotto
-running time of the circulation pump during the legionella protection: tempo di funzionamento della pompa di ricircolo durante la protezione antilegionella
+running time of the circulation pump during the legionella protection and at the start of a hot-water push: tempo di funzionamento della pompa di ricircolo durante la protezione antilegionella e all'inizio di un WW-Push
 day of the start of summer time: giorno dell'inizio dell'ora legale
 month of the start of summer time: mese dell'inizio dell'ora legale
 day of the end of summer time: giorno della fine dell'ora legale
