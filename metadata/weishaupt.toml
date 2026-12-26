@@ -5502,6 +5502,256 @@ evidence = ["large-installations-simulated-2026-12-25", "remote-control-register
 
 [[entry]]
 circuits = ["fs1", "fs2"]
+message = "FbDHWSetTemp"
+kind = "live"
+menu = "info"
+label = { en = "Current hot water setpoint", fr = "Consigne de température ECS actuelle", de = "Aktuelle Warmwasser-Solltemperatur", nl = "Actuele gewenste warmwatertemperatuur", pl = "Aktualna zadana temperatura CWU", it = "Setpoint attuale acqua calda sanitaria" }
+status = "hypothesis"
+hypothesis = "h554"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbSupplyHCSetTemp"
+kind = "live"
+menu = "info"
+label = { en = "Flow setpoint", fr = "Consigne de température départ", de = "Vorlaufsollwert", nl = "Gewenste vertrektemperatuur", pl = "Zadana temperatura zasilania", it = "Setpoint di mandata" }
+status = "hypothesis"
+hypothesis = "h555"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbBoilerSupplyTemp"
+kind = "live"
+menu = "info"
+label = { en = "Boiler flow temperature", fr = "Température de départ de la chaudière", de = "Kessel-Vorlauftemperatur", nl = "Vertrektemperatuur ketel", pl = "Temperatura zasilania kotła", it = "Temperatura di mandata caldaia" }
+status = "hypothesis"
+hypothesis = "h556"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWTemp"
+kind = "live"
+menu = "info"
+label = { en = "Hot water temperature", fr = "Température ECS", de = "Warmwassertemperatur", nl = "Warmwatertemperatuur", pl = "Temperatura CWU", it = "Temperatura acqua calda sanitaria" }
+status = "hypothesis"
+hypothesis = "h557"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbRoomTemp"
+kind = "live"
+menu = "info"
+label = { en = "Room temperature", fr = "Température ambiante", de = "Raumtemperatur", nl = "Ruimtetemperatuur", pl = "Temperatura pomieszczenia", it = "Temperatura ambiente" }
+status = "hypothesis"
+hypothesis = "h558"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbRoomSetpointTemp"
+kind = "live"
+menu = "info"
+label = { en = "Room setpoint in effect", fr = "Consigne d'ambiance en vigueur", de = "Aktuelle Raumsolltemperatur", nl = "Actuele gewenste ruimtetemperatuur", pl = "Obowiązująca zadana temperatura pomieszczenia", it = "Setpoint ambiente in vigore" }
+status = "hypothesis"
+hypothesis = "h559"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbMixerRunTime"
+kind = "setting"
+menu = "settings"
+label = { en = "Maximum mixer run time", fr = "Durée maximale de course du mélangeur", de = "Maximale Mischerlaufzeit", nl = "Maximale looptijd mengklep", pl = "Maksymalny czas przebiegu mieszacza", it = "Tempo massimo di corsa della valvola miscelatrice" }
+status = "hypothesis"
+hypothesis = "h560"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbRoomInfluenceP"
+kind = "setting"
+menu = "settings"
+label = { en = "Room influence P", fr = "Influence ambiance P", de = "Raumeinfluss P", nl = "Ruimte-invloed P", pl = "Wpływ pomieszczenia P", it = "Influenza ambiente P" }
+status = "hypothesis"
+hypothesis = "h561"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbBoilerMCBoostTemp"
+kind = "setting"
+menu = "flow"
+label = { en = "Boiler boost offset", fr = "Surélévation de température chaudière", de = "Kessel-Mischerkreisüberhöhung", nl = "Ketel-mengkringverhoging", pl = "Podwyższenie temperatury kotła", it = "Sovratemperatura caldaia" }
+status = "hypothesis"
+hypothesis = "h562"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbAdaptation"
+kind = "setting"
+menu = "settings"
+label = { en = "Adaptation", fr = "Adaptation", de = "Adaption", nl = "Adaptatie", pl = "Adaptacja", it = "Adattamento" }
+status = "hypothesis"
+hypothesis = "h563"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbScreedDryingFunction"
+kind = "setting"
+menu = "settings"
+label = { en = "Screed drying", fr = "Séchage de chape", de = "Estrichtrocknung", nl = "Dekvloerdroging", pl = "Suszenie jastrychu", it = "Asciugatura massetto" }
+status = "hypothesis"
+hypothesis = "h564"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbBuildingConstruction"
+kind = "setting"
+menu = "control"
+label = { en = "Building construction", fr = "Type de construction", de = "Bauweise", nl = "Bouwwijze", pl = "Konstrukcja budynku", it = "Tipo di costruzione" }
+status = "hypothesis"
+hypothesis = "h565"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbHolidayTempLevel"
+kind = "setting"
+menu = "settings"
+label = { en = "Holiday temperature level", fr = "Niveau de température pendant les vacances", de = "Temperaturniveau Urlaub", nl = "Vakantie-temperatuurniveau", pl = "Poziom temperatury podczas urlopu", it = "Livello di temperatura vacanze" }
+status = "hypothesis"
+hypothesis = "h566"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbSwitchOffAdvance"
+kind = "setting"
+menu = "settings"
+label = { en = "Switch-off advance", fr = "Avance à l'arrêt", de = "Ausschaltvorverlegung", nl = "Uitschakelvervroeging", pl = "Wcześniejsze wyłączenie", it = "Anticipo di spegnimento" }
+status = "hypothesis"
+hypothesis = "h567"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbPumpSpeedMax"
+kind = "setting"
+menu = "settings"
+label = { en = "Maximum pump speed", fr = "Vitesse maximale de la pompe", de = "Maximale Pumpendrehzahl", nl = "Maximaal pomptoerental", pl = "Maksymalna prędkość pompy", it = "Velocità massima della pompa" }
+status = "hypothesis"
+hypothesis = "h568"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbPumpSpeedMin"
+kind = "setting"
+menu = "settings"
+label = { en = "Minimum pump speed", fr = "Vitesse minimale de la pompe", de = "Minimale Pumpendrehzahl", nl = "Minimaal pomptoerental", pl = "Minimalna prędkość pompy", it = "Velocità minima della pompa" }
+status = "hypothesis"
+hypothesis = "h569"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbPumpSpeedVariant"
+kind = "setting"
+menu = "settings"
+label = { en = "Pump speed variant", fr = "Variante vitesse circulateur", de = "Pumpendrehzahl-Variante", nl = "Variant pomptoerental", pl = "Wariant prędkości pompy", it = "Variante velocità pompa" }
+status = "hypothesis"
+hypothesis = "h570"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbReducedOperation"
+kind = "setting"
+menu = "control"
+label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Absenkart", nl = "Verlaagde werking", pl = "Tryb obniżenia", it = "Funzionamento ridotto" }
+status = "hypothesis"
+hypothesis = "h571"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWMinTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Minimum hot water temperature", fr = "Température ECS minimale", de = "Minimale Warmwassertemperatur", nl = "Minimale warmwatertemperatuur", pl = "Minimalna temperatura CWU", it = "Temperatura minima acqua calda sanitaria" }
+status = "hypothesis"
+hypothesis = "h572"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWMaxTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Maximum hot water temperature", fr = "Température ECS maximale", de = "Maximale Warmwassertemperatur", nl = "Maximale warmwatertemperatuur", pl = "Maksymalna temperatura CWU", it = "Temperatura massima acqua calda sanitaria" }
+status = "hypothesis"
+hypothesis = "h573"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWMode"
+kind = "setting"
+menu = "settings"
+label = { en = "Hot water mode", fr = "Mode ECS", de = "Warmwasserbetrieb", nl = "Warmwatermodus", pl = "Tryb CWU", it = "Modalità acqua calda sanitaria" }
+status = "hypothesis"
+hypothesis = "h574"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbDHWLoadingPriority"
+kind = "setting"
+menu = "settings"
+label = { en = "Hot water loading priority", fr = "Priorité de la charge ECS", de = "Priorität Warmwasser-Ladung", nl = "Prioriteit warmwaterlading", pl = "Priorytet ładowania CWU", it = "Priorità carico acqua calda sanitaria" }
+status = "hypothesis"
+hypothesis = "h575"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbScreedDryingDay"
+kind = "state"
+menu = "info"
+label = { en = "Screed drying day", fr = "Jour de séchage de chape", de = "Estrichtrocknungstag", nl = "Dekvloerdroogdag", pl = "Dzień osuszania jastrychu", it = "Giorno di asciugatura massetto" }
+status = "hypothesis"
+hypothesis = "h576"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbFloorDryingTemp"
+kind = "live"
+menu = "info"
+label = { en = "Floor-drying temperature", fr = "Température de séchage de chape", de = "Estrichtemperatur", nl = "Dekvloertemperatuur", pl = "Temperatura suszenia jastrychu", it = "Temperatura asciugatura massetto" }
+status = "hypothesis"
+hypothesis = "h577"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
+message = "FbRoomThermostatFunction"
+kind = "setting"
+menu = "settings"
+label = { en = "Room thermostat function", fr = "Fonction thermostat d'ambiance", de = "Raumthermostatfunktion", nl = "Ruimtethermostaatfunctie", pl = "Funkcja termostatu pokojowego", it = "Funzione termostato ambiente" }
+status = "hypothesis"
+hypothesis = "h578"
+evidence = ["remote-control-registers"]
+
+[[entry]]
+circuits = ["fs1", "fs2"]
 message = "FbHCProgram1Mon1"
 kind = "program_slot"
 menu = "programs"

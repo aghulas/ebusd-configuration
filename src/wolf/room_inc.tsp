@@ -1316,6 +1316,210 @@ namespace Room_fb_inc {
     value: diff10;
   }
 
+  /** hot-water setpoint in effect (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x03, 0x00, 0x02)
+  @inherit(svcr)
+  model FbDHWSetTemp {
+    value: otemp10;
+  }
+
+  /** flow setpoint of the heating circuit (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x04, 0x00, 0x02)
+  @inherit(svcr)
+  model FbSupplyHCSetTemp {
+    value: otemp10;
+  }
+
+  /** flow temperature of the boiler (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x0d, 0x00, 0x02)
+  @inherit(svcr)
+  model FbBoilerSupplyTemp {
+    value: otemp10;
+  }
+
+  /** hot-water temperature (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x0e, 0x00, 0x02)
+  @inherit(svcr)
+  model FbDHWTemp {
+    value: otemp10;
+  }
+
+  /** room temperature (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x11, 0x00, 0x02)
+  @inherit(svcr)
+  model FbRoomTemp {
+    value: otemp10;
+  }
+
+  /** room setpoint in effect (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x12, 0x00, 0x02)
+  @inherit(svcr)
+  model FbRoomSetpointTemp {
+    value: otemp10;
+  }
+
+  // The list of the form has ten raw units an entry of 10 s: seconds.
+  /** maximum mixer run time, in seconds (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x2b, 0x00, 0x02)
+  @inherit(svcr)
+  model FbMixerRunTime {
+    value: seconds16;
+  }
+
+  /** proportional room influence, -1 = off (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x0f, 0x01, 0x02)
+  @inherit(svcr)
+  model FbRoomInfluenceP {
+    value: SIN;
+  }
+
+  /** boiler boost above the mixer circuit (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x11, 0x01, 0x02)
+  @inherit(svcr)
+  model FbBoilerMCBoostTemp {
+    value: diff10;
+  }
+
+  /** adaptation of the heating curve, off or on (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x15, 0x01, 0x02)
+  @inherit(svcr)
+  model FbAdaptation {
+    value: onoff16;
+  }
+
+  /** screed drying function (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x1a, 0x01, 0x02)
+  @inherit(svcr)
+  model FbScreedDryingFunction {
+    value: screedDrying;
+  }
+
+  /** building construction of the heated rooms, heavy or light (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x28, 0x01, 0x02)
+  @inherit(svcr)
+  model FbBuildingConstruction {
+    value: buildingConstruction;
+  }
+
+  /** temperature level during a holiday period (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x2d, 0x01, 0x02)
+  @inherit(svcr)
+  model FbHolidayTempLevel {
+    value: holidayLevel;
+  }
+
+  // A quarter hour of the form is 15 raw units: minutes, as FbSwitchOnAdvance.
+  /** switch-off advance, in minutes, 0 = off (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x2e, 0x01, 0x02)
+  @inherit(svcr)
+  model FbSwitchOffAdvance {
+    value: minutes16;
+  }
+
+  /** maximum speed of the heating-circuit pump, in % (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x2f, 0x01, 0x02)
+  @inherit(svcr)
+  model FbPumpSpeedMax {
+    value: percent16;
+  }
+
+  /** minimum speed of the heating-circuit pump, in % (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x30, 0x01, 0x02)
+  @inherit(svcr)
+  model FbPumpSpeedMin {
+    value: percent16;
+  }
+
+  // Raw: the form scales by 0.1 a list of two entries, so 0 and 10 or 0 and 1.
+  /** how the speed of the heating-circuit pump is set, raw value (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x31, 0x01, 0x02)
+  @inherit(svcr)
+  model FbPumpSpeedVariant {
+    value: SIN;
+  }
+
+  /** level outside the heating times: frost protection or setback (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x32, 0x01, 0x02)
+  @inherit(svcr)
+  model FbReducedOperation {
+    value: reducedOperation;
+  }
+
+  /** minimum hot-water temperature (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x33, 0x01, 0x02)
+  @inherit(svcr)
+  model FbDHWMinTemp {
+    value: otemp10;
+  }
+
+  /** maximum hot-water temperature (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x34, 0x01, 0x02)
+  @inherit(svcr)
+  model FbDHWMaxTemp {
+    value: otemp10;
+  }
+
+  /** hot-water mode: 0 by the program, 1 all day, 2 before the heating (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x35, 0x01, 0x02)
+  @inherit(svcr)
+  model FbDHWMode {
+    value: SIN;
+  }
+
+  /** priority of the hot water loading over the heating circuit (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x37, 0x01, 0x02)
+  @inherit(svcr)
+  model FbDHWLoadingPriority {
+    value: DHWOperation;
+  }
+
+  /** current day of the screed drying program (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x12, 0x0a, 0x02)
+  @inherit(svcr)
+  model FbScreedDryingDay {
+    value: SIN;
+  }
+
+  /** floor-drying temperature (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x13, 0x0a, 0x02)
+  @inherit(svcr)
+  model FbFloorDryingTemp {
+    value: otemp10;
+  }
+
+  // Raw: the index of a list by the form, tenths on a module.
+  /** room thermostat function, raw value (remote control); hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @ext(0x1c, 0x0a, 0x02)
+  @inherit(svcr)
+  model FbRoomThermostatFunction {
+    value: SIN;
+  }
+
   /** heating program 1, Monday slot 1; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   @ext(0x10, 0x14, 0x02)
