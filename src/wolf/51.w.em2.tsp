@@ -162,7 +162,7 @@ namespace em2 {
     @minValue(16)
     @maxValue(35)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** setback room temperature setpoint */
@@ -182,7 +182,7 @@ namespace em2 {
     @minValue(4)
     @maxValue(16)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** steepness of the heating curve */
@@ -221,7 +221,7 @@ namespace em2 {
     @minValue(8)
     @maxValue(82)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** minimum flow temperature */
@@ -232,7 +232,7 @@ namespace em2 {
     @minValue(8)
     @maxValue(82)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   // Read only, from the vendor service tool's screens (evidence ebusd-test-session-2026-12-18).

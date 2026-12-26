@@ -277,7 +277,7 @@ namespace ka {
   model BlockingTime {
     @minValue(0)
     @maxValue(30)
-    value: minutes;
+    value: minutes16;
   }
 
   /** running time after which the boiler sequence of the cascade changes over */
@@ -287,7 +287,7 @@ namespace ka {
   model ChangeOverTime {
     @minValue(0)
     @maxValue(250)
-    value: hours;
+    value: hours16;
   }
 
   // Parameter 552. Range 8.0 to 78.0, factory 8.0, from the manual (83258404 p. 91). 8.0, 8.5,
@@ -300,7 +300,7 @@ namespace ka {
     @minValue(8)
     @maxValue(78)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   // Range 8.0 to 78.0 from the manual (83258404 p. 92). A write of 78.5 is acknowledged and not
@@ -313,7 +313,7 @@ namespace ka {
     @minValue(8)
     @maxValue(78)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** maximum flow temperature limit */
@@ -324,7 +324,7 @@ namespace ka {
     @minValue(8)
     @maxValue(82)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** configured hot water setpoint */
@@ -335,7 +335,7 @@ namespace ka {
     @minValue(40)
     @maxValue(60)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** day of the legionella protection */
@@ -386,7 +386,7 @@ namespace ka {
     @minValue(0)
     @maxValue(180)
     @step(10)
-    value: minutes;
+    value: minutes16;
   }
 
   /** hot water setpoint of the legionella protection */
@@ -397,7 +397,7 @@ namespace ka {
     @minValue(40)
     @maxValue(80)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** running time of the circulation pump during legionella protection */
@@ -408,7 +408,7 @@ namespace ka {
     @minValue(180)
     @maxValue(1200)
     @step(60)
-    value: seconds;
+    value: seconds16;
   }
 
   /** factor 1/P of the power controller of the cascade */
@@ -418,7 +418,7 @@ namespace ka {
   model RegulationP {
     @minValue(10)
     @maxValue(300)
-    value: UIN;
+    value: SIN;
   }
 
   /** factor I of the power controller of the cascade */
@@ -428,7 +428,7 @@ namespace ka {
   model RegulationI {
     @minValue(10)
     @maxValue(200)
-    value: UIN;
+    value: SIN;
   }
 
   // Limits of the optimal operating range of the cascade (vendor parameters 535 and 536), in
@@ -442,7 +442,7 @@ namespace ka {
   model ModulationMax {
     @minValue(30)
     @maxValue(100)
-    value: percent;
+    value: percent16;
   }
 
   /** lower limit of the optimal operating range of the cascade */
@@ -452,7 +452,7 @@ namespace ka {
   model ModulationMin {
     @minValue(30)
     @maxValue(100)
-    value: percent;
+    value: percent16;
   }
 
   // Read only, established by the register survey of 2026-11-19 and the vendor service tool's

@@ -46,7 +46,7 @@ namespace Room_circuit_inc {
     @minValue(16)
     @maxValue(35)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** steepness of the heating curve */
@@ -117,7 +117,7 @@ namespace Room_level_inc {
     @minValue(4)
     @maxValue(16)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 }
 
@@ -339,7 +339,7 @@ namespace Room_inc {
     @minValue(8)
     @maxValue(82)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** minimum flow temperature */
@@ -350,7 +350,7 @@ namespace Room_inc {
     @minValue(8)
     @maxValue(82)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** configured hot water setpoint */
@@ -361,7 +361,7 @@ namespace Room_inc {
     @minValue(40)
     @maxValue(60)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** temperature level during a holiday period */
@@ -406,7 +406,7 @@ namespace Room_inc {
     @maxValue(240)
     @step(15)
     @factor(15)
-    value: minutes;
+    value: minutes16;
   }
 
   /** start optimisation the room unit currently applies, in minutes */
@@ -454,7 +454,7 @@ namespace Room_plain_inc {
   model HolidayStartDay {
     @minValue(1)
     @maxValue(31)
-    value: UIN;
+    value: SIN;
   }
 
   /** month in which the holiday period starts */
@@ -464,7 +464,7 @@ namespace Room_plain_inc {
   model HolidayStartMonth {
     @minValue(1)
     @maxValue(12)
-    value: UIN;
+    value: SIN;
   }
 
   // The year on two digits (26 for 2026), as the unit's display and the vendor service tool show it;
@@ -477,7 +477,7 @@ namespace Room_plain_inc {
   model HolidayStartYear {
     @minValue(0)
     @maxValue(99)
-    value: UIN;
+    value: SIN;
   }
 
   /** day of the month on which the holiday period ends */
@@ -487,7 +487,7 @@ namespace Room_plain_inc {
   model HolidayEndDay {
     @minValue(1)
     @maxValue(31)
-    value: UIN;
+    value: SIN;
   }
 
   /** month in which the holiday period ends */
@@ -497,7 +497,7 @@ namespace Room_plain_inc {
   model HolidayEndMonth {
     @minValue(1)
     @maxValue(12)
-    value: UIN;
+    value: SIN;
   }
 
   // The year on two digits, as for the start date; 0 = no period.
@@ -509,7 +509,7 @@ namespace Room_plain_inc {
   model HolidayEndYear {
     @minValue(0)
     @maxValue(99)
-    value: UIN;
+    value: SIN;
   }
 
   // The vendor service tool lists "off" below 0 and stores it as +1.0 (raw 0a 00): its write of

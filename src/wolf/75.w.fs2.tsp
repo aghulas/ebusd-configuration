@@ -60,7 +60,7 @@ namespace fs2 {
     @minValue(4)
     @maxValue(16)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** switch-on advance, in minutes, 0 = off */

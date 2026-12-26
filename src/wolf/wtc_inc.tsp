@@ -1983,8 +1983,8 @@ model InstallerParameters9 {
 // Registers of the system manager, the modules and the room units: signed 16 bit, although most
 // values are never negative. Such a device answers 0x8000 for a register it does not have or a
 // value it does not hold; ebusd takes that as "no value" for SIN only, and shows 32768 or 3276.8
-// for UIN. UIN stays for a setting with a range (0x8000 is refused there) and for a register that
-// answers 0xffff (CurrentStartOptimisation).
+// for UIN, or an error where the setting has a range. ebusd looks for "no value" before it checks
+// the range. UIN stays for a register that answers 0xffff (CurrentStartOptimisation).
 
 // Signed tenths. A sensor register answers -100.0 when no sensor is fitted.
 /** temperature */
@@ -2007,7 +2007,8 @@ scalar excess10 extends SIN;
 @unit("s")
 scalar seconds extends UIN;
 
-// The three below: percent, minutes and seconds with the "no value" of these devices, see otemp10.
+// The four below: percent, minutes, hours and seconds with the "no value" of these devices, see
+// otemp10.
 /** percent */
 @unit("%")
 scalar percent16 extends SIN;
@@ -2015,6 +2016,10 @@ scalar percent16 extends SIN;
 /** minutes */
 @unit("min")
 scalar minutes16 extends SIN;
+
+/** hours */
+@unit("h")
+scalar hours16 extends SIN;
 
 /** seconds */
 @unit("s")

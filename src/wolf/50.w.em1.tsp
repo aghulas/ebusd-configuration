@@ -33,7 +33,7 @@ namespace em1 {
     @minValue(16)
     @maxValue(35)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** setback room temperature setpoint */
@@ -53,7 +53,7 @@ namespace em1 {
     @minValue(4)
     @maxValue(16)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** steepness of the heating curve */
@@ -92,7 +92,7 @@ namespace em1 {
     @minValue(8)
     @maxValue(82)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   /** minimum flow temperature */
@@ -103,7 +103,7 @@ namespace em1 {
     @minValue(8)
     @maxValue(82)
     @step(0.5)
-    value: temp10;
+    value: otemp10;
   }
 
   // --- Other setting of the heating circuit, read side only. Address 0x50 is the system
