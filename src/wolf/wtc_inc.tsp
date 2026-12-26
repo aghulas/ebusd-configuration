@@ -3153,3 +3153,84 @@ model LegionellaSolar is CrcRead<onoff16>;
 /** circulation pump during the legionella protection of a room unit, register 5107 */
 @ext(0xf3, 0xf3, 0x13)
 model UnitCircWithLegionella is CrcRead<onoff16>;
+
+// End-user settings of the WTC-A automats. The vendor tool asks for the block with this very request, shows the fields and writes them in the same coding
+// (evidence wtc-a-user-settings-simulated-2026-12-26). A field, or the summer/winter flag, that the tool was not seen sending for a software
+// stays out of the public message of that software. The 02.16 has answered the request (evidence wtc15a-sw0216-forum-reads).
+/** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */
+@inherit(memr)
+@ext(0xc1, 0x62, 0x3d)
+model GaUserSettings {
+  /** flow setpoint, normal operation */
+  SupplySetpointNormal: temp0;
+
+  /** flow setpoint, setback operation */
+  SupplySetpointSetback: temp0;
+
+  /** summer/winter changeover temperature */
+  @unit("°C")
+  SummerWinterTemp: BI0_5;
+
+  /** top bit of the summer/winter byte: 0 winter operation, 1 summer operation */
+  SummerWinterFlag: BI7;
+
+  /** hot-water setpoint of the automat */
+  DHWSetpoint: temp0;
+
+  /** room setpoint, normal operation */
+  RoomSetpointNormal: temp0;
+
+  /** room setpoint, setback operation */
+  RoomSetpointSetback: temp0;
+
+  ign1: IGN;
+}
+
+/** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */
+@inherit(memr)
+@ext(0xc1, 0x62, 0x3d)
+model Ga315UserSettings {
+  @maxLength(2)
+  ign2: IGN;
+
+  /** summer/winter changeover temperature */
+  @unit("°C")
+  SummerWinterTemp: BI0_5;
+
+  /** hot-water setpoint of the automat */
+  DHWSetpoint: temp0;
+
+  /** room setpoint, normal operation */
+  RoomSetpointNormal: temp0;
+
+  /** room setpoint, setback operation */
+  RoomSetpointSetback: temp0;
+
+  ign1: IGN;
+}
+
+/** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */
+@inherit(memr)
+@ext(0xc1, 0x62, 0x3d)
+model Ga12UserSettings {
+  /** flow setpoint, normal operation */
+  SupplySetpointNormal: temp0;
+
+  /** flow setpoint, setback operation */
+  SupplySetpointSetback: temp0;
+
+  /** summer/winter changeover temperature */
+  @unit("°C")
+  SummerWinterTemp: BI0_5;
+
+  @maxLength(1)
+  ign2: IGN;
+
+  /** room setpoint, normal operation */
+  RoomSetpointNormal: temp0;
+
+  /** room setpoint, setback operation */
+  RoomSetpointSetback: temp0;
+
+  ign1: IGN;
+}

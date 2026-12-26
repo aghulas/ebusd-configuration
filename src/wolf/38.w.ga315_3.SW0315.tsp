@@ -23,6 +23,7 @@ namespace ga315_3 {
 
   union _includes {
     Ga315_inc,
+    Ga315_user_inc,
     Ga315_sensors_inc,
   }
 }

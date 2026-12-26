@@ -519,10 +519,6 @@ namespace Ga315_inc {
   @auth("NOT_YET_CONFIRMED")
   model AutomatEventCounters is Wolf.HcGaAutomatEventCounters;
 
-  /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model UserSettings is Wolf.HcGaUserSettings;
-
   /** place of the newest entry of the fault history of the boiler automat, EEPROM 0x13c; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model FaultHistoryPointer is Wolf.HcGaFaultHistoryPointer;
@@ -607,4 +603,12 @@ namespace Ga315_sensors_inc {
     /** hot-water temperature */
     DHWTemp: temp0s;
   }
+}
+
+// The end-user settings of boilers B to E, as a hypothesis: no automat of this software has been read at another address
+// than 08, and the coding of the vendor tool does not confirm an address. At 08 the message is public, in 08.w.ga315.SW0315.
+namespace Ga315_user_inc {
+  /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model UserSettings is Wolf.GaUserSettings;
 }

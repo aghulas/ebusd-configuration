@@ -757,35 +757,6 @@ model HcGaTotalCounters {
   BurnerStarts: U3N;
 }
 
-/** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */
-@inherit(memr)
-@ext(0xc1, 0x62, 0x3d)
-model HcGaUserSettings {
-  /** flow setpoint, normal operation */
-  SupplySetpointNormal: temp0;
-
-  /** flow setpoint, setback operation */
-  SupplySetpointSetback: temp0;
-
-  /** summer/winter changeover temperature */
-  @unit("°C")
-  SummerWinterTemp: BI0_5;
-
-  /** top bit of the summer/winter byte: 0 winter operation, 1 summer operation */
-  SummerWinterFlag: BI7;
-
-  /** hot-water setpoint of the automat */
-  DHWSetpoint: temp0;
-
-  /** room setpoint, normal operation */
-  RoomSetpointNormal: temp0;
-
-  /** room setpoint, setback operation */
-  RoomSetpointSetback: temp0;
-
-  ign1: IGN;
-}
-
 /** fault and warning counters, F11, EEPROM 0x352 to 0x353 */
 @inherit(memr)
 @ext(0xf2, 0x06, 0x03, 0x12, 0x52)

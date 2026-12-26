@@ -1412,6 +1412,7 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "ionisation signal of the boiler automat, RAM 0x61": "signal d'ionisation de l'automate de la chaudière, RAM 0x61"
 "operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2": "heures de fonctionnement, heures et démarrages du brûleur de l'automate, EEPROM 0xeb à 0xf2"
 "first answer byte: 0; an answer with another value is not valid": "premier octet de la réponse : 0 ; une réponse avec une autre valeur n'est pas valable"
+"end-user settings of the boiler automat, EEPROM 0x3d to 0x43": "réglages utilisateur de l'automate de la chaudière, EEPROM 0x3d à 0x43"
 "boiler sequence 1, fifth position; hypothesis, not established": "ordre d'enclenchement des chaudières 1, cinquième position ; hypothèse, non établie"
 "boiler sequence 2, fifth position; hypothesis, not established": "ordre d'enclenchement des chaudières 2, cinquième position ; hypothèse, non établie"
 "start temperature of the screed drying; hypothesis, not established": "séchage de chape, température initiale ; hypothèse, non établie"

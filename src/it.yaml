@@ -1384,6 +1384,7 @@ solar controller error bits: Bit di errore regolatore solare
 "ionisation signal of the boiler automat, RAM 0x61": "segnale di ionizzazione della centralina caldaia, RAM 0x61"
 "operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2": "ore di funzionamento, ore e avviamenti bruciatore della centralina, EEPROM 0xeb a 0xf2"
 "first answer byte: 0; an answer with another value is not valid": "primo byte di risposta: 0; una risposta con un altro valore non è valida"
+"end-user settings of the boiler automat, EEPROM 0x3d to 0x43": "impostazioni utente della centralina, EEPROM 0x3d a 0x43"
 "boiler sequence 1, fifth position; hypothesis, not established": "sequenza caldaie 1, quinta posizione; ipotesi, non accertata"
 "boiler sequence 2, fifth position; hypothesis, not established": "sequenza caldaie 2, quinta posizione; ipotesi, non accertata"
 "start temperature of the screed drying; hypothesis, not established": "asciugatura massetto, temperatura iniziale; ipotesi, non accertata"

@@ -411,10 +411,6 @@ namespace Ga12_inc {
   @auth("NOT_YET_CONFIRMED")
   model TotalCounters is Wolf.HcGaTotalCounters;
 
-  /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model UserSettings is Wolf.HcGaUserSettings;
-
   /** place of the newest entry of the fault history of the boiler automat, EEPROM 0x13c; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model FaultHistoryPointer is Wolf.HcGaFaultHistoryPointer;
@@ -478,4 +474,12 @@ namespace Ga12_inc {
   /** range of the pump signal of the boiler automat, RAM 0xb2 and 0xb3; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatPumpSignalRange is Wolf.HcGa12AutomatPumpSignalRange;
+}
+
+// The end-user settings of boilers B to E, as a hypothesis: no automat of this software has been read at another address
+// than 08, and the coding of the vendor tool does not confirm an address. At 08 the message is public, in 08.w.ga12.SW1200.
+namespace Ga12_user_inc {
+  /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model UserSettings is Wolf.GaUserSettings;
 }

@@ -5252,6 +5252,7 @@ solar controller error bits: Fehlerbits Solarregler
 "ionisation signal of the boiler automat, RAM 0x61": "Ionisationssignal des Feuerungsautomaten, RAM 0x61"
 "operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2": "Betriebsstunden, Brennerstunden und Brennerstarts des Feuerungsautomaten, EEPROM 0xeb bis 0xf2"
 "first answer byte: 0; an answer with another value is not valid": "erstes Antwortbyte: 0; eine Antwort mit einem anderen Wert ist ungültig"
+"end-user settings of the boiler automat, EEPROM 0x3d to 0x43": "Benutzereinstellungen des Feuerungsautomaten, EEPROM 0x3d bis 0x43"
 "boiler sequence 1, fifth position; hypothesis, not established": "Kesselfolge 1, fünfte Stelle; Hypothese, nicht belegt"
 "boiler sequence 2, fifth position; hypothesis, not established": "Kesselfolge 2, fünfte Stelle; Hypothese, nicht belegt"
 "start temperature of the screed drying; hypothesis, not established": "Estrichtrocknung, Starttemperatur; Hypothese, nicht belegt"

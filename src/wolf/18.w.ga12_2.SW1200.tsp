@@ -23,5 +23,6 @@ namespace ga12_2 {
 
   union _includes {
     Ga12_inc,
+    Ga12_user_inc,
   }
 }

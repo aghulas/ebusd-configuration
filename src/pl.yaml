@@ -1384,6 +1384,7 @@ solar controller error bits: Bity błędów regulatora solarnego
 "ionisation signal of the boiler automat, RAM 0x61": "sygnał jonizacji automatu kotła, RAM 0x61"
 "operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2": "godziny pracy, godziny i starty palnika automatu, EEPROM 0xeb do 0xf2"
 "first answer byte: 0; an answer with another value is not valid": "pierwszy bajt odpowiedzi: 0; odpowiedź z inną wartością jest nieważna"
+"end-user settings of the boiler automat, EEPROM 0x3d to 0x43": "nastawy użytkownika automatu, EEPROM 0x3d do 0x43"
 "boiler sequence 1, fifth position; hypothesis, not established": "kolejność kotłów 1, piąta pozycja; hipoteza, nieustalona"
 "boiler sequence 2, fifth position; hypothesis, not established": "kolejność kotłów 2, piąta pozycja; hipoteza, nieustalona"
 "start temperature of the screed drying; hypothesis, not established": "suszenie jastrychu, temperatura początkowa; hipoteza, nieustalona"

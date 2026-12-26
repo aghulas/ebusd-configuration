@@ -50,6 +50,11 @@ namespace ga12 {
   @conditionExt(Id.Id.mf, 0x15, "80")
   model PowerDemand is Wolf.PowerDemand;
 
+  // Shown and written by the vendor tool; the hot-water setpoint and the summer/winter flag are not in it, since the tool
+  // was not seen sending them. Evidence: wtc-a-user-settings-simulated-2026-12-26.
+  /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */
+  model UserSettings is Wolf.Ga12UserSettings;
+
   union _includes {
     Ga12_inc,
   }

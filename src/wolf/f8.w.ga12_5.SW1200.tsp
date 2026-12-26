@@ -16,5 +16,6 @@ namespace Wolf;
 namespace ga12_5 {
   union _includes {
     Ga12_inc,
+    Ga12_user_inc,
   }
 }

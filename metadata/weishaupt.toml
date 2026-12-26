@@ -844,6 +844,21 @@ dhwsetpoint = { label = { en = "Hot-water setpoint", fr = "Consigne d'eau chaude
 roomsetpointnormal = { label = { en = "Room setpoint, normal", fr = "Consigne d'ambiance, normal", de = "Raumsollwert, normal", nl = "Gewenste ruimtetemperatuur, normaal", pl = "Zadana temperatura pomieszczenia, normalna", it = "Setpoint ambiente, normale" } }
 roomsetpointsetback = { label = { en = "Room setpoint, setback", fr = "Consigne d'ambiance, réduit", de = "Raumsollwert, Absenkung", nl = "Gewenste ruimtetemperatuur, verlaagd", pl = "Zadana temperatura pomieszczenia, obniżona", it = "Setpoint ambiente, ridotto" } }
 
+[fields.ga12_usersettings]
+include = "memory"
+supplysetpointnormal = { label = { en = "Flow setpoint, normal", fr = "Consigne de départ, normal", de = "Vorlaufsollwert, normal", nl = "Gewenste vertrektemperatuur, normaal", pl = "Zadana temperatura zasilania, normalna", it = "Setpoint di mandata, normale" } }
+supplysetpointsetback = { label = { en = "Flow setpoint, setback", fr = "Consigne de départ, réduit", de = "Vorlaufsollwert, Absenkung", nl = "Gewenste vertrektemperatuur, verlaagd", pl = "Zadana temperatura zasilania, obniżona", it = "Setpoint di mandata, ridotto" } }
+summerwintertemp = { label = { en = "Summer/winter changeover", fr = "Commutation été/hiver", de = "Umschaltung Sommer/Winter", nl = "Omschakeling zomer/winter", pl = "Przełączanie lato/zima", it = "Commutazione estate/inverno" } }
+roomsetpointnormal = { label = { en = "Room setpoint, normal", fr = "Consigne d'ambiance, normal", de = "Raumsollwert, normal", nl = "Gewenste ruimtetemperatuur, normaal", pl = "Zadana temperatura pomieszczenia, normalna", it = "Setpoint ambiente, normale" } }
+roomsetpointsetback = { label = { en = "Room setpoint, setback", fr = "Consigne d'ambiance, réduit", de = "Raumsollwert, Absenkung", nl = "Gewenste ruimtetemperatuur, verlaagd", pl = "Zadana temperatura pomieszczenia, obniżona", it = "Setpoint ambiente, ridotto" } }
+
+[fields.ga315_usersettings]
+include = "memory"
+summerwintertemp = { label = { en = "Summer/winter changeover", fr = "Commutation été/hiver", de = "Umschaltung Sommer/Winter", nl = "Omschakeling zomer/winter", pl = "Przełączanie lato/zima", it = "Commutazione estate/inverno" } }
+dhwsetpoint = { label = { en = "Hot-water setpoint", fr = "Consigne d'eau chaude", de = "Warmwassersollwert", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda" } }
+roomsetpointnormal = { label = { en = "Room setpoint, normal", fr = "Consigne d'ambiance, normal", de = "Raumsollwert, normal", nl = "Gewenste ruimtetemperatuur, normaal", pl = "Zadana temperatura pomieszczenia, normalna", it = "Setpoint ambiente, normale" } }
+roomsetpointsetback = { label = { en = "Room setpoint, setback", fr = "Consigne d'ambiance, réduit", de = "Raumsollwert, Absenkung", nl = "Gewenste ruimtetemperatuur, verlaagd", pl = "Zadana temperatura pomieszczenia, obniżona", it = "Setpoint ambiente, ridotto" } }
+
 # Batches 12 to 14: h498 to h552. Labels accepted by the owner on 2026-12-25.
 
 [fields.ga_faulthistorypointer]
@@ -3557,7 +3572,17 @@ hypothesis = "h467"
 evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+circuits = ["ga12"]
+message = "UserSettings"
+kind = "setting"
+menu = "specialist"
+label = { en = "User settings (automat)", fr = "Réglages utilisateur (automate)", de = "Benutzereinstellungen (Automat)", nl = "Gebruikersinstellingen (automaat)", pl = "Nastawy użytkownika (automat)", it = "Impostazioni utente (centralina)" }
+fields = "ga12_usersettings"
+poll = "on_demand"
+evidence = ["wtc-a-user-settings-simulated-2026-12-26", "remaining-automat-memory", "wtc45a-third-party-data"]
+
+[[entry]]
+circuits = ["ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "UserSettings"
 kind = "setting"
 menu = "specialist"
@@ -3565,8 +3590,8 @@ label = { en = "User settings (automat)", fr = "Réglages utilisateur (automate)
 fields = "ga_usersettings"
 poll = "on_demand"
 status = "hypothesis"
-hypothesis = "h468"
-evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
+hypothesis = "h620"
+evidence = ["remaining-automat-memory", "wtc45a-third-party-data", "wtc-a-user-settings-simulated-2026-12-26"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -3687,7 +3712,17 @@ poll = "on_demand"
 evidence = ["wtc25a-sw0315-live-values", "remaining-automat-memory", "mixed-cascades"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+circuits = ["ga315"]
+message = "UserSettings"
+kind = "setting"
+menu = "specialist"
+label = { en = "User settings (automat)", fr = "Réglages utilisateur (automate)", de = "Benutzereinstellungen (Automat)", nl = "Gebruikersinstellingen (automaat)", pl = "Nastawy użytkownika (automat)", it = "Impostazioni utente (centralina)" }
+fields = "ga315_usersettings"
+poll = "on_demand"
+evidence = ["wtc-a-user-settings-simulated-2026-12-26", "remaining-automat-memory", "second-installation-ebus2mqtt"]
+
+[[entry]]
+circuits = ["ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "UserSettings"
 kind = "setting"
 menu = "specialist"
@@ -3695,8 +3730,8 @@ label = { en = "User settings (automat)", fr = "Réglages utilisateur (automate)
 fields = "ga_usersettings"
 poll = "on_demand"
 status = "hypothesis"
-hypothesis = "h479"
-evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+hypothesis = "h621"
+evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads", "wtc-a-user-settings-simulated-2026-12-26"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]

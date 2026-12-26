@@ -1394,6 +1394,7 @@ solar controller error bits: Foutbits zonneregelaar
 "ionisation signal of the boiler automat, RAM 0x61": "ionisatiesignaal van de branderautomaat, RAM 0x61"
 "operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2": "werkingsuren, branderuren en branderstarts van de branderautomaat, EEPROM 0xeb tot 0xf2"
 "first answer byte: 0; an answer with another value is not valid": "eerste antwoordbyte: 0; een antwoord met een andere waarde is ongeldig"
+"end-user settings of the boiler automat, EEPROM 0x3d to 0x43": "gebruikersinstellingen van de branderautomaat, EEPROM 0x3d tot 0x43"
 "boiler sequence 1, fifth position; hypothesis, not established": "ketelvolgorde 1, vijfde positie; hypothese, niet vastgesteld"
 "boiler sequence 2, fifth position; hypothesis, not established": "ketelvolgorde 2, vijfde positie; hypothese, niet vastgesteld"
 "start temperature of the screed drying; hypothesis, not established": "dekvloer drogen, starttemperatuur; hypothese, niet vastgesteld"
