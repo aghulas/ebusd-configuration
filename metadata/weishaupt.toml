@@ -6762,12 +6762,12 @@ evidence = ["register-survey-findings"]
 [[entry]]
 circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWSetpointEnable"
-kind = "state"
+kind = "diagnostic"
 menu = "info"
-label = { en = "Hot water setpoints enabled", fr = "Consignes ECS activées", de = "Warmwasser-Sollwerte freigegeben", nl = "Warmwaterinstellingen vrijgegeven", pl = "Nastawy CWU włączone", it = "Setpoint ACS abilitati" }
+label = { en = "Hot water setpoint enabling, raw", fr = "Activation des consignes ECS, valeur brute", de = "Freigabe der Warmwasser-Sollwerte, Rohwert", nl = "Vrijgave warmwaterinstellingen, ruw", pl = "Zezwolenie na nastawy CWU, wartość surowa", it = "Abilitazione setpoint ACS, valore grezzo" }
 status = "hypothesis"
 hypothesis = "h432"
-evidence = ["register-survey-findings"]
+evidence = ["register-survey-findings", "ww-push-room-unit"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]

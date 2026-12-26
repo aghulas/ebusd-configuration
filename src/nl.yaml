@@ -983,7 +983,7 @@ collector yield since the last reset of the partial counter: collectoropbrengst 
 "hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "warmwatertemperatuur aan de sensoringang van de module, -100.0 als er geen sensor is aangesloten; hypothese, niet bevestigd"
 "function of input H1 of the module (P402)": "functie van ingang H1 van de module (P402)"
 "current day of the screed drying program": "huidige dag van het dekvloerdroogprogramma"
-"enables the hot-water setpoints, off or on; hypothesis, not established": "geeft de warmwaterinstellingen vrij, uit of aan; hypothese, niet bevestigd"
+"enabling of the hot-water setpoints, a number whose values are not known; hypothesis, not established": "vrijgave van de warmwaterinstellingen, een getal waarvan de waarden niet bekend zijn; hypothese, niet bevestigd"
 "set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established": "gezet als het circuit een warmwatercircuit is (bit 0x40 van register 104); hypothese, niet bevestigd"
 "start time of the legionella protection (P607), in quarter hours since midnight": "starttijd van de legionellabeveiliging (P607), in kwartieren sinds middernacht"
 "presence override of the room unit, present or absent; hypothesis, not established": "aanwezigheidsinstelling van de ruimte-eenheid, aanwezig of afwezig; hypothese, niet bevestigd"

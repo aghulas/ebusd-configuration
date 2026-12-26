@@ -183,7 +183,7 @@ namespace Room_inc {
   @auth("NOT_YET_CONFIRMED")
   model SolarYieldDHWCondition is Wolf.HcSolarYieldDHWCondition;
 
-  /** enables the hot-water setpoints, off or on; hypothesis, not established */
+  /** enabling of the hot-water setpoints, a number whose values are not known; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model DHWSetpointEnable is Wolf.HcDHWSetpointEnable;
 

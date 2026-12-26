@@ -973,7 +973,7 @@ use of a solar yield by the heating circuit: utilizzo di un apporto solare da pa
 "hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "temperatura dell'acqua calda all'ingresso sonda del modulo, -100.0 senza sonda collegata; ipotesi, non accertata"
 "function of input H1 of the module (P402)": "funzione dell'ingresso H1 del modulo (P402)"
 "current day of the screed drying program": "giorno corrente del programma di asciugatura del massetto"
-"enables the hot-water setpoints, off or on; hypothesis, not established": "abilita i setpoint dell'acqua calda, spento o acceso; ipotesi, non accertata"
+"enabling of the hot-water setpoints, a number whose values are not known; hypothesis, not established": "abilitazione dei setpoint dell'acqua calda, un numero di cui non si conoscono i valori; ipotesi, non accertata"
 "set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established": "impostato quando il circuito è un circuito dell'acqua calda (bit 0x40 del registro 104); ipotesi, non accertata"
 "start time of the legionella protection (P607), in quarter hours since midnight": "ora di inizio della protezione antilegionella (P607), in quarti d'ora dalla mezzanotte"
 "presence override of the room unit, present or absent; hypothesis, not established": "forzatura di presenza dell'unità ambiente, presente o assente; ipotesi, non accertata"

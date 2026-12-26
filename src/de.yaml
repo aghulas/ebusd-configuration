@@ -4842,7 +4842,7 @@ collector yield since the last reset of the partial counter: Kollektorertrag sei
 "hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "Warmwassertemperatur am Fühlereingang des Moduls, -100.0 wenn kein Fühler angeschlossen ist; Hypothese, nicht belegt"
 "function of input H1 of the module (P402)": "Funktion des Eingangs H1 des Moduls (P402)"
 "current day of the screed drying program": "aktueller Tag des Estrichtrocknungsprogramms"
-"enables the hot-water setpoints, off or on; hypothesis, not established": "gibt die Warmwasser-Sollwerte frei, aus oder ein; Hypothese, nicht belegt"
+"enabling of the hot-water setpoints, a number whose values are not known; hypothesis, not established": "Freigabe der Warmwasser-Sollwerte, eine Zahl, deren Werte nicht bekannt sind; Hypothese, nicht belegt"
 "set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established": "gesetzt, wenn der Kreis ein Warmwasserkreis ist (Bit 0x40 des Registers 104); Hypothese, nicht belegt"
 "start time of the legionella protection (P607), in quarter hours since midnight": "Startzeit des Legionellenschutzes (P607), in Viertelstunden seit Mitternacht"
 "presence override of the room unit, present or absent; hypothesis, not established": "Anwesenheitsvorgabe des Raumgeräts, anwesend oder abwesend; Hypothese, nicht belegt"

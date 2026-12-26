@@ -1001,7 +1001,7 @@ collector yield since the last reset of the partial counter: rendement du capteu
 "hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "température de l'eau chaude à l'entrée de sonde du module, -100.0 lorsqu'aucune sonde n'est raccordée ; hypothèse, non établie"
 "function of input H1 of the module (P402)": "fonction de l'entrée H1 du module (P402)"
 "current day of the screed drying program": "jour en cours du programme de séchage de chape"
-"enables the hot-water setpoints, off or on; hypothesis, not established": "active les consignes d'eau chaude, arrêt ou marche ; hypothèse, non établie"
+"enabling of the hot-water setpoints, a number whose values are not known; hypothesis, not established": "activation des consignes d'eau chaude, un nombre dont les valeurs ne sont pas connues ; hypothèse, non établie"
 "set when the circuit is a hot-water circuit (bit 0x40 of register 104); hypothesis, not established": "activé lorsque le circuit est un circuit d'eau chaude (bit 0x40 du registre 104) ; hypothèse, non établie"
 "start time of the legionella protection (P607), in quarter hours since midnight": "heure de début de la protection anti-légionelles (P607), en quarts d'heure depuis minuit"
 "presence override of the room unit, present or absent; hypothesis, not established": "forçage de présence de la commande à distance, présent ou absent ; hypothèse, non établie"
