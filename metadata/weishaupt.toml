@@ -5448,7 +5448,8 @@ menu = "settings"
 label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Urlaubsbeginn, Tag", nl = "Begin vakantie, dag", pl = "Dzień początku urlopu", it = "Giorno inizio vacanze" }
 status = "hypothesis"
 hypothesis = "h311"
-evidence = ["remote-control-registers"]
+off = 0
+evidence = ["remote-control-registers", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs1", "fs2"]
@@ -5458,7 +5459,8 @@ menu = "settings"
 label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "Urlaubsbeginn, Monat", nl = "Begin vakantie, maand", pl = "Miesiąc początku urlopu", it = "Mese inizio vacanze" }
 status = "hypothesis"
 hypothesis = "h312"
-evidence = ["remote-control-registers"]
+off = 0
+evidence = ["remote-control-registers", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs1", "fs2"]
@@ -5468,7 +5470,8 @@ menu = "settings"
 label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubsende, Tag", nl = "Einde vakantie, dag", pl = "Dzień końca urlopu", it = "Giorno fine vacanze" }
 status = "hypothesis"
 hypothesis = "h313"
-evidence = ["remote-control-registers"]
+off = 0
+evidence = ["remote-control-registers", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs1", "fs2"]
@@ -5478,7 +5481,8 @@ menu = "settings"
 label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlaubsende, Monat", nl = "Einde vakantie, maand", pl = "Miesiąc końca urlopu", it = "Mese fine vacanze" }
 status = "hypothesis"
 hypothesis = "h314"
-evidence = ["remote-control-registers"]
+off = 0
+evidence = ["remote-control-registers", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs1", "fs2"]
@@ -8059,7 +8063,8 @@ message = "HolidayStartDay"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Urlaubsbeginn, Tag", nl = "Begin vakantie, dag", pl = "Dzień początku urlopu", it = "Giorno inizio vacanze" }
-evidence = ["holiday-dates"]
+off = 0
+evidence = ["holiday-dates", "holiday-dates-zero"]
 write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 [[entry]]
@@ -8068,7 +8073,8 @@ message = "HolidayStartMonth"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "Urlaubsbeginn, Monat", nl = "Begin vakantie, maand", pl = "Miesiąc początku urlopu", it = "Mese inizio vacanze" }
-evidence = ["holiday-dates"]
+off = 0
+evidence = ["holiday-dates", "holiday-dates-zero"]
 write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 [[entry]]
@@ -8087,7 +8093,8 @@ message = "HolidayEndDay"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubsende, Tag", nl = "Einde vakantie, dag", pl = "Dzień końca urlopu", it = "Giorno fine vacanze" }
-evidence = ["holiday-dates"]
+off = 0
+evidence = ["holiday-dates", "holiday-dates-zero"]
 write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 [[entry]]
@@ -8096,7 +8103,8 @@ message = "HolidayEndMonth"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlaubsende, Monat", nl = "Einde vakantie, maand", pl = "Miesiąc końca urlopu", it = "Mese fine vacanze" }
-evidence = ["holiday-dates"]
+off = 0
+evidence = ["holiday-dates", "holiday-dates-zero"]
 write = { source = "ff", risk = "comfort", proof = "change-observed" }
 
 [[entry]]
@@ -8120,8 +8128,9 @@ message = "HolidayStartDay"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Urlaubsbeginn, Tag", nl = "Begin vakantie, dag", pl = "Dzień początku urlopu", it = "Giorno inizio vacanze" }
+off = 0
 shared_with = "fs1/{name}"
-evidence = ["holiday-dates", "room-units-shared-store"]
+evidence = ["holiday-dates", "room-units-shared-store", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs2"]
@@ -8129,8 +8138,9 @@ message = "HolidayStartMonth"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "Urlaubsbeginn, Monat", nl = "Begin vakantie, maand", pl = "Miesiąc początku urlopu", it = "Mese inizio vacanze" }
+off = 0
 shared_with = "fs1/{name}"
-evidence = ["holiday-dates", "room-units-shared-store"]
+evidence = ["holiday-dates", "room-units-shared-store", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs2"]
@@ -8148,8 +8158,9 @@ message = "HolidayEndDay"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubsende, Tag", nl = "Einde vakantie, dag", pl = "Dzień końca urlopu", it = "Giorno fine vacanze" }
+off = 0
 shared_with = "fs1/{name}"
-evidence = ["holiday-dates", "room-units-shared-store"]
+evidence = ["holiday-dates", "room-units-shared-store", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs2"]
@@ -8157,8 +8168,9 @@ message = "HolidayEndMonth"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlaubsende, Monat", nl = "Einde vakantie, maand", pl = "Miesiąc końca urlopu", it = "Mese fine vacanze" }
+off = 0
 shared_with = "fs1/{name}"
-evidence = ["holiday-dates", "room-units-shared-store"]
+evidence = ["holiday-dates", "room-units-shared-store", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs2"]
@@ -8941,7 +8953,8 @@ message = "HolidayStartDay"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday start day", fr = "Jour de début des vacances", de = "Urlaubsbeginn, Tag", nl = "Begin vakantie, dag", pl = "Dzień początku urlopu", it = "Giorno inizio vacanze" }
-evidence = ["holiday-dates", "larger-cascades"]
+off = 0
+evidence = ["holiday-dates", "larger-cascades", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
@@ -8949,7 +8962,8 @@ message = "HolidayStartMonth"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday start month", fr = "Mois de début des vacances", de = "Urlaubsbeginn, Monat", nl = "Begin vakantie, maand", pl = "Miesiąc początku urlopu", it = "Mese inizio vacanze" }
-evidence = ["holiday-dates", "larger-cascades"]
+off = 0
+evidence = ["holiday-dates", "larger-cascades", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
@@ -8966,7 +8980,8 @@ message = "HolidayEndDay"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday end day", fr = "Jour de fin des vacances", de = "Urlaubsende, Tag", nl = "Einde vakantie, dag", pl = "Dzień końca urlopu", it = "Giorno fine vacanze" }
-evidence = ["holiday-dates", "larger-cascades"]
+off = 0
+evidence = ["holiday-dates", "larger-cascades", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
@@ -8974,7 +8989,8 @@ message = "HolidayEndMonth"
 kind = "setting"
 menu = "settings"
 label = { en = "Holiday end month", fr = "Mois de fin des vacances", de = "Urlaubsende, Monat", nl = "Einde vakantie, maand", pl = "Miesiąc końca urlopu", it = "Mese fine vacanze" }
-evidence = ["holiday-dates", "larger-cascades"]
+off = 0
+evidence = ["holiday-dates", "larger-cascades", "holiday-dates-zero"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]

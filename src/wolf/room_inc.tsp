@@ -446,15 +446,24 @@ namespace Room_plain_inc {
   // Holiday period: start and end date, three registers each, read and written from 0xff: day,
   // month and year, the calendar values (the operator's log reports the year set back to 0
   // when the start written is the day of the write).
+  // Without a period the vendor service tool writes 0 to all six registers: the read line takes 0,
+  // which ebusd refused as out of range; the write line keeps 1 to 31 and 1 to 12. Both fields
+  // are named "value" in the CSV.
 
   /** day of the month on which the holiday period starts */
   @wcrc(0x1b, 0x01)
   @inherit(crcr)
   @Ebus.example("value 29", "50 22 0d 1b 01", "1d 00")
   model HolidayStartDay {
-    @minValue(1)
+    @in(false)
+    @minValue(0)
     @maxValue(31)
     value: SIN;
+
+    @out(true)
+    @minValue(1)
+    @maxValue(31)
+    Value: SIN;
   }
 
   /** month in which the holiday period starts */
@@ -462,9 +471,15 @@ namespace Room_plain_inc {
   @inherit(crcr)
   @Ebus.example("value 9", "50 22 c5 1c 01", "09 00")
   model HolidayStartMonth {
-    @minValue(1)
+    @in(false)
+    @minValue(0)
     @maxValue(12)
     value: SIN;
+
+    @out(true)
+    @minValue(1)
+    @maxValue(12)
+    Value: SIN;
   }
 
   // The year on two digits (26 for 2026), as the unit's display and the vendor service tool show it;
@@ -485,9 +500,15 @@ namespace Room_plain_inc {
   @inherit(crcr)
   @Ebus.example("value 2", "50 22 7d 1e 01", "02 00")
   model HolidayEndDay {
-    @minValue(1)
+    @in(false)
+    @minValue(0)
     @maxValue(31)
     value: SIN;
+
+    @out(true)
+    @minValue(1)
+    @maxValue(31)
+    Value: SIN;
   }
 
   /** month in which the holiday period ends */
@@ -495,9 +516,15 @@ namespace Room_plain_inc {
   @inherit(crcr)
   @Ebus.example("value 10", "50 22 21 1f 01", "0a 00")
   model HolidayEndMonth {
-    @minValue(1)
+    @in(false)
+    @minValue(0)
     @maxValue(12)
     value: SIN;
+
+    @out(true)
+    @minValue(1)
+    @maxValue(12)
+    Value: SIN;
   }
 
   // The year on two digits, as for the start date; 0 = no period.
@@ -582,22 +609,54 @@ namespace Room_plain_inc {
   }
 }
 
+// The same day and month where nothing is written (circuits 4 to 8, and the remote control's reads): no range; 0 = no date.
+// No unit of these reads has answered on record: no example.
+namespace Room_holiday_read_inc {
+  /** day of the month on which the holiday period starts */
+  @wcrc(0x1b, 0x01)
+  @inherit(crcr)
+  model HolidayStartDay {
+    value: SIN;
+  }
+
+  /** month in which the holiday period starts */
+  @wcrc(0x1c, 0x01)
+  @inherit(crcr)
+  model HolidayStartMonth {
+    value: SIN;
+  }
+
+  /** day of the month on which the holiday period ends */
+  @wcrc(0x1e, 0x01)
+  @inherit(crcr)
+  model HolidayEndDay {
+    value: SIN;
+  }
+
+  /** month in which the holiday period ends */
+  @wcrc(0x1f, 0x01)
+  @inherit(crcr)
+  model HolidayEndMonth {
+    value: SIN;
+  }
+}
+
 // The holiday dates without their grouped reads, for a part taken under a condition.
 namespace Room_date_inc {
   /** day of the month on which the holiday period starts */
-  model HolidayStartDay is Room_plain_inc.HolidayStartDay;
+  model HolidayStartDay is Room_holiday_read_inc.HolidayStartDay;
 
   /** month in which the holiday period starts */
-  model HolidayStartMonth is Room_plain_inc.HolidayStartMonth;
+  model HolidayStartMonth is Room_holiday_read_inc.HolidayStartMonth;
 
   /** year of the start date of the holiday period, two digits; 0 = no period */
   model HolidayStartYear is Room_plain_inc.HolidayStartYear;
 
   /** day of the month on which the holiday period ends */
-  model HolidayEndDay is Room_plain_inc.HolidayEndDay;
+  model HolidayEndDay is Room_holiday_read_inc.HolidayEndDay;
 
   /** month in which the holiday period ends */
-  model HolidayEndMonth is Room_plain_inc.HolidayEndMonth;
+  model HolidayEndMonth is Room_holiday_read_inc.HolidayEndMonth;
 
   /** year of the end date of the holiday period, two digits; 0 = no period */
   model HolidayEndYear is Room_plain_inc.HolidayEndYear;
@@ -1272,7 +1331,7 @@ namespace Room_fb_inc {
   @ext(0x1b, 0x01, 0x02)
   @inherit(svcr)
   model FbHolidayStartDay {
-    ...Room_plain_inc.HolidayStartDay;
+    ...Room_holiday_read_inc.HolidayStartDay;
   }
 
   /** month in which the holiday period starts; hypothesis, not established */
@@ -1280,7 +1339,7 @@ namespace Room_fb_inc {
   @ext(0x1c, 0x01, 0x02)
   @inherit(svcr)
   model FbHolidayStartMonth {
-    ...Room_plain_inc.HolidayStartMonth;
+    ...Room_holiday_read_inc.HolidayStartMonth;
   }
 
   /** day of the month on which the holiday period ends; hypothesis, not established */
@@ -1288,7 +1347,7 @@ namespace Room_fb_inc {
   @ext(0x1e, 0x01, 0x02)
   @inherit(svcr)
   model FbHolidayEndDay {
-    ...Room_plain_inc.HolidayEndDay;
+    ...Room_holiday_read_inc.HolidayEndDay;
   }
 
   /** month in which the holiday period ends; hypothesis, not established */
@@ -1296,7 +1355,7 @@ namespace Room_fb_inc {
   @ext(0x1f, 0x01, 0x02)
   @inherit(svcr)
   model FbHolidayEndMonth {
-    ...Room_plain_inc.HolidayEndMonth;
+    ...Room_holiday_read_inc.HolidayEndMonth;
   }
 
   // The vendor tool takes 272 of a remote control in minutes, that of an FS 2.0 room unit in quarter hours.
