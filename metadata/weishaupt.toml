@@ -1898,15 +1898,23 @@ hypothesis = "h038"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+circuits = ["ga315"]
 message = "AutomatOutsideTemp"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Outside temperature (automat)", fr = "Température extérieure (automate)", de = "Außentemperatur (Automat)", nl = "Buitentemperatuur (automaat)", pl = "Temperatura zewnętrzna (automat)", it = "Temperatura esterna (centralina)" }
 fields = "ga_automatoutsidetemp"
-status = "hypothesis"
-hypothesis = "h039"
-evidence = ["wtc25a-sw0315-third-party-reads"]
+alternate = { message = "Status", field = "outsidetemp", part = "whole" }
+evidence = ["wtc25a-sw0315-live-values"]
+
+[[entry]]
+circuits = ["ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatOutsideTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Outside temperature (automat)", fr = "Température extérieure (automate)", de = "Außentemperatur (Automat)", nl = "Buitentemperatuur (automaat)", pl = "Temperatura zewnętrzna (automat)", it = "Temperatura esterna (centralina)" }
+fields = "ga_automatoutsidetemp"
+evidence = ["wtc25a-sw0315-live-values", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -1915,9 +1923,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Flue gas temperature (automat)", fr = "Température des fumées (automate)", de = "Abgastemperatur (Automat)", nl = "Rookgastemperatuur (automaat)", pl = "Temperatura spalin (automat)", it = "Temperatura fumi (centralina)" }
 fields = "ga_automatfluegastemp"
-status = "hypothesis"
-hypothesis = "h040"
-evidence = ["wtc25a-sw0315-third-party-reads"]
+evidence = ["wtc25a-sw0315-live-values", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -1942,15 +1948,23 @@ hypothesis = "h042"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+circuits = ["ga315"]
 message = "AutomatSupplyTemp"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Flow temperature (automat)", fr = "Température de départ (automate)", de = "Vorlauftemperatur (Automat)", nl = "Vertrektemperatuur (automaat)", pl = "Temperatura zasilania (automat)", it = "Temperatura di mandata (centralina)" }
 fields = "ga_automatsupplytemp"
-status = "hypothesis"
-hypothesis = "h043"
-evidence = ["wtc25a-sw0315-third-party-reads"]
+alternate = { message = "Status", field = "supplytemp", part = "whole" }
+evidence = ["wtc25a-sw0315-live-values"]
+
+[[entry]]
+circuits = ["ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatSupplyTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flow temperature (automat)", fr = "Température de départ (automate)", de = "Vorlauftemperatur (Automat)", nl = "Vertrektemperatuur (automaat)", pl = "Temperatura zasilania (automat)", it = "Temperatura di mandata (centralina)" }
+fields = "ga_automatsupplytemp"
+evidence = ["wtc25a-sw0315-live-values", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -1959,9 +1973,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Ionisation signal (automat)", fr = "Signal d'ionisation (automate)", de = "Ionisationssignal (Automat)", nl = "Ionisatiesignaal (automaat)", pl = "Sygnał jonizacji (automat)", it = "Segnale di ionizzazione (centralina)" }
 fields = "ga_automationisation"
-status = "hypothesis"
-hypothesis = "h445"
-evidence = ["wtc25a-sw0315-third-party-reads"]
+evidence = ["wtc25a-sw0315-live-values", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -1986,15 +1998,23 @@ hypothesis = "h447"
 evidence = ["wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+circuits = ["ga315"]
 message = "AutomatDHWTemp"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Hot-water temperature (automat)", fr = "Température d'eau chaude (automate)", de = "Warmwassertemperatur (Automat)", nl = "Warmwatertemperatuur (automaat)", pl = "Temperatura CWU (automat)", it = "Temperatura acqua calda (centralina)" }
 fields = "ga_automatdhwtemp"
-status = "hypothesis"
-hypothesis = "h448"
-evidence = ["wtc25a-sw0315-third-party-reads"]
+alternate = { message = "Status", field = "dhwtemp", part = "whole" }
+evidence = ["wtc25a-sw0315-live-values"]
+
+[[entry]]
+circuits = ["ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatDHWTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Hot-water temperature (automat)", fr = "Température d'eau chaude (automate)", de = "Warmwassertemperatur (Automat)", nl = "Warmwatertemperatuur (automaat)", pl = "Temperatura CWU (automat)", it = "Temperatura acqua calda (centralina)" }
+fields = "ga_automatdhwtemp"
+evidence = ["wtc25a-sw0315-live-values", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -3659,9 +3679,7 @@ menu = "info"
 label = { en = "Total counters (automat)", fr = "Compteurs totaux (automate)", de = "Gesamtzähler (Automat)", nl = "Totaaltellers (automaat)", pl = "Liczniki całkowite (automat)", it = "Contatori totali (centralina)" }
 fields = "ga_totalcounters"
 poll = "on_demand"
-status = "hypothesis"
-hypothesis = "h478"
-evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+evidence = ["wtc25a-sw0315-live-values", "remaining-automat-memory", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]

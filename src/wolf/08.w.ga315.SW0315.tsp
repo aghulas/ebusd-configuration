@@ -47,6 +47,47 @@ namespace ga315 {
   @conditionExt(Id.Id.mf, 0x15, "80")
   model PowerDemand is Wolf.PowerDemand;
 
+  // Second paths to three values the Status broadcast carries, each equal to the panel of one WTC 25-A
+  // (evidence: wtc25a-sw0315-live-values): the RAM of the automat, in whole degrees, read when a client asks,
+  // where Status comes every 30 s. The panel gave the flow twice, 66 and 44 °C, the two others once.
+  // Values below 0 °C and the value without a sensor were not seen. That the flow of Status comes from the
+  // same sensor is not proven: at ten new broadcasts the two were within 1 °C.
+
+  /** outside temperature of the boiler automat, RAM 0x5f; Status OutsideTemp */
+  @auth("service")
+  @inherit(memr)
+  @ext(0x03, 0x01, 0x5f)
+  @Ebus.example("panel I33 9 °C", "50 00 03 01 5f", "00 09")
+  model AutomatOutsideTemp {
+    /** outside temperature, sensor B1 */
+    OutsideTemp: temp0s;
+  }
+
+  /** flow temperature of the boiler automat, RAM 0x68; Status SupplyTemp */
+  @auth("service")
+  @inherit(memr)
+  @ext(0x34, 0x01, 0x68)
+  @Ebus.example("panel I30 66 °C, burner off", "50 00 34 01 68", "00 42")
+  @Ebus.example(
+    "panel I30 44 °C, burner in operation",
+    "50 00 34 01 68",
+    "00 2c"
+  )
+  model AutomatSupplyTemp {
+    /** flow temperature of the eSTB sensor */
+    SupplyTemp: temp0s;
+  }
+
+  /** hot-water temperature of the boiler automat, RAM 0x6a; Status DHWTemp */
+  @auth("service")
+  @inherit(memr)
+  @ext(0x36, 0x01, 0x6a)
+  @Ebus.example("panel I34 64 °C", "50 00 36 01 6a", "00 40")
+  model AutomatDHWTemp {
+    /** hot-water temperature */
+    DHWTemp: temp0s;
+  }
+
   union _includes {
     Ga315_inc,
   }

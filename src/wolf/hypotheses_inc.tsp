@@ -111,8 +111,9 @@ model HcAutomatDHWTemp {
 }
 
 // --- RAM of the older WTC gas automats 03.xx (board 362) and 12.xx (board 366) (50 00):
-// hypotheses h031 to h055 of the workbench. No bytes of a read are on record; one owner reports
-// that those of 12.xx answer ---
+// hypotheses h031 to h055 of the workbench. A real 03.15 answered the reads of 0x2b, 0x5f, 0x60 and
+// 0x68, with the panel beside it: the last three are established and stand in ga315_inc. No bytes
+// of 12.xx are on record; one owner reports that its reads answer ---
 
 /** standby flag of the boiler automat, RAM 0x20 */
 @inherit(memr)
@@ -225,22 +226,6 @@ model HcGa315AutomatSeparatorByte {
   Value: SCH;
 }
 
-/** outside temperature of the boiler automat, RAM 0x5f */
-@inherit(memr)
-@ext(0x03, 0x01, 0x5f)
-model HcGa315AutomatOutsideTemp {
-  /** outside temperature, sensor B1 */
-  OutsideTemp: temp0s;
-}
-
-/** flue gas temperature of the boiler automat, RAM 0x60 */
-@inherit(memr)
-@ext(0x3c, 0x01, 0x60)
-model HcGa315AutomatFlueGasTemp {
-  /** flue gas temperature */
-  FlueGasTemp: temp0s;
-}
-
 /** flow temperature B12 of the boiler automat, RAM 0x64 */
 @inherit(memr)
 @ext(0x38, 0x01, 0x64)
@@ -255,14 +240,6 @@ model HcGa315AutomatSupplyTempB12 {
 model HcGa315AutomatBufferTemp {
   /** buffer temperature, sensor B10 */
   BufferTemp: temp0s;
-}
-
-/** flow temperature of the boiler automat, RAM 0x68 */
-@inherit(memr)
-@ext(0x34, 0x01, 0x68)
-model HcGa315AutomatSupplyTemp {
-  /** flow temperature of the eSTB sensor */
-  SupplyTemp: temp0s;
 }
 
 /** standby flag of the boiler automat, RAM 0x20 */

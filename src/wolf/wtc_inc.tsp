@@ -563,6 +563,16 @@ model memr {
 model memrBare {}
 
 /**
+ * First byte of a memory answer, 0 only: ebusd refuses a whole message for one value out of range, and
+ * keeps the refused answer in its cache. Except 0xff: that is "no value" of the type, tested before the range,
+ * and the values behind it are passed on. For a read whose wrong answer (first byte not 0) was seen to hold
+ * plausible values.
+ */
+@minValue(0)
+@maxValue(0)
+scalar firstByteZero extends UCH;
+
+/**
  * Hot-water switching difference P51 of a WTC-A automat in K (08.w.ga306, 08.w.ga12), as the panel shows it.
  * The vendor tool's table 0003362 stores minus three minus the panel value in three bits: raw 2
  * is -5 K, raw 3 is -6 K, both read beside the panel.

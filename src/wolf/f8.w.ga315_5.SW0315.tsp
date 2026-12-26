@@ -16,5 +16,6 @@ namespace Wolf;
 namespace ga315_5 {
   union _includes {
     Ga315_inc,
+    Ga315_sensors_inc,
   }
 }

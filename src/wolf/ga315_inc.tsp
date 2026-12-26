@@ -16,7 +16,7 @@ namespace Wolf;
 // software only, in place of the controller file 08..hc, which is not meant for this boiler.
 // Established on one WTC 25-A, a single boiler without system manager, the status broadcast of a
 // second one, and the settings of a third one beside its panel (third-party data). Read only. Evidence: second-installation-ebus2mqtt,
-// automat-firmware-tables, wtc25a-sw0315-third-party-reads,
+// automat-firmware-tables, wtc25a-sw0315-third-party-reads, wtc25a-sw0315-live-values,
 // vendor-tool-wtc-a-settings-coding-2026-12-24.
 // Written once for every boiler address: 08 and, in a cascade, the addresses of boilers B to E. A
 // circuit file lists this part; what depends on the bus address (status broadcast, heat demand) is there.
@@ -340,8 +340,71 @@ namespace Ga315_inc {
     ign2: IGN;
   }
 
-  // --- RAM reads whose meaning comes from the vendor service tool's symbol file alone, never
-  // read on any bus: the automat answers 50 00 in the established reads of this file.
+  // --- Live values and counters, read only ---
+  // Read on one WTC 25-A at 08 with its panel beside it, burner off and in operation, by its owner. The
+  // flow, hot-water and outside temperatures of the same series are in Ga315_sensors_inc below.
+  // Evidence: wtc25a-sw0315-live-values.
+
+  // 58 and 38 °C, as I31 of the panel.
+  /** flue gas temperature of the boiler automat, RAM 0x60 */
+  @inherit(memr)
+  @ext(0x3c, 0x01, 0x60)
+  @Ebus.example("panel I31 58 °C, burner off", "50 00 3c 01 60", "00 3a")
+  @Ebus.example(
+    "panel I31 38 °C, burner in operation",
+    "50 00 3c 01 60",
+    "00 26"
+  )
+  model AutomatFlueGasTemp {
+    /** flue gas temperature */
+    FlueGasTemp: temp0s;
+  }
+
+  // 3 and 61, as I32 of the panel.
+  /** ionisation signal of the boiler automat, RAM 0x61 */
+  @inherit(memr)
+  @ext(0x3d, 0x01, 0x61)
+  @Ebus.example("panel I32 3, burner off", "50 00 3d 01 61", "00 03")
+  @Ebus.example("panel I32 61, burner in operation", "50 00 3d 01 61", "00 3d")
+  model AutomatIonisation {
+    /** ionisation signal, raw */
+    Ionisation: UCH;
+  }
+
+  // Burner starts and hours as I42 and I43 of the panel, which show them divided by 1024 and by 100;
+  // the operating hours have no panel value: they stepped by one, and stand at the same place on
+  // 03.06. One of 25 answers began with 05 and held three right bytes, then five wrong ones, which decode
+  // to plausible counters. Hence the range of the first byte: ebusd refuses such an answer as a whole
+  // (except ff, see firstByteZero).
+  /** operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2 */
+  @inherit(memrBare)
+  @ext(0xa7, 0x72, 0xeb)
+  @Ebus.example(
+    "panel I42 548, I43 365",
+    "50 00 a7 72 eb",
+    "00 fa 77 02 c3 8e 21 91 08"
+  )
+  model TotalCounters {
+    /** first answer byte: 0; an answer with another value is not valid */
+    FirstByte: firstByteZero;
+
+    /** hours with the mains on (vendor symbol EEA_H_PON) */
+    @unit("h")
+    OperatingHours: U3N;
+
+    /** burner hours (vendor symbol EEA_H_BON) */
+    @unit("h")
+    BurnerHours: UIN;
+
+    /** burner starts (vendor symbol EEA_N_ZUE) */
+    BurnerStarts: U3N;
+  }
+
+  // --- Memory reads whose meaning comes from the vendor service tool alone. The automat answers
+  // 50 00 in the established reads of this file. Two of them were answered on a real boiler and are
+  // open in part: AutomatOutputs (the pump bit follows the pump; the two gas valves were only seen
+  // together, MFA and VA never on) and AutomatFanSpeed (the actual speed equals I23 of the panel, the
+  // set speed is not on the panel). No answer to the others is on record.
   // Hypotheses at the user level NOT_YET_CONFIRMED, records of the workbench ---
 
   /** standby flag of the boiler automat, RAM 0x20; hypothesis, not established */
@@ -376,14 +439,6 @@ namespace Ga315_inc {
   @auth("NOT_YET_CONFIRMED")
   model AutomatSeparatorByte is Wolf.HcGa315AutomatSeparatorByte;
 
-  /** outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatOutsideTemp is Wolf.HcGa315AutomatOutsideTemp;
-
-  /** flue gas temperature of the boiler automat, RAM 0x60; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatFlueGasTemp is Wolf.HcGa315AutomatFlueGasTemp;
-
   /** flow temperature B12 of the boiler automat, RAM 0x64; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatSupplyTempB12 is Wolf.HcGa315AutomatSupplyTempB12;
@@ -392,14 +447,6 @@ namespace Ga315_inc {
   @auth("NOT_YET_CONFIRMED")
   model AutomatBufferTemp is Wolf.HcGa315AutomatBufferTemp;
 
-  /** flow temperature of the boiler automat, RAM 0x68; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatSupplyTemp is Wolf.HcGa315AutomatSupplyTemp;
-
-  /** ionisation signal of the boiler automat, RAM 0x61; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatIonisation is Wolf.HcGaAutomatIonisation;
-
   /** gas signal of the boiler automat, RAM 0x62 and 0x63; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatGasSignal is Wolf.HcGaAutomatGasSignal;
@@ -407,10 +454,6 @@ namespace Ga315_inc {
   /** current fault code of the boiler automat, RAM 0x65; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatFaultCode is Wolf.HcAutomatFaultCode;
-
-  /** hot-water temperature of the boiler automat, RAM 0x6a; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatDHWTemp is Wolf.HcGaAutomatDHWTemp;
 
   /** flow and hot-water setpoints of the boiler automat, RAM 0x6e and 0x6f; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -459,10 +502,6 @@ namespace Ga315_inc {
   /** counters of the day and mains switch-ons of the boiler automat, EEPROM 0xe0 to 0xe3; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatEventCounters is Wolf.HcGaAutomatEventCounters;
-
-  /** operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model TotalCounters is Wolf.HcGaTotalCounters;
 
   /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -523,4 +562,33 @@ namespace Ga315_inc {
   /** range of the pump signal of the boiler automat, RAM 0x89 and 0x8a; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatPumpSignalRange is Wolf.HcGa315AutomatPumpSignalRange;
+}
+
+// Three temperatures the status broadcast carries too, for the boilers of a cascade: the broadcast is the
+// manager's there, and these reads are the one source. At 08 they are second paths to Status, in
+// 08.w.ga315.SW0315. No automat of this software was read at another address.
+namespace Ga315_sensors_inc {
+  /** outside temperature of the boiler automat, RAM 0x5f */
+  @inherit(memr)
+  @ext(0x03, 0x01, 0x5f)
+  model AutomatOutsideTemp {
+    /** outside temperature, sensor B1 */
+    OutsideTemp: temp0s;
+  }
+
+  /** flow temperature of the boiler automat, RAM 0x68 */
+  @inherit(memr)
+  @ext(0x34, 0x01, 0x68)
+  model AutomatSupplyTemp {
+    /** flow temperature of the eSTB sensor */
+    SupplyTemp: temp0s;
+  }
+
+  /** hot-water temperature of the boiler automat, RAM 0x6a */
+  @inherit(memr)
+  @ext(0x36, 0x01, 0x6a)
+  model AutomatDHWTemp {
+    /** hot-water temperature */
+    DHWTemp: temp0s;
+  }
 }
