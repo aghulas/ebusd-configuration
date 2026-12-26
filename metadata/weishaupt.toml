@@ -1484,9 +1484,8 @@ burnerstarts = { label = { en = "Burner starts since reset (I40)", fr = "Démarr
 burnerhours = { label = { en = "Burner hours since reset (I41)", fr = "Heures brûleur depuis la remise à zéro (I41)", de = "Brennerstunden seit Rücksetzung (I41)", nl = "Branderuren sinds reset (I41)", pl = "Godziny pracy palnika od resetu (I41)", it = "Ore bruciatore dall'azzeramento (I41)" } }
 
 # Gas boiler automat 02.16 (08.w.ga216.SW0216, from 4.8.0), read only. The labels are those of the
-# other WTC-A automats; new ones, all hidden, proposed 2026-12-26, not yet accepted by the owner: InstallerParameters17
-# and 18, the heating circuits, P16, P60, P61, P62 and the two flags of combi boilers. No list of fault codes: that of the WTC-A
-# holds from version 3.0 on.
+# other WTC-A automats; new ones, all hidden: InstallerParameters17 and 18, the heating circuits, P16, P60, P61, P62 and the
+# two flags of combi boilers. No list of fault codes: that of the WTC-A holds from version 3.0 on.
 [[entry]]
 circuits = ["ga216"]
 message = "UserSettings"
