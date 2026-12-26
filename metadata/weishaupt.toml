@@ -8864,6 +8864,11 @@ label = { en = "WTC-OB oil boiler automat", fr = "Automate de la chaudière fiou
 document = "83314005"
 pattern = "[PiWF][0-9]{2}"
 
+[vendor_schemes.wtc-a]
+label = { en = "WTC-A boiler automat", fr = "Automate de la chaudière WTC-A", de = "Kesselelektronik WTC-A", nl = "Ketelelektronica WTC-A", pl = "Automat kotła WTC-A", it = "Centralina caldaia WTC-A" }
+document = "83053005"
+pattern = "[PiWF][0-9]{2}"
+
 
 # Read-only settings from the vendor service tool's screens, read through ebusd on 2026-12-18
 # (labels proposed 2026-12-18, not accepted yet).
@@ -10514,6 +10519,64 @@ status = "accepted"
 88 = { codes = ["W88"], label = { en = "No communication with EM#8 or WCM-FS#8", fr = "Pas de communication avec EM#8 ou WCM-FS#8", de = "Kommunikation zu EM#8 oder WCM-FS#8 fehlerhaft", nl = "Probleem communicatie met EM#8 of WCM-FS#8", pl = "Brak komunikacji z EM#8 lub WCM-FS#8", it = "Nessuna comunicazione con EM#8 o WCM-FS#8" } }
 89 = { codes = ["W89"], label = { en = "Remote temperature control failed", fr = "Pilotage à distance des températures défaillant", de = "Temperaturfernsteuerung fehlerhaft", nl = "Fout bij afstandssturing temperatuur", pl = "Usterka zdalnego sterowania temperaturą", it = "Regolazione remota della temperatura guasta" } }
 
+# The gas boilers WTC-A, automat from version 3.0: other meanings than on the WTC-GB for 15, 30, 35,
+# 37, 38, 39 and 55. Up to version 2.1 the numbers 31 to 35 meant other sensors; that numbering is in the
+# evidence record only. Labels proposed 2026-12-26; those of a code with the same meaning in
+# another list are that list's, word for word.
+[vendor_code_lists.wtc-a-faults]
+scheme = "wtc-a"
+label = { en = "WTC-A gas boiler warning and fault codes", fr = "Codes d'alarme et de défaut de la chaudière gaz WTC-A", de = "Warn- und Fehlercodes des Gas-Brennwertkessels WTC-A", nl = "Waarschuwings- en foutcodes van de gascondensatieketel WTC-A", pl = "Kody ostrzeżeń i usterek gazowego kotła WTC-A", it = "Codici di avviso e guasto caldaia a gas WTC-A" }
+source = "WTC-A manuals 83247504 (1/2013-09) pp. 94-98, 83053005 (1/2005) pp. 55-58, 83296204 (1/2015-03) pp. 84-88 and 83240704 (1/2020-08) pp. 84-88; addendum 83172004 (1/2014-10) p. 7: automat from version 3.0"
+evidence = "wtc-a-fault-codes"
+status = "proposed"
+
+[vendor_code_lists.wtc-a-faults.entries]
+11 = { codes = ["F11"], label = { en = "Boiler temperature above 105 °C", fr = "Température de la chaudière au-dessus de 105 °C", de = "Kesseltemperatur über 105 °C", nl = "Keteltemperatuur boven 105 °C", pl = "Temperatura kotła powyżej 105 °C", it = "Temperatura caldaia oltre 105 °C" } }
+12 = { codes = ["W12"], label = { en = "Boiler temperature above 95 °C", fr = "Température de la chaudière au-dessus de 95 °C", de = "Kesseltemperatur über 95 °C", nl = "Keteltemperatuur boven 95 °C", pl = "Temperatura kotła powyżej 95 °C", it = "Temperatura caldaia oltre 95 °C" } }
+13 = { codes = ["F13"], label = { en = "Flue gas temperature at its limit (parameter 33)", fr = "Température des fumées à sa limite (paramètre 33)", de = "Abgastemperatur am Grenzwert (Parameter 33)", nl = "Rookgastemperatuur op de grenswaarde (parameter 33)", pl = "Temperatura spalin na granicy (parametr 33)", it = "Temperatura fumi al limite (parametro 33)" } }
+14 = { codes = ["W14"], label = { en = "Flow temperature rising too fast", fr = "Température de départ en hausse trop rapide", de = "Vorlauftemperatur steigt zu schnell an", nl = "Vertrektemperatuur stijgt te snel", pl = "Zbyt szybki wzrost temperatury zasilania", it = "Temperatura di mandata in aumento troppo rapido" } }
+15 = { codes = ["W15", "F15"], label = { en = "Boiler/flue gas temperature difference too large", fr = "Écart de température chaudière/fumées trop élevé", de = "Temperaturdifferenz Kessel/Abgas zu groß", nl = "Temperatuurverschil ketel/rookgas te groot", pl = "Zbyt duża różnica temperatur kocioł/spaliny", it = "Differenza di temperatura caldaia/fumi troppo grande" } }
+16 = { codes = ["W16"], label = { en = "Flue gas temperature too high", fr = "Température des fumées trop élevée", de = "Abgastemperatur zu hoch", nl = "Rookgastemperatuur te hoog", pl = "Zbyt wysoka temperatura spalin", it = "Temperatura fumi troppo alta" } }
+18 = { codes = ["W18"], label = { en = "Limiter/flow difference too large", fr = "Écart limiteur/départ trop élevé", de = "Differenz eSTB/Vorlauf zu groß", nl = "Verschil eSTB/vertrek te groot", pl = "Zbyt duża różnica ogranicznik/zasilanie", it = "Differenza limitatore/mandata troppo grande" } }
+21 = { codes = ["F21"], label = { en = "No flame at burner start", fr = "Pas de flamme au démarrage du brûleur", de = "Keine Flammenbildung beim Brennerstart", nl = "Geen vlamvorming bij branderstart", pl = "Brak płomienia przy starcie palnika", it = "Nessuna fiamma all'avvio del bruciatore" } }
+22 = { codes = ["W22"], label = { en = "Flame lost in operation", fr = "Perte de flamme en fonctionnement", de = "Flammenausfall im Betrieb", nl = "Vlamuitval tijdens de werking", pl = "Zanik płomienia podczas pracy", it = "Fiamma persa in funzionamento" } }
+23 = { codes = ["F23"], label = { en = "Flame signal without a flame", fr = "Flamme parasite", de = "Flammenvortäuschung", nl = "Vlamsimulatie", pl = "Sygnał płomienia bez płomienia", it = "Segnale di fiamma senza fiamma" } }
+24 = { codes = ["F24"], label = { en = "Input H2 closed, burner lockout", fr = "Entrée H2 fermée, verrouillage du brûleur", de = "Eingang H2 geschlossen, Brennersperre", nl = "Ingang H2 gesloten, branderverhindering", pl = "Wejście H2 zamknięte, blokada palnika", it = "Ingresso H2 chiuso, blocco bruciatore" } }
+30 = { codes = ["F30"], label = { en = "Flow sensor fault (WTC 45-A, 60-A: safety limiter sensor)", fr = "Défaut de la sonde de départ (WTC 45-A, 60-A : sonde du limiteur de sécurité)", de = "Vorlauffühler defekt (WTC 45-A, 60-A: Fühler des eSTB)", nl = "Vertrekvoeler defect (WTC 45-A, 60-A: voeler van de eSTB)", pl = "Usterka czujnika zasilania (WTC 45-A, 60-A: czujnik ogranicznika bezpieczeństwa)", it = "Guasto sonda di mandata (WTC 45-A, 60-A: sonda limitatore di sicurezza)" } }
+31 = { codes = ["F31"], label = { en = "Flue gas sensor fault", fr = "Défaut de la sonde fumées", de = "Abgasfühler defekt", nl = "Rookgasvoeler defect", pl = "Usterka czujnika spalin", it = "Guasto sonda fumi" } }
+33 = { codes = ["W33"], label = { en = "Outside sensor fault", fr = "Défaut de la sonde extérieure", de = "Außenfühler defekt", nl = "Buitenvoeler defect", pl = "Usterka czujnika zewnętrznego", it = "Guasto sonda esterna" } }
+34 = { codes = ["W34"], label = { en = "Hot-water sensor fault (B3)", fr = "Défaut de la sonde ECS (B3)", de = "Warmwasserfühler defekt (B3)", nl = "Warmwatervoeler defect (B3)", pl = "Usterka czujnika CWU (B3)", it = "Guasto sonda ACS (B3)" } }
+35 = { codes = ["F35"], label = { en = "Hot-water draw-off sensor fault (B12) (WTC 45-A, 60-A: flow sensor)", fr = "Défaut de la sonde de soutirage ECS (B12) (WTC 45-A, 60-A : sonde de départ)", de = "Warmwasser-Zapffühler defekt (B12) (WTC 45-A, 60-A: Vorlauffühler)", nl = "Warmwatertapvoeler defect (B12) (WTC 45-A, 60-A: vertrekvoeler)", pl = "Usterka czujnika poboru CWU (B12) (WTC 45-A, 60-A: czujnik zasilania)", it = "Guasto sonda prelievo ACS (B12) (WTC 45-A, 60-A: sonda di mandata)" } }
+36 = { codes = ["W36"], label = { en = "System water pressure too low", fr = "Pression de l'installation trop faible", de = "Anlagendruck zu niedrig", nl = "Installatiedruk te laag", pl = "Zbyt niskie ciśnienie wody w instalacji", it = "Pressione acqua impianto troppo bassa" } }
+37 = { codes = ["W37"], label = { en = "Hot-water flow meter fault", fr = "Défaut du débitmètre ECS", de = "Warmwasser-Durchflusssensor defekt", nl = "Warmwaterdebietmeter defect", pl = "Usterka przepływomierza CWU", it = "Guasto flussimetro ACS" } }
+38 = { codes = ["F38"], label = { en = "Buffer or hot-water sensor fault (B10)", fr = "Défaut de la sonde du stock tampon ou de la sonde ECS (B10)", de = "Puffer- oder Warmwasserfühler defekt (B10)", nl = "Buffervat- of warmwatervoeler defect (B10)", pl = "Usterka czujnika bufora lub czujnika CWU (B10)", it = "Guasto sonda accumulo o sonda ACS (B10)" } }
+39 = { codes = ["F39"], label = { en = "Buffer or hydraulic separator sensor fault (B11)", fr = "Défaut de la sonde du stock tampon ou de la bouteille de découplage (B11)", de = "Puffer- oder Weichenfühler defekt (B11)", nl = "Buffervat- of evenwichtsflesvoeler defect (B11)", pl = "Usterka czujnika bufora lub sprzęgła hydraulicznego (B11)", it = "Guasto sonda accumulo o separatore idraulico (B11)" } }
+41 = { codes = ["F41"], label = { en = "Gas valve check failed", fr = "Échec du contrôle des vannes gaz", de = "Prüfung der Gasventile fehlgeschlagen", nl = "Controle van de gasventielen mislukt", pl = "Błąd kontroli zaworów gazowych", it = "Controllo valvole gas fallito" } }
+42 = { codes = ["W42"], label = { en = "No control signal for the pump", fr = "Aucun signal de commande pour le circulateur", de = "Kein Steuersignal für die Pumpe", nl = "Geen stuursignaal voor de pomp", pl = "Brak sygnału sterującego pompy", it = "Nessun segnale di comando per la pompa" } }
+43 = { codes = ["F43"], label = { en = "Fan speed not reached", fr = "Vitesse du ventilateur non atteinte", de = "Gebläsedrehzahl wird nicht erreicht", nl = "Ventilatortoerental wordt niet bereikt", pl = "Nie osiągnięto prędkości wentylatora", it = "Velocità ventilatore non raggiunta" } }
+44 = { codes = ["F44"], label = { en = "Fan rest position faulty", fr = "Position de repos du ventilateur défectueuse", de = "Gebläsestillstand fehlerhaft", nl = "Probleem bij ventilatorstilstand", pl = "Błędne położenie spoczynkowe wentylatora", it = "Posizione di riposo ventilatore difettosa" } }
+51 = { codes = ["F51"], label = { en = "Boiler data error", fr = "Erreur de données de la chaudière", de = "Datensatz-Fehler Brennwertkessel", nl = "Fout gegevens condensatieketel", pl = "Błąd danych kotła", it = "Errore dati caldaia" } }
+52 = { codes = ["F52"], label = { en = "Burner data error", fr = "Erreur de données du brûleur", de = "Datensatz-Fehler Brenner", nl = "Fout brandergegevens", pl = "Błąd danych palnika", it = "Errore dati bruciatore" } }
+53 = { codes = ["F53"], label = { en = "Supply voltage out of tolerance", fr = "Alimentation électrique hors tolérances", de = "Spannungsversorgung außerhalb Toleranz", nl = "Spanningstoevoer buiten tolerantie", pl = "Napięcie zasilania poza tolerancją", it = "Tensione di alimentazione fuori tolleranza" } }
+54 = { codes = ["F54"], label = { en = "Electronic fault", fr = "Défaut électronique", de = "Elektronikfehler", nl = "Elektronische fout", pl = "Usterka elektroniki", it = "Guasto elettronico" } }
+55 = { codes = ["F55"], label = { en = "Mains frequency out of tolerance", fr = "Fréquence du réseau hors tolérances", de = "Netzfrequenz außerhalb Toleranz", nl = "Netfrequentie buiten tolerantie", pl = "Częstotliwość sieci poza tolerancją", it = "Frequenza di rete fuori tolleranza" } }
+56 = { codes = ["F56"], label = { en = "Ionisation measurement faulty", fr = "Défaut de la mesure d'ionisation", de = "Ionisationsmessung fehlerhaft", nl = "Ionisatiemeting defect", pl = "Błędny pomiar jonizacji", it = "Misura di ionizzazione difettosa" } }
+61 = { codes = ["F61"], label = { en = "Ionisation signal too far from its setpoint", fr = "Signal d'ionisation trop éloigné de sa consigne", de = "Ionisationssignal zu weit vom Sollwert entfernt", nl = "Ionisatiesignaal te ver van de gewenste waarde", pl = "Sygnał jonizacji zbyt daleko od wartości zadanej", it = "Segnale di ionizzazione troppo lontano dal setpoint" } }
+62 = { codes = ["F62"], label = { en = "Gas valve control signal out of tolerance", fr = "Signal de commande de la vanne gaz hors tolérances", de = "Stellsignal des Gasventils außerhalb Toleranz", nl = "Stuursignaal van het gasventiel buiten tolerantie", pl = "Sygnał sterujący zaworu gazowego poza tolerancją", it = "Segnale di comando valvola gas fuori tolleranza" } }
+64 = { codes = ["F64"], label = { en = "Combustion calibration value out of limits", fr = "Valeur de calibrage de la combustion hors limites", de = "Kalibrierwert der Verbrennung außerhalb der Grenzen", nl = "Kalibratiewaarde van de verbranding buiten de grenzen", pl = "Wartość kalibracji spalania poza granicami", it = "Valore di calibrazione della combustione fuori dai limiti" } }
+65 = { codes = ["F65"], label = { en = "Combustion calibration value too far from the last one", fr = "Valeur de calibrage de la combustion trop éloignée de la précédente", de = "Kalibrierwert der Verbrennung zu weit vom vorherigen entfernt", nl = "Kalibratiewaarde van de verbranding te ver van de vorige", pl = "Wartość kalibracji spalania zbyt daleko od poprzedniej", it = "Valore di calibrazione della combustione troppo lontano dal precedente" } }
+66 = { codes = ["F66"], label = { en = "Combustion calibration not carried out", fr = "Calibrage de la combustion non réalisé", de = "Kalibrierung der Verbrennung nicht durchgeführt", nl = "Kalibratie van de verbranding niet uitgevoerd", pl = "Nie wykonano kalibracji spalania", it = "Calibrazione della combustione non eseguita" } }
+67 = { codes = ["F67"], label = { en = "Combustion calibration value stored wrongly", fr = "Valeur de calibrage de la combustion mal enregistrée", de = "Kalibrierwert der Verbrennung falsch gespeichert", nl = "Kalibratiewaarde van de verbranding verkeerd opgeslagen", pl = "Błędnie zapisana wartość kalibracji spalania", it = "Valore di calibrazione della combustione memorizzato male" } }
+80 = { codes = ["W80"], label = { en = "No communication with the system manager", fr = "Pas de communication avec le manager de cascade", de = "Kommunikationsfehler zum Kaskadenmanager", nl = "Communicatiefout naar de cascademanager", pl = "Brak komunikacji z menedżerem systemu", it = "Nessuna comunicazione con il gestore di sistema" } }
+81 = { codes = ["W81"], label = { en = "No communication with room unit WCM-FS#1", fr = "Pas de communication avec la commande à distance WCM-FS#1", de = "Kommunikation zur Fernbedienstation WCM-FS#1 fehlerhaft", nl = "Probleem communicatie met afstandsbedieningseenheid WCM-FS#1", pl = "Brak komunikacji z modułem pokojowym WCM-FS#1", it = "Nessuna comunicazione con l'unità ambiente WCM-FS#1" } }
+82 = { codes = ["W82"], label = { en = "No communication with EM#2 or WCM-FS#2", fr = "Pas de communication avec EM#2 ou WCM-FS#2", de = "Kommunikation zu EM#2 oder WCM-FS#2 fehlerhaft", nl = "Probleem communicatie met EM#2 of WCM-FS#2", pl = "Brak komunikacji z EM#2 lub WCM-FS#2", it = "Nessuna comunicazione con EM#2 o WCM-FS#2" } }
+83 = { codes = ["W83"], label = { en = "No communication with EM#3 or WCM-FS#3", fr = "Pas de communication avec EM#3 ou WCM-FS#3", de = "Kommunikation zu EM#3 oder WCM-FS#3 fehlerhaft", nl = "Probleem communicatie met EM#3 of WCM-FS#3", pl = "Brak komunikacji z EM#3 lub WCM-FS#3", it = "Nessuna comunicazione con EM#3 o WCM-FS#3" } }
+84 = { codes = ["W84"], label = { en = "No communication with EM#4 or WCM-FS#4", fr = "Pas de communication avec EM#4 ou WCM-FS#4", de = "Kommunikation zu EM#4 oder WCM-FS#4 fehlerhaft", nl = "Probleem communicatie met EM#4 of WCM-FS#4", pl = "Brak komunikacji z EM#4 lub WCM-FS#4", it = "Nessuna comunicazione con EM#4 o WCM-FS#4" } }
+85 = { codes = ["W85"], label = { en = "No communication with EM#5 or WCM-FS#5", fr = "Pas de communication avec EM#5 ou WCM-FS#5", de = "Kommunikation zu EM#5 oder WCM-FS#5 fehlerhaft", nl = "Probleem communicatie met EM#5 of WCM-FS#5", pl = "Brak komunikacji z EM#5 lub WCM-FS#5", it = "Nessuna comunicazione con EM#5 o WCM-FS#5" } }
+86 = { codes = ["W86"], label = { en = "No communication with EM#6 or WCM-FS#6", fr = "Pas de communication avec EM#6 ou WCM-FS#6", de = "Kommunikation zu EM#6 oder WCM-FS#6 fehlerhaft", nl = "Probleem communicatie met EM#6 of WCM-FS#6", pl = "Brak komunikacji z EM#6 lub WCM-FS#6", it = "Nessuna comunicazione con EM#6 o WCM-FS#6" } }
+87 = { codes = ["W87"], label = { en = "No communication with EM#7 or WCM-FS#7", fr = "Pas de communication avec EM#7 ou WCM-FS#7", de = "Kommunikation zu EM#7 oder WCM-FS#7 fehlerhaft", nl = "Probleem communicatie met EM#7 of WCM-FS#7", pl = "Brak komunikacji z EM#7 lub WCM-FS#7", it = "Nessuna comunicazione con EM#7 o WCM-FS#7" } }
+88 = { codes = ["W88"], label = { en = "No communication with EM#8 or WCM-FS#8, or no remote setpoint signal", fr = "Pas de communication avec EM#8 ou WCM-FS#8, ou pas de signal de consigne à distance", de = "Kommunikation zu EM#8 oder WCM-FS#8 fehlerhaft, oder kein Signal der Temperaturfernsteuerung", nl = "Probleem communicatie met EM#8 of WCM-FS#8, of geen signaal van de afstandssturing temperatuur", pl = "Brak komunikacji z EM#8 lub WCM-FS#8, lub brak sygnału zdalnej wartości zadanej", it = "Nessuna comunicazione con EM#8 o WCM-FS#8, o nessun segnale di setpoint remoto" } }
+
 [[vendor_code_list_use]]
 circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 messages = ["FaultHistorySlot1", "FaultHistorySlot2", "FaultHistorySlot3", "FaultHistorySlot4", "FaultHistorySlot5", "FaultHistorySlot6"]
@@ -10543,6 +10606,22 @@ messages = ["FaultHistoryEntry1", "FaultHistoryEntry2", "FaultHistoryEntry3", "F
 field = "number"
 lists = ["wtc-ob-faults"]
 evidence = "wtc-ob-fault-codes"
+
+# The automats of the WTC-A series. The messages are hypotheses: that the byte holds the number is
+# part of the hypothesis, the meaning of the number is the manual's. The letter is not known.
+[[vendor_code_list_use]]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5", "ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+messages = ["AutomatFaultCode"]
+field = "faultcode"
+lists = ["wtc-a-faults"]
+evidence = "wtc-a-fault-codes"
+
+[[vendor_code_list_use]]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5", "ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+messages = ["FaultHistoryEntry1", "FaultHistoryEntry2", "FaultHistoryEntry3", "FaultHistoryEntry4", "FaultHistoryEntry5", "FaultHistoryEntry6"]
+field = "number"
+lists = ["wtc-a-faults"]
+evidence = "wtc-a-fault-codes"
 
 # Heating curve (from 3.0.1): how the room units compute their flow setpoint, record
 # heating-curve. The formula is empirical: fitted to the bus pairs of three room units and to
