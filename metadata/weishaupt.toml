@@ -7167,7 +7167,7 @@ circuits = ["fs1", "fs2", "fs3"]
 message = "LegionellaCirculationTime"
 kind = "setting"
 menu = "settings"
-label = { en = "Circulation time with legionella (stored)", fr = "Temps de circulation anti-légionelle (mémorisé)", de = "Laufzeit Zirkulation Legionellenschutz (gespeichert)", nl = "Looptijd circulatie legionellenbescherming (opgeslagen)", pl = "Czas cyrkulacji przy ochronie przed legionellą (zapisany)", it = "Tempo di ricircolo con antilegionella (memorizzato)" }
+label = { en = "Circulation run time, legionella protection and hot-water push (stored)", fr = "Durée de circulation ECS, anti-légionelle et charge rapide (mémorisée)", de = "Laufzeit Zirkulation, Legionellenschutz und Warmwasser-Push (gespeichert)", nl = "Looptijd circulatie, legionellenbescherming en warmwater-push (opgeslagen)", pl = "Czas cyrkulacji, ochrona przed legionellą i szybkie ładowanie CWU (zapisany)", it = "Tempo di ricircolo, antilegionella e carica rapida ACS (memorizzato)" }
 evidence = ["survey-reads", "ww-push-room-unit"]
 
 [[entry]]
@@ -8382,7 +8382,7 @@ circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "LegionellaCirculationTime"
 kind = "setting"
 menu = "settings"
-label = { en = "Circulation time with legionella (stored)", fr = "Temps de circulation anti-légionelle (mémorisé)", de = "Laufzeit Zirkulation Legionellenschutz (gespeichert)", nl = "Looptijd circulatie legionellenbescherming (opgeslagen)", pl = "Czas cyrkulacji przy ochronie przed legionellą (zapisany)", it = "Tempo di ricircolo con antilegionella (memorizzato)" }
+label = { en = "Circulation run time, legionella protection and hot-water push (stored)", fr = "Durée de circulation ECS, anti-légionelle et charge rapide (mémorisée)", de = "Laufzeit Zirkulation, Legionellenschutz und Warmwasser-Push (gespeichert)", nl = "Looptijd circulatie, legionellenbescherming en warmwater-push (opgeslagen)", pl = "Czas cyrkulacji, ochrona przed legionellą i szybkie ładowanie CWU (zapisany)", it = "Tempo di ricircolo, antilegionella e carica rapida ACS (memorizzato)" }
 evidence = ["survey-reads", "larger-cascades"]
 
 [[entry]]
