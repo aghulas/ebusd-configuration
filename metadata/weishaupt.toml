@@ -10528,7 +10528,7 @@ scheme = "wtc-a"
 label = { en = "WTC-A gas boiler warning and fault codes", fr = "Codes d'alarme et de défaut de la chaudière gaz WTC-A", de = "Warn- und Fehlercodes des Gas-Brennwertkessels WTC-A", nl = "Waarschuwings- en foutcodes van de gascondensatieketel WTC-A", pl = "Kody ostrzeżeń i usterek gazowego kotła WTC-A", it = "Codici di avviso e guasto caldaia a gas WTC-A" }
 source = "WTC-A manuals 83247504 (1/2013-09) pp. 94-98, 83053005 (1/2005) pp. 55-58, 83296204 (1/2015-03) pp. 84-88 and 83240704 (1/2020-08) pp. 84-88; addendum 83172004 (1/2014-10) p. 7: automat from version 3.0"
 evidence = "wtc-a-fault-codes"
-status = "proposed"
+status = "accepted"
 
 [vendor_code_lists.wtc-a-faults.entries]
 11 = { codes = ["F11"], label = { en = "Boiler temperature above 105 °C", fr = "Température de la chaudière au-dessus de 105 °C", de = "Kesseltemperatur über 105 °C", nl = "Keteltemperatuur boven 105 °C", pl = "Temperatura kotła powyżej 105 °C", it = "Temperatura caldaia oltre 105 °C" } }
