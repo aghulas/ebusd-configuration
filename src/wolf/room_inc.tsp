@@ -183,6 +183,42 @@ namespace Room_inc {
   @auth("NOT_YET_CONFIRMED")
   model SolarYieldDHWCondition is Wolf.HcSolarYieldDHWCondition;
 
+  /** start temperature of the screed drying; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedStartTemp is Wolf.HcScreedStartTemp;
+
+  /** days at the start temperature of the screed drying, functional heating; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedStartDays is Wolf.HcScreedStartDays;
+
+  /** maximum temperature of the functional heating of the screed; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedFunctionalMaxTemp is Wolf.HcScreedFunctionalMaxTemp;
+
+  /** days at the maximum temperature of the functional heating of the screed; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedFunctionalMaxDays is Wolf.HcScreedFunctionalMaxDays;
+
+  /** cooling days of the functional heating of the screed; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedFunctionalCoolingDays is Wolf.HcScreedFunctionalCoolingDays;
+
+  /** heating-up days of the curing heating of the screed; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedCuringHeatingDays is Wolf.HcScreedCuringHeatingDays;
+
+  /** maximum temperature of the curing heating of the screed; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedCuringMaxTemp is Wolf.HcScreedCuringMaxTemp;
+
+  /** days at the maximum temperature of the curing heating of the screed; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedCuringMaxDays is Wolf.HcScreedCuringMaxDays;
+
+  /** cooling days of the curing heating of the screed; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model ScreedCuringCoolingDays is Wolf.HcScreedCuringCoolingDays;
+
   /** enabling of the hot-water setpoints, a number whose values are not known; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model DHWSetpointEnable is Wolf.HcDHWSetpointEnable;

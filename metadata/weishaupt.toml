@@ -4394,6 +4394,96 @@ hypothesis = "h532"
 evidence = ["legionella-solar-circulation-2026-12-25"]
 
 [[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedStartTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Screed drying, start temperature", fr = "Séchage de chape, température initiale", de = "Estrichtrocknung, Starttemperatur", nl = "Dekvloer drogen, starttemperatuur", pl = "Suszenie jastrychu, temperatura początkowa", it = "Asciugatura massetto, temperatura iniziale" }
+status = "hypothesis"
+hypothesis = "h627"
+evidence = ["service-tool-pass-2026-11-29", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedStartDays"
+kind = "setting"
+menu = "settings"
+label = { en = "Screed drying, days at start temperature", fr = "Séchage de chape, jours à la température initiale", de = "Estrichtrocknung, Tage mit Starttemperatur", nl = "Dekvloer drogen, dagen op starttemperatuur", pl = "Suszenie jastrychu, dni z temperaturą początkową", it = "Asciugatura massetto, giorni alla temperatura iniziale" }
+status = "hypothesis"
+hypothesis = "h628"
+evidence = ["service-tool-pass-2026-11-29", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedFunctionalMaxTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Functional heating, maximum temperature", fr = "Chauffage fonctionnel, température maximale", de = "Funktionsheizen, Maximaltemperatur", nl = "Functioneel verwarmen, maximumtemperatuur", pl = "Grzanie funkcyjne, temperatura maksymalna", it = "Riscaldamento funzionale, temperatura massima" }
+status = "hypothesis"
+hypothesis = "h629"
+evidence = ["service-tool-pass-2026-11-29", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedFunctionalMaxDays"
+kind = "setting"
+menu = "settings"
+label = { en = "Functional heating, days at maximum", fr = "Chauffage fonctionnel, jours au maximum", de = "Funktionsheizen, Tage mit Maximaltemperatur", nl = "Functioneel verwarmen, dagen op maximum", pl = "Grzanie funkcyjne, dni z temperaturą maksymalną", it = "Riscaldamento funzionale, giorni al massimo" }
+status = "hypothesis"
+hypothesis = "h630"
+evidence = ["service-tool-pass-2026-11-29", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedFunctionalCoolingDays"
+kind = "setting"
+menu = "settings"
+label = { en = "Functional heating, cooling days", fr = "Chauffage fonctionnel, jours de refroidissement", de = "Funktionsheizen, Abkühltage", nl = "Functioneel verwarmen, afkoeldagen", pl = "Grzanie funkcyjne, dni schładzania", it = "Riscaldamento funzionale, giorni di raffreddamento" }
+status = "hypothesis"
+hypothesis = "h631"
+evidence = ["service-tool-pass-2026-11-29", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedCuringHeatingDays"
+kind = "setting"
+menu = "settings"
+label = { en = "Curing heating, heating-up days", fr = "Chauffage de maturation, jours de montée", de = "Belegreifheizen, Aufheiztage", nl = "Dekvloer rijpen, opwarmdagen", pl = "Wygrzewanie jastrychu, dni nagrzewania", it = "Riscaldamento di maturazione, giorni di salita" }
+status = "hypothesis"
+hypothesis = "h632"
+evidence = ["service-tool-pass-2026-11-29", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedCuringMaxTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Curing heating, maximum temperature", fr = "Chauffage de maturation, température maximale", de = "Belegreifheizen, Maximaltemperatur", nl = "Dekvloer rijpen, maximumtemperatuur", pl = "Wygrzewanie jastrychu, temperatura maksymalna", it = "Riscaldamento di maturazione, temperatura massima" }
+status = "hypothesis"
+hypothesis = "h633"
+evidence = ["service-tool-pass-2026-11-29", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedCuringMaxDays"
+kind = "setting"
+menu = "settings"
+label = { en = "Curing heating, days at maximum", fr = "Chauffage de maturation, jours au maximum", de = "Belegreifheizen, Tage mit Maximaltemperatur", nl = "Dekvloer rijpen, dagen op maximum", pl = "Wygrzewanie jastrychu, dni z temperaturą maksymalną", it = "Riscaldamento di maturazione, giorni al massimo" }
+status = "hypothesis"
+hypothesis = "h634"
+evidence = ["service-tool-pass-2026-11-29", "register-survey-findings"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedCuringCoolingDays"
+kind = "setting"
+menu = "settings"
+label = { en = "Curing heating, cooling days", fr = "Chauffage de maturation, jours de refroidissement", de = "Belegreifheizen, Abkühltage", nl = "Dekvloer rijpen, afkoeldagen", pl = "Wygrzewanie jastrychu, dni schładzania", it = "Riscaldamento di maturazione, giorni di raffreddamento" }
+status = "hypothesis"
+hypothesis = "h635"
+evidence = ["service-tool-pass-2026-11-29", "register-survey-findings"]
+
+[[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "BurnerHoursAtService"
 kind = "counter"

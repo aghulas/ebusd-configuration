@@ -1812,3 +1812,43 @@ model HcBoilerSequence1Fifth is CrcRead<hcCascadeBoiler>;
 /** boiler sequence 2, fifth position, register 64984 */
 @ext(0x9d, 0xd8, 0xfd)
 model HcBoilerSequence2Fifth is CrcRead<hcCascadeBoiler>;
+
+/** number of days */
+@unit("days")
+scalar hcDays extends SIN;
+
+/** start temperature of the screed drying, register 443 */
+@ext(0xc1, 0xbb, 0x01)
+model HcScreedStartTemp is CrcRead<otemp10>;
+
+/** days at the start temperature of the screed drying, functional heating, register 444 */
+@ext(0x09, 0xbc, 0x01)
+model HcScreedStartDays is CrcRead<hcDays>;
+
+/** maximum temperature of the functional heating of the screed, register 2204 */
+@ext(0x3c, 0x9c, 0x08)
+model HcScreedFunctionalMaxTemp is CrcRead<otemp10>;
+
+/** days at the maximum temperature of the functional heating of the screed, register 2205 */
+@ext(0x60, 0x9d, 0x08)
+model HcScreedFunctionalMaxDays is CrcRead<hcDays>;
+
+/** cooling days of the functional heating of the screed, register 2206 */
+@ext(0x84, 0x9e, 0x08)
+model HcScreedFunctionalCoolingDays is CrcRead<hcDays>;
+
+/** heating-up days of the curing heating of the screed, register 2207 */
+@ext(0xd8, 0x9f, 0x08)
+model HcScreedCuringHeatingDays is CrcRead<hcDays>;
+
+/** maximum temperature of the curing heating of the screed, register 2208 */
+@ext(0xc4, 0xa0, 0x08)
+model HcScreedCuringMaxTemp is CrcRead<otemp10>;
+
+/** days at the maximum temperature of the curing heating of the screed, register 2209 */
+@ext(0x98, 0xa1, 0x08)
+model HcScreedCuringMaxDays is CrcRead<hcDays>;
+
+/** cooling days of the curing heating of the screed, register 2210 */
+@ext(0x7c, 0xa2, 0x08)
+model HcScreedCuringCoolingDays is CrcRead<hcDays>;
