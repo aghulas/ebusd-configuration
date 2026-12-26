@@ -10581,6 +10581,14 @@ status = "accepted"
 87 = { codes = ["W87"], label = { en = "No communication with EM#7 or WCM-FS#7", fr = "Pas de communication avec EM#7 ou WCM-FS#7", de = "Kommunikation zu EM#7 oder WCM-FS#7 fehlerhaft", nl = "Probleem communicatie met EM#7 of WCM-FS#7", pl = "Brak komunikacji z EM#7 lub WCM-FS#7", it = "Nessuna comunicazione con EM#7 o WCM-FS#7" } }
 88 = { codes = ["W88"], label = { en = "No communication with EM#8 or WCM-FS#8, or no remote setpoint signal", fr = "Pas de communication avec EM#8 ou WCM-FS#8, ou pas de signal de consigne à distance", de = "Kommunikation zu EM#8 oder WCM-FS#8 fehlerhaft, oder kein Signal der Temperaturfernsteuerung", nl = "Probleem communicatie met EM#8 of WCM-FS#8, of geen signaal van de afstandssturing temperatuur", pl = "Brak komunikacji z EM#8 lub WCM-FS#8, lub brak sygnału zdalnej wartości zadanej", it = "Nessuna comunicazione con EM#8 o WCM-FS#8, o nessun segnale di setpoint remoto" } }
 
+# AutomatFaultCode is a hypothesis: that the byte holds the number is part of it, the meaning is the manual's.
+[[vendor_code_list_use]]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
+messages = ["AutomatFaultCode"]
+field = "faultcode"
+lists = ["wtc-gb-faults"]
+evidence = "vendor-codes"
+
 [[vendor_code_list_use]]
 circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 messages = ["FaultHistorySlot1", "FaultHistorySlot2", "FaultHistorySlot3", "FaultHistorySlot4", "FaultHistorySlot5", "FaultHistorySlot6"]
