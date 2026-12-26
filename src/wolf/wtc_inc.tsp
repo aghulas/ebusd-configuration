@@ -2762,7 +2762,11 @@ model PowerDemand {
   // owner): 4 during the three daily circulation windows and for 3 min after each of the four weekly
   // legionella charges, 3 the rest of the time. No circulation pump is fitted there: a request, not
   // the state of an output. Evidence: wtc15a-sw0306-third-party-reads.
-  /** second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or without a cascade manager 3 / 4 circulation request off / on */
+  // A WCM-FS 96.22 on a WTC 25-A without manager sends 4 during the circulation run of a hot-water
+  // push started on the unit, for the time set in P609 (180 s, then 299 s with 300 s set), and 3
+  // before and after. So 4 alone does not say why the circulation is asked for. Evidence:
+  // ww-push-room-unit.
+  /** second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or without a cascade manager 3 / 4 circulation request off / on, for the circulation program, after a legionella charge and at the start of a hot-water push */
   Ukn2: UCH;
 
   // From a room unit, the heat demand of its heating circuit. From the cascade manager, its
@@ -2783,7 +2787,10 @@ model PowerDemand {
   /** modulation demand */
   Modulation: percent1;
 
-  // Equal to the setpoint the boiler automat holds in RAM 0x6f. Not available from a room unit.
+  // From the cascade manager, equal to the setpoint the boiler automat holds in RAM 0x6f. A room
+  // unit behind a cascade manager sends 0xff. Without one, a unit that handles the hot water sends
+  // its setpoint in force: on a WCM-FS 96.22, 40.0 (reduced) went to 50.0 (normal) for 880 s with a
+  // hot-water push, whatever P609. Evidence: ww-push-room-unit.
   /** domestic hot water setpoint */
   DHWSetTemp: temp1;
 

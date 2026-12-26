@@ -47,6 +47,10 @@ namespace fs1 {
     "gas WTC 45-A, single boiler: the broadcast setpoint reads 31",
     "05 07 bb ff fb 01 00 80 ff ff ff"
   )
+  @Ebus.example(
+    "no cascade manager, hot-water push: ukn2 4, dhwsettemp 50.0",
+    "05 07 bb 04 1b 03 00 80 ff 64 ff"
+  )
   model PowerDemand is Wolf.PowerDemand;
 
   /** room sensor correction */
