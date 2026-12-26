@@ -811,6 +811,10 @@ include = "memory"
 fanspeedset = { label = { en = "Fan set speed", fr = "Vitesse de consigne du ventilateur", de = "Gebläse-Solldrehzahl", nl = "Gewenst ventilatortoerental", pl = "Zadana prędkość wentylatora", it = "Velocità nominale ventilatore" } }
 fanspeedactual = { label = { en = "Fan actual speed", fr = "Vitesse réelle du ventilateur", de = "Aktuelle Gebläsedrehzahl", nl = "Actueel ventilatortoerental", pl = "Rzeczywista prędkość wentylatora", it = "Velocità effettiva ventilatore" } }
 
+[fields.ga315_automatfanspeed]
+include = "memory"
+fanspeedactual = { label = { en = "Fan actual speed", fr = "Vitesse réelle du ventilateur", de = "Aktuelle Gebläsedrehzahl", nl = "Actueel ventilatortoerental", pl = "Rzeczywista prędkość wentylatora", it = "Velocità effettiva ventilatore" } }
+
 [fields.ga_automatfanpwm]
 include = "memory"
 fanpwm = { label = { en = "Fan PWM signal", fr = "Signal PWM du ventilateur", de = "PWM-Signal Gebläse", nl = "PWM-signaal ventilator", pl = "Sygnał PWM wentylatora", it = "Segnale PWM ventilatore" } }
@@ -2035,10 +2039,8 @@ message = "AutomatFanSpeed"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Fan speed (automat)", fr = "Vitesse du ventilateur (automate)", de = "Gebläsedrehzahl (Automat)", nl = "Ventilatortoerental (automaat)", pl = "Prędkość wentylatora (automat)", it = "Velocità ventilatore (centralina)" }
-fields = "ga_automatfanspeed"
-status = "hypothesis"
-hypothesis = "h450"
-evidence = ["wtc25a-sw0315-third-party-reads"]
+fields = "ga315_automatfanspeed"
+evidence = ["wtc25a-sw0315-live-values", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]

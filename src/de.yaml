@@ -5223,6 +5223,7 @@ solar controller error bits: Fehlerbits Solarregler
 "outside temperature of the boiler automat, RAM 0x5f": "Außentemperatur des Feuerungsautomaten, RAM 0x5f"
 "outside temperature of the boiler automat, RAM 0x5f; Status OutsideTemp": "Außentemperatur des Feuerungsautomaten, RAM 0x5f; Status OutsideTemp"
 "flue gas temperature of the boiler automat, RAM 0x60": "Abgastemperatur des Feuerungsautomaten, RAM 0x60"
+"actual fan speed of the boiler automat, RAM 0x71": "tatsächliche Gebläsedrehzahl des Feuerungsautomaten, RAM 0x71"
 "ionisation signal of the boiler automat, RAM 0x61": "Ionisationssignal des Feuerungsautomaten, RAM 0x61"
 "operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2": "Betriebsstunden, Brennerstunden und Brennerstarts des Feuerungsautomaten, EEPROM 0xeb bis 0xf2"
 "first answer byte: 0; an answer with another value is not valid": "erstes Antwortbyte: 0; eine Antwort mit einem anderen Wert ist ungültig"

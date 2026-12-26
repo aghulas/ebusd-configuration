@@ -1383,6 +1383,7 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "outside temperature of the boiler automat, RAM 0x5f": "température extérieure de l'automate de la chaudière, RAM 0x5f"
 "outside temperature of the boiler automat, RAM 0x5f; Status OutsideTemp": "température extérieure de l'automate de la chaudière, RAM 0x5f ; Status OutsideTemp"
 "flue gas temperature of the boiler automat, RAM 0x60": "température des fumées de l'automate de la chaudière, RAM 0x60"
+"actual fan speed of the boiler automat, RAM 0x71": "vitesse réelle du ventilateur de l'automate de la chaudière, RAM 0x71"
 "ionisation signal of the boiler automat, RAM 0x61": "signal d'ionisation de l'automate de la chaudière, RAM 0x61"
 "operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2": "heures de fonctionnement, heures et démarrages du brûleur de l'automate, EEPROM 0xeb à 0xf2"
 "first answer byte: 0; an answer with another value is not valid": "premier octet de la réponse : 0 ; une réponse avec une autre valeur n'est pas valable"

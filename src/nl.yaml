@@ -1365,6 +1365,7 @@ solar controller error bits: Foutbits zonneregelaar
 "outside temperature of the boiler automat, RAM 0x5f": "buitentemperatuur van de branderautomaat, RAM 0x5f"
 "outside temperature of the boiler automat, RAM 0x5f; Status OutsideTemp": "buitentemperatuur van de branderautomaat, RAM 0x5f; Status OutsideTemp"
 "flue gas temperature of the boiler automat, RAM 0x60": "rookgastemperatuur van de branderautomaat, RAM 0x60"
+"actual fan speed of the boiler automat, RAM 0x71": "werkelijk ventilatortoerental van de branderautomaat, RAM 0x71"
 "ionisation signal of the boiler automat, RAM 0x61": "ionisatiesignaal van de branderautomaat, RAM 0x61"
 "operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2": "werkingsuren, branderuren en branderstarts van de branderautomaat, EEPROM 0xeb tot 0xf2"
 "first answer byte: 0; an answer with another value is not valid": "eerste antwoordbyte: 0; een antwoord met een andere waarde is ongeldig"

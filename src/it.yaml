@@ -1355,6 +1355,7 @@ solar controller error bits: Bit di errore regolatore solare
 "outside temperature of the boiler automat, RAM 0x5f": "temperatura esterna della centralina caldaia, RAM 0x5f"
 "outside temperature of the boiler automat, RAM 0x5f; Status OutsideTemp": "temperatura esterna della centralina caldaia, RAM 0x5f; Status OutsideTemp"
 "flue gas temperature of the boiler automat, RAM 0x60": "temperatura fumi della centralina caldaia, RAM 0x60"
+"actual fan speed of the boiler automat, RAM 0x71": "velocità effettiva del ventilatore della centralina caldaia, RAM 0x71"
 "ionisation signal of the boiler automat, RAM 0x61": "segnale di ionizzazione della centralina caldaia, RAM 0x61"
 "operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2": "ore di funzionamento, ore e avviamenti bruciatore della centralina, EEPROM 0xeb a 0xf2"
 "first answer byte: 0; an answer with another value is not valid": "primo byte di risposta: 0; una risposta con un altro valore non è valida"

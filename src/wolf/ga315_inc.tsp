@@ -371,6 +371,27 @@ namespace Ga315_inc {
     Ionisation: UCH;
   }
 
+  // 1440 and 0 1/min: I23 of the panel shows a tenth, 144 and 0. The byte before it, RAM 0x70, goes with
+  // the fan (1470 beside 1440, 0 at shutdown while the fan still turned). The vendor tool shows it as the
+  // set speed; the panel shows none, so it is left out here.
+  /** actual fan speed of the boiler automat, RAM 0x71 */
+  @inherit(memr)
+  @ext(0x9c, 0x11, 0x70)
+  @Ebus.example("panel I23 0, burner off", "50 00 9c 11 70", "00 00 00")
+  @Ebus.example(
+    "panel I23 144, burner in operation",
+    "50 00 9c 11 70",
+    "00 31 30"
+  )
+  model AutomatFanSpeed {
+    ign1: IGN;
+
+    /** actual fan speed */
+    @unit("1/min")
+    @factor(30)
+    FanSpeedActual: UCH;
+  }
+
   // Burner starts and hours as I42 and I43 of the panel, which show them divided by 1024 and by 100;
   // the operating hours have no panel value: they stepped by one, and stand at the same place on
   // 03.06. One of 25 answers began with 05 and held three right bytes, then five wrong ones, which decode
@@ -401,10 +422,9 @@ namespace Ga315_inc {
   }
 
   // --- Memory reads whose meaning comes from the vendor service tool alone. The automat answers
-  // 50 00 in the established reads of this file. Two of them were answered on a real boiler and are
+  // 50 00 in the established reads of this file. One of them was answered on a real boiler and is
   // open in part: AutomatOutputs (the pump bit follows the pump; the two gas valves were only seen
-  // together, MFA and VA never on) and AutomatFanSpeed (the actual speed equals I23 of the panel, the
-  // set speed is not on the panel). No answer to the others is on record.
+  // together, MFA and VA never on). No answer to the others is on record.
   // Hypotheses at the user level NOT_YET_CONFIRMED, records of the workbench ---
 
   /** standby flag of the boiler automat, RAM 0x20; hypothesis, not established */
@@ -458,10 +478,6 @@ namespace Ga315_inc {
   /** flow and hot-water setpoints of the boiler automat, RAM 0x6e and 0x6f; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatSetpoints is Wolf.HcGaAutomatSetpoints;
-
-  /** fan speed, set and actual of the boiler automat, RAM 0x70 and 0x71; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatFanSpeed is Wolf.HcGaAutomatFanSpeed;
 
   /** fan PWM signal of the boiler automat, RAM 0x77; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
