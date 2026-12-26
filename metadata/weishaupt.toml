@@ -182,6 +182,7 @@ A = { en = "Boiler A", fr = "Chaudière A", de = "Kessel A", nl = "Ketel A", pl 
 B = { en = "Boiler B", fr = "Chaudière B", de = "Kessel B", nl = "Ketel B", pl = "Kocioł B", it = "Caldaia B" }
 C = { en = "Boiler C", fr = "Chaudière C", de = "Kessel C", nl = "Ketel C", pl = "Kocioł C", it = "Caldaia C" }
 D = { en = "Boiler D", fr = "Chaudière D", de = "Kessel D", nl = "Ketel D", pl = "Kocioł D", it = "Caldaia D" }
+E = { en = "Boiler E", fr = "Chaudière E", de = "Kessel E", nl = "Ketel E", pl = "Kocioł E", it = "Caldaia E" }
 # heating circuit type (room unit manual 83277504, p. 48)
 FloorBaseHeating = { en = "Floor base heating", fr = "Réchauffage de base plancher", de = "Fußbodenerwärmung", nl = "Vloeropwarming", pl = "Wygrzewanie podstawowe podłogi", it = "Riscaldamento di base del pavimento" }
 FloorHeating = { en = "Underfloor heating", fr = "Plancher chauffant", de = "Fußbodenheizung", nl = "Vloerverwarming", pl = "Ogrzewanie podłogowe", it = "Riscaldamento a pavimento" }
@@ -7229,6 +7230,26 @@ menu = "cascade"
 label = { en = "Boiler sequence 2, fourth", fr = "Ordre des chaudières 2, quatrième", de = "Kesselfolge 2, vierte Stelle", nl = "Ketelvolgorde 2, vierde positie", pl = "Kolejność kotłów 2, czwarty", it = "Sequenza caldaie 2, quarta" }
 status = "hypothesis"
 hypothesis = "h550"
+evidence = ["register-survey-findings", "larger-cascades"]
+
+[[entry]]
+circuits = ["ka"]
+message = "BoilerSequence1Fifth"
+kind = "setting"
+menu = "cascade"
+label = { en = "Boiler sequence 1, fifth", fr = "Ordre des chaudières 1, cinquième", de = "Kesselfolge 1, fünfte Stelle", nl = "Ketelvolgorde 1, vijfde positie", pl = "Kolejność kotłów 1, piąty", it = "Sequenza caldaie 1, quinta" }
+status = "hypothesis"
+hypothesis = "h625"
+evidence = ["register-survey-findings", "larger-cascades"]
+
+[[entry]]
+circuits = ["ka"]
+message = "BoilerSequence2Fifth"
+kind = "setting"
+menu = "cascade"
+label = { en = "Boiler sequence 2, fifth", fr = "Ordre des chaudières 2, cinquième", de = "Kesselfolge 2, fünfte Stelle", nl = "Ketelvolgorde 2, vijfde positie", pl = "Kolejność kotłów 2, piąty", it = "Sequenza caldaie 2, quinta" }
+status = "hypothesis"
+hypothesis = "h626"
 evidence = ["register-survey-findings", "larger-cascades"]
 
 [[entry]]

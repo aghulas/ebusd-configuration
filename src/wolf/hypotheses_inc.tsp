@@ -1782,9 +1782,10 @@ enum _hcCascadeBoiler {
   B: 1,
   C: 2,
   D: 3,
+  E: 4,
 }
 
-/** boiler of a cascade of up to four, by its letter; C and D by the order of the list, not seen on a display */
+/** boiler of a cascade of up to five, by its letter; C to E by the order of the list, not seen on a display */
 @values(_hcCascadeBoiler)
 scalar hcCascadeBoiler extends SIN;
 
@@ -1803,3 +1804,11 @@ model HcBoilerSequence2Third is CrcRead<hcCascadeBoiler>;
 /** boiler sequence 2, fourth position, register 64983 */
 @ext(0x0d, 0xd7, 0xfd)
 model HcBoilerSequence2Fourth is CrcRead<hcCascadeBoiler>;
+
+/** boiler sequence 1, fifth position, register 64974 */
+@ext(0xb9, 0xce, 0xfd)
+model HcBoilerSequence1Fifth is CrcRead<hcCascadeBoiler>;
+
+/** boiler sequence 2, fifth position, register 64984 */
+@ext(0x9d, 0xd8, 0xfd)
+model HcBoilerSequence2Fifth is CrcRead<hcCascadeBoiler>;

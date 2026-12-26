@@ -517,7 +517,7 @@ namespace ka {
   @ext(0xb5, 0xd5, 0xfd)
   model BoilerSequence2Second is CrcRead<cascadeBoiler>;
 
-  // Places 3 and 4 of both sequences: the manager of an installation with two boilers answered C and D (2 and 3).
+  // Places 3 to 5 of both sequences: the manager of an installation with two boilers answered C, D and E (2, 3 and 4).
 
   /** boiler sequence 1, third position; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -534,6 +534,14 @@ namespace ka {
   /** boiler sequence 2, fourth position; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model BoilerSequence2Fourth is Wolf.HcBoilerSequence2Fourth;
+
+  /** boiler sequence 1, fifth position; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model BoilerSequence1Fifth is Wolf.HcBoilerSequence1Fifth;
+
+  /** boiler sequence 2, fifth position; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model BoilerSequence2Fifth is Wolf.HcBoilerSequence2Fifth;
 
   /** reduced hot-water setpoint (parameter 573) */
   @ext(0x12, 0x8a, 0x02)
