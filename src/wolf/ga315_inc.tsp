@@ -439,7 +439,7 @@ namespace Ga315_inc {
   }
 
   // The signal sent to the pump, not a measured speed: P42 with the burner off, P43 with the burner on, 60 (P45)
-  // once, 0 once while the pump bit of AutomatOutputs was set.
+  // once, 0 once, 9 s before the pump bit of AutomatOutputs was read set.
   /** signal of the heating pump of the boiler automat, RAM 0xb3 */
   @inherit(memr)
   @ext(0xef, 0x01, 0xb3)

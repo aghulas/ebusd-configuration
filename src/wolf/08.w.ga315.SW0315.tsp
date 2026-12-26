@@ -88,8 +88,8 @@ namespace ga315 {
     DHWTemp: temp0s;
   }
 
-  // 32 beside I11 32 on the panel, one comparison, and 32 in a Status of the same burner run (evidence:
-  // wtc25a-sw0315-pump-and-load). The default page of the request is XRAM 0xff.
+  // 32 in burner runs, and I11 32 on the panel during one of them, at a time not recorded; never read at the same moment
+  // as Status (evidence: wtc25a-sw0315-pump-and-load). The default page of the request is XRAM 0xff.
   /** burner load of the boiler automat, XRAM 0xff07; Status Load */
   @auth("service")
   @inherit(memr)
