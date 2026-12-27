@@ -373,7 +373,7 @@ fault counters, numbers 32 to 23: foutentellers, nummers 32 tot 23
 fault counters, numbers 22 to 15: foutentellers, nummers 22 tot 15
 fault counters, numbers 14 to 11: foutentellers, nummers 14 tot 11
 "first answer byte: 0, or the number of bytes asked for when the data read 0": "eerste antwoordbyte: 0, of het aantal gevraagde bytes als de gegevens 0 lezen"
-hot water excess over its setpoint, as a temperature difference; which parameter it is is not established: warmwaterverhoging boven de gewenste waarde, als temperatuurverschil; welke parameter het is, is niet vastgesteld
+hot water excess over its setpoint, as a temperature difference (parameter 576): warmwaterverhoging boven de gewenste waarde, als temperatuurverschil (parameter 576)
 room setpoint in effect: actuele gewenste ruimtetemperatuur
 software version, major part: softwareversie, hoofddeel
 software version, minor part: softwareversie, subdeel

@@ -4142,7 +4142,7 @@ fault counters, numbers 14 to 11: Fehlerzähler, Nummern 14 bis 11
 "first answer byte: 0, or the number of bytes asked for when the data read 0": "erstes Antwortbyte: 0, oder die Anzahl der angefragten Bytes, wenn die Daten 0 lesen"
 "setback room temperature setpoint, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "Absenk Raumtemperatur (Sollwert), nur lesbar: beobachtet als Sollwert der Fernbedienstation 1, geschrieben über 35.w.fs1"
 "room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "Raumfrosttemperatur (Sollwert des Frostschutzes), nur lesbar: beobachtet als Sollwert der Fernbedienstation 1, geschrieben über 35.w.fs1"
-hot water excess over its setpoint, as a temperature difference; which parameter it is is not established: Warmwasser-Überhöhung über den Sollwert, als Differenztemperatur; welcher Parameter es ist, ist nicht ermittelt
+hot water excess over its setpoint, as a temperature difference (parameter 576): Warmwasser-Überhöhung über den Sollwert, als Differenztemperatur (Parameter 576)
 boiler of the cascade, by its letter: Brennwertgerät der Kaskade, nach seinem Buchstaben
 heating circuit type, read only: Heizkreistyp, nur lesbar
 "reduced periods: frost protection or setback (parameter 501), read only": "Absenkzeiten: Frostschutz oder Absenkung (Parameter 501), nur lesbar"

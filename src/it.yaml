@@ -367,7 +367,7 @@ fault counters, numbers 32 to 23: contatori guasti, numeri da 32 a 23
 fault counters, numbers 22 to 15: contatori guasti, numeri da 22 a 15
 fault counters, numbers 14 to 11: contatori guasti, numeri da 14 a 11
 "first answer byte: 0, or the number of bytes asked for when the data read 0": "primo byte di risposta: 0, o il numero di byte richiesti quando i dati letti valgono 0"
-hot water excess over its setpoint, as a temperature difference; which parameter it is is not established: sovratemperatura ACS rispetto al suo setpoint, come differenza di temperatura; non è accertato di quale parametro si tratti
+hot water excess over its setpoint, as a temperature difference (parameter 576): sovratemperatura ACS rispetto al suo setpoint, come differenza di temperatura (parametro 576)
 room setpoint in effect: setpoint ambiente in vigore
 software version, major part: versione software, parte principale
 software version, minor part: versione software, parte secondaria

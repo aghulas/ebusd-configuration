@@ -5033,7 +5033,8 @@ message = "LegionellaSolar"
 kind = "setting"
 menu = "dhw"
 label = { en = "Solar recovery during legionella protection", fr = "Récupération solaire pendant l'anti-légionelle", de = "Solarnutzung während des Legionellenschutzes", nl = "Zonnebenutting tijdens legionellenbescherming", pl = "Wykorzystanie solarne podczas ochrony przed legionellą", it = "Uso solare durante la protezione antilegionella" }
-evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings"]
+evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
@@ -5373,7 +5374,8 @@ renamed_from = "ka/DHWOperationMode"
 kind = "setting"
 menu = "dhw"
 label = { en = "Hot water loading priority", fr = "Priorité de la charge ECS", de = "Priorität Warmwasser-Ladung", nl = "Prioriteit warmwaterlading", pl = "Priorytet ładowania CWU", it = "Priorità carica ACS" }
-evidence = ["ka-reads"]
+evidence = ["ka-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -5382,7 +5384,8 @@ renamed_from = "ka/DHWExceeded"
 kind = "setting"
 menu = "dhw"
 label = { en = "Hot water excess", fr = "Surélévation de température ECS", de = "Warmwasser-Überhöhung", nl = "Warmwaterverhoging", pl = "Podwyższenie dla CWU", it = "Sovratemperatura ACS" }
-evidence = ["ka-reads"]
+evidence = ["ka-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -7928,7 +7931,8 @@ message = "ModulationDiffTemp"
 kind = "setting"
 menu = "cascade"
 label = { en = "Modulation differential", fr = "Différentiel de modulation", de = "Abregeldifferenz", nl = "Regeldifferentieel", pl = "Różnica modulacji", it = "Differenziale di modulazione" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8028,7 +8032,8 @@ message = "DeCoupleExcessTemp"
 kind = "setting"
 menu = "separator"
 label = { en = "De-couple excess", fr = "Surélévation casse-pression", de = "Weichenüberhöhung", nl = "Temperatuurverhoging evenwichtsfles", pl = "Podwyższenie dla sprzęgła", it = "Sovratemperatura separatore" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8054,7 +8059,8 @@ message = "CalorifierExcessTemp"
 kind = "setting"
 menu = "buffer"
 label = { en = "Buffer excess", fr = "Surélévation stock tampon", de = "Pufferüberhöhung", nl = "Temperatuurverhoging buffervat", pl = "Podwyższenie dla bufora", it = "Sovratemperatura accumulo" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8062,7 +8068,8 @@ message = "DHWSetbackTemp"
 kind = "setting"
 menu = "dhw"
 label = { en = "Reduced hot water setpoint", fr = "Consigne ECS réduite", de = "Absenk Warmwasser-Solltemperatur", nl = "Verlaagde gewenste warmwatertemperatuur", pl = "Obniżona zadana temperatura CWU", it = "Setpoint ACS ridotto" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", below = "DHWSetpoint" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8070,7 +8077,8 @@ message = "LegionellaStartTime"
 kind = "setting"
 menu = "dhw"
 label = { en = "Legionella start time", fr = "Heure anti-légionelle", de = "Legionellen Zeitpunkt", nl = "Legionellen tijdstip", pl = "Godzina ochrony przed legionellą", it = "Ora di inizio antilegionella" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8078,7 +8086,8 @@ message = "SummerTimeStartDay"
 kind = "setting"
 menu = "date"
 label = { en = "Summer time start, day", fr = "Début heure d'été, jour", de = "Sommerzeit Start, Tag", nl = "Zomertijd start, dag", pl = "Początek czasu letniego, dzień", it = "Inizio ora legale, giorno" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8086,7 +8095,8 @@ message = "SummerTimeStartMonth"
 kind = "setting"
 menu = "date"
 label = { en = "Summer time start, month", fr = "Début heure d'été, mois", de = "Sommerzeit Start, Monat", nl = "Zomertijd start, maand", pl = "Początek czasu letniego, miesiąc", it = "Inizio ora legale, mese" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8094,7 +8104,8 @@ message = "SummerTimeEndDay"
 kind = "setting"
 menu = "date"
 label = { en = "Summer time end, day", fr = "Fin heure d'été, jour", de = "Sommerzeit Ende, Tag", nl = "Zomertijd einde, dag", pl = "Koniec czasu letniego, dzień", it = "Fine ora legale, giorno" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8102,7 +8113,8 @@ message = "SummerTimeEndMonth"
 kind = "setting"
 menu = "date"
 label = { en = "Summer time end, month", fr = "Fin heure d'été, mois", de = "Sommerzeit Ende, Monat", nl = "Zomertijd einde, maand", pl = "Koniec czasu letniego, miesiąc", it = "Fine ora legale, mese" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
@@ -9967,7 +9979,8 @@ message = "DHWMaxTemp"
 kind = "setting"
 menu = "dhw"
 label = { en = "Hot water maximum", fr = "ECS maximum", de = "Warmwasser maximal", nl = "Warm water maximum", pl = "Maksimum CWU", it = "Massimo ACS" }
-evidence = ["ebusd-test-session-2026-12-18", "service-tool-pass-2026-12-20"]
+evidence = ["ebusd-test-session-2026-12-18", "service-tool-pass-2026-12-20", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", above = "DHWSetpoint" }
 
 [[entry]]
 circuits = ["ka"]
@@ -9975,7 +9988,8 @@ message = "DHWMaxLoad"
 kind = "setting"
 menu = "dhw"
 label = { en = "Maximum load for hot water", fr = "Charge max. ECS", de = "Maximale Last Warmwasser", nl = "Maximale belasting warm water", pl = "Maksymalne obciążenie dla CWU", it = "Carico massimo per ACS" }
-evidence = ["ebusd-test-session-2026-12-18", "service-tool-pass-2026-12-20"]
+evidence = ["ebusd-test-session-2026-12-18", "service-tool-pass-2026-12-20", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]

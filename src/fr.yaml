@@ -266,7 +266,7 @@ WCM-CPU software version (info value i44): version du logiciel WCM-CPU (valeur d
 WCM-CUI software version (info value i45): version du logiciel WCM-CUI (valeur d'information i45)
 "setback room temperature setpoint, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "consigne de température ambiante réduite, en lecture seule : vue comme la consigne de la commande à distance 1, écrite via 35.w.fs1"
 "room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "consigne de température ambiante hors-gel, en lecture seule : vue comme la consigne de la commande à distance 1, écrite via 35.w.fs1"
-"hot water excess over its setpoint, as a temperature difference; which parameter it is is not established": "surélévation de l'ECS au-dessus de sa consigne, en différence de température ; le paramètre correspondant n'est pas établi"
+"hot water excess over its setpoint, as a temperature difference (parameter 576)": "surélévation de l'ECS au-dessus de sa consigne, en différence de température (paramètre 576)"
 
 # boiler automat R5 memory, hypotheses h026 to h029 and the manufacturer settings
 hot-water demand of the boiler automat, RAM 0x21 bit 1; hypothesis, not established: demande d'eau chaude de l'automate de la chaudière, RAM 0x21 bit 1 ; hypothèse, non établie

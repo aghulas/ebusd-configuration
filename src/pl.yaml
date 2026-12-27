@@ -367,7 +367,7 @@ fault counters, numbers 32 to 23: liczniki usterek, numery od 32 do 23
 fault counters, numbers 22 to 15: liczniki usterek, numery od 22 do 15
 fault counters, numbers 14 to 11: liczniki usterek, numery od 14 do 11
 "first answer byte: 0, or the number of bytes asked for when the data read 0": "pierwszy bajt odpowiedzi: 0 lub liczba żądanych bajtów, gdy odczytane dane wynoszą 0"
-hot water excess over its setpoint, as a temperature difference; which parameter it is is not established: podwyższenie CWU ponad jej wartość zadaną, jako różnica temperatur; nie ustalono, który to parametr
+hot water excess over its setpoint, as a temperature difference (parameter 576): podwyższenie CWU ponad jej wartość zadaną, jako różnica temperatur (parametr 576)
 room setpoint in effect: obowiązująca zadana temperatura pomieszczenia
 software version, major part: wersja oprogramowania, część główna
 software version, minor part: wersja oprogramowania, część podrzędna
