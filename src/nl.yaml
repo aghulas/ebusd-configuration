@@ -168,7 +168,7 @@ day of the start of summer time (parameter 593): dag van de start van de zomerti
 de-couple excess over the system setpoint (parameter 551): temperatuurverhoging evenwichtsfles boven de gewenste systeemtemperatuur (parameter 551)
 de-couple maximum temperature (parameter 553): maximale vertrektemperatuur aan voeler B22 (parameter 553)
 heating circuit type: stookkringtype
-heating circuit type, read only: stookkringtype, alleen leesbaar
+"heating circuit type, read only; after a change, check the maximum flow temperature": "stookkringtype, alleen leesbaar; na een wijziging de maximale vertrektemperatuur controleren"
 "reduced periods: frost protection or setback (parameter 501)": "verlaagde perioden: vorstbeveiliging of verlaagd (parameter 501)"
 "building construction, heavy or light (parameter 504)": "bouwwijze, zwaar of licht (parameter 504)"
 "temperature level of the reduced periods of a heating circuit (same list as the holiday level)": "temperatuurniveau van de verlaagde perioden van een stookkring (dezelfde lijst als het vakantieniveau)"

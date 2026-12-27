@@ -628,7 +628,7 @@ fault history slot 6: mémoire de défauts, emplacement 6
 "de-couple excess over the system setpoint (parameter 551)": "surélévation de la bouteille casse-pression par rapport à la consigne du système (paramètre 551)"
 "de-couple maximum temperature (parameter 553)": "température maximale de la bouteille casse-pression (paramètre 553)"
 "heating circuit type": "type de circuit de chauffage"
-"heating circuit type, read only": "type de circuit de chauffage, en lecture seule"
+"heating circuit type, read only; after a change, check the maximum flow temperature": "type de circuit de chauffage, en lecture seule ; après un changement, vérifier la température de départ maximale"
 "reduced periods: frost protection or setback (parameter 501)": "périodes réduites : hors-gel ou réduit (paramètre 501)"
 "building construction, heavy or light (parameter 504)": "type de construction, lourde ou légère (paramètre 504)"
 "temperature level of the reduced periods of a heating circuit (same list as the holiday level)": "niveau de température des périodes réduites d'un circuit de chauffage (même liste que le niveau pendant les vacances)"

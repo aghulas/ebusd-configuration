@@ -4145,7 +4145,7 @@ fault counters, numbers 14 to 11: Fehlerzähler, Nummern 14 bis 11
 "room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "Raumfrosttemperatur (Sollwert des Frostschutzes), nur lesbar: beobachtet als Sollwert der Fernbedienstation 1, geschrieben über 35.w.fs1"
 hot water excess over its setpoint, as a temperature difference (parameter 576): Warmwasser-Überhöhung über den Sollwert, als Differenztemperatur (Parameter 576)
 boiler of the cascade, by its letter: Brennwertgerät der Kaskade, nach seinem Buchstaben
-heating circuit type, read only: Heizkreistyp, nur lesbar
+"heating circuit type, read only; after a change, check the maximum flow temperature": "Heizkreistyp, nur lesbar; nach einer Änderung die maximale Vorlauftemperatur prüfen"
 "reduced periods: frost protection or setback (parameter 501)": "Absenkzeiten: Frostschutz oder Absenkung (Parameter 501)"
 "building construction, heavy or light (parameter 504)": "Bauweise, schwer oder leicht (Parameter 504)"
 "temperature level of the reduced periods of a heating circuit (same list as the holiday level)": "Temperaturniveau der Absenkzeiten eines Heizkreises (dieselbe Liste wie das Urlaubsniveau)"

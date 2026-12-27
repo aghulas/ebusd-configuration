@@ -166,7 +166,7 @@ day of the start of summer time (parameter 593): giorno dell'inizio dell'ora leg
 de-couple excess over the system setpoint (parameter 551): sovratemperatura del separatore rispetto al setpoint di impianto (parametro 551)
 de-couple maximum temperature (parameter 553): temperatura massima del separatore (parametro 553)
 heating circuit type: tipo di circuito di riscaldamento
-heating circuit type, read only: tipo di circuito di riscaldamento, sola lettura
+"heating circuit type, read only; after a change, check the maximum flow temperature": "tipo di circuito di riscaldamento, sola lettura; dopo una modifica controllare la temperatura di mandata massima"
 "reduced periods: frost protection or setback (parameter 501)": "periodi ridotti: protezione antigelo o funzionamento ridotto (parametro 501)"
 building construction, heavy or light (parameter 504): tipo di costruzione dell'edificio, pesante o leggera (parametro 504)
 temperature level of the reduced periods of a heating circuit (same list as the holiday level): livello di temperatura dei periodi ridotti di un circuito di riscaldamento (stessa lista del livello vacanze)

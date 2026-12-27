@@ -279,7 +279,7 @@ namespace Room_inc {
   @Ebus.example("value 9.2", "50 22 5a 1a 0a", "5c 00")
   model OutsideMixedTemp is Wolf.OutsideMixedTemp;
 
-  /** heating circuit type, read only */
+  /** heating circuit type, read only; after a change, check the maximum flow temperature */
   @Ebus.example("value Radiator60", "50 22 19 73 09", "02 00")
   @Ebus.example("value Radiator70", "50 22 19 73 09", "03 00")
   model HeatingCircuitType is Wolf.HeatingCircuitType;

@@ -287,7 +287,11 @@ model RoomSetpointTemp is CrcRead<otemp10>;
 model OutsideMixedTemp is CrcRead<otemp10>;
 
 // Parameter 313 / 314 of the room unit; values 2 and 3 read, the others in the order of the
-// manual's list.
+// manual's list. The type limits the range of the maximum flow temperature: 50 at most for the two floor
+// types (83277504 p. 48). On a simulated bus the vendor tool lowered that setting (register 40) to 50.0 when a
+// floor type was chosen, wrote the type and then the temperature, and did not raise it on the way back.
+// Whether a unit that gets the type alone does so by itself is not known (evidence
+// vendor-tool-simulated-settings-2026-12-27).
 /** heating circuit type */
 @ext(0x19, 0x73, 0x09)
 model HeatingCircuitType is CrcRead<circuitType>;
@@ -459,6 +463,9 @@ model SolarSetpointReduction is CrcRead<excess10>;
 @ext(0x91, 0x0f, 0x01)
 model RoomInfluenceP is CrcRead<SIN>;
 
+// The module acknowledged a write of this register alone and kept its value (evidence write-tests-2026-12-27).
+// The vendor tool writes it to the room unit first, then to the module (evidence
+// vendor-tool-simulated-settings-2026-12-27, a simulated remote control with a module).
 /** adaptation of the heating curve (register 277) */
 @ext(0xc1, 0x15, 0x01)
 model Adaptation is CrcRead<onoff16>;

@@ -166,7 +166,7 @@ day of the start of summer time (parameter 593): dzień początku czasu letniego
 de-couple excess over the system setpoint (parameter 551): podwyższenie dla sprzęgła ponad wartość zadaną instalacji (parametr 551)
 de-couple maximum temperature (parameter 553): maksymalna temperatura sprzęgła (parametr 553)
 heating circuit type: typ obiegu grzewczego
-heating circuit type, read only: typ obiegu grzewczego, tylko do odczytu
+"heating circuit type, read only; after a change, check the maximum flow temperature": "typ obiegu grzewczego, tylko do odczytu; po zmianie sprawdzić maksymalną temperaturę zasilania"
 "reduced periods: frost protection or setback (parameter 501)": "okresy obniżone: ochrona przed zamarzaniem lub obniżenie (parametr 501)"
 building construction, heavy or light (parameter 504): konstrukcja budynku, ciężka lub lekka (parametr 504)
 temperature level of the reduced periods of a heating circuit (same list as the holiday level): poziom temperatury okresów obniżonych obiegu grzewczego (ta sama lista co poziom urlopowy)

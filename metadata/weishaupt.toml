@@ -8281,7 +8281,7 @@ message = "HeatingCircuitType"
 kind = "setting"
 menu = "control"
 label = { en = "Heating circuit type", fr = "Type de circuit de chauffage", de = "Heizkreistyp", nl = "Stookkringtype", pl = "Typ obiegu grzewczego", it = "Tipo di circuito di riscaldamento" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27"]
 
 # Parameters 501 and 504 of the room unit (registers 306 and 296), read only: the register of
 # each parameter from the vendor service tool's code (evidence/room-unit-reduced-operation-
@@ -9741,7 +9741,7 @@ message = "HeatingCircuitType"
 kind = "setting"
 menu = "control"
 label = { en = "Heating circuit type", fr = "Type de circuit de chauffage", de = "Heizkreistyp", nl = "Stookkringtype", pl = "Typ obiegu grzewczego", it = "Tipo di circuito di riscaldamento" }
-evidence = ["survey-reads", "larger-cascades"]
+evidence = ["survey-reads", "larger-cascades", "vendor-tool-simulated-settings-2026-12-27"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
