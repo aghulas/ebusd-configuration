@@ -97,7 +97,9 @@ namespace ka {
   // Level NOT_YET_CONFIRMED: hidden from a client without that level.
 
   // Raw 11 is shown as "Automatic" by the vendor's service tool on this device, and 0, 1, 5, 11
-  // and 20 as service, standby, summer, automatic and standby WTC on its simulator. Read only.
+  // and 20 as service, standby, summer, automatic and standby WTC on its simulator. A real manager took
+  // 5 and 11; with 5 the setpoints of the three heating circuits read 5.0 (evidence write-tests-3-2026-12-27).
+  // Read only.
   /** operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode */
   @Ebus.example("value HeatingProgram1", "50 22 09 12 01", "0b 00")
   model OperatingMode is Wolf.OperatingMode;

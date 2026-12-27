@@ -289,9 +289,11 @@ model OutsideMixedTemp is CrcRead<otemp10>;
 // Parameter 313 / 314 of the room unit; values 2, 3 and 5 read, the others in the order of the
 // manual's list. The type limits the range of the maximum flow temperature: 50 at most for the two floor
 // types (83277504 p. 48). On a simulated bus the vendor tool lowered that setting (register 40) to 50.0 when a
-// floor type was chosen, wrote the type and then the temperature, and did not raise it on the way back.
-// Whether a unit that gets the type alone does so by itself is not known (evidence
+// floor type was chosen, wrote the type and then the temperature, and did not raise it on the way back (evidence
 // vendor-tool-simulated-settings-2026-12-27).
+// Three real circuits got the type alone, 5 and then their own 2 or 3 again: afterwards the slope (register 270)
+// read the factory value of the restored type, and on one circuit register 40 had gone from 75.0 to 65.0 (evidence
+// write-tests-3-2026-12-27). Which of the two writes did it was not read; a floor type was not tried on a unit.
 /** heating circuit type */
 @ext(0x19, 0x73, 0x09)
 model HeatingCircuitType is CrcRead<circuitType>;
