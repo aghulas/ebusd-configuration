@@ -7885,7 +7885,7 @@ circuits = ["fs1", "fs2", "fs3"]
 message = "CirculationRequest"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Circulation request", fr = "Demande de circulation", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo" }
+label = { en = "Circulation request", fr = "Demande de bouclage", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo" }
 alternate = { message = "PowerDemand", field = "ukn2", part = "whole" }
 evidence = ["ww-push-room-unit"]
 
@@ -9327,7 +9327,7 @@ circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "CirculationRequest"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Circulation request", fr = "Demande de circulation", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo" }
+label = { en = "Circulation request", fr = "Demande de bouclage", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo" }
 alternate = { message = "PowerDemand", field = "ukn2", part = "whole" }
 evidence = ["ww-push-room-unit", "larger-cascades"]
 
