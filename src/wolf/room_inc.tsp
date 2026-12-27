@@ -122,10 +122,10 @@ namespace Room_level_inc {
 }
 
 // Hot-water settings whose coding was shown by the vendor tool on the simulator, for the circuits whose room
-// unit answered these registers (35, 75, f5). Read only.
+// unit answered these registers (35, 75, f5). Read side.
 namespace Room_read_inc {
   // Both states shown and written by the vendor tool on the simulator, 0 answered by real devices
-  // (evidence legionella-solar-circulation-2026-12-25). Read only.
+  // (evidence legionella-solar-circulation-2026-12-25), 1 after a write (write-tests-2-2026-12-27).
   /** solar recovery during the legionella protection */
   model LegionellaSolar is Wolf.LegionellaSolar;
 
@@ -136,7 +136,7 @@ namespace Room_read_inc {
   model DHWSwitchDiff is Wolf.UnitDHWSwitchDiff;
 
   // Quarter hours since midnight, as the system manager's register of the same number (evidence
-  // legionella-start-time-room-units). Read only.
+  // legionella-start-time-room-units).
   /** start time of the legionella protection (P607), in quarter hours since midnight */
   @ext(0xd5, 0xf4, 0xfd)
   @inherit(crcr)
@@ -288,8 +288,8 @@ namespace Room_inc {
   @Ebus.example("value 26", "50 22 a1 9a 01", "1a 00")
   model VersionMinor is Wolf.UnitVersionMinor;
 
-  // Hot-water settings as the room unit stores them, read only; the system manager prepares
-  // the hot water on this installation, its values are the ones in use.
+  // Hot-water settings as the room unit stores them; the system manager prepares the hot water on
+  // this installation, its values are the ones in use. Written through the parts at the end of this file.
 
   /** priority of the hot water loading over the heating circuit */
   @Ebus.example("value Parallel", "50 22 d8 23 00", "02 00")
@@ -507,6 +507,9 @@ namespace Room_plain_inc {
   // Without a period the vendor service tool writes 0 to all six registers: the read line takes 0,
   // which ebusd refused as out of range; the write line keeps 1 to 31 and 1 to 12. Both fields
   // are named "value" in the CSV.
+  // A unit takes 0 for the day and the year, not for the month: it acknowledges and keeps the old
+  // month (evidence write-tests-2-2026-12-27). To clear a period, write 0 to the two years: that is
+  // also what is left after the operating mode was set to Standby and back.
 
   /** day of the month on which the holiday period starts */
   @wcrc(0x1b, 0x01)
@@ -3038,11 +3041,14 @@ namespace Room_own_write_inc {
   model CircProgramSun3 is Wolf.SwitchTimesWrite;
 }
 
-// Write side of settings tested on the room unit of circuit 1 only (evidence write-tests-2026-12-27); the read side is in
-// the parts above, without a range: ebusd refuses a write outside it, and the read still shows whatever the unit holds.
-namespace Room_first_write_inc {
-  // The choices of the panel (83277704 p. 16), not the BoilerStandby of the read list.
-  /** operating mode */
+// Write side of settings tested on the room units of circuits 1 and 3 (evidence write-tests-2026-12-27 and
+// write-tests-2-2026-12-27); the read side is in the parts above, without a range: ebusd refuses a write outside it, and the
+// read still shows whatever the unit holds. Not for the address of circuit 2 (75): there the unit answers most of them from the
+// store of circuit 1.
+namespace Room_setting_write_inc {
+  // The choices of the panel (83277704 p. 16), not the BoilerStandby of the read list. After Standby and back, the unit held 0
+  // in both years of its holiday period, day and month kept: the period is gone (evidence write-tests-2-2026-12-27, no. 53).
+  /** operating mode; after Standby and back the years of the holiday dates are 0 */
   @wcrc(0x12, 0x01)
   @inherit(crcw)
   model OperatingMode {
@@ -3109,5 +3115,89 @@ namespace Room_first_write_inc {
   @inherit(crcwi)
   model BuildingConstruction {
     value: buildingConstruction;
+  }
+
+  /** circulation pump during the legionella protection of a room unit */
+  @wcrc(0xf3, 0x13)
+  @inherit(crcwi)
+  model CircWithLegionella {
+    value: onoff16;
+  }
+
+  // Off and the seven days. The panel and the vendor form also offer "daily" (83277504 p. 89), whose number no unit has shown.
+  /** day of the legionella protection */
+  @wcrc(0x01, 0x01)
+  @inherit(crcwi)
+  model DHWLegionellaDay {
+    value: legionellaDay;
+  }
+
+  // 0:30 to 20:00 minutes in steps of 15 s, from the manual (83277504 p. 94) and the list of the vendor form. The system
+  // manager's own setting of this name starts at 180 and goes by whole minutes.
+  /** running time of the circulation pump during the legionella protection and at the start of a hot-water push */
+  @wcrc(0xb1, 0x09)
+  @inherit(crcwi)
+  model LegionellaCirculationTime {
+    @minValue(30)
+    @maxValue(1200)
+    @step(15)
+    value: seconds16;
+  }
+
+  // The reduced hot-water setpoint to 80.0, as in the vendor form; the manual prints 40.0 to 80.0 (83277504 p. 91).
+  /** hot water setpoint of the legionella protection */
+  @wcrc(0x87, 0x05)
+  @inherit(crcwi)
+  model LegionellaSetpoint {
+    @minValue(8)
+    @maxValue(80)
+    @step(0.5)
+    value: otemp10;
+  }
+
+  // P153 and P154. Written: 1 to 31; the empty first entry of the vendor form (0) is not. On the panel these are on the user level, but
+  // only of the unit that sends the time to the others (83277704 p. 40); written at the level install, as on the system manager.
+  /** day of the start of summer time */
+  @wcrc(0xde, 0xfd)
+  @inherit(crcwi)
+  model SummerTimeStartDay {
+    @minValue(1)
+    @maxValue(31)
+    value: SIN;
+  }
+
+  /** month of the start of summer time */
+  @wcrc(0xdf, 0xfd)
+  @inherit(crcwi)
+  model SummerTimeStartMonth {
+    value: month;
+  }
+
+  // As the day of the start.
+  /** day of the end of summer time */
+  @wcrc(0xe0, 0xfd)
+  @inherit(crcwi)
+  model SummerTimeEndDay {
+    @minValue(1)
+    @maxValue(31)
+    value: SIN;
+  }
+
+  /** month of the end of summer time */
+  @wcrc(0xe1, 0xfd)
+  @inherit(crcwi)
+  model SummerTimeEndMonth {
+    value: month;
+  }
+}
+
+// Written on the addresses of circuits 1, 2 and 3 (evidence write-tests-2-2026-12-27): each keeps its own value, 35 and 75 too.
+namespace Room_loading_write_inc {
+  // The three choices of the panel (83277504 p. 59), which hides the setting for a direct circuit.
+  /** priority of the hot water loading over the heating circuit */
+  @wcrc(0x23, 0x00)
+  @inherit(crcwi)
+  model DHWLoadingPriority {
+    value: DHWOperation;
   }
 }

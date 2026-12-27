@@ -25,7 +25,8 @@
 #           The settings the panel shows only on its installer level are regulation, and their
 #           write line carries the ebusd level "install" (the system manager's hot-water
 #           setpoint 572 among them); so do NormalSupplyTemp and SetbackSupplyTemp of em2 and em3,
-#           which settings of that level bound.
+#           which settings of that level bound, and the summer-time dates of fs1 and fs3, as on
+#           ka.
 # evidence  records under evidence/ of the workbench repository.
 #
 # [days] names the weekdays for the labels of the program slots and of the weekday value
@@ -5002,12 +5003,22 @@ evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs2", "fs3"]
+circuits = ["fs3"]
 message = "LegionellaSolar"
 kind = "setting"
 menu = "settings"
 label = { en = "Solar recovery during legionella protection", fr = "Récupération solaire pendant l'anti-légionelle", de = "Solarnutzung während des Legionellenschutzes", nl = "Zonnebenutting tijdens legionellenbescherming", pl = "Wykorzystanie solarne podczas ochrony przed legionellą", it = "Uso solare durante la protezione antilegionella" }
-evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings", "no-value-registers"]
+evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings", "no-value-registers", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2"]
+message = "LegionellaSolar"
+kind = "setting"
+menu = "settings"
+label = { en = "Solar recovery during legionella protection", fr = "Récupération solaire pendant l'anti-légionelle", de = "Solarnutzung während des Legionellenschutzes", nl = "Zonnebenutting tijdens legionellenbescherming", pl = "Wykorzystanie solarne podczas ochrony przed legionellą", it = "Uso solare durante la protezione antilegionella" }
+shared_with = "fs1/{name}"
+evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings", "no-value-registers", "room-units-shared-store", "write-tests-2-2026-12-27"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
@@ -5020,12 +5031,22 @@ hypothesis = "h543"
 evidence = ["confirmed-hypotheses-bus-answers-2026-12-25", "larger-cascades"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "CircWithLegionella"
 kind = "setting"
 menu = "settings"
 label = { en = "Circulation during legionella protection", fr = "Circulation ECS pendant la fonction anti-légionelle", de = "Zirkulation während der Legionellenschutzfunktion", nl = "Circulatie tijdens de legionellenbeschermingsfunctie", pl = "Cyrkulacja podczas ochrony przed legionellą", it = "Ricircolo durante la protezione antilegionella" }
-evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings", "no-value-registers"]
+evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings", "no-value-registers", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2"]
+message = "CircWithLegionella"
+kind = "setting"
+menu = "settings"
+label = { en = "Circulation during legionella protection", fr = "Circulation ECS pendant la fonction anti-légionelle", de = "Zirkulation während der Legionellenschutzfunktion", nl = "Circulatie tijdens de legionellenbeschermingsfunctie", pl = "Cyrkulacja podczas ochrony przed legionellą", it = "Ricircolo durante la protezione antilegionella" }
+shared_with = "fs1/{name}"
+evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings", "no-value-registers", "room-units-shared-store", "write-tests-2-2026-12-27"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
@@ -7901,7 +7922,16 @@ evidence = ["legionella-start-time-room-units", "register-survey-findings", "wri
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs2", "fs3"]
+circuits = ["fs3"]
+message = "LegionellaStartTime"
+kind = "setting"
+menu = "settings"
+label = { en = "Legionella start time", fr = "Heure anti-légionelle", de = "Legionellen Zeitpunkt", nl = "Legionellen tijdstip", pl = "Godzina ochrony przed legionellą", it = "Ora di inizio antilegionella" }
+evidence = ["legionella-start-time-room-units", "register-survey-findings", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2"]
 message = "LegionellaStartTime"
 kind = "setting"
 menu = "settings"
@@ -8269,7 +8299,8 @@ message = "ReducedOperation"
 kind = "setting"
 menu = "control"
 label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Absenkart", nl = "Verlaagde werking", pl = "Tryb obniżenia", it = "Funzionamento ridotto" }
-evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18"]
+evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1"]
@@ -8286,7 +8317,8 @@ message = "BuildingConstruction"
 kind = "setting"
 menu = "control"
 label = { en = "Building construction", fr = "Type de construction", de = "Bauweise", nl = "Bouwwijze", pl = "Konstrukcja budynku", it = "Tipo di costruzione" }
-evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "raw-probe-2026-12-16"]
+evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "raw-probe-2026-12-16", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 # Program selector 12 01 (register 274): read only; value list from the vendor's gateway manual,
 # its tie to this register shown for the value 11 only (evidence/operating-mode.md). The value is
@@ -8310,7 +8342,7 @@ evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29",
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["em3"]
+circuits = ["fs3", "em3"]
 message = "OperatingMode"
 kind = "setting"
 menu = "settings"
@@ -8319,7 +8351,7 @@ evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29",
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs2", "fs3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs2", "em4", "em5", "em6", "em7", "em8"]
 message = "OperatingMode"
 kind = "setting"
 menu = "settings"
@@ -8349,7 +8381,8 @@ message = "DHWLoadingPriority"
 kind = "setting"
 menu = "settings"
 label = { en = "Hot water priority (stored)", fr = "Priorité ECS (mémorisée)", de = "Priorität Warmwasser (gespeichert)", nl = "Prioriteit warm water (opgeslagen)", pl = "Priorytet CWU (zapisany)", it = "Priorità ACS (memorizzata)" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["fs1"]
@@ -8361,7 +8394,16 @@ evidence = ["survey-reads", "write-tests-2026-12-27"]
 write = { source = "ff", risk = "regulation", proof = "change-observed", below = "DHWSetpoint" }
 
 [[entry]]
-circuits = ["fs2", "fs3"]
+circuits = ["fs3"]
+message = "DHWSetbackTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Reduced hot water setpoint (stored)", fr = "Consigne ECS réduite (mémorisée)", de = "Absenk Warmwasser-Solltemperatur (gespeichert)", nl = "Verlaagde gewenste warmwatertemperatuur (opgeslagen)", pl = "Obniżona zadana temperatura CWU (zapisana)", it = "Setpoint ACS ridotto (memorizzato)" }
+evidence = ["survey-reads", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", below = "DHWSetpoint" }
+
+[[entry]]
+circuits = ["fs2"]
 message = "DHWSetbackTemp"
 kind = "setting"
 menu = "settings"
@@ -8378,7 +8420,16 @@ evidence = ["survey-reads", "write-tests-2026-12-27"]
 write = { source = "ff", risk = "regulation", proof = "change-observed", above = "DHWSetbackTemp" }
 
 [[entry]]
-circuits = ["fs2", "fs3"]
+circuits = ["fs3"]
+message = "DHWMaxTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Maximum hot water temperature (stored)", fr = "Température ECS maximale (mémorisée)", de = "Maximale Warmwassertemperatur (gespeichert)", nl = "Maximale warmwatertemperatuur (opgeslagen)", pl = "Maksymalna temperatura CWU (zapisana)", it = "Temperatura ACS massima (memorizzata)" }
+evidence = ["survey-reads", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", above = "DHWSetbackTemp" }
+
+[[entry]]
+circuits = ["fs2"]
 message = "DHWMaxTemp"
 kind = "setting"
 menu = "settings"
@@ -8386,20 +8437,40 @@ label = { en = "Maximum hot water temperature (stored)", fr = "Température ECS 
 evidence = ["survey-reads"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "DHWLegionellaDay"
 kind = "setting"
 menu = "settings"
 label = { en = "Legionella day (stored)", fr = "Jour anti-légionelle (mémorisé)", de = "Legionellenschutz, Wochentag (gespeichert)", nl = "Legionellenbescherming, weekdag (opgeslagen)", pl = "Dzień ochrony przed legionellą (zapisany)", it = "Giorno antilegionella (memorizzato)" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs2"]
+message = "DHWLegionellaDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Legionella day (stored)", fr = "Jour anti-légionelle (mémorisé)", de = "Legionellenschutz, Wochentag (gespeichert)", nl = "Legionellenbescherming, weekdag (opgeslagen)", pl = "Dzień ochrony przed legionellą (zapisany)", it = "Giorno antilegionella (memorizzato)" }
+shared_with = "fs1/{name}"
+evidence = ["survey-reads", "room-units-shared-store", "write-tests-2-2026-12-27"]
+
+[[entry]]
+circuits = ["fs1", "fs3"]
 message = "LegionellaCirculationTime"
 kind = "setting"
 menu = "settings"
 label = { en = "Circulation run time, legionella protection and hot-water push (stored)", fr = "Durée de circulation ECS, anti-légionelle et charge rapide (mémorisée)", de = "Laufzeit Zirkulation, Legionellenschutz und Warmwasser-Push (gespeichert)", nl = "Looptijd circulatie, legionellenbescherming en warmwater-push (opgeslagen)", pl = "Czas cyrkulacji, ochrona przed legionellą i szybkie ładowanie CWU (zapisany)", it = "Tempo di ricircolo, antilegionella e carica rapida ACS (memorizzato)" }
-evidence = ["survey-reads", "ww-push-room-unit"]
+evidence = ["survey-reads", "ww-push-room-unit", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2"]
+message = "LegionellaCirculationTime"
+kind = "setting"
+menu = "settings"
+label = { en = "Circulation run time, legionella protection and hot-water push (stored)", fr = "Durée de circulation ECS, anti-légionelle et charge rapide (mémorisée)", de = "Laufzeit Zirkulation, Legionellenschutz und Warmwasser-Push (gespeichert)", nl = "Looptijd circulatie, legionellenbescherming en warmwater-push (opgeslagen)", pl = "Czas cyrkulacji, ochrona przed legionellą i szybkie ładowanie CWU (zapisany)", it = "Tempo di ricircolo, antilegionella e carica rapida ACS (memorizzato)" }
+shared_with = "fs1/{name}"
+evidence = ["survey-reads", "ww-push-room-unit", "room-units-shared-store", "write-tests-2-2026-12-27"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
@@ -8509,44 +8580,94 @@ evidence = ["survey-reads", "larger-cascades"]
 
 # Third group of survey reads (approved 2026-11-19).
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "LegionellaSetpoint"
 kind = "setting"
 menu = "settings"
 label = { en = "Legionella setpoint (stored)", fr = "Consigne anti-légionelle (mémorisée)", de = "Antilegionellen Solltemperatur (gespeichert)", nl = "Gewenste antilegionellen-temperatuur (opgeslagen)", pl = "Zadana temperatura ochrony przed legionellą (zapisana)", it = "Setpoint antilegionella (memorizzato)" }
-evidence = ["survey-reads", "no-value-registers"]
+evidence = ["survey-reads", "no-value-registers", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", above = "DHWSetbackTemp" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs2"]
+message = "LegionellaSetpoint"
+kind = "setting"
+menu = "settings"
+label = { en = "Legionella setpoint (stored)", fr = "Consigne anti-légionelle (mémorisée)", de = "Antilegionellen Solltemperatur (gespeichert)", nl = "Gewenste antilegionellen-temperatuur (opgeslagen)", pl = "Zadana temperatura ochrony przed legionellą (zapisana)", it = "Setpoint antilegionella (memorizzato)" }
+shared_with = "fs1/{name}"
+evidence = ["survey-reads", "no-value-registers", "room-units-shared-store", "write-tests-2-2026-12-27"]
+
+[[entry]]
+circuits = ["fs1", "fs3"]
 message = "SummerTimeStartDay"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer time start, day", fr = "Début heure d'été, jour", de = "Sommerzeit Start, Tag", nl = "Zomertijd start, dag", pl = "Początek czasu letniego, dzień", it = "Inizio ora legale, giorno" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs2"]
+message = "SummerTimeStartDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer time start, day", fr = "Début heure d'été, jour", de = "Sommerzeit Start, Tag", nl = "Zomertijd start, dag", pl = "Początek czasu letniego, dzień", it = "Inizio ora legale, giorno" }
+shared_with = "fs1/{name}"
+evidence = ["survey-reads", "room-units-shared-store", "write-tests-2-2026-12-27"]
+
+[[entry]]
+circuits = ["fs1", "fs3"]
 message = "SummerTimeStartMonth"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer time start, month", fr = "Début heure d'été, mois", de = "Sommerzeit Start, Monat", nl = "Zomertijd start, maand", pl = "Początek czasu letniego, miesiąc", it = "Inizio ora legale, mese" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs2"]
+message = "SummerTimeStartMonth"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer time start, month", fr = "Début heure d'été, mois", de = "Sommerzeit Start, Monat", nl = "Zomertijd start, maand", pl = "Początek czasu letniego, miesiąc", it = "Inizio ora legale, mese" }
+shared_with = "fs1/{name}"
+evidence = ["survey-reads", "room-units-shared-store", "write-tests-2-2026-12-27"]
+
+[[entry]]
+circuits = ["fs1", "fs3"]
 message = "SummerTimeEndDay"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer time end, day", fr = "Fin heure d'été, jour", de = "Sommerzeit Ende, Tag", nl = "Zomertijd einde, dag", pl = "Koniec czasu letniego, dzień", it = "Fine ora legale, giorno" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs2"]
+message = "SummerTimeEndDay"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer time end, day", fr = "Fin heure d'été, jour", de = "Sommerzeit Ende, Tag", nl = "Zomertijd einde, dag", pl = "Koniec czasu letniego, dzień", it = "Fine ora legale, giorno" }
+shared_with = "fs1/{name}"
+evidence = ["survey-reads", "room-units-shared-store", "write-tests-2-2026-12-27"]
+
+[[entry]]
+circuits = ["fs1", "fs3"]
 message = "SummerTimeEndMonth"
 kind = "setting"
 menu = "settings"
 label = { en = "Summer time end, month", fr = "Fin heure d'été, mois", de = "Sommerzeit Ende, Monat", nl = "Zomertijd einde, maand", pl = "Koniec czasu letniego, miesiąc", it = "Fine ora legale, mese" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2"]
+message = "SummerTimeEndMonth"
+kind = "setting"
+menu = "settings"
+label = { en = "Summer time end, month", fr = "Fin heure d'été, mois", de = "Sommerzeit Ende, Monat", nl = "Zomertijd einde, maand", pl = "Koniec czasu letniego, miesiąc", it = "Fine ora legale, mese" }
+shared_with = "fs1/{name}"
+evidence = ["survey-reads", "room-units-shared-store", "write-tests-2-2026-12-27"]
 
 # Clock of the room unit, registers 290 to 294, read only (raw probe of 2026-12-01); the day of
 # the week, register 289, on the room unit of circuits 1 and 2 only (raw probe of 2026-12-16).
@@ -8752,12 +8873,22 @@ evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-1
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs2", "fs3"]
+circuits = ["fs3"]
 message = "WTCDelay"
 kind = "setting"
 menu = "settings"
 label = { en = "Boiler delay", fr = "Temporisation chaudière", de = "Verzögerung Kessel", nl = "Vertraging ketel", pl = "Opóźnienie kotła", it = "Ritardo caldaia" }
-evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18"]
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "write-tests-2-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2"]
+message = "WTCDelay"
+kind = "setting"
+menu = "settings"
+label = { en = "Boiler delay", fr = "Temporisation chaudière", de = "Verzögerung Kessel", nl = "Vertraging ketel", pl = "Opóźnienie kotła", it = "Ritardo caldaia" }
+shared_with = "fs1/{name}"
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "room-units-shared-store", "write-tests-2-2026-12-27"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]

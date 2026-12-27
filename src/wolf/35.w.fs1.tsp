@@ -22,7 +22,8 @@ namespace fs1 {
     Room_own_inc,
     Room_write_inc,
     Room_own_write_inc,
-    Room_first_write_inc,
+    Room_setting_write_inc,
+    Room_loading_write_inc,
   }
 
   /** parts of a remote control WCM-FB, which answers hardware 0 */

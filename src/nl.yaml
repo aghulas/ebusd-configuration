@@ -25,6 +25,7 @@ outside temperature below which the frost protection starts; 1.0 = off: "vorstgr
 steepness of the heating curve: steilheid van de stookcurve
 lead time of the optimised switch-on, in minutes (steps of 15); 0 = off: voorprogrammering van de aanschakeloptimalisatie, in minuten (per 15); 0 = uit
 operating mode: werkingsstand
+"operating mode; after Standby and back the years of the holiday dates are 0": "werkingsstand; na Standby en terug staan de jaren van de vakantiedata op 0"
 "operating mode; in the answer of the system manager, the number of a boiler's fault or warning while it is pending (57 seen)": "werkingsstand; in het antwoord van de cascademanager het nummer van de storing of waarschuwing van een ketel zolang die actief is (57 gezien)"
 flow temperature of the heating circuit: vertrektemperatuur van de stookkring
 flow setpoint of the heating circuit: gewenste vertrektemperatuur van de stookkring

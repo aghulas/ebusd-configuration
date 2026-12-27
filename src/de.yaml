@@ -3888,6 +3888,7 @@ outside temperature below which the frost protection starts; 1.0 = off: "Frostgr
 "outside temperature of the summer / winter changeover; -40.0 = off": "Außentemperatur der Sommer/Winter Umschaltung; -40.0 = aus"
 steepness of the heating curve: Steilheit der Heizkennlinie
 operating mode: Betriebsart
+"operating mode; after Standby and back the years of the holiday dates are 0": "Betriebsart; nach Standby und zurück stehen die Jahre der Urlaubsdaten auf 0"
 "operating mode; in the answer of the system manager, the number of a boiler's fault or warning while it is pending (57 seen)": "Betriebsart; in der Antwort des Kaskadenmanagers die Nummer der Störung oder Warnung eines Kessels, solange sie ansteht (57 gesehen)"
 flow temperature of the heating circuit: Vorlauftemperatur des Heizkreises
 flow setpoint of the heating circuit: Vorlaufsolltemperatur des Heizkreises

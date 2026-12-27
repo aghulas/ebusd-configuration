@@ -23,6 +23,7 @@ outside temperature below which the frost protection starts; 1.0 = off: temperat
 steepness of the heating curve: nachylenie krzywej grzewczej
 lead time of the optimised switch-on, in minutes (steps of 15); 0 = off: wyprzedzenie optymalizacji załączenia, w minutach (co 15); 0 = wył.
 operating mode: tryb pracy
+"operating mode; after Standby and back the years of the holiday dates are 0": "tryb pracy; po przejściu w Standby i powrocie lata dat urlopu mają wartość 0"
 "operating mode; in the answer of the system manager, the number of a boiler's fault or warning while it is pending (57 seen)": "tryb pracy; w odpowiedzi menedżera systemu numer usterki lub ostrzeżenia kotła, dopóki trwa (zaobserwowano 57)"
 flow temperature of the heating circuit: temperatura zasilania obiegu grzewczego
 flow setpoint of the heating circuit: zadana temperatura zasilania obiegu grzewczego

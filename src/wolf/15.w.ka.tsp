@@ -17,7 +17,7 @@ enum _DHWOperation {
 }
 
 // Parameter "DHW operation" of the vendor. 2 is Parallel, by the vendor tool's screen beside two room units (evidence
-// register-survey-findings); 1 (Sliding) has not been read.
+// register-survey-findings); 1 (Sliding) by the vendor form, written to three room units and read back (write-tests-2-2026-12-27).
 /** hot water loading with priority over the heating circuit, in parallel with it, or sliding */
 @values(_DHWOperation)
 scalar DHWOperation extends SIN;
@@ -268,7 +268,7 @@ namespace ka {
   model RoomSetbackTemp is CrcRead<otemp10>;
 
   // Written: Priority and Parallel, the two values of the write test (evidence write-tests-2026-12-27). Sliding was
-  // never read or written.
+  // written to the room units only, never to the manager.
   /** priority of the hot water loading over the heating circuit */
   @wcrc(0x23, 0x00)
   @inherit(crcr, crcwi)

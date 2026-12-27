@@ -22,6 +22,8 @@ namespace fs3 {
     Room_own_inc,
     Room_write_inc,
     Room_own_write_inc,
+    Room_setting_write_inc,
+    Room_loading_write_inc,
   }
 
   // Heat demand, passive: sent by this room unit (QQ 0xf0, its master address) to master

@@ -19,6 +19,7 @@ namespace fs2 {
     Room_inc,
     Room_plain_inc,
     Room_write_inc,
+    Room_loading_write_inc,
   }
 
   /** parts of a remote control WCM-FB, which answers hardware 0 */
@@ -41,6 +42,10 @@ namespace fs2 {
     "05 07 55 ff 70 00 00 80 ff ff ff"
   )
   model PowerDemand is Wolf.PowerDemand;
+
+  // The day, setpoint, circulation and circulation time of the legionella protection, its solar recovery, the dates of summer time
+  // and the delay WTC are one value with the room unit at 35 as well (evidence write-tests-2-2026-12-27): no write line here,
+  // written through 35.w.fs1. DHWLoadingPriority is not: 35 and 75 each keep their own.
 
   // Read only here: on the test installation this address answers the setback and the frost
   // protection setpoints from the store of the room unit at 35 (one room unit addressed for

@@ -26,6 +26,7 @@ outside temperature below which the frost protection starts; 1.0 = off: tempéra
 steepness of the heating curve: pente de la courbe de chauffe
 "lead time of the optimised switch-on, in minutes (steps of 15); 0 = off": "durée d'anticipation de l'optimisation au démarrage, en minutes (par pas de 15) ; 0 = arrêt"
 operating mode: mode de fonctionnement
+"operating mode; after Standby and back the years of the holiday dates are 0": "mode de fonctionnement ; après un passage en Standby et retour, les années des dates de vacances sont à 0"
 "operating mode; in the answer of the system manager, the number of a boiler's fault or warning while it is pending (57 seen)": "mode de fonctionnement ; dans la réponse du manager de cascade, le numéro du défaut ou de l'avertissement d'une chaudière tant qu'il est en cours (57 observé)"
 flow temperature of the heating circuit: température de départ du circuit de chauffage
 flow setpoint of the heating circuit: consigne de température départ du circuit de chauffage
