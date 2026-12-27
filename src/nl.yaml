@@ -1053,6 +1053,8 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: circulatieprogramma, zo
 room sensor correction: Correctie ruimtetemperatuursensor
 solar controller error bits: Foutbits zonneregelaar
 "solar controller error bits; hypothesis, not established": "Foutbits zonneregelaar; hypothese, niet vastgesteld"
+"total collector yield, low part": "totale collectoropbrengst, laag deel"
+"total collector yield, low part; hypothesis, not established": "totale collectoropbrengst, laag deel; hypothese, niet vastgesteld"
 
 # stored settings of the WTC-A automats 12.00, 03.06 and 03.15, proposed 2026-12-24, not yet accepted
 "O2 correction (parameter P39)": "O2-correctie (parameter P39)"

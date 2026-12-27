@@ -4912,6 +4912,8 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: Zirkulationsprogramm, S
 room sensor correction: Raumfühlerkorrektur
 solar controller error bits: Fehlerbits Solarregler
 "solar controller error bits; hypothesis, not established": "Fehlerbits Solarregler; Hypothese, nicht belegt"
+"total collector yield, low part": "Gesamtertrag des Kollektors, niederwertiger Teil"
+"total collector yield, low part; hypothesis, not established": "Gesamtertrag des Kollektors, niederwertiger Teil; Hypothese, nicht belegt"
 
 # stored settings of the WTC-A automats 12.00, 03.06 and 03.15, proposed 2026-12-24, not yet accepted
 "O2 correction (parameter P39)": "O2-Korrektur (Parameter P39)"

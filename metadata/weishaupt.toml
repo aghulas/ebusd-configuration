@@ -9275,6 +9275,16 @@ evidence = ["sol-identification"]
 
 [[entry]]
 circuits = ["wrsol"]
+message = "YieldTotalLow"
+kind = "counter"
+menu = "info"
+label = { en = "Collector cumulated energy, low part", fr = "Énergie cumulée capteur, partie basse", de = "Gesamtertrag Kollektor, niederwertiger Teil", nl = "Totale opbrengst collector, laag deel", pl = "Uzysk całkowity kolektora, młodsza część", it = "Energia cumulata collettore, parte bassa" }
+status = "hypothesis"
+hypothesis = "h660"
+evidence = ["sol-identification"]
+
+[[entry]]
+circuits = ["wrsol"]
 message = "ErrorBits"
 kind = "state"
 menu = "info"

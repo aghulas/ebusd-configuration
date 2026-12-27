@@ -105,6 +105,19 @@ namespace wrsol {
     value: UIN;
   }
 
+  // The vendor's GewinnTotLow1 (0xf53c at v2.40), between two words read beside the display at the
+  // same +0x0c shift. Answered 25 with YieldTotal at 107.7 MWh: not the total modulo 10 MWh, perhaps
+  // the kWh above its last 0.1 MWh. Not seen counting (h660 of the workbench).
+  /** total collector yield, low part; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @inherit(r)
+  @ext(0x48, 0xf5, 0x02)
+  model YieldTotalLow {
+    /** total collector yield, low part */
+    @unit("kWh")
+    value: UIN;
+  }
+
   /** operating hours of the solar pump since commissioning, cannot be reset */
   @inherit(r)
   @ext(0x4c, 0xf5, 0x02)

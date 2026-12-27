@@ -108,6 +108,18 @@ namespace wrsol_SW2422 {
     value: UIN;
   }
 
+  // The vendor's GewinnTotLow1, 0 to 9999 kWh in its map. The same value as on software 2522, where
+  // it answered 25 (h660 of the workbench); no answer of a 2422 has been compared with a display.
+  /** total collector yield, low part; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  @inherit(r)
+  @ext(0x3c, 0xf5, 0x02)
+  model YieldTotalLow {
+    /** total collector yield, low part */
+    @unit("kWh")
+    value: UIN;
+  }
+
   /** operating hours of the solar pump since commissioning, cannot be reset */
   @inherit(r)
   @ext(0x40, 0xf5, 0x02)
