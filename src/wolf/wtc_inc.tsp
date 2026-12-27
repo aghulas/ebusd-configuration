@@ -3004,8 +3004,10 @@ model GasAStatus {
   // (03.15) it was on in phase 2 already, before the flame, and off in phase 8. On a WTC 15-A
   // (12.00, one owner's report, no bytes) it stayed off for 27 min of burner operation for hot
   // water, and on a WTC 15-A (03.15) it was off with the flame on, most likely for hot water too.
+  // On a WTC-60 (12.00) it was on from the start of a heating run and off in the next broadcast
+  // with the flame still on, when the setpoint went from 62 to 90.
   // "For heating" fits all of it and is not established.
-  // Evidence: wtc15a-sw1200-third-party-reads.
+  // Evidence: wtc15a-sw1200-third-party-reads, wtc60-sw1200-third-party-log.
   /** on while the burner is in operation for heating (phase 6) */
   @values(_onoff)
   BurnerRunning: BI6;
@@ -3020,7 +3022,8 @@ model GasAStatus {
 
   // Byte 6 as in Status: the storage tank temperature in half degrees. It is 0xff on the WTC 45-A
   // and on one WTC 25-A, and 0x60 on the WTC 25-A whose panel showed "Calorifer 48.0" at the same
-  // time. Evidence: boiler-status-byte6.
+  // time. On a WTC-60 with a hydraulic separator it is the sensor B11, i39 on the panel; open on a
+  // boiler that has B10 too. Evidence: boiler-status-byte6.
   /** storage tank temperature; which sensor it is (buffer B10 or B11 on a WTC-A) is not established; not available without one */
   StorageTemp: temp1;
 
