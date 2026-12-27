@@ -345,6 +345,10 @@ namespace Ob_inc {
     @maxLength(1)
     ign2: IGN;
 
+    // P13, P14 and P15 share one list: 0 operation signal, 1 fault signal, 2 feed pump before the hydraulic
+    // separator, 3 heating pump, 4 hot-water pump, 5 circulation pump switched by the input H2, 6 circulation
+    // pump by the program of the room unit, 7 heating pump by room unit 1. Shown by the vendor tool on a
+    // simulated bus and printed in the manual (83314005 pp. 47-48; evidence vendor-tool-simulated-settings-2026-12-27).
     /** function of the multi-function output MFA1 (parameter P13) */
     FunctionMFA1: UCH;
 
@@ -354,9 +358,13 @@ namespace Ob_inc {
     /** function of the output VA1 (parameter P15) */
     FunctionVA1: UCH;
 
+    // 0 heating release, 1 heating reduced / normal, 3 standby with frost protection; 2 is shown as dashes by
+    // the vendor tool and is not in the manual (same evidence).
     /** function of the input H1 (parameter P16) */
     FunctionH1: UCH;
 
+    // 0 hot-water release, 1 hot water reduced / normal, 2 heating with the special level, 3 emergency stop in
+    // the vendor tool and burner lock in the manual, 4 circulation pump (same evidence).
     /** function of the input H2 (parameter P17) */
     FunctionH2: UCH;
 
@@ -392,6 +400,8 @@ namespace Ob_inc {
     @unit("K")
     SupplySwitchDiff: UCH;
 
+    // 0 no variable-speed pump, shown as dashes; 1 by the burner rating, 2 by the flow / return difference
+    // (83314005 p. 49; evidence vendor-tool-simulated-settings-2026-12-27).
     /** mode of the variable-speed pump (parameter P46) */
     PumpControlMode: UCH;
 
