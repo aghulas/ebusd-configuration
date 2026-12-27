@@ -2908,9 +2908,10 @@ model Status {
 // Phases of info value i10 of the WTC-A series: 0 to 9 as the manual of the WTC 15-A to 32-A
 // lists them (83053005 p. 41, 07/2005). Two later manuals of the series differ from phase 7 on: 7
 // is the check of the gas valve relays, 8 the post-purge, and there is no 9 (83247504 p. 52,
-// 09/2013, WTC 15-A and 25-A compact; 83240704 p. 44, 08/2020, WTC 45-A and 60-A). The one recorded
-// phase 8, on a WTC 45-A, fits the later list. Which list holds for which software is open, so the
-// names stay. Where the term is the one of the WTC-GB list (_operatingPhase) or of the oil automat
+// 09/2013, WTC 15-A and 25-A compact; 83240704 p. 44, 08/2020, WTC 45-A and 60-A). The two recorded
+// phases 8, on a WTC 45-A (12.00) and a WTC 25-A (03.15), came after the flame and both valves went
+// off and fit the later list. None was compared with the panel, so the names stay.
+// Where the term is the one of the WTC-GB list (_operatingPhase) or of the oil automat
 // (_oilOperatingPhase), the name is the same. The status broadcast of these boilers also carries
 // phases above 9 that no manual names (12 to 14, 19): ebusd prints the number. Evidence:
 // broadcast-kastatus, wtc45a-third-party-data.
@@ -2984,10 +2985,12 @@ model GasAStatus {
 
   // The bit CircPump of Status. On a WTC 45-A it is on in exactly the 184 of 357 broadcasts
   // that show phase 6, while Pump is on throughout; on a WTC 25-A it is on in the one broadcast
-  // that shows phase 6 and off while the burner starts (phase 19) and is off. On a WTC 15-A
+  // that shows phase 6 and off while the burner starts (phase 19) and is off. On another WTC 25-A
+  // (03.15) it was on in phase 2 already, before the flame, and off in phase 8. On a WTC 15-A
   // (12.00, one owner's report, no bytes) it stayed off for 27 min of burner operation for hot
-  // water. All phase 6 telegrams on record are heating, as far as they show: "for heating" fits
-  // them and that report, and is not established. Evidence: wtc15a-sw1200-third-party-reads.
+  // water, and on a WTC 15-A (03.15) it was off with the flame on, most likely for hot water too.
+  // "For heating" fits all of it and is not established.
+  // Evidence: wtc15a-sw1200-third-party-reads.
   /** on while the burner is in operation for heating (phase 6) */
   @values(_onoff)
   BurnerRunning: BI6;
