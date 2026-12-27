@@ -50,11 +50,15 @@ enum _outputFunction {
 @values(_outputFunction)
 scalar outputFunction extends SIN;
 
+// The list of the WCM-KA 2.0 and 3.0. The first WCM-KA has no standby of the boilers alone: its
+// list is 2 SystemStandby, 3 SpecialLevel. The 3.0 adds a lock of the boilers whose stored
+// number is not on record.
 enum _inputH1Function {
   HeatingRelease: 0,
   DHWRelease: 1,
-  SystemStandby: 2,
-  SpecialLevel: 3,
+  BoilerStandby: 2,
+  SystemStandby: 3,
+  SpecialLevel: 4,
 }
 
 /** function of the H1 input of the system manager */
