@@ -24,7 +24,8 @@
 #           level (the panel's user menu "Vacances"), on every device; the rest regulation.
 #           The settings the panel shows only on its installer level are regulation, and their
 #           write line carries the ebusd level "install" (the system manager's hot-water
-#           setpoint 572 among them).
+#           setpoint 572 among them); so do NormalSupplyTemp and SetbackSupplyTemp of em2, which
+#           settings of that level bound.
 # evidence  records under evidence/ of the workbench repository.
 #
 # [days] names the weekdays for the labels of the program slots and of the weekday value
@@ -6010,7 +6011,16 @@ evidence = ["settings-writes", "heating-modules-reads"]
 write = { source = "31", risk = "regulation", proof = "change-observed", below = "SupplyMaxTemp" }
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "FrostProtectionTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Frost protection temperature", fr = "Température de protection hors-gel", de = "Frostschutztemperatur", nl = "Vorstbeveiligingstemperatuur", pl = "Temperatura ochrony przed zamarzaniem", it = "Temperatura antigelo" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "register-survey-findings", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["em3"]
 message = "FrostProtectionTemp"
 kind = "setting"
 menu = "settings"
@@ -6018,7 +6028,16 @@ label = { en = "Frost protection temperature", fr = "Température de protection 
 evidence = ["vendor-tool-settings-coding-2026-12-23", "register-survey-findings"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "PumpSpeedMax"
+kind = "setting"
+menu = "settings"
+label = { en = "Maximum pump speed", fr = "Vitesse maximale de la pompe", de = "Maximale Pumpendrehzahl", nl = "Maximaal pomptoerental", pl = "Maksymalna prędkość pompy", it = "Velocità massima della pompa" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "register-survey-findings", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", above = "PumpSpeedMin" }
+
+[[entry]]
+circuits = ["em3"]
 message = "PumpSpeedMax"
 kind = "setting"
 menu = "settings"
@@ -6026,7 +6045,16 @@ label = { en = "Maximum pump speed", fr = "Vitesse maximale de la pompe", de = "
 evidence = ["vendor-tool-settings-coding-2026-12-23", "register-survey-findings"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "PumpSpeedMin"
+kind = "setting"
+menu = "settings"
+label = { en = "Minimum pump speed", fr = "Vitesse minimale de la pompe", de = "Minimale Pumpendrehzahl", nl = "Minimaal pomptoerental", pl = "Minimalna prędkość pompy", it = "Velocità minima della pompa" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "register-survey-findings", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", below = "PumpSpeedMax" }
+
+[[entry]]
+circuits = ["em3"]
 message = "PumpSpeedMin"
 kind = "setting"
 menu = "settings"
@@ -6042,7 +6070,16 @@ label = { en = "Screed drying day", fr = "Jour de séchage de chape", de = "Estr
 evidence = ["vendor-tool-settings-coding-2026-12-23", "register-survey-findings"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "RoomThermostatFunction"
+kind = "setting"
+menu = "settings"
+label = { en = "Room thermostat function", fr = "Fonction thermostat d'ambiance", de = "Raumthermostatfunktion", nl = "Ruimtethermostaatfunctie", pl = "Funkcja termostatu pokojowego", it = "Funzione termostato ambiente" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["em3"]
 message = "RoomThermostatFunction"
 kind = "setting"
 menu = "settings"
@@ -6050,7 +6087,16 @@ label = { en = "Room thermostat function", fr = "Fonction thermostat d'ambiance"
 evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "SolarSetpointReduction"
+kind = "setting"
+menu = "settings"
+label = { en = "Setpoint reduction with solar yield", fr = "Abaissement de consigne avec apport solaire", de = "Sollwertabsenkung bei Solarertrag", nl = "Setpointverlaging bij zonne-opbrengst", pl = "Obniżenie wartości zadanej przy uzysku solarnym", it = "Riduzione del setpoint con apporto solare" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["em3"]
 message = "SolarSetpointReduction"
 kind = "setting"
 menu = "settings"
@@ -6058,7 +6104,16 @@ label = { en = "Setpoint reduction with solar yield", fr = "Abaissement de consi
 evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "RoomInfluenceP"
+kind = "setting"
+menu = "settings"
+label = { en = "Room influence P", fr = "Influence ambiance P", de = "Raumeinfluss P", nl = "Ruimte-invloed P", pl = "Wpływ pomieszczenia P", it = "Influenza ambiente P" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["em3"]
 message = "RoomInfluenceP"
 kind = "setting"
 menu = "settings"
@@ -6074,7 +6129,16 @@ label = { en = "Adaptation", fr = "Adaptation", de = "Adaption", nl = "Adaptatie
 evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "OutsideSensorCorrection"
+kind = "setting"
+menu = "settings"
+label = { en = "Outside sensor correction", fr = "Correction sonde extérieure", de = "Außenfühlerkorrektur", nl = "Correctie buitenvoeler", pl = "Korekta czujnika zewnętrznego", it = "Correzione sonda esterna" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["em3"]
 message = "OutsideSensorCorrection"
 kind = "setting"
 menu = "settings"
@@ -6082,7 +6146,16 @@ label = { en = "Outside sensor correction", fr = "Correction sonde extérieure",
 evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "PumpSpeedVariant"
+kind = "setting"
+menu = "settings"
+label = { en = "Pump speed variant", fr = "Variante vitesse circulateur", de = "Pumpendrehzahl-Variante", nl = "Variant pomptoerental", pl = "Wariant prędkości pompy", it = "Variante velocità pompa" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-19", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["em3"]
 message = "PumpSpeedVariant"
 kind = "setting"
 menu = "settings"
@@ -8210,7 +8283,16 @@ evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29",
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["em2"]
+message = "OperatingMode"
+kind = "setting"
+menu = "settings"
+label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand", pl = "Tryb pracy", it = "Modalità di funzionamento" }
+evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29", "larger-cascades", "vendor-tool-against-new-data", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2", "fs3", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "OperatingMode"
 kind = "setting"
 menu = "settings"
@@ -10121,7 +10203,16 @@ label = { en = "Sequence change", fr = "Changement de séquence", de = "Folgeums
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "NormalSupplyTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Normal flow setpoint", fr = "Consigne départ normale", de = "Vorlaufsollwert Normal", nl = "Gewenste vertrektemperatuur normaal", pl = "Normalna zadana temperatura zasilania", it = "Setpoint di mandata normale" }
+evidence = ["ebusd-test-session-2026-12-18", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", below = "SupplyMaxTemp", above = "SetbackSupplyTemp" }
+
+[[entry]]
+circuits = ["em3"]
 message = "NormalSupplyTemp"
 kind = "setting"
 menu = "settings"
@@ -10129,7 +10220,16 @@ label = { en = "Normal flow setpoint", fr = "Consigne départ normale", de = "Vo
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "SetbackSupplyTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Setback flow setpoint", fr = "Consigne départ réduite", de = "Vorlaufsollwert Absenk", nl = "Gewenste vertrektemperatuur verlaagd", pl = "Obniżona zadana temperatura zasilania", it = "Setpoint di mandata ridotto" }
+evidence = ["ebusd-test-session-2026-12-18", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", below = "NormalSupplyTemp", above = "SupplyMinTemp" }
+
+[[entry]]
+circuits = ["em3"]
 message = "SetbackSupplyTemp"
 kind = "setting"
 menu = "settings"
@@ -10137,7 +10237,16 @@ label = { en = "Setback flow setpoint", fr = "Consigne départ réduite", de = "
 evidence = ["ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["em2", "em3", "fs2"]
+circuits = ["em2"]
+message = "ReducedOperation"
+kind = "setting"
+menu = "settings"
+label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Absenkart", nl = "Verlaagde werking", pl = "Tryb obniżenia", it = "Funzionamento ridotto" }
+evidence = ["ebusd-test-session-2026-12-18", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["em3", "fs2"]
 message = "ReducedOperation"
 kind = "setting"
 menu = "settings"
@@ -10153,7 +10262,16 @@ label = { en = "Pump control", fr = "Commande de la pompe", de = "Pumpenansteuer
 evidence = ["ebusd-test-session-2026-12-18", "ebusd-test-session-2026-12-19"]
 
 [[entry]]
-circuits = ["em2", "em3"]
+circuits = ["em2"]
+message = "SolarYieldHC"
+kind = "setting"
+menu = "settings"
+label = { en = "Solar yield heating circuit", fr = "Apport solaire circuit", de = "Solarertrag Heizkreis", nl = "Zonne-opbrengst verwarmingskring", pl = "Uzysk solarny obiegu grzewczego", it = "Apporto solare circuito di riscaldamento" }
+evidence = ["ebusd-test-session-2026-12-18", "ebusd-test-session-2026-12-19", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["em3"]
 message = "SolarYieldHC"
 kind = "setting"
 menu = "settings"
