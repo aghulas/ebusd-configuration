@@ -346,8 +346,9 @@ namespace Ob_inc {
     ign2: IGN;
 
     // P13, P14 and P15 share one list: 0 operation signal, 1 fault signal, 2 feed pump before the hydraulic
-    // separator, 3 heating pump, 4 hot-water pump, 5 circulation pump switched by the input H2, 6 circulation
-    // pump by the program of the room unit, 7 heating pump by room unit 1. Shown by the vendor tool on a
+    // separator, 3 heating pump, 4 hot-water pump, 5 circulation pump without a room
+    // unit, by the hot-water release or by the push at the input H2 (P17 = 4; the vendor tool names only H2),
+    // 6 circulation pump by the program of the room unit, 7 heating pump by room unit 1. Shown by the vendor tool on a
     // simulated bus and printed in the manual (83314005 pp. 47-48; evidence vendor-tool-simulated-settings-2026-12-27).
     /** function of the multi-function output MFA1 (parameter P13) */
     FunctionMFA1: UCH;

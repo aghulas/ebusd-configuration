@@ -286,7 +286,7 @@ model RoomSetpointTemp is CrcRead<otemp10>;
 @ext(0x5a, 0x1a, 0x0a)
 model OutsideMixedTemp is CrcRead<otemp10>;
 
-// Parameter 313 / 314 of the room unit; values 2 and 3 read, the others in the order of the
+// Parameter 313 / 314 of the room unit; values 2, 3 and 5 read, the others in the order of the
 // manual's list. The type limits the range of the maximum flow temperature: 50 at most for the two floor
 // types (83277504 p. 48). On a simulated bus the vendor tool lowered that setting (register 40) to 50.0 when a
 // floor type was chosen, wrote the type and then the temperature, and did not raise it on the way back.
