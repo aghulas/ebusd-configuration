@@ -4992,7 +4992,16 @@ hypothesis = "h494"
 evidence = ["automat-statistics-inventory", "bc-fault-counters"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1"]
+message = "LegionellaSolar"
+kind = "setting"
+menu = "settings"
+label = { en = "Solar recovery during legionella protection", fr = "Récupération solaire pendant l'anti-légionelle", de = "Solarnutzung während des Legionellenschutzes", nl = "Zonnebenutting tijdens legionellenbescherming", pl = "Wykorzystanie solarne podczas ochrony przed legionellą", it = "Uso solare durante la protezione antilegionella" }
+evidence = ["legionella-solar-circulation-2026-12-25", "register-survey-findings", "no-value-registers", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2", "fs3"]
 message = "LegionellaSolar"
 kind = "setting"
 menu = "settings"
@@ -7792,7 +7801,16 @@ hypothesis = "h433"
 evidence = ["register-survey-findings"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1"]
+message = "LegionellaStartTime"
+kind = "setting"
+menu = "settings"
+label = { en = "Legionella start time", fr = "Heure anti-légionelle", de = "Legionellen Zeitpunkt", nl = "Legionellen tijdstip", pl = "Godzina ochrony przed legionellą", it = "Ora di inizio antilegionella" }
+evidence = ["legionella-start-time-room-units", "register-survey-findings", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2", "fs3"]
 message = "LegionellaStartTime"
 kind = "setting"
 menu = "settings"
@@ -8146,7 +8164,16 @@ evidence = ["survey-reads"]
 # construction.md of the workbench). Labels accepted by the owner of the project on 2026-12-18
 # (en, fr as proposed; de, nl provisional).
 [[entry]]
-circuits = ["fs1", "fs3"]
+circuits = ["fs1"]
+message = "ReducedOperation"
+kind = "setting"
+menu = "control"
+label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Absenkart", nl = "Verlaagde werking", pl = "Tryb obniżenia", it = "Funzionamento ridotto" }
+evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs3"]
 message = "ReducedOperation"
 kind = "setting"
 menu = "control"
@@ -8154,7 +8181,16 @@ label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Abse
 evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["fs1", "fs3"]
+circuits = ["fs1"]
+message = "BuildingConstruction"
+kind = "setting"
+menu = "control"
+label = { en = "Building construction", fr = "Type de construction", de = "Bauweise", nl = "Bouwwijze", pl = "Konstrukcja budynku", it = "Tipo di costruzione" }
+evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "raw-probe-2026-12-16", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs3"]
 message = "BuildingConstruction"
 kind = "setting"
 menu = "control"
@@ -8165,7 +8201,16 @@ evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026
 # its tie to this register shown for the value 11 only (evidence/operating-mode.md). The value is
 # the mode selected on the unit, not the state of the circuit: 11 in setback and in standby by H1.
 [[entry]]
-circuits = ["fs1", "fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs1"]
+message = "OperatingMode"
+kind = "setting"
+menu = "settings"
+label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand", pl = "Tryb pracy", it = "Modalità di funzionamento" }
+evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29", "larger-cascades", "vendor-tool-against-new-data", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2", "fs3", "em2", "em3", "em4", "em5", "em6", "em7", "em8"]
 message = "OperatingMode"
 kind = "setting"
 menu = "settings"
@@ -8198,7 +8243,16 @@ label = { en = "Hot water priority (stored)", fr = "Priorité ECS (mémorisée)"
 evidence = ["survey-reads"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1"]
+message = "DHWSetbackTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Reduced hot water setpoint (stored)", fr = "Consigne ECS réduite (mémorisée)", de = "Absenk Warmwasser-Solltemperatur (gespeichert)", nl = "Verlaagde gewenste warmwatertemperatuur (opgeslagen)", pl = "Obniżona zadana temperatura CWU (zapisana)", it = "Setpoint ACS ridotto (memorizzato)" }
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", below = "DHWSetpoint" }
+
+[[entry]]
+circuits = ["fs2", "fs3"]
 message = "DHWSetbackTemp"
 kind = "setting"
 menu = "settings"
@@ -8206,7 +8260,16 @@ label = { en = "Reduced hot water setpoint (stored)", fr = "Consigne ECS réduit
 evidence = ["survey-reads"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1"]
+message = "DHWMaxTemp"
+kind = "setting"
+menu = "settings"
+label = { en = "Maximum hot water temperature (stored)", fr = "Température ECS maximale (mémorisée)", de = "Maximale Warmwassertemperatur (gespeichert)", nl = "Maximale warmwatertemperatuur (opgeslagen)", pl = "Maksymalna temperatura CWU (zapisana)", it = "Temperatura ACS massima (memorizzata)" }
+evidence = ["survey-reads", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed", above = "DHWSetbackTemp" }
+
+[[entry]]
+circuits = ["fs2", "fs3"]
 message = "DHWMaxTemp"
 kind = "setting"
 menu = "settings"
@@ -8553,7 +8616,16 @@ label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion E
 evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1"]
+message = "WTCDelay"
+kind = "setting"
+menu = "settings"
+label = { en = "Boiler delay", fr = "Temporisation chaudière", de = "Verzögerung Kessel", nl = "Vertraging ketel", pl = "Opóźnienie kotła", it = "Ritardo caldaia" }
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2", "fs3"]
 message = "WTCDelay"
 kind = "setting"
 menu = "settings"
@@ -8569,7 +8641,16 @@ label = { en = "Screed drying", fr = "Séchage de chape", de = "Estrichtrocknung
 evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18"]
 
 [[entry]]
-circuits = ["fs1", "fs2"]
+circuits = ["fs1"]
+message = "SwitchOnAdvance"
+kind = "setting"
+menu = "settings"
+label = { en = "Switch-on advance", fr = "Avance à l'enclenchement", de = "Einschaltvorverlegung", nl = "Inschakelvervroeging", pl = "Wcześniejsze załączenie", it = "Anticipo di accensione" }
+evidence = ["boiler-room-readings-2026-12-23", "ebusd-test-session-2026-12-18", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2"]
 message = "SwitchOnAdvance"
 kind = "setting"
 menu = "settings"
@@ -11813,5 +11894,6 @@ circuits = ["fs1"]
 message = "RoomSensorCorrection"
 kind = "setting"
 menu = "control"
-evidence = ["wcm-fb-sw9634-2026-12-23"]
+evidence = ["wcm-fb-sw9634-2026-12-23", "write-tests-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 label = { en = "Room sensor correction", de = "Raumfühlerkorrektur", fr = "Correction de la sonde d’ambiance", nl = "Correctie ruimtetemperatuursensor", pl = "Korekta czujnika pokojowego", it = "Correzione della sonda ambiente" }

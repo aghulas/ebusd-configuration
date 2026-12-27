@@ -166,8 +166,8 @@ de-couple excess over the system setpoint (parameter 551): sovratemperatura del 
 de-couple maximum temperature (parameter 553): temperatura massima del separatore (parametro 553)
 heating circuit type: tipo di circuito di riscaldamento
 heating circuit type, read only: tipo di circuito di riscaldamento, sola lettura
-"reduced periods: frost protection or setback (parameter 501), read only": "periodi ridotti: protezione antigelo o funzionamento ridotto (parametro 501), sola lettura"
-building construction, heavy or light (parameter 504), read only: tipo di costruzione dell'edificio, pesante o leggera (parametro 504), sola lettura
+"reduced periods: frost protection or setback (parameter 501)": "periodi ridotti: protezione antigelo o funzionamento ridotto (parametro 501)"
+building construction, heavy or light (parameter 504): tipo di costruzione dell'edificio, pesante o leggera (parametro 504)
 temperature level of the reduced periods of a heating circuit (same list as the holiday level): livello di temperatura dei periodi ridotti di un circuito di riscaldamento (stessa lista del livello vacanze)
 building construction: tipo di costruzione dell'edificio
 modulation differential added to the system setpoint for the modulation limit (parameter 538): differenziale di modulazione aggiunto al setpoint di impianto per il limite di modulazione (parametro 538)

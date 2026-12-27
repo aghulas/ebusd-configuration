@@ -166,8 +166,8 @@ de-couple excess over the system setpoint (parameter 551): podwyższenie dla spr
 de-couple maximum temperature (parameter 553): maksymalna temperatura sprzęgła (parametr 553)
 heating circuit type: typ obiegu grzewczego
 heating circuit type, read only: typ obiegu grzewczego, tylko do odczytu
-"reduced periods: frost protection or setback (parameter 501), read only": "okresy obniżone: ochrona przed zamarzaniem lub obniżenie (parametr 501), tylko do odczytu"
-building construction, heavy or light (parameter 504), read only: konstrukcja budynku, ciężka lub lekka (parametr 504), tylko do odczytu
+"reduced periods: frost protection or setback (parameter 501)": "okresy obniżone: ochrona przed zamarzaniem lub obniżenie (parametr 501)"
+building construction, heavy or light (parameter 504): konstrukcja budynku, ciężka lub lekka (parametr 504)
 temperature level of the reduced periods of a heating circuit (same list as the holiday level): poziom temperatury okresów obniżonych obiegu grzewczego (ta sama lista co poziom urlopowy)
 building construction: konstrukcja budynku
 modulation differential added to the system setpoint for the modulation limit (parameter 538): różnica modulacji dodawana do wartości zadanej instalacji dla granicy modulacji (parametr 538)

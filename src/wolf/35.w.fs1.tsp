@@ -22,6 +22,7 @@ namespace fs1 {
     Room_own_inc,
     Room_write_inc,
     Room_own_write_inc,
+    Room_first_write_inc,
   }
 
   /** parts of a remote control WCM-FB, which answers hardware 0 */
@@ -53,15 +54,25 @@ namespace fs1 {
   )
   model PowerDemand is Wolf.PowerDemand;
 
+  // Written: -5.0 to 5.0, from the user manual (83277704 p. 29): the vendor form of this unit has no such field on record. The read has no range.
   /** room sensor correction */
   @wcrc(0x09, 0x01)
-  @inherit(crcr)
+  @inherit(crcr, crcw)
   @Ebus.example("value -1.7", "50 22 05 09 01", "ef ff")
   model RoomSensorCorrection {
     /** room sensor correction */
+    @in(false)
     @unit("K")
     @divisor(10)
     value: SIN;
+
+    /** room sensor correction */
+    @out(true)
+    @minValue(-5)
+    @maxValue(5)
+    @unit("K")
+    @divisor(10)
+    Value: SIN;
   }
 
   /** floor-drying temperature, 0x8000 when no floor-drying sensor is connected */
@@ -78,6 +89,18 @@ namespace fs1 {
   @Ebus.example("value Tuesday", "50 22 61 21 01", "02 00")
   model SystemWeekday is Wolf.UnitSystemWeekday;
 
+  // Written: 0 (off) to 270, from the user manual (83277704 p. 43), in the steps of 5 of the vendor form, whose upper end is not on record.
   /** switch-on advance, in minutes, 0 = off */
-  model SwitchOnAdvance is Wolf.SwitchOnAdvance;
+  @wcrc(0x72, 0x09)
+  @inherit(crcr, crcw)
+  model SwitchOnAdvance {
+    @in(false)
+    value: minutes16;
+
+    @out(true)
+    @minValue(0)
+    @maxValue(270)
+    @step(5)
+    Value: minutes16;
+  }
 }

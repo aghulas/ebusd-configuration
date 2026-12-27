@@ -4145,8 +4145,8 @@ fault counters, numbers 14 to 11: Fehlerzähler, Nummern 14 bis 11
 hot water excess over its setpoint, as a temperature difference (parameter 576): Warmwasser-Überhöhung über den Sollwert, als Differenztemperatur (Parameter 576)
 boiler of the cascade, by its letter: Brennwertgerät der Kaskade, nach seinem Buchstaben
 heating circuit type, read only: Heizkreistyp, nur lesbar
-"reduced periods: frost protection or setback (parameter 501), read only": "Absenkzeiten: Frostschutz oder Absenkung (Parameter 501), nur lesbar"
-"building construction, heavy or light (parameter 504), read only": "Bauweise, schwer oder leicht (Parameter 504), nur lesbar"
+"reduced periods: frost protection or setback (parameter 501)": "Absenkzeiten: Frostschutz oder Absenkung (Parameter 501)"
+"building construction, heavy or light (parameter 504)": "Bauweise, schwer oder leicht (Parameter 504)"
 "temperature level of the reduced periods of a heating circuit (same list as the holiday level)": "Temperaturniveau der Absenkzeiten eines Heizkreises (dieselbe Liste wie das Urlaubsniveau)"
 "building construction": "Bauweise"
 room setpoint in effect: aktuelle Raumsolltemperatur

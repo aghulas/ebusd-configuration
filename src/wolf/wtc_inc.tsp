@@ -2598,6 +2598,21 @@ enum _operatingMode {
 @values(_operatingMode)
 scalar operatingMode extends SIN;
 
+// The seven choices of the panel (83277704 p. 16).
+enum _operatingModeWritten {
+  Standby: 1,
+  HeatingOperation: 3,
+  SetbackOperation: 4,
+  HolidaySummer: 5,
+  HeatingProgram1: 11,
+  HeatingProgram2: 12,
+  HeatingProgram3: 13,
+}
+
+/** operating mode of a heating circuit */
+@values(_operatingModeWritten)
+scalar operatingModeWritten extends SIN;
+
 // Settings of a heating circuit the vendor service tool reads with `09 02` on the room unit's
 // screens (evidence ebusd-test-session-2026-12-18 of the workbench): each answers the same by
 // `50 22`. Read only. A room unit answers 0x8000 for the circuit settings its module holds.

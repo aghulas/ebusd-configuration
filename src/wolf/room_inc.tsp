@@ -722,11 +722,11 @@ namespace Room_date_inc {
 
 // Read side of a unit with its own store: the programs and three settings.
 namespace Room_own_inc {
-  /** reduced periods: frost protection or setback (parameter 501), read only */
+  /** reduced periods: frost protection or setback (parameter 501) */
   @Ebus.example("value Setback", "50 22 35 32 01", "01 00")
   model ReducedOperation is Wolf.ReducedOperation;
 
-  /** building construction, heavy or light (parameter 504), read only */
+  /** building construction, heavy or light (parameter 504) */
   @Ebus.example("value Light", "50 22 65 28 01", "01 00")
   model BuildingConstruction is Wolf.BuildingConstruction;
 
@@ -3036,4 +3036,78 @@ namespace Room_own_write_inc {
   /** circulation program stored in the room unit, Sunday slot 3 */
   @wcrc(0x72, 0x1a)
   model CircProgramSun3 is Wolf.SwitchTimesWrite;
+}
+
+// Write side of settings tested on the room unit of circuit 1 only (evidence write-tests-2026-12-27); the read side is in
+// the parts above, without a range: ebusd refuses a write outside it, and the read still shows whatever the unit holds.
+namespace Room_first_write_inc {
+  // The choices of the panel (83277704 p. 16), not the BoilerStandby of the read list.
+  /** operating mode */
+  @wcrc(0x12, 0x01)
+  @inherit(crcw)
+  model OperatingMode {
+    value: operatingModeWritten;
+  }
+
+  // 8.0 to 85.0, at most the hot-water setpoint, as in the vendor form; the user manual prints 8.0 to 50.0 (83277704 p. 37).
+  /** reduced hot-water setpoint */
+  @wcrc(0x8a, 0x02)
+  @inherit(crcw)
+  model DHWSetbackTemp {
+    @minValue(8)
+    @maxValue(85)
+    @step(0.5)
+    value: otemp10;
+  }
+
+  // The reduced hot-water setpoint to 80.0, as in the vendor form; the manual prints 40.0 to 80.0 (83277504 p. 86).
+  /** maximum hot-water temperature */
+  @wcrc(0x81, 0x01)
+  @inherit(crcwi)
+  model DHWMaxTemp {
+    @minValue(8)
+    @maxValue(80)
+    @step(0.5)
+    value: otemp10;
+  }
+
+  /** start time of the legionella protection (P607), in quarter hours since midnight */
+  @wcrc(0xf4, 0xfd)
+  @inherit(crcwi)
+  model LegionellaStartTime {
+    value: TTQ;
+    @maxLength(1) ign: IGN;
+  }
+
+  /** solar recovery during the legionella protection */
+  @wcrc(0xf1, 0x13)
+  @inherit(crcwi)
+  model LegionellaSolar {
+    value: onoff16;
+  }
+
+  // The steps of the vendor form; the same range in the manual (83277504 p. 66).
+  /** delay WTC, in seconds */
+  @wcrc(0x14, 0x06)
+  @inherit(crcwi)
+  model WTCDelay {
+    @minValue(0)
+    @maxValue(240)
+    @step(10)
+    value: seconds16;
+  }
+
+  /** reduced periods: frost protection or setback (parameter 501) */
+  @wcrc(0x32, 0x01)
+  @inherit(crcwi)
+  model ReducedOperation {
+    value: reducedOperation;
+  }
+
+  /** building construction, heavy or light (parameter 504) */
+  @wcrc(0x28, 0x01)
+  @inherit(crcwi)
+  model BuildingConstruction {
+    value: buildingConstruction;
+  }
 }
