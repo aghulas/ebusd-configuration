@@ -48,14 +48,38 @@ namespace em2 {
   @auth("NOT_YET_CONFIRMED")
   model CirculationPump is Wolf.HcCirculationPump;
 
-  // Settings of the hot-water side of the module, read only. Coding from the vendor's tool (evidence
-  // module-hot-water-settings).
+  // Settings of the hot-water side of the module. Coding from the vendor's tool (evidence module-hot-water-settings); the
+  // first two are written since write-tests-2-2026-12-27, InputH1Function is read only.
 
+  // Written: -10.0 to -1.0, from the vendor form and the manual (83277504 p. 86).
   /** hot-water switching differential (P602), below the setpoint */
-  model DHWSwitchDiff is Wolf.UnitDHWSwitchDiff;
+  @wcrc(0x40, 0x01)
+  @inherit(crcr, crcwi)
+  model DHWSwitchDiff {
+    @in(false)
+    value: diff10;
 
+    @out(true)
+    @minValue(-10)
+    @maxValue(-1)
+    @step(0.5)
+    Value: diff10;
+  }
+
+  // Written: 0 (off) to 180 in steps of 10, from the vendor form; the same range in the manual (83277504 p. 88).
   /** maximum hot-water charging time (P604), in minutes, 0 = off */
-  model MaxDHWChargingTime is Wolf.ModuleMaxDHWChargingTime;
+  @wcrc(0x80, 0x01)
+  @inherit(crcr, crcwi)
+  model MaxDHWChargingTime {
+    @in(false)
+    value: minutes16;
+
+    @out(true)
+    @minValue(0)
+    @maxValue(180)
+    @step(10)
+    Value: minutes16;
+  }
 
   /** function of input H1 of the module (P402) */
   model InputH1Function is Wolf.ModuleInputH1Function;
@@ -70,7 +94,7 @@ namespace em2 {
   )
   model HcMode is Wolf.HcMode;
 
-  // Values and settings of the heating circuit. Settings written since write-tests-2026-12-27 have their range on the write line
+  // Values and settings of the heating circuit. Settings written since write-tests-2026-12-27 and write-tests-2-2026-12-27 have their range on the write line
   // only: ebusd refuses a value outside it, and the read still shows whatever the device holds. Both fields are named "value" in
   // the CSV.
 
@@ -86,9 +110,21 @@ namespace em2 {
   @Ebus.example("value 2.0", "50 22 ed 11 01", "14 00")
   model BoilerMCBoostTemp is Wolf.BoilerMCBoostTemp;
 
+  // Written: 1.0 to 24.0 in whole kelvins, the choices of the vendor form; the same range in the manual (83277504 p. 61).
   /** mixer parameter */
+  @wcrc(0x8f, 0x01)
+  @inherit(crcr, crcwi)
   @Ebus.example("value 8.0", "50 22 61 8f 01", "50 00")
-  model MixerParameter is Wolf.MixerParameter;
+  model MixerParameter {
+    @in(false)
+    value: diff10;
+
+    @out(true)
+    @minValue(1)
+    @maxValue(24)
+    @step(1)
+    Value: diff10;
+  }
 
   /** state of the mixer-circuit pump */
   @Ebus.example("value on", "50 22 70 52 00", "01 00")
@@ -239,9 +275,21 @@ namespace em2 {
     value: pumpSpeedVariant;
   }
 
+  // Written: 8.0 to 60.0, from the vendor form and the manual (83277504 p. 95).
   /** circulation return temperature setpoint */
+  @wcrc(0xa9, 0x04)
+  @inherit(crcr, crcwi)
   @Ebus.example("value 30.0", "50 22 cc a9 04", "2c 01")
-  model CirculationReturnSetTemp is Wolf.CirculationReturnSetTemp;
+  model CirculationReturnSetTemp {
+    @in(false)
+    value: otemp10;
+
+    @out(true)
+    @minValue(8)
+    @maxValue(60)
+    @step(0.5)
+    Value: otemp10;
+  }
 
   /** software version, major part */
   @Ebus.example("value 372", "50 22 45 99 01", "74 01")
