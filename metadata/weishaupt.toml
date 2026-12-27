@@ -8320,7 +8320,8 @@ label = { en = "Building construction", fr = "Type de construction", de = "Bauwe
 evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "raw-probe-2026-12-16", "write-tests-2-2026-12-27"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
-# Program selector 12 01 (register 274): read only; value list from the vendor's gateway manual,
+# Program selector 12 01 (register 274): written on fs1, fs3, em2 and em3, where a write was tested,
+# read only elsewhere; value list from the vendor's gateway manual,
 # its tie to this register shown for the value 11 only (evidence/operating-mode.md). The value is
 # the mode selected on the unit, not the state of the circuit: 11 in setback and in standby by H1.
 [[entry]]

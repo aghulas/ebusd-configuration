@@ -2590,7 +2590,8 @@ enum _operatingMode {
   // 13) and never read on this project's bus. Named from the vendor service tool, whose
   // system-manager form lists value 20 of register 274 as a standby of the boiler (WTC); its
   // room-unit forms carry no list. A third party names the same value "standbyWtc" on a heat-pump
-  // room unit, software 8002, without bytes. Read only, like the message.
+  // room unit, software 8002, without bytes. For reads only: the
+  // written list below does not hold it.
   BoilerStandby: 20,
 }
 
