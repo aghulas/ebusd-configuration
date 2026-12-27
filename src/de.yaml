@@ -5172,7 +5172,7 @@ solar controller error bits: Fehlerbits Solarregler
 "burner cycle lock of the boiler automat, XRAM 0xf05a and 0xf05b; hypothesis, not established": "Brennertaktsperre des Feuerungsautomaten, XRAM 0xf05a und 0xf05b; Hypothese, nicht belegt"
 "burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09; hypothesis, not established": "Brennertaktsperre des Feuerungsautomaten, XRAM 0xff08 und 0xff09; Hypothese, nicht belegt"
 "hot-water setpoint in force": "wirksamer Warmwassersollwert"
-"hot-water setpoint in force of the boiler automat, RAM 0x6f; hypothesis, not established": "wirksamer Warmwassersollwert des Feuerungsautomaten, RAM 0x6f; Hypothese, nicht belegt"
+"hot-water setpoint in force of the boiler automat, RAM 0x6f; PowerDemand DHWSetTemp": "wirksamer Warmwassersollwert des Feuerungsautomaten, RAM 0x6f; PowerDemand DHWSetTemp"
 "ionisation setpoint in force, raw": "wirksamer Ionisationssollwert, Rohwert"
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xed; hypothesis, not established": "wirksamer Ionisationssollwert, Rohwert des Feuerungsautomaten, RAM 0xed; Hypothese, nicht belegt"
 "signal of the heating pump": "Signal der Heizkreispumpe"

@@ -1304,7 +1304,7 @@ solar controller error bits: Bity błędów regulatora solarnego
 "burner cycle lock of the boiler automat, XRAM 0xf05a and 0xf05b; hypothesis, not established": "blokada taktowania palnika automatu kotła, XRAM 0xf05a i 0xf05b; hipoteza, nieustalona"
 "burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09; hypothesis, not established": "blokada taktowania palnika automatu kotła, XRAM 0xff08 i 0xff09; hipoteza, nieustalona"
 "hot-water setpoint in force": "obowiązująca zadana temperatura CWU"
-"hot-water setpoint in force of the boiler automat, RAM 0x6f; hypothesis, not established": "obowiązująca zadana temperatura CWU automatu kotła, RAM 0x6f; hipoteza, nieustalona"
+"hot-water setpoint in force of the boiler automat, RAM 0x6f; PowerDemand DHWSetTemp": "obowiązująca zadana temperatura CWU automatu kotła, RAM 0x6f; PowerDemand DHWSetTemp"
 "ionisation setpoint in force, raw": "obowiązująca zadana wartość jonizacji, surowa"
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xed; hypothesis, not established": "obowiązująca zadana wartość jonizacji, surowa automatu kotła, RAM 0xed; hipoteza, nieustalona"
 "signal of the heating pump": "sygnał pompy obiegu grzewczego"

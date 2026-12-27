@@ -4834,15 +4834,14 @@ hypothesis = "h525"
 evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
-circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
 message = "AutomatDHWSetpoint"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Hot-water setpoint in force (automat)", fr = "Consigne d'eau chaude en vigueur (automate)", de = "Wirksamer Warmwassersollwert (Automat)", nl = "Geldende gewenste warmwatertemperatuur (automaat)", pl = "Obowiązująca zadana temperatura CWU (automat)", it = "Setpoint acqua calda in vigore (centralina)" }
 fields = "bc_automatdhwsetpoint"
-status = "hypothesis"
-hypothesis = "h526"
-evidence = ["boiler-code-reading-2026-12-25", "survey-reads"]
+alternate = { message = "PowerDemand", field = "dhwsettemp", part = "whole" }
+evidence = ["heat-demand", "ebusd-test-session-2026-12-23", "larger-cascades"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]

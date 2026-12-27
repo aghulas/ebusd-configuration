@@ -314,7 +314,8 @@ namespace bc2 {
   @auth("NOT_YET_CONFIRMED")
   model AutomatCycleLock is Wolf.HcBcAutomatCycleLock;
 
-  /** hot-water setpoint in force of the boiler automat, RAM 0x6f; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatDHWSetpoint is Wolf.HcBcAutomatDHWSetpoint;
+  // Second path to the hot-water setpoint of the heat demand, which ebusd receives and cannot ask for.
+  /** hot-water setpoint in force of the boiler automat, RAM 0x6f; PowerDemand DHWSetTemp */
+  @auth("service")
+  model AutomatDHWSetpoint is Wolf.BcAutomatDHWSetpoint;
 }

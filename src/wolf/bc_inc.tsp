@@ -213,8 +213,4 @@ namespace Bc_inc {
   /** burner cycle lock of the boiler automat, XRAM 0xf0b3 and 0xf0b4; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatCycleLock is Wolf.HcBcAutomatCycleLock;
-
-  /** hot-water setpoint in force of the boiler automat, RAM 0x6f; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatDHWSetpoint is Wolf.HcBcAutomatDHWSetpoint;
 }

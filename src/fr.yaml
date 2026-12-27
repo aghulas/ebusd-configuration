@@ -1332,7 +1332,7 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "burner cycle lock of the boiler automat, XRAM 0xf05a and 0xf05b; hypothesis, not established": "anti-court-cycle du brûleur de l'automate de la chaudière, XRAM 0xf05a et 0xf05b ; hypothèse, non établie"
 "burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09; hypothesis, not established": "anti-court-cycle du brûleur de l'automate de la chaudière, XRAM 0xff08 et 0xff09 ; hypothèse, non établie"
 "hot-water setpoint in force": "consigne d'eau chaude en vigueur"
-"hot-water setpoint in force of the boiler automat, RAM 0x6f; hypothesis, not established": "consigne d'eau chaude en vigueur de l'automate de la chaudière, RAM 0x6f ; hypothèse, non établie"
+"hot-water setpoint in force of the boiler automat, RAM 0x6f; PowerDemand DHWSetTemp": "consigne d'eau chaude en vigueur de l'automate de la chaudière, RAM 0x6f ; PowerDemand DHWSetTemp"
 "ionisation setpoint in force, raw": "consigne d'ionisation en vigueur, brute"
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xed; hypothesis, not established": "consigne d'ionisation en vigueur, brute de l'automate de la chaudière, RAM 0xed ; hypothèse, non établie"
 "signal of the heating pump": "signal du circulateur de chauffage"

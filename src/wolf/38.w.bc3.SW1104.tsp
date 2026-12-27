@@ -28,6 +28,11 @@ namespace bc3 {
   @zz(0x33)
   model PowerDemand is Wolf.PowerDemand;
 
+  // Second path to the hot-water setpoint of the heat demand, which ebusd receives and cannot ask for.
+  /** hot-water setpoint in force of the boiler automat, RAM 0x6f; PowerDemand DHWSetTemp */
+  @auth("service")
+  model AutomatDHWSetpoint is Wolf.BcAutomatDHWSetpoint;
+
   union _includes {
     Bc_inc,
   }

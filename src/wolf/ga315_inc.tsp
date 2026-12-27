@@ -455,7 +455,7 @@ namespace Ga315_inc {
   // --- Memory reads whose meaning comes from the vendor service tool alone. The automat answers
   // 50 00 in the established reads of this file. One of them was answered on a real boiler and is
   // open in part: AutomatOutputs (the pump bit follows the pump; the two gas valves were only seen
-  // together, MFA and VA never on). AutomatFanPWM was answered too, without a value beside it. No answer to the others is on record.
+  // together, MFA on once, VA never on). AutomatFanPWM was answered too, without a value beside it. No answer to the others is on record.
   // Hypotheses at the user level NOT_YET_CONFIRMED, records of the workbench ---
 
   /** standby flag of the boiler automat, RAM 0x20; hypothesis, not established */

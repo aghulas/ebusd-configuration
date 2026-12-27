@@ -1595,15 +1595,6 @@ model HcGa315AutomatCycleLock {
   Value: UIR;
 }
 
-/** hot-water setpoint in force of the boiler automat, RAM 0x6f */
-@inherit(memr)
-@ext(0x33, 0x01, 0x6f)
-model HcBcAutomatDHWSetpoint {
-  /** hot-water setpoint in force */
-  @unit("°C")
-  Value: SCH;
-}
-
 /** ionisation setpoint in force, raw of the boiler automat, RAM 0xed */
 @inherit(memr)
 @ext(0xb1, 0x01, 0xed)

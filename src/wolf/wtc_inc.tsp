@@ -3146,6 +3146,18 @@ model BurnerHoursAtService {
   value: UIR;
 }
 
+// The setpoint a cascade manager sends in the last byte of its heat demand (PowerDemand DHWSetTemp), as the automat
+// holds it: 50 with 50.0 in the telegram in 102 of 102 pairs on two boilers, 8 with 8.0 on another day. Read together
+// with RAM 0x6e (request 93 01 6e 01 6f) and with RAM 0x71, never alone, hence no example. Evidence: heat-demand.
+/** hot-water setpoint in force of the boiler automat, RAM 0x6f */
+@inherit(memr)
+@ext(0x33, 0x01, 0x6f)
+model BcAutomatDHWSetpoint {
+  /** hot-water setpoint in force */
+  @unit("°C")
+  Value: SCH;
+}
+
 /** solar recovery during the legionella protection, register 5105 */
 @ext(0x4b, 0xf1, 0x13)
 model LegionellaSolar is CrcRead<onoff16>;

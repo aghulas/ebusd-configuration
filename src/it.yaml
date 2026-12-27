@@ -1304,7 +1304,7 @@ solar controller error bits: Bit di errore regolatore solare
 "burner cycle lock of the boiler automat, XRAM 0xf05a and 0xf05b; hypothesis, not established": "blocco cicli del bruciatore della centralina caldaia, XRAM 0xf05a e 0xf05b; ipotesi, non accertata"
 "burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09; hypothesis, not established": "blocco cicli del bruciatore della centralina caldaia, XRAM 0xff08 e 0xff09; ipotesi, non accertata"
 "hot-water setpoint in force": "setpoint acqua calda in vigore"
-"hot-water setpoint in force of the boiler automat, RAM 0x6f; hypothesis, not established": "setpoint acqua calda in vigore della centralina caldaia, RAM 0x6f; ipotesi, non accertata"
+"hot-water setpoint in force of the boiler automat, RAM 0x6f; PowerDemand DHWSetTemp": "setpoint acqua calda in vigore della centralina caldaia, RAM 0x6f; PowerDemand DHWSetTemp"
 "ionisation setpoint in force, raw": "setpoint di ionizzazione in vigore, valore grezzo"
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xed; hypothesis, not established": "setpoint di ionizzazione in vigore, valore grezzo della centralina caldaia, RAM 0xed; ipotesi, non accertata"
 "signal of the heating pump": "segnale della pompa di riscaldamento"
