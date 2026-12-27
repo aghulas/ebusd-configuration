@@ -50,6 +50,30 @@ enum _outputFunction {
 @values(_outputFunction)
 scalar outputFunction extends SIN;
 
+enum _outputFunctionWritten {
+  Fault: 0,
+  DHWPump: 1,
+  CirculationPump: 2,
+  FeedPump: 3,
+}
+
+// The list of MFA 1 and VA, for their write lines; the read keeps every entry.
+/** function of a configurable output of the system manager */
+@values(_outputFunctionWritten)
+scalar outputFunctionWritten extends SIN;
+
+// Three of the four entries of the vendor form for the manager; the fourth is the standby of the boiler, 20. The names are
+// those of the read list, which the heating circuits share.
+enum _managerModeWritten {
+  Standby: 1,
+  HolidaySummer: 5,
+  HeatingProgram1: 11,
+}
+
+/** operating mode of the system manager */
+@values(_managerModeWritten)
+scalar managerModeWritten extends SIN;
+
 // The list of the WCM-KA 2.0 and 3.0. The first WCM-KA has no standby of the boilers alone: its
 // list is 2 SystemStandby, 3 SpecialLevel. The 3.0 adds BoilerLock: a closed contact locks every
 // boiler and the manager shows 149 (83258404 p. 75). Its number is that of the vendor tool, which
@@ -99,10 +123,18 @@ namespace ka {
   // Raw 11 is shown as "Automatic" by the vendor's service tool on this device, and 0, 1, 5, 11
   // and 20 as service, standby, summer, automatic and standby WTC on its simulator. A real manager took
   // 5 and 11; with 5 the setpoints of the three heating circuits read 5.0 (evidence write-tests-3-2026-12-27).
-  // Read only.
-  /** operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode */
+  // Written: 1, 5 and 11, not service (0) nor the standby of the boiler (20). No write of 1 to a manager is on record.
+  /** operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode; 5 (HolidaySummer), summer, stops the heating of all circuits; 1 (Standby) was not tried on a manager */
+  @wcrc(0x12, 0x01)
+  @inherit(crcr, crcwi)
   @Ebus.example("value HeatingProgram1", "50 22 09 12 01", "0b 00")
-  model OperatingMode is Wolf.OperatingMode;
+  model OperatingMode {
+    @in(false)
+    value: operatingMode;
+
+    @out(true)
+    Value: managerModeWritten;
+  }
 
   // Both states shown and written by the vendor tool on the simulator, 0 answered by real devices
   // (evidence legionella-solar-circulation-2026-12-25).
@@ -714,29 +746,60 @@ namespace ka {
     Value: loadPercent;
   }
 
-  /** function of output MFA 1 (register 65011) */
-  @ext(0x1d, 0xf3, 0xfd)
-  model OutputMFA1Function is CrcRead<outputFunction>;
+  // The functions of the outputs and inputs and the sequence change: written with the lists of the vendor form, one other value
+  // each on a real manager (evidence write-tests-3-2026-12-27). An effect on a pump or a boiler was not seen.
 
-  /** function of output MFA 2 (register 64932) */
-  @ext(0x1d, 0xa4, 0xfd)
-  model OutputMFA2Function is CrcRead<outputFunction>;
+  // Written: without the neutralisation pump, which only the list of MFA 2 has.
+  /** function of output MFA 1 (register 65011); must match what is connected to the output */
+  @wcrc(0xf3, 0xfd)
+  @inherit(crcr, crcwi)
+  model OutputMFA1Function {
+    @in(false)
+    value: outputFunction;
 
-  /** function of output VA (register 65009) */
-  @ext(0xa5, 0xf1, 0xfd)
-  model OutputVAFunction is CrcRead<outputFunction>;
+    @out(true)
+    Value: outputFunctionWritten;
+  }
 
-  /** function of input H1 (register 65007) */
-  @ext(0xd9, 0xef, 0xfd)
-  model InputH1Function is CrcRead<inputH1Function>;
+  /** function of output MFA 2 (register 64932); must match what is connected to the output */
+  @wcrc(0xa4, 0xfd)
+  @inherit(crcr, crcwi)
+  model OutputMFA2Function {
+    value: outputFunction;
+  }
+
+  // Written: as MFA 1.
+  /** function of output VA (register 65009); must match what is connected to the output */
+  @wcrc(0xf1, 0xfd)
+  @inherit(crcr, crcwi)
+  model OutputVAFunction {
+    @in(false)
+    value: outputFunction;
+
+    @out(true)
+    Value: outputFunctionWritten;
+  }
+
+  /** function of input H1 (register 65007); choices of the WCM-KA 2.0 and 3.0 (5 on the 3.0 only); on a first WCM-KA 2 is the system standby, 3 the special level */
+  @wcrc(0xef, 0xfd)
+  @inherit(crcr, crcwi)
+  model InputH1Function {
+    value: inputH1Function;
+  }
 
   /** signal of the N1 analogue input (register 64962) */
-  @ext(0xcd, 0xc2, 0xfd)
-  model InputN1Signal is CrcRead<inputN1Signal>;
+  @wcrc(0xc2, 0xfd)
+  @inherit(crcr, crcwi)
+  model InputN1Signal {
+    value: inputN1Signal;
+  }
 
   /** sequence change of the cascade (register 65005) */
-  @ext(0x61, 0xed, 0xfd)
-  model SequenceChange is CrcRead<sequenceChange>;
+  @wcrc(0xed, 0xfd)
+  @inherit(crcr, crcwi)
+  model SequenceChange {
+    value: sequenceChange;
+  }
 
   // --- Weekly hot-water and circulation programs, read only, at the user level "service" ---
   // A second path to the programs the device at 50 holds (em1 DHWProgram… and CircProgram…, read

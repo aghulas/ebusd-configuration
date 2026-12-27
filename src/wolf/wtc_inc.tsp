@@ -210,8 +210,9 @@ model UnitSummerTimeEndMonth is CrcRead<month>;
 // and check bytes as the clock of the system manager (50.w.em1). The year is on two digits (26
 // for 2026). Register 289 is the day of the week, Monday = 1 (read 4, 2 and 3 on a Thursday, a
 // Tuesday and a Wednesday on the room unit of circuits 1 and 2); the value list is that of the
-// system manager, and Sunday = 7 has not yet been seen on the bus. The neighbouring registers 288,
-// 295 and 296 are not established on the room unit and are left out.
+// system manager, whose own register read 7 on a Sunday (evidence hot-water-start-2026-12-27); not
+// yet seen on a room unit. The neighbouring registers 288, 295 and 296 are not established on the
+// room unit and are left out.
 
 /** clock of the room unit, day of the week */
 @ext(0x61, 0x21, 0x01)

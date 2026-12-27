@@ -25,8 +25,8 @@
 #           The settings the panel shows only on its installer level are regulation, and their
 #           write line carries the ebusd level "install" (the system manager's hot-water
 #           setpoint 572 among them); so do NormalSupplyTemp and SetbackSupplyTemp of em2 and em3,
-#           which settings of that level bound, and the summer-time dates of fs1 and fs3, as on
-#           ka.
+#           which settings of that level bound, the summer-time dates of fs1 and fs3, as on
+#           ka, and the operating mode of ka, which acts on every heating circuit.
 # evidence  records under evidence/ of the workbench repository.
 #
 # [days] names the weekdays for the labels of the program slots and of the weekday value
@@ -221,7 +221,7 @@ October = { en = "October", fr = "Octobre", de = "Oktober", nl = "oktober", pl =
 November = { en = "November", fr = "Novembre", de = "November", nl = "november", pl = "Listopad", it = "Novembre" }
 December = { en = "December", fr = "Décembre", de = "Dezember", nl = "december", pl = "Grudzień", it = "Dicembre" }
 
-# Values of the read-only settings read from the vendor service tool's screens (evidence
+# Values of settings read from the vendor service tool's screens (evidence
 # ebusd-test-session-2026-12-18 of the workbench): the names of the tool's lists; labels
 # proposed 2026-12-18, not accepted yet
 Fault = { en = "Fault", fr = "Défaut", de = "Störung", nl = "Storing", pl = "Usterka", it = "Guasto" }
@@ -2315,7 +2315,8 @@ message = "OperatingMode"
 kind = "setting"
 menu = "settings"
 label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand", pl = "Tryb pracy", it = "Modalità di funzionamento" }
-evidence = ["ebusd-test-session-2026-12-18", "service-tool-pass-2026-11-29", "vendor-tool-settings-coding-2026-12-23"]
+evidence = ["ebusd-test-session-2026-12-18", "service-tool-pass-2026-11-29", "vendor-tool-settings-coding-2026-12-23", "operating-mode", "write-tests-3-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8281,9 +8282,10 @@ message = "HeatingCircuitType"
 kind = "setting"
 menu = "control"
 label = { en = "Heating circuit type", fr = "Type de circuit de chauffage", de = "Heizkreistyp", nl = "Stookkringtype", pl = "Typ obiegu grzewczego", it = "Tipo di circuito di riscaldamento" }
-evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27"]
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27", "write-tests-3-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
-# Parameters 501 and 504 of the room unit (registers 306 and 296), read only: the register of
+# Parameters 501 and 504 of the room unit (registers 306 and 296): the register of
 # each parameter from the vendor service tool's code (evidence/room-unit-reduced-operation-
 # construction.md of the workbench). Labels accepted by the owner of the project on 2026-12-18
 # (en, fr as proposed; de, nl provisional).
@@ -8323,8 +8325,8 @@ label = { en = "Building construction", fr = "Type de construction", de = "Bauwe
 evidence = ["room-unit-reduced-operation-construction", "ebusd-test-session-2026-12-18", "raw-probe-2026-12-16", "write-tests-2-2026-12-27"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
-# Program selector 12 01 (register 274): written on fs1, fs3, em2 and em3, where a write was tested,
-# read only elsewhere; value list from the vendor's gateway manual,
+# Program selector 12 01 (register 274): written on fs1, fs3, em2, em3 and ka (its entry is further up),
+# where a write was tested, read only elsewhere; value list from the vendor's gateway manual,
 # its tie to this register shown for the value 11 only (evidence/operating-mode.md). The value is
 # the mode selected on the unit, not the state of the circuit: 11 in setback and in standby by H1.
 [[entry]]
@@ -8860,12 +8862,22 @@ evidence = ["settings-writes", "room-units-reads", "switchonruntime-quarter-hour
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "InputH1Function"
 kind = "setting"
 menu = "settings"
 label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion Eingang H1", nl = "Functie ingang H1", pl = "Funkcja wejścia H1", it = "Funzione ingresso H1" }
-evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18"]
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "write-tests-3-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2"]
+message = "InputH1Function"
+kind = "setting"
+menu = "settings"
+label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion Eingang H1", nl = "Functie ingang H1", pl = "Funkcja wejścia H1", it = "Funzione ingresso H1" }
+shared_with = "fs1/{name}"
+evidence = ["vendor-tool-settings-coding-2026-12-23", "ebusd-test-session-2026-12-18", "room-units-shared-store", "write-tests-3-2026-12-27"]
 
 [[entry]]
 circuits = ["fs1"]
@@ -10314,8 +10326,8 @@ document = "83053005"
 pattern = "[PiWF][0-9]{2}"
 
 
-# Read-only settings from the vendor service tool's screens, read through ebusd on 2026-12-18
-# (labels proposed 2026-12-18, not accepted yet).
+# Settings from the vendor service tool's screens, read through ebusd on 2026-12-18; those with a `write` were changed and
+# restored on 2026-12-27 (labels proposed 2026-12-18, not accepted yet).
 [[entry]]
 circuits = ["ka"]
 message = "DHWMaxTemp"
@@ -10340,7 +10352,8 @@ message = "OutputMFA1Function"
 kind = "setting"
 menu = "settings"
 label = { en = "Output MFA 1 function", fr = "Fonction sortie MFA 1", de = "Funktion Ausgang MFA 1", nl = "Functie uitgang MFA 1", pl = "Funkcja wyjścia MFA 1", it = "Funzione uscita MFA 1" }
-evidence = ["ebusd-test-session-2026-12-18"]
+evidence = ["ebusd-test-session-2026-12-18", "write-tests-3-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -10348,7 +10361,8 @@ message = "OutputMFA2Function"
 kind = "setting"
 menu = "settings"
 label = { en = "Output MFA 2 function", fr = "Fonction sortie MFA 2", de = "Funktion Ausgang MFA 2", nl = "Functie uitgang MFA 2", pl = "Funkcja wyjścia MFA 2", it = "Funzione uscita MFA 2" }
-evidence = ["ebusd-test-session-2026-12-18"]
+evidence = ["ebusd-test-session-2026-12-18", "write-tests-3-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -10356,7 +10370,8 @@ message = "OutputVAFunction"
 kind = "setting"
 menu = "settings"
 label = { en = "Output VA function", fr = "Fonction sortie VA", de = "Funktion Ausgang VA", nl = "Functie uitgang VA", pl = "Funkcja wyjścia VA", it = "Funzione uscita VA" }
-evidence = ["ebusd-test-session-2026-12-18"]
+evidence = ["ebusd-test-session-2026-12-18", "write-tests-3-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -10364,7 +10379,8 @@ message = "InputH1Function"
 kind = "setting"
 menu = "settings"
 label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion Eingang H1", nl = "Functie ingang H1", pl = "Funkcja wejścia H1", it = "Funzione ingresso H1" }
-evidence = ["ebusd-test-session-2026-12-18", "vendor-tool-simulated-settings-2026-12-27"]
+evidence = ["ebusd-test-session-2026-12-18", "vendor-tool-simulated-settings-2026-12-27", "write-tests-3-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -10372,7 +10388,8 @@ message = "InputN1Signal"
 kind = "setting"
 menu = "settings"
 label = { en = "Input N1 signal", fr = "Signal entrée N1", de = "Signal Eingang N1", nl = "Signaal ingang N1", pl = "Sygnał wejścia N1", it = "Segnale ingresso N1" }
-evidence = ["ebusd-test-session-2026-12-18"]
+evidence = ["ebusd-test-session-2026-12-18", "write-tests-3-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -10380,7 +10397,8 @@ message = "SequenceChange"
 kind = "setting"
 menu = "cascade"
 label = { en = "Sequence change", fr = "Changement de séquence", de = "Folgeumschaltung", nl = "Volgordewissel", pl = "Zmiana kolejności", it = "Cambio sequenza" }
-evidence = ["ebusd-test-session-2026-12-18"]
+evidence = ["ebusd-test-session-2026-12-18", "write-tests-3-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["em2"]

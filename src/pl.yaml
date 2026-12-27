@@ -166,7 +166,7 @@ day of the start of summer time (parameter 593): dzień początku czasu letniego
 de-couple excess over the system setpoint (parameter 551): podwyższenie dla sprzęgła ponad wartość zadaną instalacji (parametr 551)
 de-couple maximum temperature (parameter 553): maksymalna temperatura sprzęgła (parametr 553)
 heating circuit type: typ obiegu grzewczego
-"heating circuit type, read only; after a change, check the maximum flow temperature": "typ obiegu grzewczego, tylko do odczytu; po zmianie sprawdzić maksymalną temperaturę zasilania"
+"heating circuit type; a change resets the slope and can change the maximum flow temperature (50 °C at most for a floor type): check both afterwards": "typ obiegu grzewczego; zmiana resetuje nachylenie i może zmienić maksymalną temperaturę zasilania (najwyżej 50 °C dla typu podłogowego): potem sprawdzić obie wartości"
 "reduced periods: frost protection or setback (parameter 501)": "okresy obniżone: ochrona przed zamarzaniem lub obniżenie (parametr 501)"
 building construction, heavy or light (parameter 504): konstrukcja budynku, ciężka lub lekka (parametr 504)
 temperature level of the reduced periods of a heating circuit (same list as the holiday level): poziom temperatury okresów obniżonych obiegu grzewczego (ta sama lista co poziom urlopowy)
@@ -265,9 +265,10 @@ thousands (info value i40): tysiące (wartość informacyjna i40)
 thousands (info value i42): tysiące (wartość informacyjna i42)
 thousands (info value i46): tysiące (wartość informacyjna i46)
 warning (W) or fault (F): ostrzeżenie (W) lub usterka (F)
-"operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode": "tryb pracy menedżera systemu, na liście obiegów grzewczych: 11 (HeatingProgram1) to jego tryb automatyczny"
+"operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode; 5 (HolidaySummer), summer, stops the heating of all circuits; 1 (Standby) was not tried on a manager": "tryb pracy menedżera systemu, na liście obiegów grzewczych: 11 (HeatingProgram1) to jego tryb automatyczny; 5 (HolidaySummer), lato, wyłącza ogrzewanie wszystkich obiegów; 1 (Standby) nie wypróbowano na żadnym menedżerze"
+"operating mode of the system manager": "tryb pracy menedżera systemu"
 "room thermostat function of the heating circuit, 1.0 to 3.0 K, 0.0 = day off, -1.0 = off": "funkcja termostatu pokojowego obiegu grzewczego, od 1,0 do 3,0 K, 0,0 = dzień wył., -1,0 = wył."
-"function of input H1 of the room unit": "funkcja wejścia H1 modułu pokojowego"
+"function of input H1 of the room unit; with the contact closed a change acts within seconds, and 0 holds the circuit at frost protection": "funkcja wejścia H1 modułu pokojowego; przy zamkniętym styku zmiana działa w ciągu kilku sekund, a 0 utrzymuje obieg w ochronie przed zamarzaniem"
 "delay WTC, in seconds": "opóźnienie WTC, w sekundach"
 "screed drying function": "funkcja suszenia jastrychu"
 function of input H1 of a room unit: funkcja wejścia H1 modułu pokojowego
@@ -813,10 +814,10 @@ boiler load in whole percent, two bytes: moc kotła w pełnych procentach, dwa b
 control of a heating-circuit pump: sterowanie pompą obiegu grzewczego
 control of the heating-circuit pump: sterowanie pompą tego obiegu grzewczego
 function of a configurable output of the system manager: funkcja konfigurowalnego wyjścia menedżera systemu
-function of input H1 (register 65007): funkcja wejścia H1 (rejestr 65007)
-function of output MFA 1 (register 65011): funkcja wyjścia MFA 1 (rejestr 65011)
-function of output MFA 2 (register 64932): funkcja wyjścia MFA 2 (rejestr 64932)
-function of output VA (register 65009): funkcja wyjścia VA (rejestr 65009)
+"function of input H1 (register 65007); choices of the WCM-KA 2.0 and 3.0 (5 on the 3.0 only); on a first WCM-KA 2 is the system standby, 3 the special level": "funkcja wejścia H1 (rejestr 65007); opcje WCM-KA 2.0 i 3.0 (5 tylko w 3.0); w pierwszym WCM-KA 2 to instalacja w czuwaniu, 3 poziom specjalny"
+"function of output MFA 1 (register 65011); must match what is connected to the output": "funkcja wyjścia MFA 1 (rejestr 65011); musi odpowiadać temu, co podłączono do wyjścia"
+"function of output MFA 2 (register 64932); must match what is connected to the output": "funkcja wyjścia MFA 2 (rejestr 64932); musi odpowiadać temu, co podłączono do wyjścia"
+"function of output VA (register 65009); must match what is connected to the output": "funkcja wyjścia VA (rejestr 65009); musi odpowiadać temu, co podłączono do wyjścia"
 function of the H1 input of the system manager: funkcja wejścia H1 menedżera systemu
 how the cascade changes the boiler sequence: sposób, w jaki kaskada zmienia kolejność kotłów
 "level outside the heating times: frost protection or setback": "poziom poza czasami ogrzewania: ochrona przed zamarzaniem lub obniżenie"

@@ -168,7 +168,7 @@ day of the start of summer time (parameter 593): dag van de start van de zomerti
 de-couple excess over the system setpoint (parameter 551): temperatuurverhoging evenwichtsfles boven de gewenste systeemtemperatuur (parameter 551)
 de-couple maximum temperature (parameter 553): maximale vertrektemperatuur aan voeler B22 (parameter 553)
 heating circuit type: stookkringtype
-"heating circuit type, read only; after a change, check the maximum flow temperature": "stookkringtype, alleen leesbaar; na een wijziging de maximale vertrektemperatuur controleren"
+"heating circuit type; a change resets the slope and can change the maximum flow temperature (50 °C at most for a floor type): check both afterwards": "stookkringtype; een wijziging zet de steilheid terug en kan de maximale vertrektemperatuur wijzigen (hoogstens 50 °C bij een vloertype): daarna beide controleren"
 "reduced periods: frost protection or setback (parameter 501)": "verlaagde perioden: vorstbeveiliging of verlaagd (parameter 501)"
 "building construction, heavy or light (parameter 504)": "bouwwijze, zwaar of licht (parameter 504)"
 "temperature level of the reduced periods of a heating circuit (same list as the holiday level)": "temperatuurniveau van de verlaagde perioden van een stookkring (dezelfde lijst als het vakantieniveau)"
@@ -269,9 +269,10 @@ thousands (info value i46): duizendtallen (installatiewaarde i46)
 warning (W) or fault (F): waarschuwing (W) of fout (F)
 
 # hypotheses (level NOT_YET_CONFIRMED, records of the workbench): provisional terms
-"operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode": "werkingsstand van de cascademanager, in de lijst van de stookkringen: 11 (HeatingProgram1) is de automatische stand"
+"operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode; 5 (HolidaySummer), summer, stops the heating of all circuits; 1 (Standby) was not tried on a manager": "werkingsstand van de cascademanager, in de lijst van de stookkringen: 11 (HeatingProgram1) is de automatische stand; 5 (HolidaySummer), zomer, stopt de verwarming van alle stookkringen; 1 (Standby) is op geen enkele manager beproefd"
+"operating mode of the system manager": "werkingsstand van de cascademanager"
 "room thermostat function of the heating circuit, 1.0 to 3.0 K, 0.0 = day off, -1.0 = off": "ruimtethermostaatfunctie van de stookkring, 1,0 tot 3,0 K, 0,0 = dag uit, -1,0 = uit"
-"function of input H1 of the room unit": "functie van ingang H1 van de afstandsbedieningseenheid"
+"function of input H1 of the room unit; with the contact closed a change acts within seconds, and 0 holds the circuit at frost protection": "functie van ingang H1 van de afstandsbedieningseenheid; bij gesloten contact werkt een wijziging binnen enkele seconden, en 0 houdt de stookkring op vorstbeveiliging"
 "delay WTC, in seconds": "vertraging WTC, in seconden"
 "screed drying function": "dekvloerdroogfunctie"
 function of input H1 of a room unit: functie van ingang H1 van een afstandsbedieningseenheid
@@ -823,10 +824,10 @@ collector yield since the last reset of the partial counter: collectoropbrengst 
 "control of a heating-circuit pump": "sturing van een stookkringpomp"
 "control of the heating-circuit pump": "sturing van de stookkringpomp"
 "function of a configurable output of the system manager": "functie van een configureerbare uitgang van de systeemmanager"
-"function of input H1 (register 65007)": "functie van ingang H1 (register 65007)"
-"function of output MFA 1 (register 65011)": "functie van uitgang MFA 1 (register 65011)"
-"function of output MFA 2 (register 64932)": "functie van uitgang MFA 2 (register 64932)"
-"function of output VA (register 65009)": "functie van uitgang VA (register 65009)"
+"function of input H1 (register 65007); choices of the WCM-KA 2.0 and 3.0 (5 on the 3.0 only); on a first WCM-KA 2 is the system standby, 3 the special level": "functie van ingang H1 (register 65007); keuzes van de WCM-KA 2.0 en 3.0 (5 alleen op de 3.0); op een eerste WCM-KA is 2 installatie stand-by, 3 het speciale niveau"
+"function of output MFA 1 (register 65011); must match what is connected to the output": "functie van uitgang MFA 1 (register 65011); moet overeenkomen met wat op de uitgang is aangesloten"
+"function of output MFA 2 (register 64932); must match what is connected to the output": "functie van uitgang MFA 2 (register 64932); moet overeenkomen met wat op de uitgang is aangesloten"
+"function of output VA (register 65009); must match what is connected to the output": "functie van uitgang VA (register 65009); moet overeenkomen met wat op de uitgang is aangesloten"
 "function of the H1 input of the system manager": "functie van ingang H1 van de systeemmanager"
 "how the cascade changes the boiler sequence": "hoe de cascade de ketelvolgorde wisselt"
 "level outside the heating times: frost protection or setback": "niveau buiten de verwarmingstijden: vorstbeveiliging of verlaagd"

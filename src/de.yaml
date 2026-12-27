@@ -4025,9 +4025,10 @@ state of the mixer-circuit pump: Zustand der Mischer-Heizkreispumpe
 circulation return temperature setpoint: Rücklauftemperatur Zirkulation (Sollwert)
 calorifier (buffer storage) excess, to make up for the losses of the pipes (parameter 561): Pufferüberhöhung, zum Ausgleich der Leitungsverluste (Parameter 561)
 # hypotheses (level NOT_YET_CONFIRMED, records of the workbench): provisional terms
-"operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode": "Betriebsart des Kaskadenmanagers, in der Liste der Heizkreise: 11 (HeatingProgram1) ist sein Automatikbetrieb"
+"operating mode of the system manager, in the list of the heating circuits: 11 (HeatingProgram1) is its automatic mode; 5 (HolidaySummer), summer, stops the heating of all circuits; 1 (Standby) was not tried on a manager": "Betriebsart des Kaskadenmanagers, in der Liste der Heizkreise: 11 (HeatingProgram1) ist sein Automatikbetrieb; 5 (HolidaySummer), Sommer, beendet das Heizen aller Heizkreise; 1 (Standby) wurde an keinem Manager erprobt"
+"operating mode of the system manager": "Betriebsart des Kaskadenmanagers"
 "room thermostat function of the heating circuit, 1.0 to 3.0 K, 0.0 = day off, -1.0 = off": "Raumthermostatfunktion des Heizkreises, 1,0 bis 3,0 K, 0,0 = Tag aus, -1,0 = aus"
-"function of input H1 of the room unit": "Funktion des Eingangs H1 der Fernbedienstation"
+"function of input H1 of the room unit; with the contact closed a change acts within seconds, and 0 holds the circuit at frost protection": "Funktion des Eingangs H1 der Fernbedienstation; bei geschlossenem Kontakt wirkt eine Änderung binnen Sekunden, und 0 hält den Heizkreis im Frostschutz"
 "delay WTC, in seconds": "Verzögerung WTC, in Sekunden"
 "screed drying function": "Estrichtrocknungsfunktion"
 function of input H1 of a room unit: Funktion des Eingangs H1 einer Fernbedienstation
@@ -4145,7 +4146,7 @@ fault counters, numbers 14 to 11: Fehlerzähler, Nummern 14 bis 11
 "room temperature setpoint of the frost protection, read only: seen to be the setpoint of room unit 1, written through 35.w.fs1": "Raumfrosttemperatur (Sollwert des Frostschutzes), nur lesbar: beobachtet als Sollwert der Fernbedienstation 1, geschrieben über 35.w.fs1"
 hot water excess over its setpoint, as a temperature difference (parameter 576): Warmwasser-Überhöhung über den Sollwert, als Differenztemperatur (Parameter 576)
 boiler of the cascade, by its letter: Brennwertgerät der Kaskade, nach seinem Buchstaben
-"heating circuit type, read only; after a change, check the maximum flow temperature": "Heizkreistyp, nur lesbar; nach einer Änderung die maximale Vorlauftemperatur prüfen"
+"heating circuit type; a change resets the slope and can change the maximum flow temperature (50 °C at most for a floor type): check both afterwards": "Heizkreistyp; eine Änderung setzt die Steilheit zurück und kann die maximale Vorlauftemperatur ändern (höchstens 50 °C bei einem Fußbodentyp): danach beide prüfen"
 "reduced periods: frost protection or setback (parameter 501)": "Absenkzeiten: Frostschutz oder Absenkung (Parameter 501)"
 "building construction, heavy or light (parameter 504)": "Bauweise, schwer oder leicht (Parameter 504)"
 "temperature level of the reduced periods of a heating circuit (same list as the holiday level)": "Temperaturniveau der Absenkzeiten eines Heizkreises (dieselbe Liste wie das Urlaubsniveau)"
@@ -4682,10 +4683,10 @@ collector yield since the last reset of the partial counter: Kollektorertrag sei
 "control of a heating-circuit pump": "Ansteuerung einer Heizkreispumpe"
 "control of the heating-circuit pump": "Ansteuerung der Heizkreispumpe"
 "function of a configurable output of the system manager": "Funktion eines konfigurierbaren Ausgangs des Systemmanagers"
-"function of input H1 (register 65007)": "Funktion des Eingangs H1 (Register 65007)"
-"function of output MFA 1 (register 65011)": "Funktion des Ausgangs MFA 1 (Register 65011)"
-"function of output MFA 2 (register 64932)": "Funktion des Ausgangs MFA 2 (Register 64932)"
-"function of output VA (register 65009)": "Funktion des Ausgangs VA (Register 65009)"
+"function of input H1 (register 65007); choices of the WCM-KA 2.0 and 3.0 (5 on the 3.0 only); on a first WCM-KA 2 is the system standby, 3 the special level": "Funktion des Eingangs H1 (Register 65007); Auswahl des WCM-KA 2.0 und 3.0 (5 nur beim 3.0); bei einem ersten WCM-KA ist 2 Anlage Standby, 3 das Sonderniveau"
+"function of output MFA 1 (register 65011); must match what is connected to the output": "Funktion des Ausgangs MFA 1 (Register 65011); muss zum Anschluss am Ausgang passen"
+"function of output MFA 2 (register 64932); must match what is connected to the output": "Funktion des Ausgangs MFA 2 (Register 64932); muss zum Anschluss am Ausgang passen"
+"function of output VA (register 65009); must match what is connected to the output": "Funktion des Ausgangs VA (Register 65009); muss zum Anschluss am Ausgang passen"
 "function of the H1 input of the system manager": "Funktion des Eingangs H1 des Systemmanagers"
 "how the cascade changes the boiler sequence": "wie die Kaskade die Kesselfolge umschaltet"
 "level outside the heating times: frost protection or setback": "Niveau außerhalb der Heizzeiten: Frostschutz oder Absenkung"

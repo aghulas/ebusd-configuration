@@ -279,7 +279,8 @@ namespace Room_inc {
   @Ebus.example("value 9.2", "50 22 5a 1a 0a", "5c 00")
   model OutsideMixedTemp is Wolf.OutsideMixedTemp;
 
-  /** heating circuit type, read only; after a change, check the maximum flow temperature */
+  // The same text on the read and the write line; written on circuits 1 to 3 only (Room_loading_write_inc).
+  /** heating circuit type; a change resets the slope and can change the maximum flow temperature (50 °C at most for a floor type): check both afterwards */
   @Ebus.example("value Radiator60", "50 22 19 73 09", "02 00")
   @Ebus.example("value Radiator70", "50 22 19 73 09", "03 00")
   model HeatingCircuitType is Wolf.HeatingCircuitType;
@@ -474,7 +475,7 @@ namespace Room_inc {
   @Ebus.example("value 0", "50 22 5c 01 00", "00 00")
   model ErrorStatus is Wolf.RoomUnitErrorStatus;
 
-  /** function of input H1 of the room unit */
+  /** function of input H1 of the room unit; with the contact closed a change acts within seconds, and 0 holds the circuit at frost protection */
   model InputH1Function is Wolf.RoomUnitInputH1Function;
 
   /** delay WTC, in seconds */
@@ -3041,10 +3042,10 @@ namespace Room_own_write_inc {
   model CircProgramSun3 is Wolf.SwitchTimesWrite;
 }
 
-// Write side of settings tested on the room units of circuits 1 and 3 (evidence write-tests-2026-12-27 and
-// write-tests-2-2026-12-27); the read side is in the parts above, without a range: ebusd refuses a write outside it, and the
-// read still shows whatever the unit holds. Not for the address of circuit 2 (75): there the unit answers most of them from the
-// store of circuit 1.
+// Write side of settings tested on the room units of circuits 1 and 3 (evidence write-tests-2026-12-27,
+// write-tests-2-2026-12-27 and write-tests-3-2026-12-27); the read side is in the parts above, without a range: ebusd
+// refuses a write outside it, and the read still shows whatever the unit holds. Not for the address of circuit 2 (75): there
+// the unit answers most of them from the store of circuit 1.
 namespace Room_setting_write_inc {
   // The choices of the panel (83277704 p. 16), not the BoilerStandby of the read list. After Standby and back, the unit held 0
   // in both years of its holiday period, day and month kept: the period is gone (evidence write-tests-2-2026-12-27, no. 53).
@@ -3108,6 +3109,14 @@ namespace Room_setting_write_inc {
   @inherit(crcwi)
   model ReducedOperation {
     value: reducedOperation;
+  }
+
+  // P401, the three choices of the vendor form. 35 and 75 keep one value (evidence write-tests-3-2026-12-27).
+  /** function of input H1 of the room unit; with the contact closed a change acts within seconds, and 0 holds the circuit at frost protection */
+  @wcrc(0x5b, 0x0a)
+  @inherit(crcwi)
+  model InputH1Function {
+    value: roomUnitInputH1Function;
   }
 
   /** building construction, heavy or light (parameter 504) */
@@ -3191,7 +3200,8 @@ namespace Room_setting_write_inc {
   }
 }
 
-// Written on the addresses of circuits 1, 2 and 3 (evidence write-tests-2-2026-12-27): each keeps its own value, 35 and 75 too.
+// Written on the addresses of circuits 1, 2 and 3 (evidence write-tests-2-2026-12-27 and write-tests-3-2026-12-27): each keeps
+// its own value, 35 and 75 too.
 namespace Room_loading_write_inc {
   // The three choices of the panel (83277504 p. 59), which hides the setting for a direct circuit.
   /** priority of the hot water loading over the heating circuit */
@@ -3199,5 +3209,16 @@ namespace Room_loading_write_inc {
   @inherit(crcwi)
   model DHWLoadingPriority {
     value: DHWOperation;
+  }
+
+  // P313 and P314, the six types of the panel and the vendor form. After a change and the way back the slope read the factory
+  // value of the restored type on the three circuits, and on one the maximum flow temperature had gone from 75.0 to 65.0: read
+  // both before, write them again when the type goes back, set values that fit the new type when it stays. A floor type limits
+  // that maximum to 50 (83277504 p. 48); none was tried on a unit.
+  /** heating circuit type; a change resets the slope and can change the maximum flow temperature (50 °C at most for a floor type): check both afterwards */
+  @wcrc(0x73, 0x09)
+  @inherit(crcwi)
+  model HeatingCircuitType {
+    value: circuitType;
   }
 }
