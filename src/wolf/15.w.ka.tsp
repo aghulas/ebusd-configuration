@@ -51,14 +51,17 @@ enum _outputFunction {
 scalar outputFunction extends SIN;
 
 // The list of the WCM-KA 2.0 and 3.0. The first WCM-KA has no standby of the boilers alone: its
-// list is 2 SystemStandby, 3 SpecialLevel. The 3.0 adds a lock of the boilers whose stored
-// number is not on record.
+// list is 2 SystemStandby, 3 SpecialLevel. The 3.0 adds BoilerLock: a closed contact locks every
+// boiler and the manager shows 149 (83258404 p. 75). Its number is that of the vendor tool, which
+// showed 5 as this choice on a simulated bus; no manager has answered it (evidence
+// vendor-tool-simulated-settings-2026-12-27).
 enum _inputH1Function {
   HeatingRelease: 0,
   DHWRelease: 1,
   BoilerStandby: 2,
   SystemStandby: 3,
   SpecialLevel: 4,
+  BoilerLock: 5,
 }
 
 /** function of the H1 input of the system manager */
@@ -593,7 +596,10 @@ namespace ka {
   }
 
   // Boiler sequences of the cascade (parameters 533, 534), read only: each position holds the
-  // boiler that comes first or second in that sequence.
+  // boiler that comes first or second in that sequence. 0 is A, 1 is B; 240 is an empty position, which
+  // the vendor tool shows as "--" and ebusd as the number. To swap two boilers the tool writes the first
+  // position, then the second, one telegram each: in between both hold the same boiler (evidence
+  // vendor-tool-simulated-settings-2026-12-27, simulated bus).
 
   /** boiler sequence 1, first position */
   @ext(0x95, 0xca, 0xfd)

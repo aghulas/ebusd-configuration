@@ -232,6 +232,9 @@ NeutralisationPump = { en = "Neutralisation pump", fr = "Pompe de neutralisation
 HeatingRelease = { en = "Heating release", fr = "Validation chauffage", de = "Heizungsfreigabe", nl = "Vrijgave verwarming", pl = "Zezwolenie ogrzewania", it = "Abilitazione riscaldamento" }
 DHWRelease = { en = "Hot water release", fr = "Validation ECS", de = "Warmwasserfreigabe", nl = "Vrijgave warm water", pl = "Zezwolenie CWU", it = "Abilitazione acqua calda sanitaria" }
 SystemStandby = { en = "System standby", fr = "Installation en veille", de = "Anlage Standby", nl = "Installatie stand-by", pl = "Instalacja w czuwaniu", it = "Impianto in standby" }
+# 5 of the input H1 of the system manager (evidence vendor-tool-simulated-settings-2026-12-27);
+# labels proposed 2026-12-27, not accepted yet
+BoilerLock = { en = "Boiler lock (WTC)", fr = "Blocage chaudière (WTC)", de = "Kesselsperre (WTC)", nl = "Ketelblokkering (WTC)", pl = "Blokada kotła (WTC)", it = "Blocco caldaia (WTC)", provisional = true }
 SpecialLevel = { en = "Special level", fr = "Niveau spécial", de = "Sonderniveau", nl = "Speciaal niveau", pl = "Poziom specjalny", it = "Livello speciale" }
 Voltage2To10 = { en = "2–10 V", fr = "2–10 V", de = "2–10 V", nl = "2–10 V", pl = "2–10 V", it = "2–10 V" }
 Current4To20 = { en = "4–20 mA", fr = "4–20 mA", de = "4–20 mA", nl = "4–20 mA", pl = "4–20 mA", it = "4–20 mA" }
@@ -8079,7 +8082,7 @@ message = "BoilerSequence1First"
 kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence 1, first", fr = "Ordre des chaudières 1, première", de = "Kesselfolge 1, erste Stelle", nl = "Ketelvolgorde 1, eerste positie", pl = "Kolejność kotłów 1, pierwszy", it = "Sequenza caldaie 1, prima" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27"]
 
 [[entry]]
 circuits = ["ka"]
@@ -8087,7 +8090,7 @@ message = "BoilerSequence1Second"
 kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence 1, second", fr = "Ordre des chaudières 1, deuxième", de = "Kesselfolge 1, zweite Stelle", nl = "Ketelvolgorde 1, tweede positie", pl = "Kolejność kotłów 1, drugi", it = "Sequenza caldaie 1, seconda" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27"]
 
 [[entry]]
 circuits = ["ka"]
@@ -8095,7 +8098,7 @@ message = "BoilerSequence2First"
 kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence 2, first", fr = "Ordre des chaudières 2, première", de = "Kesselfolge 2, erste Stelle", nl = "Ketelvolgorde 2, eerste positie", pl = "Kolejność kotłów 2, pierwszy", it = "Sequenza caldaie 2, prima" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27"]
 
 [[entry]]
 circuits = ["ka"]
@@ -8103,7 +8106,7 @@ message = "BoilerSequence2Second"
 kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence 2, second", fr = "Ordre des chaudières 2, deuxième", de = "Kesselfolge 2, zweite Stelle", nl = "Ketelvolgorde 2, tweede positie", pl = "Kolejność kotłów 2, drugi", it = "Sequenza caldaie 2, seconda" }
-evidence = ["survey-reads"]
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27"]
 
 [[entry]]
 circuits = ["ka"]
@@ -10361,7 +10364,7 @@ message = "InputH1Function"
 kind = "setting"
 menu = "settings"
 label = { en = "Input H1 function", fr = "Fonction entrée H1", de = "Funktion Eingang H1", nl = "Functie ingang H1", pl = "Funkcja wejścia H1", it = "Funzione ingresso H1" }
-evidence = ["ebusd-test-session-2026-12-18"]
+evidence = ["ebusd-test-session-2026-12-18", "vendor-tool-simulated-settings-2026-12-27"]
 
 [[entry]]
 circuits = ["ka"]
