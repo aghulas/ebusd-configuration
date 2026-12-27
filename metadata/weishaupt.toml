@@ -233,8 +233,8 @@ HeatingRelease = { en = "Heating release", fr = "Validation chauffage", de = "He
 DHWRelease = { en = "Hot water release", fr = "Validation ECS", de = "Warmwasserfreigabe", nl = "Vrijgave warm water", pl = "Zezwolenie CWU", it = "Abilitazione acqua calda sanitaria" }
 SystemStandby = { en = "System standby", fr = "Installation en veille", de = "Anlage Standby", nl = "Installatie stand-by", pl = "Instalacja w czuwaniu", it = "Impianto in standby" }
 # 5 of the input H1 of the system manager (evidence vendor-tool-simulated-settings-2026-12-27);
-# labels proposed 2026-12-27, not accepted yet
-BoilerLock = { en = "Boiler lock (WTC)", fr = "Blocage chaudière (WTC)", de = "Kesselsperre (WTC)", nl = "Ketelblokkering (WTC)", pl = "Blokada kotła (WTC)", it = "Blocco caldaia (WTC)", provisional = true }
+# labels accepted 2026-12-27
+BoilerLock = { en = "Boiler lock (WTC)", fr = "Blocage chaudière (WTC)", de = "Kesselsperre (WTC)", nl = "Ketelblokkering (WTC)", pl = "Blokada kotła (WTC)", it = "Blocco caldaia (WTC)" }
 SpecialLevel = { en = "Special level", fr = "Niveau spécial", de = "Sonderniveau", nl = "Speciaal niveau", pl = "Poziom specjalny", it = "Livello speciale" }
 Voltage2To10 = { en = "2–10 V", fr = "2–10 V", de = "2–10 V", nl = "2–10 V", pl = "2–10 V", it = "2–10 V" }
 Current4To20 = { en = "4–20 mA", fr = "4–20 mA", de = "4–20 mA", nl = "4–20 mA", pl = "4–20 mA", it = "4–20 mA" }
