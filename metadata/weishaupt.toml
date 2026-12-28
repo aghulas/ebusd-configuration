@@ -3973,6 +3973,37 @@ menu = "specialist"
 label = { en = "Outside sensor correction (P20)", fr = "Correction de la sonde extérieure (P20)", de = "Außenfühler-Korrektur (P20)", nl = "Buitenvoeler-correctie (P20)", pl = "Korekta czujnika zewnętrznego (P20)", it = "Correzione sonda esterna (P20)" }
 evidence = ["second-installation-ebus2mqtt", "automat-firmware-tables"]
 
+# P42 is written through the display slots (level boiler). The proof is "reported": an owner's account, without the raw
+# answers; the check byte after such a write was not seen on a real boiler (open: check-byte). P43 is read only and
+# bounds P42. The labels differ from those of InstallerParameters, which reads the same two in the EEPROM.
+[[entry]]
+circuits = ["ga315"]
+message = "PumpSpeedMin"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: minimum pump speed (P42)", fr = "Réglage : vitesse mini pompe (P42)", de = "Einstellung: minimale Pumpendrehzahl (P42)", nl = "Instelling: minimaal pomptoerental (P42)", pl = "Ustawienie: minimalna prędkość pompy (P42)", it = "Impostazione: velocità minima pompa (P42)" }
+evidence = ["wtc-a-slot-writes", "second-installation-ebus2mqtt"]
+
+[entry.write]
+source = "31"
+risk = "boiler"
+proof = "reported"
+open = ["check-byte"]
+min = 20
+max = 99
+step = 1
+range_source = "automat-firmware-tables, parameters P42 and P43 of the manual 83053005 (p. 43)"
+below = "PumpSpeedMax"
+stored = { address = 0x20, copy = "AutomatPumpSignalRange", copy_field = "lowest" }
+
+[[entry]]
+circuits = ["ga315"]
+message = "PumpSpeedMax"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: maximum pump speed (P43)", fr = "Réglage : vitesse maxi pompe (P43)", de = "Einstellung: maximale Pumpendrehzahl (P43)", nl = "Instelling: maximaal pomptoerental (P43)", pl = "Ustawienie: maksymalna prędkość pompy (P43)", it = "Impostazione: velocità massima pompa (P43)" }
+evidence = ["wtc-a-slot-writes", "second-installation-ebus2mqtt"]
+
 # WTC 15-A with automat software 03.06 read at f6 (08.w.ga306.SW0306, from 4.0.0), third-party data.
 # Read only. The labels of the two parameter entries are those accepted for the same parameters;
 # "Flow limit, pump run-on and hot water" and "Burner counters since reset (I40, I41)" proposed

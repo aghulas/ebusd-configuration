@@ -5,6 +5,7 @@ import "./ga315_inc.tsp";
 
 using Ebus;
 using Ebus.Num;
+using Ebus.Str;
 
 namespace Wolf;
 
@@ -106,6 +107,49 @@ namespace ga315 {
   // not seen sending them. Evidence: wtc-a-user-settings-simulated-2026-12-26.
   /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */
   model UserSettings is Wolf.Ga315UserSettings;
+
+  // Heating-specialist parameters written through the display slots: 50 04 with the slot and the value, a master-master
+  // telegram to the master address 0x03 of this automat. An owner reports writing P42 and P43 from 0x31 and reading
+  // them back on the slot and in the EEPROM, without the raw answers (evidence: wtc-a-slot-writes). Whether the automat
+  // renews the check byte of its stored settings (EEPROM 0x3c) was not seen on a real boiler. P43 is read only.
+  // The level boiler hides the write from every client that is not granted it. The write must not be sent alone: the
+  // bridge reads the stored block before and after it. The range is in the metadata (write.min, write.max): the read
+  // shows whatever the automat holds. The optional fields are those of the answer: the write line has none of them.
+
+  /** write of a display slot, user level "boiler" */
+  @write
+  @auth("boiler")
+  @zz(0x03)
+  @base(MF, 0x04)
+  model slotwb {}
+
+  /** minimum pump rating (parameter P42) */
+  @inherit(slotr, slotwb)
+  @ext(0x2a)
+  @Ebus.example("P42 60 %, as on the display", "50 03 2a", "35 3c 29 2b 14 14")
+  model PumpSpeedMin {
+    @maxLength(1)
+    ign1?: IGN;
+
+    value: percent0;
+
+    @maxLength(4)
+    ign2?: IGN;
+  }
+
+  /** maximum pump rating (parameter P43) */
+  @inherit(slotr)
+  @ext(0x2b)
+  @Ebus.example("P43 70 %, P42 40 %", "50 03 2b", "35 46 2a 2d 28 28")
+  model PumpSpeedMax {
+    @maxLength(1)
+    ign1?: IGN;
+
+    value: percent0;
+
+    @maxLength(4)
+    ign2?: IGN;
+  }
 
   union _includes {
     Ga315_inc,
