@@ -7950,7 +7950,8 @@ message = "LegionellaStartTime"
 kind = "setting"
 menu = "settings"
 label = { en = "Legionella start time", fr = "Heure anti-légionelle", de = "Legionellen Zeitpunkt", nl = "Legionellen tijdstip", pl = "Godzina ochrony przed legionellą", it = "Ora di inizio antilegionella" }
-evidence = ["legionella-start-time-room-units", "register-survey-findings"]
+shared_with = "fs1/{name}"
+evidence = ["legionella-start-time-room-units", "register-survey-findings", "room-units-shared-store", "client-writes-2026-12-28"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
