@@ -7820,12 +7820,22 @@ evidence = ["module-hot-water-settings", "register-survey-findings", "write-test
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs1", "fs2", "fs3"]
+circuits = ["fs1", "fs3"]
 message = "DHWSwitchDiff"
 kind = "setting"
 menu = "settings"
 label = { en = "Hot water switching differential", fr = "Différentiel de commutation ECS", de = "Warmwasser-Schaltdifferenz", nl = "Warmwater-schakeldifferentieel", pl = "Histereza CWU", it = "Differenziale di commutazione ACS" }
-evidence = ["module-hot-water-settings", "register-survey-findings"]
+evidence = ["module-hot-water-settings", "register-survey-findings", "write-tests-4-2026-12-28"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["fs2"]
+message = "DHWSwitchDiff"
+kind = "setting"
+menu = "settings"
+label = { en = "Hot water switching differential", fr = "Différentiel de commutation ECS", de = "Warmwasser-Schaltdifferenz", nl = "Warmwater-schakeldifferentieel", pl = "Histereza CWU", it = "Differenziale di commutazione ACS" }
+shared_with = "fs1/{name}"
+evidence = ["module-hot-water-settings", "register-survey-findings", "room-units-shared-store", "write-tests-4-2026-12-28"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
@@ -8445,7 +8455,8 @@ message = "DHWSetbackTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Reduced hot water setpoint (stored)", fr = "Consigne ECS réduite (mémorisée)", de = "Absenk Warmwasser-Solltemperatur (gespeichert)", nl = "Verlaagde gewenste warmwatertemperatuur (opgeslagen)", pl = "Obniżona zadana temperatura CWU (zapisana)", it = "Setpoint ACS ridotto (memorizzato)" }
-evidence = ["survey-reads"]
+shared_with = "fs1/{name}"
+evidence = ["survey-reads", "room-units-shared-store", "write-tests-4-2026-12-28"]
 
 [[entry]]
 circuits = ["fs1"]
@@ -8471,7 +8482,8 @@ message = "DHWMaxTemp"
 kind = "setting"
 menu = "settings"
 label = { en = "Maximum hot water temperature (stored)", fr = "Température ECS maximale (mémorisée)", de = "Maximale Warmwassertemperatur (gespeichert)", nl = "Maximale warmwatertemperatuur (opgeslagen)", pl = "Maksymalna temperatura CWU (zapisana)", it = "Temperatura ACS massima (memorizzata)" }
-evidence = ["survey-reads"]
+shared_with = "fs1/{name}"
+evidence = ["survey-reads", "room-units-shared-store", "write-tests-4-2026-12-28"]
 
 [[entry]]
 circuits = ["fs1", "fs3"]
@@ -8960,7 +8972,8 @@ message = "SwitchOnAdvance"
 kind = "setting"
 menu = "settings"
 label = { en = "Switch-on advance", fr = "Avance à l'enclenchement", de = "Einschaltvorverlegung", nl = "Inschakelvervroeging", pl = "Wcześniejsze załączenie", it = "Anticipo di accensione" }
-evidence = ["boiler-room-readings-2026-12-23", "ebusd-test-session-2026-12-18"]
+shared_with = "fs1/{name}"
+evidence = ["boiler-room-readings-2026-12-23", "ebusd-test-session-2026-12-18", "room-units-shared-store", "write-tests-4-2026-12-28"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
@@ -10491,7 +10504,8 @@ message = "ReducedOperation"
 kind = "setting"
 menu = "settings"
 label = { en = "Reduced operation", fr = "Fonctionnement en réduit", de = "Absenkart", nl = "Verlaagde werking", pl = "Tryb obniżenia", it = "Funzionamento ridotto" }
-evidence = ["ebusd-test-session-2026-12-18"]
+shared_with = "fs1/{name}"
+evidence = ["ebusd-test-session-2026-12-18", "room-units-shared-store", "write-tests-4-2026-12-28"]
 
 [[entry]]
 circuits = ["em2", "em3"]

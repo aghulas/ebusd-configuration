@@ -3079,7 +3079,7 @@ namespace Room_own_write_inc {
 }
 
 // Write side of settings tested on the room units of circuits 1 and 3 (evidence write-tests-2026-12-27,
-// write-tests-2-2026-12-27 and write-tests-3-2026-12-27); the read side is in the parts above, without a range: ebusd
+// write-tests-2-2026-12-27, write-tests-3-2026-12-27, write-tests-4-2026-12-28); the read side is in the parts above, without a range: ebusd
 // refuses a write outside it, and the read still shows whatever the unit holds. Not for the address of circuit 2 (75): there
 // the unit answers most of them from the store of circuit 1.
 namespace Room_setting_write_inc {
@@ -3101,6 +3101,17 @@ namespace Room_setting_write_inc {
     @maxValue(85)
     @step(0.5)
     value: otemp10;
+  }
+
+  // -10.0 to -1.0, from the vendor form and the manual (83277504 p. 86), as on the heating modules. 35 and 75 keep one value.
+  /** hot-water switching differential (P602), below the setpoint */
+  @wcrc(0x40, 0x01)
+  @inherit(crcwi)
+  model DHWSwitchDiff {
+    @minValue(-10)
+    @maxValue(-1)
+    @step(0.5)
+    value: diff10;
   }
 
   // The reduced hot-water setpoint to 80.0, as in the vendor form; the manual prints 40.0 to 80.0 (83277504 p. 86).

@@ -46,7 +46,8 @@ namespace fs2 {
   // The day, setpoint, circulation and circulation time of the legionella protection, its solar recovery, the dates of summer time
   // and the delay WTC are one value with the room unit at 35 as well (evidence write-tests-2-2026-12-27): no write line here,
   // written through 35.w.fs1. So are the function of the input H1 (evidence write-tests-3-2026-12-27) and the start time of the
-  // legionella protection, written at 35 only (evidence client-writes-2026-12-28). DHWLoadingPriority and
+  // legionella protection, written at 35 only (evidence client-writes-2026-12-28), and the switch-on advance, the reduced and the maximum hot-water
+  // temperature, the reduced operation and the hot-water differential (evidence write-tests-4-2026-12-28). DHWLoadingPriority and
   // HeatingCircuitType are not: 35 and 75 each keep their own.
 
   // Read only here: on the test installation this address answers the setback and the frost
