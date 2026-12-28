@@ -1490,3 +1490,4 @@ solar controller error bits: Foutbits zonneregelaar
 "clock of the room unit, hour and minute in one register; SystemHour and SystemMinute": "klok van de afstandsbedieningseenheid, uur en minuut in één register; SystemHour en SystemMinute"
 "hour of the clock": "uur van de klok"
 "minute of the clock": "minuut van de klok"
+"flow temperature of the boiler as the room unit holds it, on a unit without a system manager; Status SupplyTemp of the boiler": "vertrektemperatuur van de ketel zoals de afstandsbedieningseenheid die bewaart, op een eenheid zonder cascademanager; Status SupplyTemp van de ketel"

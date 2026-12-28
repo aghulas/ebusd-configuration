@@ -169,6 +169,20 @@ namespace Room_read_inc {
     @maxValue(59)
     Minute: UCH;
   }
+
+  // Second path to the flow temperature the boiler broadcasts (Status), kept by the unit: it can lag behind the last broadcast, and it is not
+  // the reading of the boiler's own sensor. Read on a WCM-FS 96.22 at 35 beside the status of a WTC-A 03.15, whose Status the entry names; on
+  // another boiler its own Status would be the twin, not seen. Units 27.26 behind a system manager answered 0x8000, no value, at 35 and f5.
+  // Evidence: room-unit-boiler-flow-register.
+  /** flow temperature of the boiler as the room unit holds it, on a unit without a system manager; Status SupplyTemp of the boiler */
+  @auth("service")
+  @ext(0x28, 0x0d, 0x00)
+  @inherit(crcr)
+  @Ebus.example("value 33.0", "50 22 28 0d 00", "4a 01")
+  @Ebus.example("value 58.0", "50 22 28 0d 00", "44 02")
+  model BoilerSupplyTemp {
+    value: otemp10;
+  }
 }
 
 // The same requests for circuits 4 to 8. No device at their addresses has answered these registers, which the

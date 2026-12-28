@@ -1508,3 +1508,4 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "clock of the room unit, hour and minute in one register; SystemHour and SystemMinute": "horloge de la commande à distance, heure et minute dans un seul registre ; SystemHour et SystemMinute"
 "hour of the clock": "heure de l'horloge"
 "minute of the clock": "minute de l'horloge"
+"flow temperature of the boiler as the room unit holds it, on a unit without a system manager; Status SupplyTemp of the boiler": "température de départ de la chaudière telle que la commande à distance la garde, sur une commande sans manager de cascade ; Status SupplyTemp de la chaudière"

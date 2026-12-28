@@ -1480,3 +1480,4 @@ solar controller error bits: Bit di errore regolatore solare
 "clock of the room unit, hour and minute in one register; SystemHour and SystemMinute": "orologio dell'unità ambiente, ora e minuto in un solo registro; SystemHour e SystemMinute"
 "hour of the clock": "ora dell'orologio"
 "minute of the clock": "minuto dell'orologio"
+"flow temperature of the boiler as the room unit holds it, on a unit without a system manager; Status SupplyTemp of the boiler": "temperatura di mandata della caldaia come la conserva l'unità ambiente, su un'unità senza gestore di cascata; Status SupplyTemp della caldaia"

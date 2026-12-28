@@ -8055,6 +8055,16 @@ fields = "fs_systemtime"
 alternate = { message = "SystemHour", field = "value", part = "whole", also = [{ message = "SystemMinute", field = "value" }] }
 evidence = ["room-unit-time-register", "raw-probe-2026-12-01"]
 
+# The twin is the status of the boiler type the register was read beside (WTC-A 03.15); with another boiler it is not loaded.
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "BoilerSupplyTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Boiler flow temperature", fr = "Température de départ de la chaudière", de = "Kessel-Vorlauftemperatur", nl = "Vertrektemperatuur ketel", pl = "Temperatura zasilania kotła", it = "Temperatura di mandata caldaia" }
+alternate = { circuit = "ga315", message = "Status", field = "supplytemp", part = "whole" }
+evidence = ["room-unit-boiler-flow-register", "wtc25a-sw0315-third-party-reads"]
+
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
 message = "HeatDemandTemp"

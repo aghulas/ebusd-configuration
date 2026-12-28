@@ -1480,3 +1480,4 @@ solar controller error bits: Bity błędów regulatora solarnego
 "clock of the room unit, hour and minute in one register; SystemHour and SystemMinute": "zegar modułu pokojowego, godzina i minuta w jednym rejestrze; SystemHour i SystemMinute"
 "hour of the clock": "godzina zegara"
 "minute of the clock": "minuta zegara"
+"flow temperature of the boiler as the room unit holds it, on a unit without a system manager; Status SupplyTemp of the boiler": "temperatura zasilania kotła przechowywana w module pokojowym, na module bez menedżera kaskady; Status SupplyTemp kotła"

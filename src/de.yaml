@@ -5348,3 +5348,4 @@ solar controller error bits: Fehlerbits Solarregler
 "clock of the room unit, hour and minute in one register; SystemHour and SystemMinute": "Uhr der Fernbedienstation, Stunde und Minute in einem Register; SystemHour und SystemMinute"
 "hour of the clock": "Stunde der Uhr"
 "minute of the clock": "Minute der Uhr"
+"flow temperature of the boiler as the room unit holds it, on a unit without a system manager; Status SupplyTemp of the boiler": "Vorlauftemperatur des Kessels, wie die Fernbedienstation sie führt, an einer Station ohne Kaskadenmanager; Status SupplyTemp des Kessels"
