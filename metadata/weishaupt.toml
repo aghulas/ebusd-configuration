@@ -761,6 +761,12 @@ dhwdemand = { label = { en = "Hot-water demand", fr = "Demande d'eau chaude", de
 wintersummer = { label = { en = "Winter operation", fr = "Régime hiver", de = "Winterbetrieb", nl = "Winterbedrijf", pl = "Tryb zimowy", it = "Funzionamento invernale" } }
 chimneysweep = { label = { en = "Chimney sweep", fr = "Ramonage", de = "Schornsteinfeger", nl = "Schoorsteenveger", pl = "Kominiarz", it = "Spazzacamino" } }
 
+# WTC-A 03.15: only the hot-water bit is established, so the message has that field alone (h032). A message
+# with one value is shown under the label of its entry, which therefore names the hot-water demand
+[fields.ga315_automatdemandbits]
+include = "memory"
+dhwdemand = { label = { en = "Hot-water demand", fr = "Demande d'eau chaude", de = "Warmwasseranforderung", nl = "Warmwateraanvraag", pl = "Zapotrzebowanie na CWU", it = "Richiesta acqua calda" } }
+
 [fields.ga_automatreleasebits]
 include = "memory"
 heatingrelease = { label = { en = "Heating release", fr = "Libération du chauffage", de = "Heizungsfreigabe", nl = "Vrijgave verwarming", pl = "Zezwolenie na ogrzewanie", it = "Abilitazione riscaldamento" } }
@@ -776,6 +782,11 @@ flame = { label = { en = "Flame", fr = "Flamme", de = "Flamme", nl = "Vlam", pl 
 [fields.ga_automatchangeovervalve]
 include = "memory"
 changeovervalvedhw = { label = { en = "Changeover valve on hot water", fr = "Vanne d'inversion sur eau chaude", de = "Umschaltventil auf Warmwasser", nl = "Omschakelklep op warm water", pl = "Zawór przełączający na CWU", it = "Valvola deviatrice su acqua calda" } }
+
+# the command, not the position of the valve: a boiler with a charging pump at the output MFA has none
+[fields.ga315_automatchangeovervalve]
+include = "memory"
+changeovervalvedhw = { label = { en = "Changeover valve on hot water (command)", fr = "Vanne d'inversion sur eau chaude (commande)", de = "Umschaltventil auf Warmwasser (Ansteuerung)", nl = "Omschakelklep op warm water (aansturing)", pl = "Zawór przełączający na CWU (wysterowanie)", it = "Valvola deviatrice su acqua calda (comando)" } }
 
 [fields.ga_automatoutputs]
 include = "memory"
@@ -1550,7 +1561,7 @@ circuits = ["ga216"]
 message = "AutomatChangeoverValve"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Changeover valve (automat)", fr = "Vanne d'inversion (automate)", de = "Umschaltventil (Automat)", nl = "Omschakelklep (automaat)", pl = "Zawór przełączający (automat)", it = "Valvola deviatrice (centralina)" }
+label = { en = "Changeover valve command (automat)", fr = "Commande de la vanne d'inversion (automate)", de = "Ansteuerung Umschaltventil (Automat)", nl = "Aansturing omschakelklep (automaat)", pl = "Wysterowanie zaworu przełączającego (automat)", it = "Comando valvola deviatrice (centralina)" }
 fields = "ga_automatchangeovervalve"
 status = "hypothesis"
 hypothesis = "h583"
@@ -2477,11 +2488,9 @@ circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatDemandBits"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Demand bits (automat)", fr = "Bits de demande (automate)", de = "Anforderungsbits (Automat)", nl = "Aanvraagbits (automaat)", pl = "Bity żądań (automat)", it = "Bit di richiesta (centralina)" }
-fields = "ga_automatdemandbits"
-status = "hypothesis"
-hypothesis = "h032"
-evidence = ["wtc25a-sw0315-third-party-reads"]
+label = { en = "Hot-water demand (automat)", fr = "Demande d'eau chaude (automate)", de = "Warmwasseranforderung (Automat)", nl = "Warmwateraanvraag (automaat)", pl = "Zapotrzebowanie na CWU (automat)", it = "Richiesta acqua calda (centralina)" }
+fields = "ga315_automatdemandbits"
+evidence = ["wtc25a-sw0315-hot-water-cycle-2026-12-27", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -2510,11 +2519,9 @@ circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatChangeoverValve"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Changeover valve (automat)", fr = "Vanne d'inversion (automate)", de = "Umschaltventil (Automat)", nl = "Omschakelklep (automaat)", pl = "Zawór przełączający (automat)", it = "Valvola deviatrice (centralina)" }
-fields = "ga_automatchangeovervalve"
-status = "hypothesis"
-hypothesis = "h035"
-evidence = ["wtc25a-sw0315-third-party-reads"]
+label = { en = "Changeover valve command (automat)", fr = "Commande de la vanne d'inversion (automate)", de = "Ansteuerung Umschaltventil (Automat)", nl = "Aansturing omschakelklep (automaat)", pl = "Wysterowanie zaworu przełączającego (automat)", it = "Comando valvola deviatrice (centralina)" }
+fields = "ga315_automatchangeovervalve"
+evidence = ["wtc25a-sw0315-hot-water-cycle-2026-12-27", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -2748,7 +2755,7 @@ circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatChangeoverValve"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Changeover valve (automat)", fr = "Vanne d'inversion (automate)", de = "Umschaltventil (Automat)", nl = "Omschakelklep (automaat)", pl = "Zawór przełączający (automat)", it = "Valvola deviatrice (centralina)" }
+label = { en = "Changeover valve command (automat)", fr = "Commande de la vanne d'inversion (automate)", de = "Ansteuerung Umschaltventil (Automat)", nl = "Aansturing omschakelklep (automaat)", pl = "Wysterowanie zaworu przełączającego (automat)", it = "Comando valvola deviatrice (centralina)" }
 fields = "ga_automatchangeovervalve"
 status = "hypothesis"
 hypothesis = "h048"
@@ -4835,9 +4842,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Burner cycle lock (automat)", fr = "Anti-court-cycle du brûleur (automate)", de = "Brennertaktsperre (Automat)", nl = "Branderblokkering tegen pendelen (automaat)", pl = "Blokada taktowania palnika (automat)", it = "Blocco cicli del bruciatore (centralina)" }
 fields = "ga315_automatcyclelock"
-status = "hypothesis"
-hypothesis = "h525"
-evidence = ["boiler-code-reading-2026-12-25", "wtc25a-sw0315-third-party-reads"]
+evidence = ["wtc25a-sw0315-hot-water-cycle-2026-12-27", "boiler-code-reading-2026-12-25", "mixed-cascades"]
 
 [[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4"]

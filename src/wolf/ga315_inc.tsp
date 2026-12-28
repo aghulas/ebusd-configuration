@@ -452,19 +452,59 @@ namespace Ga315_inc {
     Value: UCH;
   }
 
+  // One hot-water charge and 22 heating runs of a WTC 25-A, four hours of raw telegrams. Evidence: wtc25a-sw0315-hot-water-cycle-2026-12-27.
+  // Only the hot-water bit is decoded. On from the read after the tank fell through 45 °C (setpoint 50, P51 5 K) to the last one before
+  // it passed 50 °C; the status broadcast still said hot water for three more minutes, the run-on of the pump. The vendor tool names bit 04
+  // winter operation and bit 08 chimney sweep: 04 went off for a minute with the heating release, 08 was never on, so neither is decoded.
+  /** demand bits of the boiler automat, RAM 0x21 */
+  @inherit(memr)
+  @ext(0x7d, 0x01, 0x21)
+  @Ebus.example("tank below its setpoint, burner on", "50 00 7d 01 21", "00 f6")
+  @Ebus.example("tank at its setpoint, pump run-on", "50 00 7d 01 21", "00 f4")
+  model AutomatDemandBits {
+    /** hot-water demand */
+    @values(_onoff)
+    DHWDemand: BI1;
+  }
+
+  // On in every read while the status broadcast said hot water, run-on of the pump included, and in no other. The automat drives the
+  // valve, or on a boiler with P13 = 4 a charging pump at the output MFA; nothing here reports where the valve stands.
+  /** changeover valve of the boiler automat, RAM 0x28: the command, not the position */
+  @inherit(memr)
+  @ext(0x74, 0x01, 0x28)
+  @Ebus.example("hot-water charge, burner on", "50 00 74 01 28", "00 5c")
+  @Ebus.example("heating, burner on", "50 00 74 01 28", "00 14")
+  model AutomatChangeoverValve {
+    /** hot-water command of the changeover valve (vendor symbol PUWWANF) */
+    @values(_onoff)
+    ChangeoverValveDHW: BI3;
+  }
+
+  // Seconds, high byte first. 300 through each of 22 heating runs, with P34 at 5 min, then down by one a second from the moment the flame
+  // went out; no heating run began before 0. It stayed 0 through the hot-water charge and after it. The default page of the
+  // request is XRAM 0xff.
+  /** burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09: P34 while the burner heats, then the time left; 0 for hot water */
+  @inherit(memr)
+  @ext(0x5c, 0x13, 0x08)
+  @Ebus.example("heating run, P34 5 min", "50 00 5c 13 08", "00 01 2c")
+  @Ebus.example("29 s after the burner stopped", "50 00 5c 13 08", "00 01 0f")
+  @Ebus.example("lock over, or hot-water charge", "50 00 5c 13 08", "00 00 00")
+  model AutomatCycleLock {
+    /** burner cycle lock */
+    @unit("min")
+    @divisor(60)
+    Value: UIR;
+  }
+
   // --- Memory reads whose meaning comes from the vendor service tool alone. The automat answers
-  // 50 00 in the established reads of this file. One of them was answered on a real boiler and is
-  // open in part: AutomatOutputs (the pump bit follows the pump; the two gas valves were only seen
-  // together, MFA on once, VA never on). AutomatFanPWM was answered too, without a value beside it. No answer to the others is on record.
+  // 50 00 in the established reads of this file, and a WTC 25-A (03.15) has answered every request below, with no panel value that
+  // settles one. AutomatOutputs is open in part: the pump and the gas valves follow the status, MFA the hot-water charge; the two
+  // valves were only seen together, VA never on. The records of the workbench give the bytes.
   // Hypotheses at the user level NOT_YET_CONFIRMED, records of the workbench ---
 
   /** standby flag of the boiler automat, RAM 0x20; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatStandby is Wolf.HcGa315AutomatStandby;
-
-  /** demand bits of the boiler automat, RAM 0x21; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatDemandBits is Wolf.HcGa315AutomatDemandBits;
 
   /** release bits of the boiler automat, RAM 0x22; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -473,10 +513,6 @@ namespace Ga315_inc {
   /** inputs of the boiler automat, RAM 0x27; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatInputs is Wolf.HcGa315AutomatInputs;
-
-  /** changeover valve of the boiler automat, RAM 0x28; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatChangeoverValve is Wolf.HcGa315AutomatChangeoverValve;
 
   /** outputs of the boiler automat, RAM 0x2b; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -585,10 +621,6 @@ namespace Ga315_inc {
   /** manufacturer settings (S codes, 2/2) of the boiler automat, EEPROM 0x0b to 0x14; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model ManufacturerSettings2 is Wolf.HcGaManufacturerSettings2;
-
-  /** burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatCycleLock is Wolf.HcGa315AutomatCycleLock;
 
   /** ionisation setpoint in force, raw of the boiler automat, RAM 0xc4; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")

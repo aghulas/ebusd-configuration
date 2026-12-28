@@ -1585,16 +1585,6 @@ model HcGa12AutomatCycleLock {
   Value: UIR;
 }
 
-/** burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09 */
-@inherit(memr)
-@ext(0x5c, 0x13, 0x08)
-model HcGa315AutomatCycleLock {
-  /** burner cycle lock */
-  @unit("min")
-  @divisor(60)
-  Value: UIR;
-}
-
 /** ionisation setpoint in force, raw of the boiler automat, RAM 0xed */
 @inherit(memr)
 @ext(0xb1, 0x01, 0xed)
