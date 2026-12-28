@@ -3854,7 +3854,7 @@ kind = "state"
 menu = "info"
 label = { en = "Boiler status", fr = "État de la chaudière", de = "Kesselstatus", nl = "Ketelstatus", pl = "Stan kotła", it = "Stato caldaia" }
 fields = "ga_status"
-evidence = ["wtc45a-third-party-data", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads", "boiler-status-byte6", "wtc15a-sw1200-third-party-reads"]
+evidence = ["wtc45a-third-party-data", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads", "boiler-status-byte6", "wtc15a-sw1200-third-party-reads", "wtc25a-sw0315-hot-water-cycle-2026-12-27"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
