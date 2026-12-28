@@ -1487,3 +1487,6 @@ solar controller error bits: Foutbits zonneregelaar
 "changeover valve of the boiler automat, RAM 0x28: the command, not the position": "omschakelklep van de branderautomaat, RAM 0x28: de aansturing, niet de stand"
 "hot-water command of the changeover valve (vendor symbol PUWWANF)": "warmwateraansturing van de omschakelklep (fabrikantsymbool PUWWANF)"
 "burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09: P34 while the burner heats, then the time left; 0 for hot water": "branderblokkering tegen pendelen van de branderautomaat, XRAM 0xff08 en 0xff09: P34 zolang de brander verwarmt, daarna de resterende tijd; 0 bij warm water"
+"clock of the room unit, hour and minute in one register; SystemHour and SystemMinute": "klok van de afstandsbedieningseenheid, uur en minuut in één register; SystemHour en SystemMinute"
+"hour of the clock": "uur van de klok"
+"minute of the clock": "minuut van de klok"

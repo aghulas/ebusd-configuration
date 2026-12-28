@@ -1505,3 +1505,6 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "changeover valve of the boiler automat, RAM 0x28: the command, not the position": "vanne d'inversion de l'automate de la chaudière, RAM 0x28 : la commande, pas la position"
 "hot-water command of the changeover valve (vendor symbol PUWWANF)": "commande eau chaude de la vanne d'inversion (symbole constructeur PUWWANF)"
 "burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09: P34 while the burner heats, then the time left; 0 for hot water": "anti-court-cycle du brûleur de l'automate de la chaudière, XRAM 0xff08 et 0xff09 : P34 pendant que le brûleur chauffe, puis le temps restant ; 0 pour l'eau chaude"
+"clock of the room unit, hour and minute in one register; SystemHour and SystemMinute": "horloge de la commande à distance, heure et minute dans un seul registre ; SystemHour et SystemMinute"
+"hour of the clock": "heure de l'horloge"
+"minute of the clock": "minute de l'horloge"

@@ -147,6 +147,28 @@ namespace Room_read_inc {
     @maxLength(1)
     ign: IGN;
   }
+
+  // Second path to two registers, 293 and 294, in one: high byte the minute. Read on a WCM-FS 96.22 beside SystemHour and SystemMinute, and on
+  // the units 27.26 at 35, 75 and f5, each at the minute of the read. No unit of circuits 4 to 8 was read: not in their files.
+  // 0x8000, no value, would read 0:128: the range of the minute refuses it. A range needs both bounds, the emitter drops a lone maximum.
+  // Evidence: room-unit-time-register.
+  /** clock of the room unit, hour and minute in one register; SystemHour and SystemMinute */
+  @auth("service")
+  @ext(0x04, 0x09, 0x00)
+  @inherit(crcr)
+  @Ebus.example("value 22:24", "50 22 04 09 00", "16 18")
+  @Ebus.example("value 22:42", "50 22 04 09 00", "16 2a")
+  model SystemTime {
+    /** hour of the clock */
+    @minValue(0)
+    @maxValue(23)
+    Hour: UCH;
+
+    /** minute of the clock */
+    @minValue(0)
+    @maxValue(59)
+    Minute: UCH;
+  }
 }
 
 // The same requests for circuits 4 to 8. No device at their addresses has answered these registers, which the

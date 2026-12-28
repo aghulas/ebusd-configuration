@@ -2268,6 +2268,11 @@ heatdemandtemp = { label = { en = "Requested flow temperature", fr = "Températu
 modulation = { label = { en = "Modulation demand", fr = "Demande de modulation", de = "Modulationsanforderung", nl = "Modulatievraag", pl = "Żądanie modulacji", it = "Richiesta di modulazione" }, kind = "live" }
 dhwsettemp = { label = { en = "Hot water setpoint", fr = "Consigne de température ECS", de = "Warmwasser-Solltemperatur", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda sanitaria" }, kind = "live" }
 
+# the clock of the room unit in one register (level service)
+[fields.fs_systemtime]
+hour = { label = { en = "Clock, hour", fr = "Horloge, heure", de = "Uhr, Stunde", nl = "Klok, uur", pl = "Zegar, godzina", it = "Orologio, ora" } }
+minute = { label = { en = "Clock, minute", fr = "Horloge, minute", de = "Uhr, Minute", nl = "Klok, minuut", pl = "Zegar, minuta", it = "Orologio, minuto" } }
+
 # Behind a system manager the room units fill bytes 1, 3 and 4 only: ukn2, modulation and dhwsettemp
 # are the replacement value (`ff`), so they are skipped. Without a manager a unit that handles the hot
 # water fills ukn2 (3 / 4 circulation request off / on) and dhwsettemp (its setpoint in force) too
@@ -8039,6 +8044,16 @@ menu = "info"
 label = { en = "Circulation request", fr = "Demande de bouclage", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo" }
 alternate = { message = "PowerDemand", field = "ukn2", part = "whole" }
 evidence = ["ww-push-room-unit"]
+
+[[entry]]
+circuits = ["fs1", "fs2", "fs3"]
+message = "SystemTime"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Clock, hour and minute", fr = "Horloge, heure et minute", de = "Uhr, Stunde und Minute", nl = "Klok, uur en minuut", pl = "Zegar, godzina i minuta", it = "Orologio, ora e minuto" }
+fields = "fs_systemtime"
+alternate = { message = "SystemHour", field = "value", part = "whole", also = [{ message = "SystemMinute", field = "value" }] }
+evidence = ["room-unit-time-register", "raw-probe-2026-12-01"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]

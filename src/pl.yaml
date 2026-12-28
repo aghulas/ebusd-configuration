@@ -1477,3 +1477,6 @@ solar controller error bits: Bity błędów regulatora solarnego
 "changeover valve of the boiler automat, RAM 0x28: the command, not the position": "zawór przełączający automatu kotła, RAM 0x28: wysterowanie, nie położenie"
 "hot-water command of the changeover valve (vendor symbol PUWWANF)": "wysterowanie zaworu przełączającego na CWU (symbol producenta PUWWANF)"
 "burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09: P34 while the burner heats, then the time left; 0 for hot water": "blokada taktowania palnika automatu kotła, XRAM 0xff08 i 0xff09: P34, gdy palnik grzeje, potem pozostały czas; 0 przy CWU"
+"clock of the room unit, hour and minute in one register; SystemHour and SystemMinute": "zegar modułu pokojowego, godzina i minuta w jednym rejestrze; SystemHour i SystemMinute"
+"hour of the clock": "godzina zegara"
+"minute of the clock": "minuta zegara"

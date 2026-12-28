@@ -5345,3 +5345,6 @@ solar controller error bits: Fehlerbits Solarregler
 "changeover valve of the boiler automat, RAM 0x28: the command, not the position": "Umschaltventil des Feuerungsautomaten, RAM 0x28: die Ansteuerung, nicht die Stellung"
 "hot-water command of the changeover valve (vendor symbol PUWWANF)": "Warmwasser-Ansteuerung des Umschaltventils (Herstellersymbol PUWWANF)"
 "burner cycle lock of the boiler automat, XRAM 0xff08 and 0xff09: P34 while the burner heats, then the time left; 0 for hot water": "Brennertaktsperre des Feuerungsautomaten, XRAM 0xff08 und 0xff09: P34, solange der Brenner heizt, danach die Restzeit; 0 bei Warmwasser"
+"clock of the room unit, hour and minute in one register; SystemHour and SystemMinute": "Uhr der Fernbedienstation, Stunde und Minute in einem Register; SystemHour und SystemMinute"
+"hour of the clock": "Stunde der Uhr"
+"minute of the clock": "Minute der Uhr"
