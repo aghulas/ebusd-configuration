@@ -1158,7 +1158,8 @@ value = { label = { en = "Burner hours since service", fr = "Heures brûleur dep
 # absent: the value a temperature reads when its sensor is not fitted. Boilers -40 (seen on the
 # outside, hot-water and separator registers and in RAM, evidence bc-info-values, bc-live-values);
 # system manager and heating modules -100.0 (seen on the outside temperature of the modules and on
-# calorifier registers of the system manager, evidence ka-reads, em-hcmode).
+# calorifier registers of the system manager, evidence ka-reads, em-hcmode); room units -100.0 and
+# the hot-water register of the oil boiler -40.0 (evidence wtc-ob-20a-25a-owner-report).
 [fields.temperatures]
 include = "memory"
 returntemp = { label = { en = "Return temperature", fr = "Température retour", de = "Rücklauftemperatur", nl = "Teruglooptemperatuur", pl = "Temperatura powrotu", it = "Temperatura di ritorno" }, absent = -40 }
@@ -2175,6 +2176,8 @@ operatingphase = { label = { en = "Operating phase (i10)", fr = "Phase de foncti
 load = { label = { en = "Burner load (i11)", fr = "Puissance du brûleur (i11)", de = "Leistung (i11)", nl = "Vermogen (i11)", pl = "Moc palnika (i11)", it = "Potenza bruciatore (i11)" } }
 burnerruntime = { label = { en = "Burner run time before the fault (i14)", fr = "Durée de fonctionnement du brûleur avant le défaut (i14)", de = "Brennerlaufzeit bis zur Störung (i14)", nl = "Branderlooptijd tot storing (i14)", pl = "Czas pracy palnika przed usterką (i14)", it = "Tempo di funzionamento bruciatore prima del guasto (i14)" } }
 
+# dhwtemp, absent_below (from 4.10.1): -60, -50 and -40 are three codes for no value, not temperatures; -60 was
+# read on a boiler without a hot-water sensor (evidence wtc-ob-history-statistics, wtc-ob-20a-25a-owner-report).
 [fields.ob_faulthistoryvalues]
 include = "memory"
 combustionchamberpressure = { label = { en = "Combustion-chamber pressure (i16)", fr = "Pression du foyer (i16)", de = "Feuerraumdruck (i16)", nl = "Vuurhaarddruk (i16)", pl = "Ciśnienie w komorze spalania (i16)", it = "Pressione camera di combustione (i16)" } }
@@ -2183,7 +2186,7 @@ solenoidvalves = { label = { en = "Oil solenoid valves (i21)", fr = "Électrovan
 supplytemp = { label = { en = "Flow temperature (i30)", fr = "Température de départ (i30)", de = "Vorlauftemperatur (i30)", nl = "Vertrektemperatuur (i30)", pl = "Temperatura zasilania (i30)", it = "Temperatura di mandata (i30)" } }
 fluegastemp = { label = { en = "Flue gas temperature (i31)", fr = "Température des fumées (i31)", de = "Abgastemperatur (i31)", nl = "Rookgastemperatuur (i31)", pl = "Temperatura spalin (i31)", it = "Temperatura fumi (i31)" } }
 outsidetemp = { label = { en = "Outside temperature (i33)", fr = "Température extérieure (i33)", de = "Außentemperatur (i33)", nl = "Buitentemperatuur (i33)", pl = "Temperatura zewnętrzna (i33)", it = "Temperatura esterna (i33)" } }
-dhwtemp = { label = { en = "Hot-water temperature (i34)", fr = "Température ECS (i34)", de = "Warmwassertemperatur (i34)", nl = "Warmwatertemperatuur (i34)", pl = "Temperatura CWU (i34)", it = "Temperatura ACS (i34)" } }
+dhwtemp = { label = { en = "Hot-water temperature (i34)", fr = "Température ECS (i34)", de = "Warmwassertemperatur (i34)", nl = "Warmwatertemperatuur (i34)", pl = "Temperatura CWU (i34)", it = "Temperatura ACS (i34)" }, absent_below = -39 }
 combustionairtemp = { label = { en = "Combustion air temperature (i37)", fr = "Température de l'air comburant (i37)", de = "Verbrennungslufttemperatur (i37)", nl = "Verbrandingsluchttemperatuur (i37)", pl = "Temperatura powietrza do spalania (i37)", it = "Temperatura aria comburente (i37)" } }
 startssincelastfault = { label = { en = "Burner starts since the previous fault", fr = "Démarrages brûleur depuis le défaut précédent", de = "Brennerstarts seit dem vorherigen Fehler", nl = "Branderstarts sinds de vorige fout", pl = "Starty palnika od poprzedniej usterki", it = "Avviamenti bruciatore dal guasto precedente" } }
 
@@ -3344,10 +3347,11 @@ evidence = ["wtc-ob-third-party-reads"]
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "DHWTemp"
+absent = -40.0
 kind = "live"
 menu = "info_sensors"
 label = { en = "Hot-water temperature (i34)", fr = "Température ECS (i34)", de = "Warmwassertemperatur (i34)", nl = "Warmwatertemperatuur (i34)", pl = "Temperatura CWU (i34)", it = "Temperatura ACS (i34)" }
-evidence = ["wtc-ob-third-party-reads"]
+evidence = ["wtc-ob-third-party-reads", "wtc-ob-20a-25a-owner-report"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
@@ -8126,10 +8130,11 @@ evidence = ["room-units-reads"]
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
 message = "OutsideTemp"
+absent = -100.0
 kind = "live"
 menu = "info"
 label = { en = "Outside temperature", fr = "Température extérieure", de = "Außentemperatur", nl = "Buitentemperatuur", pl = "Temperatura zewnętrzna", it = "Temperatura esterna" }
-evidence = ["room-units-reads"]
+evidence = ["room-units-reads", "wtc-ob-20a-25a-owner-report"]
 
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
@@ -8838,10 +8843,11 @@ evidence = ["survey-reads", "larger-cascades"]
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
 message = "RoomTemp"
+absent = -100.0
 kind = "live"
 menu = "info"
 label = { en = "Room temperature", fr = "Température ambiante", de = "Raumtemperatur", nl = "Ruimtetemperatuur", pl = "Temperatura pomieszczenia", it = "Temperatura ambiente" }
-evidence = ["room-units-reads"]
+evidence = ["room-units-reads", "wtc-ob-20a-25a-owner-report"]
 
 # Floor-drying and room-thermostat sensors (registers 13 0a / 1d 0a): read 0x8000 (no value, the
 # SIN not-connected sentinel) on both the room unit 35 and the heating module 51 on 2026-11-22;
@@ -9792,10 +9798,11 @@ evidence = ["room-units-reads", "wtc60-sw1200-third-party-log"]
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "OutsideTemp"
+absent = -100.0
 kind = "live"
 menu = "info"
 label = { en = "Outside temperature", fr = "Température extérieure", de = "Außentemperatur", nl = "Buitentemperatuur", pl = "Temperatura zewnętrzna", it = "Temperatura esterna" }
-evidence = ["room-units-reads", "larger-cascades"]
+evidence = ["room-units-reads", "wtc-ob-20a-25a-owner-report", "larger-cascades"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
@@ -10066,10 +10073,11 @@ evidence = ["raw-probe-2026-12-01", "larger-cascades"]
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "RoomTemp"
+absent = -100.0
 kind = "live"
 menu = "info"
 label = { en = "Room temperature", fr = "Température ambiante", de = "Raumtemperatur", nl = "Ruimtetemperatuur", pl = "Temperatura pomieszczenia", it = "Temperatura ambiente" }
-evidence = ["room-units-reads", "larger-cascades"]
+evidence = ["room-units-reads", "wtc-ob-20a-25a-owner-report", "larger-cascades"]
 
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
