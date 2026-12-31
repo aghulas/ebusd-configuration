@@ -1166,7 +1166,9 @@ value = { label = { en = "Burner hours since service", fr = "Heures brûleur dep
 # outside, hot-water and separator registers and in RAM, evidence bc-info-values, bc-live-values);
 # system manager and heating modules -100.0 (seen on the outside temperature of the modules and on
 # calorifier registers of the system manager, evidence ka-reads, em-hcmode); room units -100.0 and
-# the hot-water register of the oil boiler -40.0 (evidence wtc-ob-20a-25a-owner-report).
+# the hot-water register of the oil boiler -40.0 (evidence wtc-ob-20a-25a-owner-report). The room units
+# answer -100.0 for the weighted outside temperature too, together with the outside temperature, while they
+# have neither (evidence room-units-reads); not seen on the system manager, whose entry has no key.
 [fields.temperatures]
 include = "memory"
 returntemp = { label = { en = "Return temperature", fr = "Température retour", de = "Rücklauftemperatur", nl = "Teruglooptemperatuur", pl = "Temperatura powrotu", it = "Temperatura di ritorno" }, absent = -40 }
@@ -8133,6 +8135,7 @@ evidence = ["room-units-reads", "wtc-ob-20a-25a-owner-report"]
 [[entry]]
 circuits = ["fs1", "fs2", "fs3"]
 message = "OutsideWeightedTemp"
+absent = -100.0
 kind = "live"
 menu = "info"
 label = { en = "Weighted outside temperature", fr = "Température extérieure pondérée", de = "Gedämpfte Außentemperatur", nl = "Gedempte buitentemperatuur", pl = "Uśredniona temperatura zewnętrzna", it = "Temperatura esterna ponderata" }
@@ -9801,6 +9804,7 @@ evidence = ["room-units-reads", "wtc-ob-20a-25a-owner-report", "larger-cascades"
 [[entry]]
 circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "OutsideWeightedTemp"
+absent = -100.0
 kind = "live"
 menu = "info"
 label = { en = "Weighted outside temperature", fr = "Température extérieure pondérée", de = "Gedämpfte Außentemperatur", nl = "Gedempte buitentemperatuur", pl = "Uśredniona temperatura zewnętrzna", it = "Temperatura esterna ponderata" }
