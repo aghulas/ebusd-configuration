@@ -4835,6 +4835,7 @@ collector yield since the last reset of the partial counter: Kollektorertrag sei
 "burner starts since reset (info value I40)": "Brennerstarts seit Rücksetzung (Anlagenwert I40)"
 "burner operating hours since reset (info value I41)": "Betriebsstunden Brenner seit Rücksetzung (Anlagenwert I41)"
 "flow temperature differential of the boiler automat (P32), in K": "Vorlauftemperaturdifferenz des Kesselautomaten (P32), in K"
+"outside sensor in the stored configuration of the boiler (P10), off or on": "Außenfühler in der gespeicherten Gerätekonfiguration des Kessels (P10), aus oder ein"
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "maximale Warmwasserlast des Kesselautomaten (P38), in %; Hypothese, nicht belegt"
 "hot-water switching differential (P602), below the setpoint": "Warmwasser-Schaltdifferenz (P602), unterhalb des Sollwerts"
 "frost protection temperature of the heating circuit (P466 / P426)": "Frostschutztemperatur des Heizkreises (P466 / P426)"

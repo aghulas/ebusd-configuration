@@ -976,6 +976,7 @@ collector yield since the last reset of the partial counter: collectoropbrengst 
 "burner starts since reset (info value I40)": "branderstarts sinds reset (installatiewaarde I40)"
 "burner operating hours since reset (info value I41)": "werkingsuren brander sinds reset (installatiewaarde I41)"
 "flow temperature differential of the boiler automat (P32), in K": "aanvoertemperatuurverschil van de ketelautomaat (P32), in K"
+"outside sensor in the stored configuration of the boiler (P10), off or on": "buitenvoeler in de opgeslagen toestelconfiguratie van de ketel (P10), uit of aan"
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "maximale warmwaterbelasting van de ketelautomaat (P38), in %; hypothese, niet bevestigd"
 "hot-water switching differential (P602), below the setpoint": "warmwater-schakeldifferentieel (P602), onder de instelwaarde"
 "frost protection temperature of the heating circuit (P466 / P426)": "vorstbeveiligingstemperatuur van het verwarmingscircuit (P466 / P426)"

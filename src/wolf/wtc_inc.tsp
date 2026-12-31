@@ -485,6 +485,20 @@ model PumpSpeedVariant is CrcRead<pumpSpeedVariant>;
 @ext(0x84, 0x22, 0x00)
 model FlowDifferential is CrcRead<diff10>;
 
+// P10. Bit 5 was set on the boiler whose display shows HA and clear on the one that shows H; the
+// other bits were the same on both and are not named. A stored configuration: a sensor added or
+// removed later shows only once the boiler is configured again.
+/** outside sensor in the stored configuration of the boiler (P10), off or on */
+@ext(0x8e, 0xd2, 0x0e)
+@inherit(crcr)
+model OutsideSensorConfigured {
+  @values(_onoff)
+  value: BI5;
+
+  @maxLength(1)
+  ign: IGN;
+}
+
 /** state of the multifunction output MFA 1 (register 65010) */
 @ext(0x41, 0xf2, 0xfd)
 model OutputMFA1State is CrcRead<onoff16>;

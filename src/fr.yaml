@@ -994,6 +994,7 @@ collector yield since the last reset of the partial counter: rendement du capteu
 "burner starts since reset (info value I40)": "démarrages brûleur depuis la remise à zéro (valeur d'information I40)"
 "burner operating hours since reset (info value I41)": "heures de fonctionnement du brûleur depuis la remise à zéro (valeur d'information I41)"
 "flow temperature differential of the boiler automat (P32), in K": "différentiel de température de départ de l'automate de chaudière (P32), en K"
+"outside sensor in the stored configuration of the boiler (P10), off or on": "sonde extérieure dans la configuration enregistrée de la chaudière (P10), arrêt ou marche"
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "charge maximale en eau chaude sanitaire de l'automate de chaudière (P38), en % ; hypothèse, non établie"
 "hot-water switching differential (P602), below the setpoint": "différentiel de commutation de l'eau chaude (P602), en dessous de la consigne"
 "frost protection temperature of the heating circuit (P466 / P426)": "température de protection hors-gel du circuit de chauffage (P466 / P426)"

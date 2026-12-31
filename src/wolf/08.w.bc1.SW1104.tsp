@@ -68,6 +68,10 @@ namespace bc1 {
   @Ebus.example("value 4.0", "50 22 84 22 00", "28 00")
   model FlowDifferential is Wolf.FlowDifferential;
 
+  /** outside sensor in the stored configuration of the boiler (P10), off or on */
+  @Ebus.example("value on", "50 22 8e d2 0e", "33 00")
+  model OutsideSensorConfigured is Wolf.OutsideSensorConfigured;
+
   // Composite read: three consecutive information temperatures read in one 50 22 telegram
   // (7-byte ID, compatible with stock ebusd); each field fills its single-register message.
 

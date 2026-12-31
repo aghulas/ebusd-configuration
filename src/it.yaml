@@ -966,6 +966,7 @@ use of a solar yield by the heating circuit: utilizzo di un apporto solare da pa
 "burner starts since reset (info value I40)": "avviamenti bruciatore dall'azzeramento (valore info I40)"
 "burner operating hours since reset (info value I41)": "ore di funzionamento bruciatore dall'azzeramento (valore info I41)"
 "flow temperature differential of the boiler automat (P32), in K": "differenziale della temperatura di mandata dell'automa caldaia (P32), in K"
+"outside sensor in the stored configuration of the boiler (P10), off or on": "sonda esterna nella configurazione memorizzata della caldaia (P10), spento o acceso"
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "carico massimo per l'acqua calda dell'automa caldaia (P38), in %; ipotesi, non accertata"
 "hot-water switching differential (P602), below the setpoint": "differenziale di commutazione dell'acqua calda (P602), sotto il setpoint"
 "frost protection temperature of the heating circuit (P466 / P426)": "temperatura antigelo del circuito di riscaldamento (P466 / P426)"

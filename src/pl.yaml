@@ -966,6 +966,7 @@ use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego prze
 "burner starts since reset (info value I40)": "starty palnika od resetu (wartość informacyjna I40)"
 "burner operating hours since reset (info value I41)": "godziny pracy palnika od resetu (wartość informacyjna I41)"
 "flow temperature differential of the boiler automat (P32), in K": "różnica temperatury zasilania automatu kotła (P32), w K"
+"outside sensor in the stored configuration of the boiler (P10), off or on": "czujnik zewnętrzny w zapisanej konfiguracji kotła (P10), wył. lub zał."
 "maximum hot-water load of the boiler automat (P38), in %; hypothesis, not established": "maksymalne obciążenie CWU automatu kotła (P38), w %; hipoteza, nieustalona"
 "hot-water switching differential (P602), below the setpoint": "histereza CWU (P602), poniżej wartości zadanej"
 "frost protection temperature of the heating circuit (P466 / P426)": "temperatura ochrony przed zamarzaniem obiegu grzewczego (P466 / P426)"

@@ -2968,6 +2968,14 @@ label = { en = "Flow temperature differential", fr = "Différentiel de températ
 evidence = ["start-optimisation-and-p32"]
 
 [[entry]]
+circuits = ["bc1", "bc2"]
+message = "OutsideSensorConfigured"
+kind = "setting"
+menu = "specialist"
+label = { en = "Outside sensor configured (P10)", fr = "Sonde extérieure configurée (P10)", de = "Außenfühler konfiguriert (P10)", nl = "Buitenvoeler geconfigureerd (P10)", pl = "Czujnik zewnętrzny skonfigurowany (P10)", it = "Sonda esterna configurata (P10)" }
+evidence = ["register-survey-findings"]
+
+[[entry]]
 circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "SoftwareVersionCPU"
 kind = "diagnostic"
@@ -11031,6 +11039,14 @@ code = "P32"
 scheme = "wtc-gb"
 source = "boiler manual 83251704, p. 47, menu Paramètres; WCM-COM register list, register 34"
 evidence = "start-optimisation-and-p32"
+
+[[vendor_code]]
+circuits = ["bc1", "bc2"]
+message = "OutsideSensorConfigured"
+code = "P10"
+scheme = "wtc-gb"
+source = "boiler manual 83251704, p. 46, menu Paramètres, and p. 65; one of the three parts of P10"
+evidence = "register-survey-findings"
 
 [[vendor_code]]
 circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
