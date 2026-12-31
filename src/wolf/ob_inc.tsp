@@ -133,6 +133,10 @@ namespace Ob_inc {
   @divisor(10)
   scalar pressure10 extends UIN;
 
+  /** flame sensor current */
+  @unit("µA")
+  scalar microamps extends UIN;
+
   /** flow temperature (info value i30) */
   @Ebus.example("value 63.0", "50 22 28 0d 00", "76 02")
   model SupplyTemp is Wolf.SupplyTemp;
@@ -698,69 +702,71 @@ namespace Ob_inc {
   @ext(0x60, 0x06, 0x02, 0xb2, 0xb0)
   model FaultHistoryEntry16Values is Wolf.OilFaultHistoryValues;
 
-  // --- Manufacturer-level parameters (A group of the vendor tool's oil form), read only ---
-  // Register numbers of the oil form; every one answered on the tested boiler. Their meaning and
-  // scaling are not in the tool's code and no panel value was compared: raw values.
+  // --- Installation parameters A17 to A43 (A group of the vendor tool's oil form), read only ---
+  // The manuals of the WTC-OB name them, with unit and factory setting; two boilers of different
+  // series read as their own manual says (evidence wtc-ob45-sw0200-third-party-reads). The values
+  // stay as the automat sends them, most in tenths: a unit stands on a field only where the value
+  // is in that unit. Most are safety parameters.
 
-  /** manufacturer parameter A17 of the vendor tool, raw value, meaning not established */
+  /** combustion air temperature correction (parameter A17), in 0.1 % */
   @ext(0x8c, 0x43, 0x10)
   model ParameterA17 is CrcRead<UIN>;
 
-  /** manufacturer parameter A23 of the vendor tool, raw value, meaning not established */
+  /** burner stage for flame stabilisation (parameter A23) */
   @ext(0x44, 0x44, 0x10)
   model ParameterA23 is CrcRead<UIN>;
 
-  /** manufacturer parameter A24 of the vendor tool, raw value, meaning not established */
+  /** modulation upwards (parameter A24), raw value */
   @ext(0x18, 0x45, 0x10)
   model ParameterA24 is CrcRead<UIN>;
 
-  /** manufacturer parameter A25 of the vendor tool, raw value, meaning not established */
+  /** modulation downwards (parameter A25), raw value */
   @ext(0xfc, 0x46, 0x10)
   model ParameterA25 is CrcRead<UIN>;
 
-  /** manufacturer parameter A26 of the vendor tool, raw value, meaning not established */
+  /** pre-purge fan speed (parameter A26), in 0.1 % */
   @ext(0x32, 0x6c, 0x02)
   model ParameterA26 is CrcRead<UIN>;
 
-  /** manufacturer parameter A27 of the vendor tool, raw value, meaning not established */
+  /** burner stage for ignition (parameter A27) */
   @ext(0xa0, 0x47, 0x10)
   model ParameterA27 is CrcRead<UIN>;
 
-  /** manufacturer parameter A28 of the vendor tool, raw value, meaning not established */
+  /** flame stabilisation time (parameter A28), in 0.1 s */
   @ext(0x5a, 0x08, 0x02)
   model ParameterA28 is CrcRead<UIN>;
 
-  /** manufacturer parameter A32 of the vendor tool, raw value, meaning not established */
+  /** fan speed correction at ignition (parameter A32), in 0.1 % */
   @ext(0x30, 0x48, 0x10)
   model ParameterA32 is CrcRead<UIN>;
 
-  /** manufacturer parameter A35 of the vendor tool, raw value, meaning not established */
+  /** fan speed to open the stage 2 valve (parameter A35), in 0.1 % */
   @ext(0x6c, 0x49, 0x10)
   model ParameterA35 is CrcRead<UIN>;
 
-  /** manufacturer parameter A36 of the vendor tool, raw value, meaning not established */
+  /** fan speed to close the stage 2 valve (parameter A36), in 0.1 % */
   @ext(0x88, 0x4a, 0x10)
   model ParameterA36 is CrcRead<UIN>;
 
-  /** manufacturer parameter A37 of the vendor tool, raw value, meaning not established */
+  /** flame sensor threshold (parameter A37) */
   @ext(0xd4, 0x4b, 0x10)
-  model ParameterA37 is CrcRead<UIN>;
+  model ParameterA37 is CrcRead<microamps>;
 
-  /** manufacturer parameter A38 of the vendor tool, raw value, meaning not established */
+  /** allowed combustion-chamber pressure rise, stage 1 (parameter A38), in 0.1 mbar */
   @ext(0x1c, 0x4c, 0x10)
   model ParameterA38 is CrcRead<UIN>;
 
-  /** manufacturer parameter A39 of the vendor tool, raw value, meaning not established */
+  /** allowed combustion-chamber pressure rise, stage 2 (parameter A39), in 0.1 mbar */
   @ext(0x40, 0x4d, 0x10)
   model ParameterA39 is CrcRead<UIN>;
 
-  /** manufacturer parameter A41 of the vendor tool, raw value, meaning not established */
+  /** post-purge fan speed (parameter A41), in 0.1 % */
   @ext(0xa4, 0x4e, 0x10)
   model ParameterA41 is CrcRead<UIN>;
 
-  /** manufacturer parameter A43 of the vendor tool, raw value, meaning not established */
+  /** longest run of the flue-gas damper (parameter A43) */
   @ext(0xf8, 0x4f, 0x10)
-  model ParameterA43 is CrcRead<UIN>;
+  model ParameterA43 is CrcRead<seconds>;
 
   // --- Operating statistics as registers (50 22), read only, at the user level "service" ---
   // A second path to counters that OperatingStatistics1 and OperatingStatistics2 above read from

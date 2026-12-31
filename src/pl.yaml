@@ -386,21 +386,22 @@ clock of the room unit, month: zegar modułu pokojowego, miesiąc
 clock of the room unit, year on two digits: zegar modułu pokojowego, rok dwucyfrowo
 clock of the room unit, hour: zegar modułu pokojowego, godzina
 clock of the room unit, minute: zegar modułu pokojowego, minuta
-manufacturer parameter A17 of the vendor tool, raw value, meaning not established: parametr producenta A17 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A23 of the vendor tool, raw value, meaning not established: parametr producenta A23 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A24 of the vendor tool, raw value, meaning not established: parametr producenta A24 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A25 of the vendor tool, raw value, meaning not established: parametr producenta A25 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A26 of the vendor tool, raw value, meaning not established: parametr producenta A26 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A27 of the vendor tool, raw value, meaning not established: parametr producenta A27 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A28 of the vendor tool, raw value, meaning not established: parametr producenta A28 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A32 of the vendor tool, raw value, meaning not established: parametr producenta A32 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A35 of the vendor tool, raw value, meaning not established: parametr producenta A35 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A36 of the vendor tool, raw value, meaning not established: parametr producenta A36 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A37 of the vendor tool, raw value, meaning not established: parametr producenta A37 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A38 of the vendor tool, raw value, meaning not established: parametr producenta A38 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A39 of the vendor tool, raw value, meaning not established: parametr producenta A39 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A41 of the vendor tool, raw value, meaning not established: parametr producenta A41 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
-manufacturer parameter A43 of the vendor tool, raw value, meaning not established: parametr producenta A43 w narzędziu serwisowym producenta, surowa wartość, znaczenie nieustalone
+"combustion air temperature correction (parameter A17), in 0.1 %": "korekta temperatury powietrza do spalania (parametr A17), w 0,1 %"
+"burner stage for flame stabilisation (parameter A23)": "stopień palnika przy stabilizacji płomienia (parametr A23)"
+"modulation upwards (parameter A24), raw value": "modulacja w górę (parametr A24), wartość surowa"
+"modulation downwards (parameter A25), raw value": "modulacja w dół (parametr A25), wartość surowa"
+"pre-purge fan speed (parameter A26), in 0.1 %": "prędkość wentylatora przy przewietrzaniu wstępnym (parametr A26), w 0,1 %"
+"burner stage for ignition (parameter A27)": "stopień palnika przy zapłonie (parametr A27)"
+"flame stabilisation time (parameter A28), in 0.1 s": "czas stabilizacji płomienia (parametr A28), w 0,1 s"
+"fan speed correction at ignition (parameter A32), in 0.1 %": "korekta prędkości wentylatora przy zapłonie (parametr A32), w 0,1 %"
+"fan speed to open the stage 2 valve (parameter A35), in 0.1 %": "prędkość wentylatora, otwarcie zaworu stopnia 2 (parametr A35), w 0,1 %"
+"fan speed to close the stage 2 valve (parameter A36), in 0.1 %": "prędkość wentylatora, zamknięcie zaworu stopnia 2 (parametr A36), w 0,1 %"
+"flame sensor threshold (parameter A37)": "próg czujnika płomienia (parametr A37)"
+"flame sensor current": "prąd czujnika płomienia"
+"allowed combustion-chamber pressure rise, stage 1 (parameter A38), in 0.1 mbar": "dopuszczalny wzrost ciśnienia w komorze spalania, stopień 1 (parametr A38), w 0,1 mbar"
+"allowed combustion-chamber pressure rise, stage 2 (parameter A39), in 0.1 mbar": "dopuszczalny wzrost ciśnienia w komorze spalania, stopień 2 (parametr A39), w 0,1 mbar"
+"post-purge fan speed (parameter A41), in 0.1 %": "prędkość wentylatora przy przewietrzaniu końcowym (parametr A41), w 0,1 %"
+"longest run of the flue-gas damper (parameter A43)": "maksymalny czas ruchu klapy spalin (parametr A43)"
 counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: liczniki usterki F12 i ostrzeżenia W12, temperatura zasilania powyżej granicy, EEPROM od 0x354 do 0x357
 info values i30, i31, i36, i37, i19 and i16, XRAM 0xe316 to 0xe31c: wartości informacyjne i30, i31, i36, i37, i19 i i16, XRAM od 0xe316 do 0xe31c
 system pressure (info value i19); moves by 0.1 to 0.2 bar with the pump on or off, so a step of that size is no leak: ciśnienie w instalacji (wartość informacyjna i19); zmienia się o 0.1 do 0.2 bar przy włączonej lub wyłączonej pompie, więc skok tej wielkości nie oznacza nieszczelności

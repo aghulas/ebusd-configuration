@@ -386,21 +386,22 @@ clock of the room unit, month: orologio dell'unità ambiente, mese
 clock of the room unit, year on two digits: orologio dell'unità ambiente, anno su due cifre
 clock of the room unit, hour: orologio dell'unità ambiente, ora
 clock of the room unit, minute: orologio dell'unità ambiente, minuto
-manufacturer parameter A17 of the vendor tool, raw value, meaning not established: parametro costruttore A17 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A23 of the vendor tool, raw value, meaning not established: parametro costruttore A23 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A24 of the vendor tool, raw value, meaning not established: parametro costruttore A24 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A25 of the vendor tool, raw value, meaning not established: parametro costruttore A25 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A26 of the vendor tool, raw value, meaning not established: parametro costruttore A26 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A27 of the vendor tool, raw value, meaning not established: parametro costruttore A27 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A28 of the vendor tool, raw value, meaning not established: parametro costruttore A28 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A32 of the vendor tool, raw value, meaning not established: parametro costruttore A32 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A35 of the vendor tool, raw value, meaning not established: parametro costruttore A35 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A36 of the vendor tool, raw value, meaning not established: parametro costruttore A36 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A37 of the vendor tool, raw value, meaning not established: parametro costruttore A37 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A38 of the vendor tool, raw value, meaning not established: parametro costruttore A38 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A39 of the vendor tool, raw value, meaning not established: parametro costruttore A39 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A41 of the vendor tool, raw value, meaning not established: parametro costruttore A41 dello strumento del costruttore, valore grezzo, significato non accertato
-manufacturer parameter A43 of the vendor tool, raw value, meaning not established: parametro costruttore A43 dello strumento del costruttore, valore grezzo, significato non accertato
+"combustion air temperature correction (parameter A17), in 0.1 %": "correzione temperatura aria comburente (parametro A17), in 0,1 %"
+"burner stage for flame stabilisation (parameter A23)": "stadio bruciatore per stabilizzazione fiamma (parametro A23)"
+"modulation upwards (parameter A24), raw value": "modulazione in aumento (parametro A24), valore grezzo"
+"modulation downwards (parameter A25), raw value": "modulazione in diminuzione (parametro A25), valore grezzo"
+"pre-purge fan speed (parameter A26), in 0.1 %": "velocità ventilatore in preventilazione (parametro A26), in 0,1 %"
+"burner stage for ignition (parameter A27)": "stadio bruciatore per accensione (parametro A27)"
+"flame stabilisation time (parameter A28), in 0.1 s": "tempo di stabilizzazione fiamma (parametro A28), in 0,1 s"
+"fan speed correction at ignition (parameter A32), in 0.1 %": "correzione velocità ventilatore in accensione (parametro A32), in 0,1 %"
+"fan speed to open the stage 2 valve (parameter A35), in 0.1 %": "velocità ventilatore, apertura valvola stadio 2 (parametro A35), in 0,1 %"
+"fan speed to close the stage 2 valve (parameter A36), in 0.1 %": "velocità ventilatore, chiusura valvola stadio 2 (parametro A36), in 0,1 %"
+"flame sensor threshold (parameter A37)": "soglia sensore di fiamma (parametro A37)"
+"flame sensor current": "corrente del sensore di fiamma"
+"allowed combustion-chamber pressure rise, stage 1 (parameter A38), in 0.1 mbar": "aumento ammesso pressione camera di combustione, stadio 1 (parametro A38), in 0,1 mbar"
+"allowed combustion-chamber pressure rise, stage 2 (parameter A39), in 0.1 mbar": "aumento ammesso pressione camera di combustione, stadio 2 (parametro A39), in 0,1 mbar"
+"post-purge fan speed (parameter A41), in 0.1 %": "velocità ventilatore in postventilazione (parametro A41), in 0,1 %"
+"longest run of the flue-gas damper (parameter A43)": "tempo massimo di corsa della serranda fumi (parametro A43)"
 counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: contatori del guasto F12 e dell'avviso W12, temperatura di mandata oltre il suo limite, EEPROM da 0x354 a 0x357
 info values i30, i31, i36, i37, i19 and i16, XRAM 0xe316 to 0xe31c: valori info i30, i31, i36, i37, i19 e i16, XRAM da 0xe316 a 0xe31c
 system pressure (info value i19); moves by 0.1 to 0.2 bar with the pump on or off, so a step of that size is no leak: pressione impianto (valore info i19); varia da 0.1 a 0.2 bar con la pompa accesa o spenta, quindi un salto di tale entità non indica una perdita

@@ -392,21 +392,22 @@ clock of the room unit, month: klok van de afstandsbedieningseenheid, maand
 clock of the room unit, year on two digits: klok van de afstandsbedieningseenheid, jaar in twee cijfers
 clock of the room unit, hour: klok van de afstandsbedieningseenheid, uur
 clock of the room unit, minute: klok van de afstandsbedieningseenheid, minuut
-manufacturer parameter A17 of the vendor tool, raw value, meaning not established: fabrikantparameter A17 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A23 of the vendor tool, raw value, meaning not established: fabrikantparameter A23 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A24 of the vendor tool, raw value, meaning not established: fabrikantparameter A24 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A25 of the vendor tool, raw value, meaning not established: fabrikantparameter A25 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A26 of the vendor tool, raw value, meaning not established: fabrikantparameter A26 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A27 of the vendor tool, raw value, meaning not established: fabrikantparameter A27 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A28 of the vendor tool, raw value, meaning not established: fabrikantparameter A28 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A32 of the vendor tool, raw value, meaning not established: fabrikantparameter A32 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A35 of the vendor tool, raw value, meaning not established: fabrikantparameter A35 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A36 of the vendor tool, raw value, meaning not established: fabrikantparameter A36 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A37 of the vendor tool, raw value, meaning not established: fabrikantparameter A37 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A38 of the vendor tool, raw value, meaning not established: fabrikantparameter A38 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A39 of the vendor tool, raw value, meaning not established: fabrikantparameter A39 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A41 of the vendor tool, raw value, meaning not established: fabrikantparameter A41 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
-manufacturer parameter A43 of the vendor tool, raw value, meaning not established: fabrikantparameter A43 van de servicetool van de fabrikant, ruwe waarde, betekenis niet vastgesteld
+"combustion air temperature correction (parameter A17), in 0.1 %": "correctie verbrandingsluchttemperatuur (parameter A17), in 0,1 %"
+"burner stage for flame stabilisation (parameter A23)": "brandertrap vlamstabilisatie (parameter A23)"
+"modulation upwards (parameter A24), raw value": "modulatie omhoog (parameter A24), ruwe waarde"
+"modulation downwards (parameter A25), raw value": "modulatie omlaag (parameter A25), ruwe waarde"
+"pre-purge fan speed (parameter A26), in 0.1 %": "ventilatortoerental voorventilatie (parameter A26), in 0,1 %"
+"burner stage for ignition (parameter A27)": "brandertrap ontsteking (parameter A27)"
+"flame stabilisation time (parameter A28), in 0.1 s": "vlamstabilisatietijd (parameter A28), in 0,1 s"
+"fan speed correction at ignition (parameter A32), in 0.1 %": "correctie ventilatortoerental ontsteking (parameter A32), in 0,1 %"
+"fan speed to open the stage 2 valve (parameter A35), in 0.1 %": "ventilatortoerental magneetventiel trap 2 aan (parameter A35), in 0,1 %"
+"fan speed to close the stage 2 valve (parameter A36), in 0.1 %": "ventilatortoerental magneetventiel trap 2 uit (parameter A36), in 0,1 %"
+"flame sensor threshold (parameter A37)": "drempel vlamsensor (parameter A37)"
+"flame sensor current": "stroom van de vlamsensor"
+"allowed combustion-chamber pressure rise, stage 1 (parameter A38), in 0.1 mbar": "toegelaten stijging vuurhaarddruk trap 1 (parameter A38), in 0,1 mbar"
+"allowed combustion-chamber pressure rise, stage 2 (parameter A39), in 0.1 mbar": "toegelaten stijging vuurhaarddruk trap 2 (parameter A39), in 0,1 mbar"
+"post-purge fan speed (parameter A41), in 0.1 %": "ventilatortoerental naventilatie (parameter A41), in 0,1 %"
+"longest run of the flue-gas damper (parameter A43)": "maximale looptijd rookgasklep (parameter A43)"
 counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: tellers van fout F12 en waarschuwing W12, vertrektemperatuur boven de grenswaarde, EEPROM 0x354 tot 0x357
 "info values i30, i31, i36, i37, i19 and i16, XRAM 0xe316 to 0xe31c": "installatiewaarden i30, i31, i36, i37, i19 en i16, XRAM 0xe316 tot 0xe31c"
 "system pressure (info value i19); moves by 0.1 to 0.2 bar with the pump on or off, so a step of that size is no leak": "installatiedruk (installatiewaarde i19); verandert 0,1 tot 0,2 bar met de pomp aan of uit, dus een sprong van die grootte is geen lek"
