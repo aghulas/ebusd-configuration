@@ -866,10 +866,10 @@ fanpwm = { label = { en = "Fan PWM signal", fr = "Signal PWM du ventilateur", de
 
 # Batch 11: h458 to h497, and two counters. Labels accepted by the owner on 2026-12-24.
 
-[fields.ga_automateventcounters]
+[fields.ga_counters]
 include = "memory"
-burnerhourstoday = { label = { en = "Burner hours today", fr = "Heures brûleur du jour", de = "Brennerstunden heute", nl = "Branderuren vandaag", pl = "Godziny palnika dzisiaj", it = "Ore bruciatore oggi" } }
-ignitionstoday = { label = { en = "Ignitions today", fr = "Allumages du jour", de = "Zündungen heute", nl = "Ontstekingen vandaag", pl = "Zapłony dzisiaj", it = "Accensioni oggi" } }
+burnerhours = { label = { en = "Burner hours since reset (I41)", fr = "Heures brûleur depuis la remise à zéro (I41)", de = "Brennerstunden seit Rücksetzung (I41)", nl = "Branderuren sinds reset (I41)", pl = "Godziny pracy palnika od resetu (I41)", it = "Ore bruciatore dall'azzeramento (I41)" } }
+burnerstarts = { label = { en = "Burner starts since reset (I40)", fr = "Démarrages brûleur depuis la remise à zéro (I40)", de = "Brennerstarts seit Rücksetzung (I40)", nl = "Branderstarts sinds reset (I40)", pl = "Starty palnika od resetu (I40)", it = "Avviamenti bruciatore dall'azzeramento (I40)" } }
 poweroncount = { label = { en = "Mains switch-ons", fr = "Mises sous tension", de = "Netz-Einschaltungen", nl = "Inschakelingen van de netspanning", pl = "Załączenia zasilania sieciowego", it = "Inserimenti rete" } }
 
 [fields.ga_totalcounters]
@@ -1826,11 +1826,11 @@ evidence = ["wtc15a-sw0216-forum-reads"]
 
 [[entry]]
 circuits = ["ga216"]
-message = "AutomatEventCounters"
+message = "Counters"
 kind = "counter"
 menu = "info"
-label = { en = "Counters of the day, mains switch-ons (automat)", fr = "Compteurs du jour, mises sous tension (automate)", de = "Tageszähler, Netz-Einschaltungen (Automat)", nl = "Dagtellers, netinschakelingen (automaat)", pl = "Liczniki dzienne, załączenia zasilania (automat)", it = "Contatori del giorno, inserimenti rete (centralina)" }
-fields = "ga_automateventcounters"
+label = { en = "Burner counters since reset (I40, I41), mains switch-ons", fr = "Compteurs brûleur depuis la remise à zéro (I40, I41), mises sous tension", de = "Brennerzähler seit Rücksetzung (I40, I41), Netz-Einschaltungen", nl = "Brandertellers sinds reset (I40, I41), netinschakelingen", pl = "Liczniki palnika od resetu (I40, I41), załączenia zasilania", it = "Contatori bruciatore dall'azzeramento (I40, I41), inserimenti rete" }
+fields = "ga_counters"
 poll = "on_demand"
 status = "hypothesis"
 hypothesis = "h608"
@@ -4212,11 +4212,11 @@ evidence = ["remaining-automat-memory", "wtc45a-third-party-data"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
-message = "AutomatEventCounters"
+message = "Counters"
 kind = "counter"
 menu = "info"
-label = { en = "Counters of the day, mains switch-ons (automat)", fr = "Compteurs du jour, mises sous tension (automate)", de = "Tageszähler, Netz-Einschaltungen (Automat)", nl = "Dagtellers, netinschakelingen (automaat)", pl = "Liczniki dzienne, załączenia zasilania (automat)", it = "Contatori del giorno, inserimenti rete (centralina)" }
-fields = "ga_automateventcounters"
+label = { en = "Burner counters since reset (I40, I41), mains switch-ons", fr = "Compteurs brûleur depuis la remise à zéro (I40, I41), mises sous tension", de = "Brennerzähler seit Rücksetzung (I40, I41), Netz-Einschaltungen", nl = "Brandertellers sinds reset (I40, I41), netinschakelingen", pl = "Liczniki palnika od resetu (I40, I41), załączenia zasilania", it = "Contatori bruciatore dall'azzeramento (I40, I41), inserimenti rete" }
+fields = "ga_counters"
 poll = "on_demand"
 status = "hypothesis"
 hypothesis = "h466"
@@ -4354,11 +4354,11 @@ evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
-message = "AutomatEventCounters"
+message = "Counters"
 kind = "counter"
 menu = "info"
-label = { en = "Counters of the day, mains switch-ons (automat)", fr = "Compteurs du jour, mises sous tension (automate)", de = "Tageszähler, Netz-Einschaltungen (Automat)", nl = "Dagtellers, netinschakelingen (automaat)", pl = "Liczniki dzienne, załączenia zasilania (automat)", it = "Contatori del giorno, inserimenti rete (centralina)" }
-fields = "ga_automateventcounters"
+label = { en = "Burner counters since reset (I40, I41), mains switch-ons", fr = "Compteurs brûleur depuis la remise à zéro (I40, I41), mises sous tension", de = "Brennerzähler seit Rücksetzung (I40, I41), Netz-Einschaltungen", nl = "Brandertellers sinds reset (I40, I41), netinschakelingen", pl = "Liczniki palnika od resetu (I40, I41), załączenia zasilania", it = "Contatori bruciatore dall'azzeramento (I40, I41), inserimenti rete" }
+fields = "ga_counters"
 poll = "on_demand"
 status = "hypothesis"
 hypothesis = "h477"

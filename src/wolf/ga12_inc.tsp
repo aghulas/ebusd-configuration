@@ -403,9 +403,9 @@ namespace Ga12_inc {
   @auth("NOT_YET_CONFIRMED")
   model AutomatServiceHours is Wolf.HcGaAutomatServiceHours;
 
-  /** counters of the day and mains switch-ons of the boiler automat, EEPROM 0xe0 to 0xe3; hypothesis, not established */
+  /** burner hours and starts since reset (I41, I40) and mains switch-ons of the boiler automat, EEPROM 0xe0 to 0xe3; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
-  model AutomatEventCounters is Wolf.HcGaAutomatEventCounters;
+  model Counters is Wolf.HcGaCounters;
 
   /** operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xeb to 0xf2; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")

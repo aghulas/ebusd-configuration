@@ -725,17 +725,19 @@ model HcGaAutomatServiceHours {
   value: UIN;
 }
 
-/** counters of the day and mains switch-ons of the boiler automat, EEPROM 0xe0 to 0xe3 */
+/** burner hours and starts since reset (I41, I40) and mains switch-ons of the boiler automat, EEPROM 0xe0 to 0xe3 */
 @inherit(memr)
 @ext(0xd4, 0x32, 0xe0)
-model HcGaAutomatEventCounters {
-  /** burner hours of the day (vendor symbol EEA_HBRONTAG) */
+model HcGaCounters {
+  // The vendor's symbols are EEA_HBRONTAG and EEA_NZUENDTAG, hours and ignitions of the day; read as 44 to 201 h on
+  // five boilers. 255 is a value (U1L), as for I41 on 03.06.
+  /** burner operating hours since reset (info value I41) */
   @unit("h")
-  BurnerHoursToday: UCH;
+  BurnerHours: U1L;
 
-  /** ignitions of the day, in steps of 4 (vendor symbol EEA_NZUENDTAG) */
+  /** burner starts since reset, in steps of 4 (info value I40) */
   @factor(4)
-  IgnitionsToday: UCH;
+  BurnerStarts: U1L;
 
   /** mains switch-ons (vendor symbol EEA_N_PON) */
   PowerOnCount: UIN;
@@ -1978,17 +1980,19 @@ model HcGa216AutomatServiceHours {
   value: UIN;
 }
 
-/** counters of the day and mains switch-ons of the boiler automat, EEPROM 0xe3 to 0xe6 */
+/** burner hours and starts since reset (I41, I40) and mains switch-ons of the boiler automat, EEPROM 0xe3 to 0xe6 */
 @inherit(memr)
 @ext(0xd7, 0x32, 0xe3)
-model HcGa216AutomatEventCounters {
-  /** burner hours of the day (vendor symbol EEA_HBRONTAG) */
+model HcGa216Counters {
+  // The vendor's symbols are EEA_HBRONTAG and EEA_NZUENDTAG, hours and ignitions of the day; read as 44 to 201 h on
+  // five boilers. 255 is a value (U1L), as for I41 on 03.06.
+  /** burner operating hours since reset (info value I41) */
   @unit("h")
-  BurnerHoursToday: UCH;
+  BurnerHours: U1L;
 
-  /** ignitions of the day, in steps of 4 (vendor symbol EEA_NZUENDTAG) */
+  /** burner starts since reset, in steps of 4 (info value I40) */
   @factor(4)
-  IgnitionsToday: UCH;
+  BurnerStarts: U1L;
 
   /** mains switch-ons (vendor symbol EEA_N_PON) */
   PowerOnCount: UIN;

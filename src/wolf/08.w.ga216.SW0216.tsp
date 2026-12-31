@@ -258,9 +258,9 @@ namespace ga216 {
   @auth("NOT_YET_CONFIRMED")
   model AutomatServiceHours is Wolf.HcGa216AutomatServiceHours;
 
-  /** counters of the day and mains switch-ons of the boiler automat, EEPROM 0xe3 to 0xe6; hypothesis, not established */
+  /** burner hours and starts since reset (I41, I40) and mains switch-ons of the boiler automat, EEPROM 0xe3 to 0xe6; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
-  model AutomatEventCounters is Wolf.HcGa216AutomatEventCounters;
+  model Counters is Wolf.HcGa216Counters;
 
   /** operating hours, burner hours and burner starts of the boiler automat, EEPROM 0xee to 0xf5; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
