@@ -5287,6 +5287,7 @@ solar controller error bits: Fehlerbits Solarregler
 "booster function of a combi boiler (parameter P62)": "Boosterfunktion eines Kombigeräts (Parameter P62)"
 "time factor of the heat exchanger function of the input H1 (parameter P16)": "Zeitfaktor der Wärmetauscherfunktion des Eingangs H1 (Parameter P16)"
 "end-user settings of the boiler automat, EEPROM 0x3d to 0x43": "Benutzereinstellungen des Feuerungsautomaten, EEPROM 0x3d bis 0x43"
+"end-user settings of the boiler itself, EEPROM 0x3d to 0x43: with a remote control connected, for emergency operation only": "Benutzereinstellungen des Heizkessels selbst, EEPROM 0x3d bis 0x43: mit angeschlossener Fernbedienstation nur für den Notbetrieb"
 "heat demand of heating circuits 1 to 8 in the boiler automat, XRAM 0xbb to 0xc2; hypothesis, not established": "Wärmeanforderung der Heizkreise 1 bis 8 im Feuerungsautomaten, XRAM 0xbb bis 0xc2; Hypothese, nicht belegt"
 "state of heating circuits 1 to 8 in the boiler automat, XRAM 0xac to 0xb3; hypothesis, not established": "Zustand der Heizkreise 1 bis 8 im Feuerungsautomaten, XRAM 0xac bis 0xb3; Hypothese, nicht belegt"
 "flow setpoint of the whole system in the boiler automat, XRAM 0xc3; hypothesis, not established": "Vorlaufsollwert der Anlage im Feuerungsautomaten, XRAM 0xc3; Hypothese, nicht belegt"

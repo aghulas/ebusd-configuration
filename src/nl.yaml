@@ -1429,6 +1429,7 @@ solar controller error bits: Foutbits zonneregelaar
 "booster function of a combi boiler (parameter P62)": "boosterfunctie van een combiketel (parameter P62)"
 "time factor of the heat exchanger function of the input H1 (parameter P16)": "tijdfactor van de warmtewisselaarfunctie van ingang H1 (parameter P16)"
 "end-user settings of the boiler automat, EEPROM 0x3d to 0x43": "gebruikersinstellingen van de branderautomaat, EEPROM 0x3d tot 0x43"
+"end-user settings of the boiler itself, EEPROM 0x3d to 0x43: with a remote control connected, for emergency operation only": "gebruikersinstellingen van de ketel zelf, EEPROM 0x3d tot 0x43: met aangesloten afstandsbedieningseenheid alleen voor noodbedrijf"
 "heat demand of heating circuits 1 to 8 in the boiler automat, XRAM 0xbb to 0xc2; hypothesis, not established": "warmtevraag van de stookkringen 1 tot 8 in de branderautomaat, XRAM 0xbb tot 0xc2; hypothese, niet vastgesteld"
 "state of heating circuits 1 to 8 in the boiler automat, XRAM 0xac to 0xb3; hypothesis, not established": "toestand van de stookkringen 1 tot 8 in de branderautomaat, XRAM 0xac tot 0xb3; hypothese, niet vastgesteld"
 "flow setpoint of the whole system in the boiler automat, XRAM 0xc3; hypothesis, not established": "gewenste vertrektemperatuur van de installatie in de branderautomaat, XRAM 0xc3; hypothese, niet vastgesteld"

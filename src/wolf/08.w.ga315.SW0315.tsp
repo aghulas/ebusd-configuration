@@ -105,7 +105,9 @@ namespace ga315 {
 
   // Shown and written by the vendor tool; the flow setpoints and the summer/winter flag are not in it, since the tool was
   // not seen sending them. Evidence: wtc-a-user-settings-simulated-2026-12-26.
-  /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */
+  // With a remote control connected the display hides them, and that device holds the setpoints in force: evidence
+  // wtc25a-sw0315-panel-2026-12-31.
+  /** end-user settings of the boiler itself, EEPROM 0x3d to 0x43: with a remote control connected, for emergency operation only */
   model UserSettings is Wolf.Ga315UserSettings;
 
   // Heating-specialist parameters written through the display slots: 50 04 with the slot and the value, a master-master

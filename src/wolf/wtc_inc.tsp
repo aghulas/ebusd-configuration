@@ -3247,7 +3247,7 @@ model GaUserSettings {
   ign1: IGN;
 }
 
-/** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */
+/** end-user settings of the boiler itself, EEPROM 0x3d to 0x43: with a remote control connected, for emergency operation only */
 @inherit(memr)
 @ext(0xc1, 0x62, 0x3d)
 model Ga315UserSettings {

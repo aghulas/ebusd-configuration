@@ -1419,6 +1419,7 @@ solar controller error bits: Bit di errore regolatore solare
 "booster function of a combi boiler (parameter P62)": "funzione booster di una caldaia combinata (parametro P62)"
 "time factor of the heat exchanger function of the input H1 (parameter P16)": "fattore di tempo della funzione scambiatore dell'ingresso H1 (parametro P16)"
 "end-user settings of the boiler automat, EEPROM 0x3d to 0x43": "impostazioni utente della centralina, EEPROM 0x3d a 0x43"
+"end-user settings of the boiler itself, EEPROM 0x3d to 0x43: with a remote control connected, for emergency operation only": "impostazioni utente della caldaia stessa, EEPROM 0x3d a 0x43: con un'unità ambiente collegata, solo per il funzionamento di emergenza"
 "heat demand of heating circuits 1 to 8 in the boiler automat, XRAM 0xbb to 0xc2; hypothesis, not established": "richiesta di calore dei circuiti di riscaldamento da 1 a 8 nella centralina, XRAM 0xbb a 0xc2; ipotesi, non accertata"
 "state of heating circuits 1 to 8 in the boiler automat, XRAM 0xac to 0xb3; hypothesis, not established": "stato dei circuiti di riscaldamento da 1 a 8 nella centralina, XRAM 0xac a 0xb3; ipotesi, non accertata"
 "flow setpoint of the whole system in the boiler automat, XRAM 0xc3; hypothesis, not established": "setpoint di mandata dell'impianto nella centralina, XRAM 0xc3; ipotesi, non accertata"

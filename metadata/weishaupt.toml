@@ -3980,7 +3980,7 @@ message = "PumpSpeedMin"
 kind = "setting"
 menu = "specialist"
 label = { en = "Setting: minimum pump speed (P42)", fr = "Réglage : vitesse mini pompe (P42)", de = "Einstellung: minimale Pumpendrehzahl (P42)", nl = "Instelling: minimaal pomptoerental (P42)", pl = "Ustawienie: minimalna prędkość pompy (P42)", it = "Impostazione: velocità minima pompa (P42)" }
-evidence = ["wtc-a-slot-writes", "second-installation-ebus2mqtt"]
+evidence = ["wtc-a-slot-writes", "second-installation-ebus2mqtt", "wtc25a-sw0315-panel-2026-12-31"]
 
 [entry.write]
 source = "31"
@@ -4368,7 +4368,7 @@ menu = "info"
 label = { en = "Burner counters since reset (I40, I41)", fr = "Compteurs brûleur depuis la remise à zéro (I40, I41)", de = "Brennerzähler seit Rücksetzung (I40, I41)", nl = "Brandertellers sinds reset (I40, I41)", pl = "Liczniki palnika od resetu (I40, I41)", it = "Contatori bruciatore dall'azzeramento (I40, I41)" }
 fields = "ga306_counters"
 poll = "on_demand"
-evidence = ["wtc25a-sw0315-counters-since-reset"]
+evidence = ["wtc25a-sw0315-counters-since-reset", "wtc25a-sw0315-panel-2026-12-31"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -4388,7 +4388,7 @@ menu = "specialist"
 label = { en = "User settings (automat)", fr = "Réglages utilisateur (automate)", de = "Benutzereinstellungen (Automat)", nl = "Gebruikersinstellingen (automaat)", pl = "Nastawy użytkownika (automat)", it = "Impostazioni utente (centralina)" }
 fields = "ga315_usersettings"
 poll = "on_demand"
-evidence = ["wtc-a-user-settings-simulated-2026-12-26", "remaining-automat-memory", "second-installation-ebus2mqtt"]
+evidence = ["wtc-a-user-settings-simulated-2026-12-26", "remaining-automat-memory", "second-installation-ebus2mqtt", "wtc25a-sw0315-panel-2026-12-31"]
 
 [[entry]]
 circuits = ["ga315_2", "ga315_3", "ga315_4", "ga315_5"]
@@ -12326,21 +12326,9 @@ label = { en = "Room sensor correction", de = "Raumfühlerkorrektur", fr = "Corr
 # (docs/design-field-checks.md and docs/companion-contract.md of the workbench). A question goes when its record is
 # written; its id then goes to `retired`, for an installation remembers the ids it answered.
 [question_ids]
-retired = []
+retired = ["q001", "q011"]  # settled on 2026-12-31: evidence wtc25a-sw0315-panel-2026-12-31
 
-# I40 and I41 of the WTC-A. On the 03.15 they are public by a reckoning over two days: a look at the display beside a read is still
-# missing. On the other two no panel value stands beside the bytes.
-[[question]]
-id = "q001"
-kind = "compare"
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
-message = "Counters"
-fields = ["burnerstarts", "burnerhours"]
-level = "display"
-priority = 2
-step = { burnerstarts = 4 }
-ask = { en = "What are the info values I40 (burner starts) and I41 (burner hours) on the boiler's display? Best read with the burner off.", fr = "Que valent les valeurs d'information I40 (démarrages du brûleur) et I41 (heures du brûleur) sur l'écran de la chaudière ? De préférence brûleur arrêté.", de = "Was zeigt das Display des Heizkessels bei den Anlagenwerten I40 (Brennerstarts) und I41 (Brennerstunden)? Am besten bei ausgeschaltetem Brenner ablesen.", nl = "Wat toont het display van de ketel bij de installatiewaarden I40 (branderstarts) en I41 (branderuren)? Lees ze bij voorkeur af met de brander uit.", pl = "Co pokazuje wyświetlacz kotła przy wartościach informacyjnych I40 (starty palnika) i I41 (godziny pracy palnika)? Najlepiej odczytać przy wyłączonym palniku.", it = "Che cosa indicano i valori info I40 (avviamenti bruciatore) e I41 (ore bruciatore) sul display della caldaia? Meglio leggerli a bruciatore spento." }
-
+# I40 and I41 of the WTC-A: on these two no panel value stands beside the bytes. On the 03.15 they were seen side by side.
 [[question]]
 id = "q002"
 kind = "compare"
@@ -12432,8 +12420,8 @@ circuits = ["ga315"]
 message = "UserSettings"
 fields = ["roomsetpointnormal", "roomsetpointsetback", "dhwsetpoint"]
 level = "user"
-priority = 1
-ask = { en = "In the user settings on the boiler's display: which room setpoints (normal, setback) and hot-water setpoint are set? Only look, change nothing. A boiler with a room unit may not show them.", fr = "Dans les réglages utilisateur, sur l'écran de la chaudière : quelles sont les consignes d'ambiance (normal, réduit) et la consigne d'eau chaude ? Regardez seulement, ne changez rien. Une chaudière avec une commande à distance peut ne pas les montrer.", de = "In den Benutzereinstellungen am Display des Heizkessels: Welche Raumsollwerte (normal, Absenkung) und welcher Warmwassersollwert sind eingestellt? Nur ansehen, nichts ändern. Ein Kessel mit Fernbedienstation zeigt sie eventuell nicht.", nl = "In de gebruikersinstellingen op het display van de ketel: welke gewenste ruimtetemperaturen (normaal, verlaagd) en gewenste warmwatertemperatuur zijn ingesteld? Alleen kijken, niets wijzigen. Een ketel met afstandsbedieningseenheid toont ze mogelijk niet.", pl = "W nastawach użytkownika na wyświetlaczu kotła: jakie zadane temperatury pomieszczenia (normalna, obniżona) i zadana temperatura CWU są ustawione? Tylko odczytać, niczego nie zmieniać. Kocioł z modułem pokojowym może ich nie pokazywać.", it = "Nelle impostazioni utente sul display della caldaia: quali setpoint ambiente (normale, ridotto) e dell'acqua calda sono impostati? Solo guardare, senza cambiare nulla. Una caldaia con unità ambiente potrebbe non mostrarli." }
+priority = 3
+ask = { en = "Only for a boiler without a remote control (with one, the display hides these settings). In the user settings on the boiler's display: which room setpoints (normal, setback) and hot-water setpoint are set? Only look, change nothing.", fr = "Seulement pour une chaudière sans commande à distance (sinon l'écran cache ces réglages). Dans les réglages utilisateur, sur l'écran de la chaudière : quelles sont les consignes d'ambiance (normal, réduit) et d'eau chaude ? Regardez seulement, ne changez rien.", de = "Nur für einen Heizkessel ohne Fernbedienstation (sonst blendet das Display diese Einstellungen aus). In den Benutzereinstellungen am Display des Heizkessels: Welche Raumsollwerte (normal, Absenkung) und welcher Warmwassersollwert sind eingestellt? Nur ansehen, nichts ändern.", nl = "Alleen voor een ketel zonder afstandsbedieningseenheid (anders verbergt het display deze instellingen). In de gebruikersinstellingen op het display van de ketel: welke gewenste ruimtetemperaturen (normaal, verlaagd) en warmwatertemperatuur zijn ingesteld? Alleen kijken, niets wijzigen.", pl = "Tylko dla kotła bez modułu pokojowego (z modułem wyświetlacz ukrywa te nastawy). W nastawach użytkownika na wyświetlaczu kotła: jakie zadane temperatury pomieszczenia (normalna, obniżona) i zadana temperatura CWU są ustawione? Tylko odczytać, niczego nie zmieniać.", it = "Solo per una caldaia senza unità ambiente (altrimenti il display nasconde queste impostazioni). Nelle impostazioni utente sul display della caldaia: quali setpoint ambiente (normale, ridotto) e dell'acqua calda sono impostati? Solo guardare, senza cambiare nulla." }
 
 [[question]]
 id = "q010"
@@ -12444,16 +12432,6 @@ fields = ["supplysetpointnormal", "supplysetpointsetback", "roomsetpointnormal"]
 level = "user"
 priority = 2
 ask = { en = "In the user settings on the boiler's display: which flow setpoints (normal, setback) and normal room setpoint are set? Only look, change nothing. A boiler with a room unit may not show them.", fr = "Dans les réglages utilisateur, sur l'écran de la chaudière : quelles sont les consignes de départ (normal, réduit) et la consigne d'ambiance normale ? Regardez seulement, ne changez rien. Une chaudière avec une commande à distance peut ne pas les montrer.", de = "In den Benutzereinstellungen am Display des Heizkessels: Welche Vorlaufsollwerte (normal, Absenkung) und welcher normale Raumsollwert sind eingestellt? Nur ansehen, nichts ändern. Ein Kessel mit Fernbedienstation zeigt sie eventuell nicht.", nl = "In de gebruikersinstellingen op het display van de ketel: welke gewenste vertrektemperaturen (normaal, verlaagd) en normale gewenste ruimtetemperatuur zijn ingesteld? Alleen kijken, niets wijzigen. Een ketel met afstandsbedieningseenheid toont ze mogelijk niet.", pl = "W nastawach użytkownika na wyświetlaczu kotła: jakie zadane temperatury zasilania (normalna, obniżona) i normalna zadana temperatura pomieszczenia są ustawione? Tylko odczytać, niczego nie zmieniać. Kocioł z modułem pokojowym może ich nie pokazywać.", it = "Nelle impostazioni utente sul display della caldaia: quali setpoint di mandata (normale, ridotto) e setpoint ambiente normale sono impostati? Solo guardare, senza cambiare nulla. Una caldaia con unità ambiente potrebbe non mostrarli." }
-
-# P42 of the 03.15 can be written: the value read through the display slot beside the panel.
-[[question]]
-id = "q011"
-kind = "compare"
-circuits = ["ga315"]
-message = "PumpSpeedMin"
-level = "installer"
-priority = 2
-ask = { en = "Which value has the parameter P42 (minimum pump speed) on the heating engineer's level of the boiler's display? Only look, change nothing.", fr = "Que vaut le paramètre P42 (vitesse minimale de la pompe) au niveau chauffagiste de l'écran de la chaudière ? Regardez seulement, ne changez rien.", de = "Welchen Wert hat der Parameter P42 (minimale Pumpendrehzahl) in der Fachmannebene am Display des Heizkessels? Nur ansehen, nichts ändern.", nl = "Welke waarde heeft parameter P42 (minimaal pomptoerental) op het installateursniveau van het display van de ketel? Alleen kijken, niets wijzigen.", pl = "Jaką wartość ma parametr P42 (minimalna prędkość pompy) na poziomie instalatora na wyświetlaczu kotła? Tylko odczytać, niczego nie zmieniać.", it = "Che valore ha il parametro P42 (velocità minima della pompa) al livello installatore del display della caldaia? Solo guardare, senza cambiare nulla." }
 
 # Measured values of the 12.00.
 [[question]]
