@@ -80,6 +80,7 @@ import "./wolf/08.w.ga306.SW0306.tsp";
 import "./wolf/08.w.ga315.SW0315.tsp";
 import "./wolf/08.w.ob.HW5103.tsp";
 import "./wolf/15.w.ka.tsp";
+import "./wolf/15.w.wcmsol.SW4241.tsp";
 import "./wolf/18.w.bc2.SW1104.tsp";
 import "./wolf/18.w.ga12_2.SW1200.tsp";
 import "./wolf/18.w.ga315_2.SW0315.tsp";
