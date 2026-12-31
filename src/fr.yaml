@@ -1514,3 +1514,5 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xc4": "consigne d'ionisation en vigueur, brute de l'automate de la chaudière, RAM 0xc4"
 "burner load of the boiler automat, XRAM 0xff09; KaStatus Load": "charge du brûleur de l'automate de la chaudière, XRAM 0xff09 ; KaStatus Load"
 "burner cycle lock of the boiler automat, XRAM 0xff0a and 0xff0b": "anti-court-cycle du brûleur de l'automate de la chaudière, XRAM 0xff0a et 0xff0b"
+# burner counters since reset of the WTC-A 03.15 (I41, I40): proposed 2026-12-31, not yet accepted
+"burner hours and starts since reset (info values I41 and I40), EEPROM 0xe0 and 0xe1": "heures et démarrages du brûleur depuis la remise à zéro (valeurs d'information I41 et I40), EEPROM 0xe0 et 0xe1"

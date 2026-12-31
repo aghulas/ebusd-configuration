@@ -421,6 +421,27 @@ namespace Ga315_inc {
     BurnerStarts: U3N;
   }
 
+  // The vendor's symbols call these two bytes burner hours and ignitions of the day; they read 166 h. Worked out
+  // from the panel of two days before and TotalCounters they are I41 and I40, and the vendor's tool shows them so. One byte each: 255 is a value (U1L), as for I41 on 03.06. The automat keeps the starts in steps of
+  // 4, so the panel can show up to 3 more. The two bytes behind them are mains switch-ons by the vendor's symbol, compared
+  // with nothing: left out. Evidence: wtc25a-sw0315-counters-since-reset.
+  /** burner hours and starts since reset (info values I41 and I40), EEPROM 0xe0 and 0xe1 */
+  @inherit(memr)
+  @ext(0xd4, 0x32, 0xe0)
+  @Ebus.example("166 h, 336 starts", "50 00 d4 32 e0", "00 a6 54 2a 01")
+  model Counters {
+    /** burner operating hours since reset (info value I41) */
+    @unit("h")
+    BurnerHours: U1L;
+
+    /** burner starts since reset, in steps of 4 (info value I40) */
+    @factor(4)
+    BurnerStarts: U1L;
+
+    @maxLength(2)
+    ign1: IGN;
+  }
+
   // Lowest and highest signal the pump gets in heating operation: P42 and P43. P42 set from 40 to 45 at the panel of a
   // WTC 25-A changed the first byte from 28 to 2d; 70 is P43 as InstallerParameters reads it. Evidence: wtc25a-sw0315-pump-and-load.
   /** range of the pump signal of the boiler automat, RAM 0x89 and 0x8a */
@@ -581,10 +602,6 @@ namespace Ga315_inc {
   /** burner hours counted by the boiler automat since the last service, EEPROM 0x9c to 0x9d; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatServiceHours is Wolf.HcGaAutomatServiceHours;
-
-  /** burner hours and starts since reset (I41, I40) and mains switch-ons of the boiler automat, EEPROM 0xe0 to 0xe3; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model Counters is Wolf.HcGaCounters;
 
   /** place of the newest entry of the fault history of the boiler automat, EEPROM 0x13c; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")

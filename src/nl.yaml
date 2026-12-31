@@ -1496,3 +1496,5 @@ solar controller error bits: Foutbits zonneregelaar
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xc4": "geldende ionisatie-instelwaarde, ruw van de branderautomaat, RAM 0xc4"
 "burner load of the boiler automat, XRAM 0xff09; KaStatus Load": "brandervermogen van de branderautomaat, XRAM 0xff09; KaStatus Load"
 "burner cycle lock of the boiler automat, XRAM 0xff0a and 0xff0b": "branderblokkering tegen pendelen van de branderautomaat, XRAM 0xff0a en 0xff0b"
+# burner counters since reset of the WTC-A 03.15 (I41, I40): proposed 2026-12-31, not yet accepted
+"burner hours and starts since reset (info values I41 and I40), EEPROM 0xe0 and 0xe1": "branderuren en -starts sinds reset (installatiewaarden I41 en I40), EEPROM 0xe0 en 0xe1"

@@ -4357,12 +4357,10 @@ circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "Counters"
 kind = "counter"
 menu = "info"
-label = { en = "Burner counters since reset (I40, I41), mains switch-ons", fr = "Compteurs brûleur depuis la remise à zéro (I40, I41), mises sous tension", de = "Brennerzähler seit Rücksetzung (I40, I41), Netz-Einschaltungen", nl = "Brandertellers sinds reset (I40, I41), netinschakelingen", pl = "Liczniki palnika od resetu (I40, I41), załączenia zasilania", it = "Contatori bruciatore dall'azzeramento (I40, I41), inserimenti rete" }
-fields = "ga_counters"
+label = { en = "Burner counters since reset (I40, I41)", fr = "Compteurs brûleur depuis la remise à zéro (I40, I41)", de = "Brennerzähler seit Rücksetzung (I40, I41)", nl = "Brandertellers sinds reset (I40, I41)", pl = "Liczniki palnika od resetu (I40, I41)", it = "Contatori bruciatore dall'azzeramento (I40, I41)" }
+fields = "ga306_counters"
 poll = "on_demand"
-status = "hypothesis"
-hypothesis = "h477"
-evidence = ["remaining-automat-memory", "wtc25a-sw0315-third-party-reads"]
+evidence = ["wtc25a-sw0315-counters-since-reset"]
 
 [[entry]]
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]

@@ -5354,3 +5354,5 @@ solar controller error bits: Fehlerbits Solarregler
 "ionisation setpoint in force, raw of the boiler automat, RAM 0xc4": "wirksamer Ionisationssollwert, Rohwert des Feuerungsautomaten, RAM 0xc4"
 "burner load of the boiler automat, XRAM 0xff09; KaStatus Load": "Brennerleistung des Feuerungsautomaten, XRAM 0xff09; KaStatus Load"
 "burner cycle lock of the boiler automat, XRAM 0xff0a and 0xff0b": "Brennertaktsperre des Feuerungsautomaten, XRAM 0xff0a und 0xff0b"
+# burner counters since reset of the WTC-A 03.15 (I41, I40): proposed 2026-12-31, not yet accepted
+"burner hours and starts since reset (info values I41 and I40), EEPROM 0xe0 and 0xe1": "Brennerstunden und -starts seit Rücksetzung (Anlagenwerte I41 und I40), EEPROM 0xe0 und 0xe1"
