@@ -5908,7 +5908,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Normal room temperature", fr = "Température ambiante normale", de = "Normal Raumtemperatur", nl = "Normale ruimtetemperatuur", pl = "Normalna temperatura pomieszczenia", it = "Temperatura ambiente normale" }
 evidence = ["settings-writes", "heating-modules-reads"]
-write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp", trial = { step = 0.5 } }
 
 [[entry]]
 circuits = ["em2"]
@@ -5917,7 +5917,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Setback room temperature", fr = "Température ambiante réduite", de = "Absenk Raumtemperatur", nl = "Verlaagde ruimtetemperatuur", pl = "Obniżona temperatura pomieszczenia", it = "Temperatura ambiente ridotta" }
 evidence = ["settings-writes", "heating-modules-reads"]
-write = { source = "ff", risk = "comfort", proof = "change-observed", min = 10.0, max = 21.5, step = 0.5, range_source = "room unit user manual 83277702, p. 29, section 4.7.10; evidence settings-writes", below = "RoomNormalTemp" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", min = 10.0, max = 21.5, step = 0.5, range_source = "room unit user manual 83277702, p. 29, section 4.7.10; evidence settings-writes", below = "RoomNormalTemp", trial = { step = 0.5 } }
 
 [[entry]]
 circuits = ["em2"]
@@ -5972,7 +5972,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Normal room temperature", fr = "Température ambiante normale", de = "Normal Raumtemperatur", nl = "Normale ruimtetemperatuur", pl = "Normalna temperatura pomieszczenia", it = "Temperatura ambiente normale" }
 evidence = ["settings-writes", "heating-modules-reads"]
-write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp", trial = { step = 0.5 } }
 
 [[entry]]
 circuits = ["em4", "em5", "em6", "em7", "em8"]
@@ -5989,7 +5989,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Setback room temperature", fr = "Température ambiante réduite", de = "Absenk Raumtemperatur", nl = "Verlaagde ruimtetemperatuur", pl = "Obniżona temperatura pomieszczenia", it = "Temperatura ambiente ridotta" }
 evidence = ["settings-writes", "heating-modules-reads"]
-write = { source = "ff", risk = "comfort", proof = "change-observed", min = 10.0, max = 21.5, step = 0.5, range_source = "room unit user manual 83277702, p. 29, section 4.7.10; evidence settings-writes", below = "RoomNormalTemp" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", min = 10.0, max = 21.5, step = 0.5, range_source = "room unit user manual 83277702, p. 29, section 4.7.10; evidence settings-writes", below = "RoomNormalTemp", trial = { step = 0.5 } }
 
 [[entry]]
 circuits = ["em4", "em5", "em6", "em7", "em8"]
@@ -8874,7 +8874,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Normal room temperature", fr = "Température ambiante normale", de = "Normal Raumtemperatur", nl = "Normale ruimtetemperatuur", pl = "Normalna temperatura pomieszczenia", it = "Temperatura ambiente normale" }
 evidence = ["settings-writes", "room-units-reads"]
-write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp", trial = { step = 0.5 } }
 
 [[entry]]
 circuits = ["fs1"]
@@ -8883,7 +8883,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Setback room temperature", fr = "Température ambiante réduite", de = "Absenk Raumtemperatur", nl = "Verlaagde ruimtetemperatuur", pl = "Obniżona temperatura pomieszczenia", it = "Temperatura ambiente ridotta" }
 evidence = ["settings-writes", "room-units-reads"]
-write = { source = "ff", risk = "comfort", proof = "change-observed", min = 10.0, max = 21.5, step = 0.5, range_source = "room unit user manual 83277702, p. 29, section 4.7.10; evidence settings-writes", below = "RoomNormalTemp" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", min = 10.0, max = 21.5, step = 0.5, range_source = "room unit user manual 83277702, p. 29, section 4.7.10; evidence settings-writes", below = "RoomNormalTemp", trial = { step = 0.5 } }
 
 [[entry]]
 circuits = ["fs1"]
@@ -9046,7 +9046,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Hot water setpoint", fr = "Consigne de température ECS", de = "Warmwasser-Solltemperatur", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda sanitaria" }
 evidence = ["settings-writes"]
-write = { source = "ff", risk = "comfort", proof = "change-observed" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", trial = { step = 1, down = true } }
 
 [[entry]]
 circuits = ["fs1"]
@@ -9066,7 +9066,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Normal room temperature", fr = "Température ambiante normale", de = "Normal Raumtemperatur", nl = "Normale ruimtetemperatuur", pl = "Normalna temperatura pomieszczenia", it = "Temperatura ambiente normale" }
 evidence = ["settings-writes", "room-units-reads"]
-write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp", trial = { step = 0.5 } }
 
 # Answered from the store of room unit 1: a write to fs1 was read at fs2 within 3 s, with no
 # telegram to fs2 in between (full telegram log). The write line of the CSV stays (the device
@@ -9136,7 +9136,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Hot water setpoint", fr = "Consigne de température ECS", de = "Warmwasser-Solltemperatur", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda sanitaria" }
 evidence = ["settings-writes"]
-write = { source = "ff", risk = "comfort", proof = "change-observed" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", trial = { step = 1, down = true } }
 
 [[entry]]
 circuits = ["fs2"]
@@ -9175,7 +9175,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Normal room temperature", fr = "Température ambiante normale", de = "Normal Raumtemperatur", nl = "Normale ruimtetemperatuur", pl = "Normalna temperatura pomieszczenia", it = "Temperatura ambiente normale" }
 evidence = ["settings-writes", "room-units-reads"]
-write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", above = "RoomSetbackTemp", trial = { step = 0.5 } }
 
 [[entry]]
 circuits = ["fs3"]
@@ -9184,7 +9184,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Setback room temperature", fr = "Température ambiante réduite", de = "Absenk Raumtemperatur", nl = "Verlaagde ruimtetemperatuur", pl = "Obniżona temperatura pomieszczenia", it = "Temperatura ambiente ridotta" }
 evidence = ["settings-writes", "room-units-reads"]
-write = { source = "ff", risk = "comfort", proof = "change-observed", min = 10.0, max = 21.5, step = 0.5, range_source = "room unit user manual 83277702, p. 29, section 4.7.10; evidence settings-writes", below = "RoomNormalTemp" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", min = 10.0, max = 21.5, step = 0.5, range_source = "room unit user manual 83277702, p. 29, section 4.7.10; evidence settings-writes", below = "RoomNormalTemp", trial = { step = 0.5 } }
 
 [[entry]]
 circuits = ["fs3"]
@@ -9239,7 +9239,7 @@ kind = "setting"
 menu = "settings"
 label = { en = "Hot water setpoint", fr = "Consigne de température ECS", de = "Warmwasser-Solltemperatur", nl = "Gewenste warmwatertemperatuur", pl = "Zadana temperatura CWU", it = "Setpoint acqua calda sanitaria" }
 evidence = ["settings-writes"]
-write = { source = "ff", risk = "comfort", proof = "change-observed" }
+write = { source = "ff", risk = "comfort", proof = "change-observed", trial = { step = 1, down = true } }
 
 [[entry]]
 circuits = ["fs3"]
