@@ -1511,7 +1511,7 @@ menu = "specialist"
 label = { en = "User settings (automat)", fr = "Réglages utilisateur (automate)", de = "Benutzereinstellungen (Automat)", nl = "Gebruikersinstellingen (automaat)", pl = "Nastawy użytkownika (automat)", it = "Impostazioni utente (centralina)" }
 fields = "ga_usersettings"
 poll = "on_demand"
-evidence = ["wtc15a-sw0216-forum-reads", "wtc-a-user-settings-simulated-2026-12-26"]
+evidence = ["wtc15a-sw0216-forum-reads", "wtc-a-user-settings-simulated-2026-12-26", "wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1597,9 +1597,8 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Outside temperature (automat)", fr = "Température extérieure (automate)", de = "Außentemperatur (Automat)", nl = "Buitentemperatuur (automaat)", pl = "Temperatura zewnętrzna (automat)", it = "Temperatura esterna (centralina)" }
 fields = "ga_automatoutsidetemp"
-status = "hypothesis"
-hypothesis = "h586"
-evidence = ["wtc15a-sw0216-forum-reads"]
+alternate = { circuit = "broadcast", message = "KaStatus", field = "outsidetemp", part = "whole" }
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1608,9 +1607,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Flue gas temperature (automat)", fr = "Température des fumées (automate)", de = "Abgastemperatur (Automat)", nl = "Rookgastemperatuur (automaat)", pl = "Temperatura spalin (automat)", it = "Temperatura fumi (centralina)" }
 fields = "ga_automatfluegastemp"
-status = "hypothesis"
-hypothesis = "h587"
-evidence = ["wtc15a-sw0216-forum-reads"]
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1619,9 +1616,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Ionisation signal (automat)", fr = "Signal d'ionisation (automate)", de = "Ionisationssignal (Automat)", nl = "Ionisatiesignaal (automaat)", pl = "Sygnał jonizacji (automat)", it = "Segnale di ionizzazione (centralina)" }
 fields = "ga_automationisation"
-status = "hypothesis"
-hypothesis = "h588"
-evidence = ["wtc15a-sw0216-forum-reads"]
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1630,9 +1625,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Gas signal (automat)", fr = "Signal de gaz (automate)", de = "Gassignal (Automat)", nl = "Gassignaal (automaat)", pl = "Sygnał gazu (automat)", it = "Segnale gas (centralina)" }
 fields = "ga_automatgassignal"
-status = "hypothesis"
-hypothesis = "h589"
-evidence = ["wtc15a-sw0216-forum-reads"]
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1652,9 +1645,8 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Flow temperature (automat)", fr = "Température de départ (automate)", de = "Vorlauftemperatur (Automat)", nl = "Vertrektemperatuur (automaat)", pl = "Temperatura zasilania (automat)", it = "Temperatura di mandata (centralina)" }
 fields = "ga_automatsupplytemp"
-status = "hypothesis"
-hypothesis = "h591"
-evidence = ["wtc15a-sw0216-forum-reads"]
+alternate = { circuit = "broadcast", message = "KaStatus", field = "supplytemp", part = "whole" }
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1663,9 +1655,8 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Hot-water temperature (automat)", fr = "Température d'eau chaude (automate)", de = "Warmwassertemperatur (Automat)", nl = "Warmwatertemperatuur (automaat)", pl = "Temperatura CWU (automat)", it = "Temperatura acqua calda (centralina)" }
 fields = "ga_automatdhwtemp"
-status = "hypothesis"
-hypothesis = "h592"
-evidence = ["wtc15a-sw0216-forum-reads"]
+alternate = { circuit = "broadcast", message = "KaStatus", field = "dhwtemp", part = "whole" }
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1674,9 +1665,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Setpoints (automat)", fr = "Consignes (automate)", de = "Sollwerte (Automat)", nl = "Gewenste waarden (automaat)", pl = "Wartości zadane (automat)", it = "Setpoint (centralina)" }
 fields = "ga_automatsetpoints"
-status = "hypothesis"
-hypothesis = "h593"
-evidence = ["wtc15a-sw0216-forum-reads"]
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1685,9 +1674,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Fan speed (automat)", fr = "Vitesse du ventilateur (automate)", de = "Gebläsedrehzahl (Automat)", nl = "Ventilatortoerental (automaat)", pl = "Prędkość wentylatora (automat)", it = "Velocità ventilatore (centralina)" }
 fields = "ga_automatfanspeed"
-status = "hypothesis"
-hypothesis = "h594"
-evidence = ["wtc15a-sw0216-forum-reads"]
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1696,9 +1683,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Fan PWM signal (automat)", fr = "Signal PWM du ventilateur (automate)", de = "PWM-Signal Gebläse (Automat)", nl = "PWM-signaal ventilator (automaat)", pl = "Sygnał PWM wentylatora (automat)", it = "Segnale PWM ventilatore (centralina)" }
 fields = "ga_automatfanpwm"
-status = "hypothesis"
-hypothesis = "h595"
-evidence = ["wtc15a-sw0216-forum-reads"]
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1707,9 +1692,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Range of the pump signal (automat)", fr = "Plage du signal du circulateur (automate)", de = "Bereich des Pumpensignals (Automat)", nl = "Bereik van het pompsignaal (automaat)", pl = "Zakres sygnału pompy (automat)", it = "Campo del segnale della pompa (centralina)" }
 fields = "ga315_automatpumpsignalrange"
-status = "hypothesis"
-hypothesis = "h596"
-evidence = ["wtc15a-sw0216-forum-reads"]
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1718,9 +1701,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Signal of the heating pump (automat)", fr = "Signal du circulateur de chauffage (automate)", de = "Signal der Heizkreispumpe (Automat)", nl = "Signaal van de verwarmingspomp (automaat)", pl = "Sygnał pompy obiegu grzewczego (automat)", it = "Segnale della pompa di riscaldamento (centralina)" }
 fields = "ga315_automatpumpsignal"
-status = "hypothesis"
-hypothesis = "h597"
-evidence = ["wtc15a-sw0216-forum-reads"]
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1729,9 +1710,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Ionisation setpoint in force, raw (automat)", fr = "Consigne d'ionisation en vigueur, brute (automate)", de = "Wirksamer Ionisationssollwert, Rohwert (Automat)", nl = "Geldende ionisatie-instelwaarde, ruw (automaat)", pl = "Obowiązująca zadana wartość jonizacji, surowa (automat)", it = "Setpoint di ionizzazione in vigore, valore grezzo (centralina)" }
 fields = "ga315_automationisationsetpoint"
-status = "hypothesis"
-hypothesis = "h598"
-evidence = ["wtc15a-sw0216-forum-reads"]
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1740,9 +1719,8 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Burner load (automat)", fr = "Charge du brûleur (automate)", de = "Brennerleistung (Automat)", nl = "Branderbelasting (automaat)", pl = "Moc palnika (automat)", it = "Potenza del bruciatore (centralina)" }
 fields = "ga315_automatload"
-status = "hypothesis"
-hypothesis = "h599"
-evidence = ["wtc15a-sw0216-forum-reads"]
+alternate = { circuit = "broadcast", message = "KaStatus", field = "load", part = "whole" }
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
@@ -1751,9 +1729,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Burner cycle lock (automat)", fr = "Anti-court-cycle du brûleur (automate)", de = "Brennertaktsperre (Automat)", nl = "Branderblokkering tegen pendelen (automaat)", pl = "Blokada taktowania palnika (automat)", it = "Blocco cicli del bruciatore (centralina)" }
 fields = "ga315_automatcyclelock"
-status = "hypothesis"
-hypothesis = "h600"
-evidence = ["wtc15a-sw0216-forum-reads"]
+evidence = ["wtc15a-sw0216-tool-screen"]
 
 [[entry]]
 circuits = ["ga216"]
