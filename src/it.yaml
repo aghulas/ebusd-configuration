@@ -388,8 +388,8 @@ clock of the room unit, hour: orologio dell'unità ambiente, ora
 clock of the room unit, minute: orologio dell'unità ambiente, minuto
 "combustion air temperature correction (parameter A17), in 0.1 %": "correzione temperatura aria comburente (parametro A17), in 0,1 %"
 "burner stage for flame stabilisation (parameter A23)": "stadio bruciatore per stabilizzazione fiamma (parametro A23)"
-"modulation upwards (parameter A24), raw value": "modulazione in aumento (parametro A24), valore grezzo"
-"modulation downwards (parameter A25), raw value": "modulazione in diminuzione (parametro A25), valore grezzo"
+"modulation upwards (parameter A24), in 0.1 %/s": "modulazione in aumento (parametro A24), in 0,1 %/s"
+"modulation downwards (parameter A25), in 0.1 %/s": "modulazione in diminuzione (parametro A25), in 0,1 %/s"
 "pre-purge fan speed (parameter A26), in 0.1 %": "velocità ventilatore in preventilazione (parametro A26), in 0,1 %"
 "burner stage for ignition (parameter A27)": "stadio bruciatore per accensione (parametro A27)"
 "flame stabilisation time (parameter A28), in 0.1 s": "tempo di stabilizzazione fiamma (parametro A28), in 0,1 s"

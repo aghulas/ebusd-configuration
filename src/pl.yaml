@@ -388,8 +388,8 @@ clock of the room unit, hour: zegar modułu pokojowego, godzina
 clock of the room unit, minute: zegar modułu pokojowego, minuta
 "combustion air temperature correction (parameter A17), in 0.1 %": "korekta temperatury powietrza do spalania (parametr A17), w 0,1 %"
 "burner stage for flame stabilisation (parameter A23)": "stopień palnika przy stabilizacji płomienia (parametr A23)"
-"modulation upwards (parameter A24), raw value": "modulacja w górę (parametr A24), wartość surowa"
-"modulation downwards (parameter A25), raw value": "modulacja w dół (parametr A25), wartość surowa"
+"modulation upwards (parameter A24), in 0.1 %/s": "modulacja w górę (parametr A24), w 0,1 %/s"
+"modulation downwards (parameter A25), in 0.1 %/s": "modulacja w dół (parametr A25), w 0,1 %/s"
 "pre-purge fan speed (parameter A26), in 0.1 %": "prędkość wentylatora przy przewietrzaniu wstępnym (parametr A26), w 0,1 %"
 "burner stage for ignition (parameter A27)": "stopień palnika przy zapłonie (parametr A27)"
 "flame stabilisation time (parameter A28), in 0.1 s": "czas stabilizacji płomienia (parametr A28), w 0,1 s"

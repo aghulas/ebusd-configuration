@@ -716,11 +716,11 @@ namespace Ob_inc {
   @ext(0x44, 0x44, 0x10)
   model ParameterA23 is CrcRead<UIN>;
 
-  /** modulation upwards (parameter A24), raw value */
+  /** modulation upwards (parameter A24), in 0.1 %/s */
   @ext(0x18, 0x45, 0x10)
   model ParameterA24 is CrcRead<UIN>;
 
-  /** modulation downwards (parameter A25), raw value */
+  /** modulation downwards (parameter A25), in 0.1 %/s */
   @ext(0xfc, 0x46, 0x10)
   model ParameterA25 is CrcRead<UIN>;
 

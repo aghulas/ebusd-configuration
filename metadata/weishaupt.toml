@@ -3523,7 +3523,7 @@ circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA24"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Modulation upwards (A24), raw value", fr = "Modulation vers le haut (A24), valeur brute", de = "Modulation aufwärts (A24), Rohwert", nl = "Modulatie omhoog (A24), ruwe waarde", pl = "Modulacja w górę (A24), wartość surowa", it = "Modulazione in aumento (A24), valore grezzo" }
+label = { en = "Modulation upwards (A24), in 0.1 %/s", fr = "Modulation vers le haut (A24), en 0,1 %/s", de = "Modulation aufwärts (A24), in 0,1 %/s", nl = "Modulatie omhoog (A24), in 0,1 %/s", pl = "Modulacja w górę (A24), w 0,1 %/s", it = "Modulazione in aumento (A24), in 0,1 %/s" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
@@ -3532,7 +3532,7 @@ circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA25"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Modulation downwards (A25), raw value", fr = "Modulation vers le bas (A25), valeur brute", de = "Modulation abwärts (A25), Rohwert", nl = "Modulatie omlaag (A25), ruwe waarde", pl = "Modulacja w dół (A25), wartość surowa", it = "Modulazione in diminuzione (A25), valore grezzo" }
+label = { en = "Modulation downwards (A25), in 0.1 %/s", fr = "Modulation vers le bas (A25), en 0,1 %/s", de = "Modulation abwärts (A25), in 0,1 %/s", nl = "Modulatie omlaag (A25), in 0,1 %/s", pl = "Modulacja w dół (A25), w 0,1 %/s", it = "Modulazione in diminuzione (A25), in 0,1 %/s" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 

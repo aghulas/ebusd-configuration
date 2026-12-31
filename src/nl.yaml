@@ -394,8 +394,8 @@ clock of the room unit, hour: klok van de afstandsbedieningseenheid, uur
 clock of the room unit, minute: klok van de afstandsbedieningseenheid, minuut
 "combustion air temperature correction (parameter A17), in 0.1 %": "correctie verbrandingsluchttemperatuur (parameter A17), in 0,1 %"
 "burner stage for flame stabilisation (parameter A23)": "brandertrap vlamstabilisatie (parameter A23)"
-"modulation upwards (parameter A24), raw value": "modulatie omhoog (parameter A24), ruwe waarde"
-"modulation downwards (parameter A25), raw value": "modulatie omlaag (parameter A25), ruwe waarde"
+"modulation upwards (parameter A24), in 0.1 %/s": "modulatie omhoog (parameter A24), in 0,1 %/s"
+"modulation downwards (parameter A25), in 0.1 %/s": "modulatie omlaag (parameter A25), in 0,1 %/s"
 "pre-purge fan speed (parameter A26), in 0.1 %": "ventilatortoerental voorventilatie (parameter A26), in 0,1 %"
 "burner stage for ignition (parameter A27)": "brandertrap ontsteking (parameter A27)"
 "flame stabilisation time (parameter A28), in 0.1 s": "vlamstabilisatietijd (parameter A28), in 0,1 s"

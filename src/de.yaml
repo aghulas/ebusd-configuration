@@ -4231,8 +4231,8 @@ ignition point threshold (parameter P63): Schwelle des Zündpunkts (Parameter P6
 inertia of the pump control (parameter P49): Trägheit der Pumpenregelung (Parameter P49)
 "combustion air temperature correction (parameter A17), in 0.1 %": "Korrektur Verbrennungslufttemperatur (Parameter A17), in 0,1 %"
 "burner stage for flame stabilisation (parameter A23)": "Brennerstufe Flammenstabilisierung (Parameter A23)"
-"modulation upwards (parameter A24), raw value": "Modulation aufwärts (Parameter A24), Rohwert"
-"modulation downwards (parameter A25), raw value": "Modulation abwärts (Parameter A25), Rohwert"
+"modulation upwards (parameter A24), in 0.1 %/s": "Modulation aufwärts (Parameter A24), in 0,1 %/s"
+"modulation downwards (parameter A25), in 0.1 %/s": "Modulation abwärts (Parameter A25), in 0,1 %/s"
 "pre-purge fan speed (parameter A26), in 0.1 %": "Gebläsedrehzahl Vorbelüftung (Parameter A26), in 0,1 %"
 "burner stage for ignition (parameter A27)": "Brennerstufe Zündung (Parameter A27)"
 "flame stabilisation time (parameter A28), in 0.1 s": "Flammenstabilisierungszeit (Parameter A28), in 0,1 s"
