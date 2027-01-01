@@ -2945,15 +2945,15 @@ model Status {
 
 // --- Gas boiler WTC 15-A to 45-A (WTC-A series), used by 08.w.ga12.SW1200 and 08.w.ga315.SW0315 ---
 
-// Phases of info value i10 of the WTC-A series: 0 to 9 as the manual of the WTC 15-A to 32-A
-// lists them (83053005 p. 41, 07/2005). Two later manuals of the series differ from phase 7 on: 7
-// is the check of the gas valve relays, 8 the post-purge, and there is no 9 (83247504 p. 52,
-// 09/2013, WTC 15-A and 25-A compact; 83240704 p. 44, 08/2020, WTC 45-A and 60-A). The two recorded
-// phases 8, on a WTC 45-A (12.00) and a WTC 25-A (03.15), came after the flame and both valves went
-// off and fit the later list. None was compared with the panel, so the names stay.
+// Phases of info value i10 of the WTC-A series, as the two later manuals list them (83247504 p. 52,
+// 09/2013, WTC 15-A and 25-A compact; 83240704 p. 44, 08/2020, WTC 45-A and 60-A): 7 the check of the
+// gas valve relays, 8 the post-purge, no 9. The manual of 07/2005 (83053005 p. 41) has 7 and 8 for the
+// two gas valves and 9 for the post-purge. Every phase 8 on record, on 12.00 and 03.15, comes
+// right after phase 6 with the flame and both valves off, and phase 0 follows: a post-purge. Phase 7 was
+// seen on a 03.15, three times, at a burner start, valves on and flame off. None was compared with the panel.
 // Where the term is the one of the WTC-GB list (_operatingPhase) or of the oil automat
 // (_oilOperatingPhase), the name is the same. The status broadcast of these boilers also carries
-// phases above 9 that no manual names (12 to 14, 19): ebusd prints the number. Evidence:
+// phases above 8 that no manual names (12 to 14, 19): ebusd prints the number. Evidence:
 // broadcast-kastatus, wtc45a-third-party-data.
 enum _gasAOperatingPhase {
   BurnerOff: 0x00,
@@ -2963,9 +2963,8 @@ enum _gasAOperatingPhase {
   IgnitionSpeedAchieved: 0x04,
   SafetyTime: 0x05,
   BurnerInOperation: 0x06,
-  GasValve1Check: 0x07,
-  GasValve2Check: 0x08,
-  PostPurge: 0x09,
+  GasValveCheck: 0x07,
+  PostPurge: 0x08,
 }
 
 /**
@@ -2982,8 +2981,7 @@ model GasAStatus {
   // the flame and both gas valves went off and 30 s before phase 0; on a WTC 25-A (software
   // 03.15) also 19, while the burner was starting.
   // Fault numbers: a WTC-GB sends the number of a fault here while its Error bit is set. So did a
-  // 03.15 whose outside sensor was unplugged: 33, with Ukn2_8 below set, the bit that is Error on
-  // the WTC-GB, and clear without the fault. The burner was firing: the phase does not say so then.
+  // 03.15 whose outside sensor was unplugged: 33, with Error below set, and clear without the fault. The burner was firing: the phase does not say so then.
   // A 04.10 sent 13, 14 and 16 with the bit clear, so a phase above 9 is a fault number only while
   // it is set. Evidence: broadcast-kastatus.
   /** operating phase (info value i10) */
@@ -2998,8 +2996,11 @@ model GasAStatus {
   @values(_onoff) GasValve2: BI5;
   @values(_onoff) Pump: BI6;
 
-  // Set with a fault number in OperatingPhase (above), seen once on a 03.15.
-  Ukn2_8: BI7;
+  // Set with a fault number in OperatingPhase (above): seen with 33 on a 03.15, clear without the fault, and
+  // never set in the raw telegrams of boilers without a fault. The same bit as Error of a WTC-GB.
+  /** a fault or warning is pending; the phase then holds its number */
+  @values(_onoff)
+  Error: BI7;
 
   Ukn3_1: BI0;
 
@@ -3036,9 +3037,9 @@ model GasAStatus {
   // for both; that it comes before the flame is seen on both too.
   // Evidence: wtc15a-sw1200-third-party-reads, wtc15a-sw1200-raw-states-2026-12-29, wtc60-sw1200-third-party-log,
   // wtc25a-sw0315-hot-water-cycle-2026-12-27.
-  /** on while the burner is in operation for heating (phase 6) */
+  /** the burner is requested for heating: on from the start of a heating run, before the flame; off for hot water */
   @values(_onoff)
-  BurnerRunning: BI6;
+  BurnerHeating: BI6;
 
   Ukn3_8: BI7;
 

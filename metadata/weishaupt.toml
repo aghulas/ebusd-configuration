@@ -151,8 +151,6 @@ Cutoff = { en = "Cutoff", fr = "Coupure", de = "Abschaltung", nl = "Uitschakelin
 # operating phase of the gas automats of the WTC-A series (08.w.ga12, 08.w.ga315): the manual's
 # terms (83053005 p. 41); the other phases share the names of the lists above. Accepted
 # by the owner 2026-12-16.
-GasValve1Check = { en = "Gas valve V1 check", fr = "Contrôle de la vanne gaz V1", de = "Prüfung Gasventil V1", nl = "Controle gasventiel V1", pl = "Kontrola zaworu gazowego V1", it = "Controllo valvola gas V1" }
-GasValve2Check = { en = "Gas valve V2 check", fr = "Contrôle de la vanne gaz V2", de = "Prüfung Gasventil V2", nl = "Controle gasventiel V2", pl = "Kontrola zaworu gazowego V2", it = "Controllo valvola gas V2" }
 # entry of a fault history
 fault = { en = "Fault", fr = "Défaut", de = "Fehler", nl = "Fout", pl = "Usterka", it = "Guasto" }
 warning = { en = "Warning", fr = "Alarme", de = "Warnung", nl = "Waarschuwing", pl = "Ostrzeżenie", it = "Avviso" }
@@ -1370,7 +1368,8 @@ flame = { label = { en = "Flame", fr = "Flamme", de = "Flamme", nl = "Vlam", pl 
 gasvalve1 = { label = { en = "Gas valve 1", fr = "Vanne gaz 1", de = "Gasventil 1", nl = "Gasventiel 1", pl = "Zawór gazowy 1", it = "Valvola gas 1" } }
 gasvalve2 = { label = { en = "Gas valve 2", fr = "Vanne gaz 2", de = "Gasventil 2", nl = "Gasventiel 2", pl = "Zawór gazowy 2", it = "Valvola gas 2" } }
 pump = { label = { en = "Pump", fr = "Circulateur", de = "Pumpe", nl = "Pomp", pl = "Pompa", it = "Pompa" } }
-burnerrunning = { label = { en = "Burner in operation (heating)", fr = "Brûleur en fonctionnement (chauffage)", de = "Brenner in Betrieb (Heizung)", nl = "Brander in werking (verwarming)", pl = "Palnik pracuje (ogrzewanie)", it = "Bruciatore in funzione (riscaldamento)" } }
+burnerheating = { label = { en = "Burner requested for heating", fr = "Brûleur demandé pour le chauffage", de = "Brenner für Heizung angefordert", nl = "Brander gevraagd voor verwarming", pl = "Palnik żądany do ogrzewania", it = "Bruciatore richiesto per il riscaldamento" }, renamed_from = "burnerrunning" }
+error = { label = { en = "Fault", fr = "Défaut", de = "Fehler", nl = "Fout", pl = "Usterka", it = "Guasto" }, renamed_from = "ukn2_8" }
 load = { label = { en = "Burner load", fr = "Puissance du brûleur", de = "Brennerleistung", nl = "Brandervermogen", pl = "Moc palnika", it = "Potenza bruciatore" }, kind = "live" }
 supplytemp = { label = { en = "Flow temperature", fr = "Température de départ", de = "Vorlauftemperatur", nl = "Vertrektemperatuur", pl = "Temperatura zasilania", it = "Temperatura di mandata" }, kind = "live" }
 storagetemp = { label = { en = "Storage tank temperature", fr = "Température du réservoir de stockage", de = "Speichertemperatur", nl = "Temperatuur opslagvat", pl = "Temperatura zasobnika", it = "Temperatura bollitore" }, kind = "live" }
@@ -3636,7 +3635,8 @@ evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oi
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA41"
+message = "PostPurgeFanSpeed"
+renamed_from = "{circuit}/ParameterA41"
 kind = "diagnostic"
 menu = "specialist"
 label = { en = "Post-purge fan speed (A41)", fr = "Vitesse du ventilateur en post-ventilation (A41)", de = "Gebläsedrehzahl Nachbelüftung (A41)", nl = "Ventilatortoerental naventilatie (A41)", pl = "Prędkość wentylatora przy przewietrzaniu końcowym (A41)", it = "Velocità ventilatore in postventilazione (A41)" }
