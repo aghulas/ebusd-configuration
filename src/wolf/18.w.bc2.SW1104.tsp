@@ -189,6 +189,19 @@ namespace bc2 {
   @condition(InstallerParameters8.FlueGasDamper, "0")
   model InstallerParameters9 is Wolf.InstallerParameters9;
 
+  // --- One setting by itself, written with the check byte of its block, user level "boiler" ---
+
+  /** write to the EEPROM of this automat, sent to its master address, user level "boiler" */
+  @write
+  @auth("boiler")
+  @zz(0x13)
+  @base(MF, 0x01)
+  model memwb {}
+
+  /** flow switching difference (parameter P32) */
+  @inherit(memr, memwb)
+  model SupplySwitchDiff is Wolf.SupplySwitchDiff;
+
   // --- Manufacturer settings (S codes), EEPROM 0x02 to 0x17, raw values, read only ---
 
   /** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values */

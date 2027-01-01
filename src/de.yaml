@@ -4656,6 +4656,9 @@ status the gas boiler broadcasts every 30 s: Status, den der Gaskessel alle 30 s
 "heating-specialist parameters P13, P14, P30, P72, A7, A9 and A12, EEPROM 0x33 to 0x3e": "Parameter der Fachmann-Ebene P13, P14, P30, P72, A7, A9 und A12, EEPROM 0x33 bis 0x3e"
 minimum pump rating (parameter P42): minimale Pumpendrehzahl (Parameter P42)
 maximum pump rating (parameter P43): maximale Pumpendrehzahl (Parameter P43)
+"the whole byte of the setting, its other bits as they were": "ganzes Byte der Einstellung, übrige Bits unverändert"
+"area and address of the check byte": "Bereich und Adresse des Prüfbytes"
+"check byte of the block with the new byte": "Prüfbyte des Blocks mit dem neuen Byte"
 "output bits: gas valves, ignition, MFA1": "Ausgangsbits: Gasventile, Zündung, MFA1"
 "never seen to change, set on a running and on an idle burner": "nie verändert gesehen, gesetzt bei laufendem wie bei stehendem Brenner"
 "air pressure switch: closed while the fan runs at pre-purge or post-purge speed, open at the low firing speed and at rest": "Luftdruckwächter: geschlossen, solange das Gebläse mit Vor- oder Nachspüldrehzahl läuft, offen bei niedriger Betriebsdrehzahl und im Stillstand"

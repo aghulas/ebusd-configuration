@@ -789,6 +789,9 @@ heating-specialist parameters P36 and P37, EEPROM 0x1c to 0x1e: parametry serwis
 "heating-specialist parameters P13, P14, P30, P72, A7, A9 and A12, EEPROM 0x33 to 0x3e": "parametry serwisowe P13, P14, P30, P72, A7, A9 i A12, EEPROM od 0x33 do 0x3e"
 minimum pump rating (parameter P42): minimalna moc pompy (parametr P42)
 maximum pump rating (parameter P43): maksymalna moc pompy (parametr P43)
+"the whole byte of the setting, its other bits as they were": "cały bajt ustawienia, pozostałe bity bez zmian"
+"area and address of the check byte": "obszar i adres bajtu kontrolnego"
+"check byte of the block with the new byte": "bajt kontrolny bloku z nowym bajtem"
 "output bits: gas valves, ignition, MFA1": "bity wyjść: zawory gazowe, zapłon, MFA1"
 never seen to change, set on a running and on an idle burner: nigdy nie widziano zmiany, ustawiony przy pracującym i przy bezczynnym palniku
 "air pressure switch: closed while the fan runs at pre-purge or post-purge speed, open at the low firing speed and at rest": "presostat powietrza: zamknięty, gdy wentylator pracuje z prędkością przewietrzania wstępnego lub końcowego, otwarty przy niskiej prędkości palnika i w spoczynku"

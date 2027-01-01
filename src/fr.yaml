@@ -815,6 +815,9 @@ status the gas boiler broadcasts every 30 s: état que la chaudière gaz diffuse
 "heating-specialist parameters P13, P14, P30, P72, A7, A9 and A12, EEPROM 0x33 to 0x3e": "paramètres du niveau chauffagiste P13, P14, P30, P72, A7, A9 et A12, EEPROM 0x33 à 0x3e"
 minimum pump rating (parameter P42): vitesse minimale du circulateur (paramètre P42)
 maximum pump rating (parameter P43): vitesse maximale du circulateur (paramètre P43)
+"the whole byte of the setting, its other bits as they were": "octet entier du réglage, ses autres bits inchangés"
+"area and address of the check byte": "zone et adresse de l'octet de contrôle"
+"check byte of the block with the new byte": "octet de contrôle du bloc avec le nouvel octet"
 "output bits: gas valves, ignition, MFA1": "bits de sortie : vannes gaz, allumage, MFA1"
 "never seen to change, set on a running and on an idle burner": "jamais vu changer, à 1 brûleur en marche comme à l'arrêt"
 "air pressure switch: closed while the fan runs at pre-purge or post-purge speed, open at the low firing speed and at rest": "pressostat d'air : fermé quand le ventilateur tourne à la vitesse de pré-ventilation ou de post-ventilation, ouvert à la vitesse basse en fonctionnement et à l'arrêt"

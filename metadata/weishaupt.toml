@@ -1254,6 +1254,10 @@ frostprotectiontemp = { label = { en = "Frost protection of the installation (P2
 functionmfa2 = { label = { en = "Function of MFA2 (P14)", fr = "Fonction de MFA2 (P14)", de = "Funktion variabler Ausgang MFA2 (P14)", nl = "Functie variabele uitgang MFA2 (P14)", pl = "Funkcja MFA2 (P14)", it = "Funzione di MFA2 (P14)" } }
 functionva1 = { label = { en = "Function of VA1 (P15)", fr = "Fonction de VA1 (P15)", de = "Funktion variabler Ausgang VA1 (P15)", nl = "Functie variabele uitgang VA1 (P15)", pl = "Funkcja VA1 (P15)", it = "Funzione di VA1 (P15)" } }
 
+[fields.supplyswitchdiff]
+include = "memory"
+value = { label = { en = "Flow switching difference (P32)", fr = "Différentiel de départ (P32)", de = "Schaltdifferenz Vorlauftemperatur (P32)", nl = "Schakeldifferentieel vertrektemperatuur (P32)", pl = "Histereza temperatury zasilania (P32)", it = "Differenziale di commutazione mandata (P32)" } }
+
 [fields.installerparameters8]
 include = "memory"
 pumpcontrolmode = { label = { en = "Pump control mode (P43)", fr = "Mode de régulation du circulateur (P43)", de = "Art der Pumpenregelung (P43)", nl = "Soort pompregeling (P43)", pl = "Tryb regulacji pompy (P43)", it = "Modo di regolazione pompa (P43)" } }
@@ -2969,6 +2973,29 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Flow temperature differential", fr = "Différentiel de température de départ", de = "Vorlauftemperaturdifferenz", nl = "Aanvoertemperatuurverschil", pl = "Różnica temperatury zasilania", it = "Differenziale temperatura di mandata" }
 evidence = ["start-optimisation-and-p32"]
+
+# P32 by itself, written in the EEPROM with the check byte of the block (level boiler). One boiler was written, at
+# address 18, from 4 to 5 K and back; whether the regulation works with a new value was not seen (open). The vendor tool
+# also refuses P30 + P32 above P31: the bridge computes that from the block it reads.
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "SupplySwitchDiff"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: flow switching difference (P32)", fr = "Réglage : différentiel de départ (P32)", de = "Einstellung: Schaltdifferenz Vorlauftemperatur (P32)", nl = "Instelling: schakeldifferentieel vertrektemperatuur (P32)", pl = "Ustawienie: histereza temperatury zasilania (P32)", it = "Impostazione: differenziale di commutazione mandata (P32)" }
+fields = "supplyswitchdiff"
+evidence = ["bc-p32-memory-write-2027-01-01", "on-site-displays-2026-11-29", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "change-observed"
+open = ["regulation-follows"]
+min = 1
+max = 7
+step = 1
+range_source = "vendor-tool-simulator-2026-12-22, the checks of the vendor tool before a write"
+stored = { address = 0x1d, bits = 4 }
 
 [[entry]]
 circuits = ["bc1", "bc2"]

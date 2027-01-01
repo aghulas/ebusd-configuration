@@ -1648,6 +1648,37 @@ model InstallerParameters5 {
 }
 
 /*
+ * One setting of the block EEPROM 0x1b to 0x50, read by itself and written together with the check byte
+ * of the block (EEPROM 0x51) in one telegram: 50 01, groups of area (2, EEPROM), address and byte, sent to
+ * the master address of the automat, which answers the writer with a telegram of its own (50 02).
+ * Evidence bc-p32-memory-write-2027-01-01. The level boiler hides the write from every client that is not
+ * granted it. It must not be sent alone: a check byte that does not fit the other 53 bytes may lock the
+ * boiler (fault 51). The bridge reads the whole block, computes the byte, writes once and reads back.
+ */
+
+/** flow switching difference (parameter P32), EEPROM 0x1d, low nibble; the high one is not identified */
+@wcrc(0x02, 0x1d)
+model SupplySwitchDiff {
+  /** flow switching difference (parameter P32) */
+  @unit("K")
+  value?: BI0_4;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/*
  * Manufacturer settings of the block EEPROM 0x02 to 0x17. The two requests are those the vendor
  * tool sends for its manufacturer tab, answered by both test boilers; the names and the raw values
  * are those the tool shows for a real boiler (evidence boiler-manufacturer-settings of the

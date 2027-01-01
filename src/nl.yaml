@@ -797,6 +797,9 @@ status the gas boiler broadcasts every 30 s: status die de gasketel elke 30 s ui
 "heating-specialist parameters P13, P14, P30, P72, A7, A9 and A12, EEPROM 0x33 to 0x3e": "parameters van het vakmanmenu P13, P14, P30, P72, A7, A9 en A12, EEPROM 0x33 tot 0x3e"
 minimum pump rating (parameter P42): minimaal pomptoerental (parameter P42)
 maximum pump rating (parameter P43): maximaal pomptoerental (parameter P43)
+"the whole byte of the setting, its other bits as they were": "volledige byte van de instelling, overige bits ongewijzigd"
+"area and address of the check byte": "gebied en adres van de controlebyte"
+"check byte of the block with the new byte": "controlebyte van het blok met de nieuwe byte"
 "output bits: gas valves, ignition, MFA1": "uitgangsbits: gasventielen, ontsteking, MFA1"
 "never seen to change, set on a running and on an idle burner": "nooit zien veranderen, gezet bij draaiende en bij stilstaande brander"
 "air pressure switch: closed while the fan runs at pre-purge or post-purge speed, open at the low firing speed and at rest": "luchtdrukschakelaar: gesloten zolang de ventilator op voor- of naspoeltoerental draait, open bij laag branderbedrijfstoerental en in rust"
