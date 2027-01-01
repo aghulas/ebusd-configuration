@@ -204,7 +204,7 @@ eBUS supply option, 0 or 1 (parameter P71): opzione alimentazione eBUS, 0 o 1 (p
 "fan speed of stage 2 (parameter P77): 3500 + 20 x this value, in 1/min": "velocità ventilatore dello stadio 2 (parametro P77): 3500 + 20 x questo valore, in 1/min"
 flow switching difference (parameter P32): differenziale di commutazione mandata (parametro P32)
 flue gas safety temperature (parameter P33): temperatura di sicurezza fumi (parametro P33)
-flue-gas damper option, 0 or 1 (parameter P11): opzione serranda fumi, 0 o 1 (parametro P11)
+flue-gas damper option (parameter P11): opzione serranda fumi (parametro P11)
 function of the input H1 (parameter P16): funzione dell'ingresso H1 (parametro P16)
 function of the input H2 (parameter P17): funzione dell'ingresso H2 (parametro P17)
 function of the multi-function output MFA1 (parameter P13): funzione dell'uscita multifunzione MFA1 (parametro P13)
@@ -386,21 +386,24 @@ clock of the room unit, month: orologio dell'unità ambiente, mese
 clock of the room unit, year on two digits: orologio dell'unità ambiente, anno su due cifre
 clock of the room unit, hour: orologio dell'unità ambiente, ora
 clock of the room unit, minute: orologio dell'unità ambiente, minuto
-"combustion air temperature correction (parameter A17), in 0.1 %": "correzione temperatura aria comburente (parametro A17), in 0,1 %"
+"percent per second in tenths": "percentuale al secondo in decimi"
+"pressure in tenths": "pressione in decimi"
+"seconds in tenths": "secondi in decimi"
+"combustion air temperature correction (parameter A17)": "correzione temperatura aria comburente (parametro A17)"
 "burner stage for flame stabilisation (parameter A23)": "stadio bruciatore per stabilizzazione fiamma (parametro A23)"
-"modulation upwards (parameter A24), in 0.1 %/s": "modulazione in aumento (parametro A24), in 0,1 %/s"
-"modulation downwards (parameter A25), in 0.1 %/s": "modulazione in diminuzione (parametro A25), in 0,1 %/s"
-"pre-purge fan speed (parameter A26), in 0.1 %": "velocità ventilatore in preventilazione (parametro A26), in 0,1 %"
+"modulation upwards (parameter A24)": "modulazione in aumento (parametro A24)"
+"modulation downwards (parameter A25)": "modulazione in diminuzione (parametro A25)"
+"pre-purge fan speed (parameter A26)": "velocità ventilatore in preventilazione (parametro A26)"
 "burner stage for ignition (parameter A27)": "stadio bruciatore per accensione (parametro A27)"
-"flame stabilisation time (parameter A28), in 0.1 s": "tempo di stabilizzazione fiamma (parametro A28), in 0,1 s"
-"fan speed correction at ignition (parameter A32), in 0.1 %": "correzione velocità ventilatore in accensione (parametro A32), in 0,1 %"
-"fan speed to open the stage 2 valve (parameter A35), in 0.1 %": "velocità ventilatore, apertura valvola stadio 2 (parametro A35), in 0,1 %"
-"fan speed to close the stage 2 valve (parameter A36), in 0.1 %": "velocità ventilatore, chiusura valvola stadio 2 (parametro A36), in 0,1 %"
+"flame stabilisation time (parameter A28)": "tempo di stabilizzazione fiamma (parametro A28)"
+"fan speed correction at ignition (parameter A32)": "correzione velocità ventilatore in accensione (parametro A32)"
+"fan speed to open the stage 2 valve (parameter A35)": "velocità ventilatore, apertura valvola stadio 2 (parametro A35)"
+"fan speed to close the stage 2 valve (parameter A36)": "velocità ventilatore, chiusura valvola stadio 2 (parametro A36)"
 "flame sensor threshold (parameter A37)": "soglia sensore di fiamma (parametro A37)"
 "flame sensor current": "corrente del sensore di fiamma"
-"allowed combustion-chamber pressure rise, stage 1 (parameter A38), in 0.1 mbar": "aumento ammesso pressione camera di combustione, stadio 1 (parametro A38), in 0,1 mbar"
-"allowed combustion-chamber pressure rise, stage 2 (parameter A39), in 0.1 mbar": "aumento ammesso pressione camera di combustione, stadio 2 (parametro A39), in 0,1 mbar"
-"post-purge fan speed (parameter A41), in 0.1 %": "velocità ventilatore in postventilazione (parametro A41), in 0,1 %"
+"allowed combustion-chamber pressure rise, stage 1 (parameter A38)": "aumento ammesso pressione camera di combustione, stadio 1 (parametro A38)"
+"allowed combustion-chamber pressure rise, stage 2 (parameter A39)": "aumento ammesso pressione camera di combustione, stadio 2 (parametro A39)"
+"post-purge fan speed (parameter A41)": "velocità ventilatore in postventilazione (parametro A41)"
 "longest run of the flue-gas damper (parameter A43)": "tempo massimo di corsa della serranda fumi (parametro A43)"
 counters of fault F12 and warning W12, flow temperature above its limit, EEPROM 0x354 to 0x357: contatori del guasto F12 e dell'avviso W12, temperatura di mandata oltre il suo limite, EEPROM da 0x354 a 0x357
 info values i30, i31, i36, i37, i19 and i16, XRAM 0xe316 to 0xe31c: valori info i30, i31, i36, i37, i19 e i16, XRAM da 0xe316 a 0xe31c

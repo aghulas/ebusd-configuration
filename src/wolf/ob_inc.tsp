@@ -109,6 +109,46 @@ model OilFaultHistoryValues {
   ign1: IGN;
 }
 
+/**
+ * Function of the outputs MFA1 (P13), MFA2 (P14) and VA1 (P15) of a WTC-OB. 2 is the feed pump before the
+ * hydraulic separator; 5 the circulation pump without a room unit, by the hot-water release or by the push at the
+ * input H2 (P17 = 4); 6 by the program of the room unit; 7 by room unit 1.
+ */
+enum _oilOutputFunction {
+  OperationSignal: 0,
+  FaultSignal: 1,
+  FeedPump: 2,
+  HeatingPump: 3,
+  DHWPump: 4,
+  CirculationPump: 5,
+  CirculationPumpByRoomUnit: 6,
+  HeatingPumpByRoomUnit: 7,
+}
+
+/** Function of the input H1 (P16) of a WTC-OB; 2 is shown as dashes by the vendor tool and is not in the manual. */
+enum _oilInputH1Function {
+  HeatingRelease: 0,
+  HeatingReducedNormal: 1,
+  NotUsed: 2,
+  StandbyFrostProtection: 3,
+}
+
+/** Function of the input H2 (P17) of a WTC-OB; 3 is the manual's burner lock, an emergency stop in the vendor tool. */
+enum _oilInputH2Function {
+  DHWRelease: 0,
+  DHWReducedNormal: 1,
+  SpecialLevel: 2,
+  BurnerLock: 3,
+  CirculationPump: 4,
+}
+
+/** Mode of the variable-speed pump (P46) of a WTC-OB: 0 is shown as dashes, no such pump. */
+enum _oilPumpControlMode {
+  NotUsed: 0,
+  BurnerRating: 1,
+  FlowReturnDifference: 2,
+}
+
 // Register and memory reads addressed to an oil boiler automat WTC-OB, the address coming from the
 // circuit file. Established on one WTC-OB 35-B that answers the scan with identification W, software
 // 0520 and hardware 5103, a single boiler without system manager. HW5103 in the file name makes
@@ -132,6 +172,21 @@ namespace Ob_inc {
   @unit("bar")
   @divisor(10)
   scalar pressure10 extends UIN;
+
+  /** pressure in tenths */
+  @unit("mbar")
+  @divisor(10)
+  scalar mbar10 extends UIN;
+
+  /** percent per second in tenths */
+  @unit("%/s")
+  @divisor(10)
+  scalar percentPerSecond10 extends UIN;
+
+  /** seconds in tenths */
+  @unit("s")
+  @divisor(10)
+  scalar seconds10 extends UIN;
 
   /** flame sensor current */
   @unit("µA")
@@ -313,7 +368,7 @@ namespace Ob_inc {
   @inherit(memr)
   @ext(0xfe, 0xb2, 0x3a)
   @Ebus.example(
-    "firstbyte 0, fluegasdamper 0",
+    "firstbyte 0, fluegasdamper off",
     "50 00 fe b2 3a",
     "00 00 00 ff 00 ff 00 00 00 00 00 00 00"
   )
@@ -321,7 +376,8 @@ namespace Ob_inc {
     @maxLength(11)
     ign1: IGN;
 
-    /** flue-gas damper option, 0 or 1 (parameter P11) */
+    /** flue-gas damper option (parameter P11) */
+    @values(_onoff)
     FlueGasDamper: UCH;
   }
 
@@ -349,28 +405,26 @@ namespace Ob_inc {
     @maxLength(1)
     ign2: IGN;
 
-    // P13, P14 and P15 share one list: 0 operation signal, 1 fault signal, 2 feed pump before the hydraulic
-    // separator, 3 heating pump, 4 hot-water pump, 5 circulation pump without a room
-    // unit, by the hot-water release or by the push at the input H2 (P17 = 4; the vendor tool names only H2),
-    // 6 circulation pump by the program of the room unit, 7 heating pump by room unit 1. Shown by the vendor tool on a
-    // simulated bus and printed in the manual (83314005 pp. 47-48; evidence vendor-tool-simulated-settings-2026-12-27).
+    // P13 to P17: the codes shown by the vendor tool on a simulated bus and printed in the manual (83314005
+    // pp. 47-48; evidence vendor-tool-simulated-settings-2026-12-27).
     /** function of the multi-function output MFA1 (parameter P13) */
+    @values(_oilOutputFunction)
     FunctionMFA1: UCH;
 
     /** function of the multi-function output MFA2 (parameter P14) */
+    @values(_oilOutputFunction)
     FunctionMFA2: UCH;
 
     /** function of the output VA1 (parameter P15) */
+    @values(_oilOutputFunction)
     FunctionVA1: UCH;
 
-    // 0 heating release, 1 heating reduced / normal, 3 standby with frost protection; 2 is shown as dashes by
-    // the vendor tool and is not in the manual (same evidence).
     /** function of the input H1 (parameter P16) */
+    @values(_oilInputH1Function)
     FunctionH1: UCH;
 
-    // 0 hot-water release, 1 hot water reduced / normal, 2 heating with the special level, 3 emergency stop in
-    // the vendor tool and burner lock in the manual, 4 circulation pump (same evidence).
     /** function of the input H2 (parameter P17) */
+    @values(_oilInputH2Function)
     FunctionH2: UCH;
 
     /** special level in heating operation (parameter P18) */
@@ -405,9 +459,9 @@ namespace Ob_inc {
     @unit("K")
     SupplySwitchDiff: UCH;
 
-    // 0 no variable-speed pump, shown as dashes; 1 by the burner rating, 2 by the flow / return difference
-    // (83314005 p. 49; evidence vendor-tool-simulated-settings-2026-12-27).
+    // The codes: 83314005 p. 49, evidence vendor-tool-simulated-settings-2026-12-27.
     /** mode of the variable-speed pump (parameter P46) */
+    @values(_oilPumpControlMode)
     PumpControlMode: UCH;
 
     /** inertia of the pump control (parameter P49) */
@@ -704,69 +758,69 @@ namespace Ob_inc {
 
   // --- Installation parameters A17 to A43 (A group of the vendor tool's oil form), read only ---
   // The manuals of the WTC-OB name them, with unit and factory setting; two boilers of different
-  // series read as their own manual says (evidence wtc-ob45-sw0200-third-party-reads). The values
-  // stay as the automat sends them, most in tenths: a unit stands on a field only where the value
-  // is in that unit. Most are safety parameters.
+  // series read as their own manual says (evidence wtc-ob45-sw0200-third-party-reads). Most are in tenths
+  // on the bus. Most are safety parameters. A24 and A25 read 0 on both boilers, a special value for the
+  // vendor tool, below the range of the manual (0.1 to 6.0 %/s).
 
-  /** combustion air temperature correction (parameter A17), in 0.1 % */
+  /** combustion air temperature correction (parameter A17) */
   @ext(0x8c, 0x43, 0x10)
-  model ParameterA17 is CrcRead<UIN>;
+  model CombustionAirCorrection is CrcRead<percent10>;
 
   /** burner stage for flame stabilisation (parameter A23) */
   @ext(0x44, 0x44, 0x10)
-  model ParameterA23 is CrcRead<UIN>;
+  model FlameStabilisationStage is CrcRead<UIN>;
 
-  /** modulation upwards (parameter A24), in 0.1 %/s */
+  /** modulation upwards (parameter A24) */
   @ext(0x18, 0x45, 0x10)
-  model ParameterA24 is CrcRead<UIN>;
+  model ModulationUpRate is CrcRead<percentPerSecond10>;
 
-  /** modulation downwards (parameter A25), in 0.1 %/s */
+  /** modulation downwards (parameter A25) */
   @ext(0xfc, 0x46, 0x10)
-  model ParameterA25 is CrcRead<UIN>;
+  model ModulationDownRate is CrcRead<percentPerSecond10>;
 
-  /** pre-purge fan speed (parameter A26), in 0.1 % */
+  /** pre-purge fan speed (parameter A26) */
   @ext(0x32, 0x6c, 0x02)
-  model ParameterA26 is CrcRead<UIN>;
+  model PrePurgeFanSpeed is CrcRead<percent10>;
 
   /** burner stage for ignition (parameter A27) */
   @ext(0xa0, 0x47, 0x10)
-  model ParameterA27 is CrcRead<UIN>;
+  model IgnitionStage is CrcRead<UIN>;
 
-  /** flame stabilisation time (parameter A28), in 0.1 s */
+  /** flame stabilisation time (parameter A28) */
   @ext(0x5a, 0x08, 0x02)
-  model ParameterA28 is CrcRead<UIN>;
+  model FlameStabilisationTime is CrcRead<seconds10>;
 
-  /** fan speed correction at ignition (parameter A32), in 0.1 % */
+  /** fan speed correction at ignition (parameter A32) */
   @ext(0x30, 0x48, 0x10)
-  model ParameterA32 is CrcRead<UIN>;
+  model IgnitionFanSpeedCorrection is CrcRead<percent10>;
 
-  /** fan speed to open the stage 2 valve (parameter A35), in 0.1 % */
+  /** fan speed to open the stage 2 valve (parameter A35) */
   @ext(0x6c, 0x49, 0x10)
-  model ParameterA35 is CrcRead<UIN>;
+  model Stage2OpenFanSpeed is CrcRead<percent10>;
 
-  /** fan speed to close the stage 2 valve (parameter A36), in 0.1 % */
+  /** fan speed to close the stage 2 valve (parameter A36) */
   @ext(0x88, 0x4a, 0x10)
-  model ParameterA36 is CrcRead<UIN>;
+  model Stage2CloseFanSpeed is CrcRead<percent10>;
 
   /** flame sensor threshold (parameter A37) */
   @ext(0xd4, 0x4b, 0x10)
-  model ParameterA37 is CrcRead<microamps>;
+  model FlameSensorThreshold is CrcRead<microamps>;
 
-  /** allowed combustion-chamber pressure rise, stage 1 (parameter A38), in 0.1 mbar */
+  /** allowed combustion-chamber pressure rise, stage 1 (parameter A38) */
   @ext(0x1c, 0x4c, 0x10)
-  model ParameterA38 is CrcRead<UIN>;
+  model ChamberPressureRiseStage1 is CrcRead<mbar10>;
 
-  /** allowed combustion-chamber pressure rise, stage 2 (parameter A39), in 0.1 mbar */
+  /** allowed combustion-chamber pressure rise, stage 2 (parameter A39) */
   @ext(0x40, 0x4d, 0x10)
-  model ParameterA39 is CrcRead<UIN>;
+  model ChamberPressureRiseStage2 is CrcRead<mbar10>;
 
-  /** post-purge fan speed (parameter A41), in 0.1 % */
+  /** post-purge fan speed (parameter A41) */
   @ext(0xa4, 0x4e, 0x10)
-  model ParameterA41 is CrcRead<UIN>;
+  model PostPurgeFanSpeed is CrcRead<percent10>;
 
   /** longest run of the flue-gas damper (parameter A43) */
   @ext(0xf8, 0x4f, 0x10)
-  model ParameterA43 is CrcRead<seconds>;
+  model FlueGasDamperMaxRunTime is CrcRead<seconds>;
 
   // --- Operating statistics as registers (50 22), read only, at the user level "service" ---
   // A second path to counters that OperatingStatistics1 and OperatingStatistics2 above read from

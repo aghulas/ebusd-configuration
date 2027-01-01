@@ -3501,21 +3501,23 @@ fields = "ob_installerparameters4"
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "oil-series-vendor-table"]
 
-# Installation parameters A17 to A43: names from the manuals of the WTC-OB, 2026-12-31. The values are
-# raw, so a label states the step ("in 0.1 %") where the value is not in its unit.
+# Installation parameters A17 to A43: names from the manuals of the WTC-OB, 2026-12-31; message names and
+# values in their unit from 5.0.0.
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA17"
+message = "CombustionAirCorrection"
+renamed_from = "{circuit}/ParameterA17"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Combustion air temperature correction (A17), in 0.1 %", fr = "Correction de température d'air comburant (A17), en 0,1 %", de = "Korrektur Verbrennungslufttemperatur (A17), in 0,1 %", nl = "Correctie verbrandingsluchttemperatuur (A17), in 0,1 %", pl = "Korekta temperatury powietrza do spalania (A17), w 0,1 %", it = "Correzione temperatura aria comburente (A17), in 0,1 %" }
+label = { en = "Combustion air temperature correction (A17)", fr = "Correction de température d'air comburant (A17)", de = "Korrektur Verbrennungslufttemperatur (A17)", nl = "Correctie verbrandingsluchttemperatuur (A17)", pl = "Korekta temperatury powietrza do spalania (A17)", it = "Correzione temperatura aria comburente (A17)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA23"
+message = "FlameStabilisationStage"
+renamed_from = "{circuit}/ParameterA23"
 kind = "diagnostic"
 menu = "specialist"
 label = { en = "Burner stage for flame stabilisation (A23)", fr = "Allure de stabilisation de la flamme (A23)", de = "Brennerstufe Flammenstabilisierung (A23)", nl = "Brandertrap vlamstabilisatie (A23)", pl = "Stopień palnika przy stabilizacji płomienia (A23)", it = "Stadio bruciatore per stabilizzazione fiamma (A23)" }
@@ -3524,34 +3526,38 @@ evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oi
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA24"
+message = "ModulationUpRate"
+renamed_from = "{circuit}/ParameterA24"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Modulation upwards (A24), in 0.1 %/s", fr = "Modulation vers le haut (A24), en 0,1 %/s", de = "Modulation aufwärts (A24), in 0,1 %/s", nl = "Modulatie omhoog (A24), in 0,1 %/s", pl = "Modulacja w górę (A24), w 0,1 %/s", it = "Modulazione in aumento (A24), in 0,1 %/s" }
+label = { en = "Modulation upwards (A24)", fr = "Modulation vers le haut (A24)", de = "Modulation aufwärts (A24)", nl = "Modulatie omhoog (A24)", pl = "Modulacja w górę (A24)", it = "Modulazione in aumento (A24)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA25"
+message = "ModulationDownRate"
+renamed_from = "{circuit}/ParameterA25"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Modulation downwards (A25), in 0.1 %/s", fr = "Modulation vers le bas (A25), en 0,1 %/s", de = "Modulation abwärts (A25), in 0,1 %/s", nl = "Modulatie omlaag (A25), in 0,1 %/s", pl = "Modulacja w dół (A25), w 0,1 %/s", it = "Modulazione in diminuzione (A25), in 0,1 %/s" }
+label = { en = "Modulation downwards (A25)", fr = "Modulation vers le bas (A25)", de = "Modulation abwärts (A25)", nl = "Modulatie omlaag (A25)", pl = "Modulacja w dół (A25)", it = "Modulazione in diminuzione (A25)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA26"
+message = "PrePurgeFanSpeed"
+renamed_from = "{circuit}/ParameterA26"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Pre-purge fan speed (A26), in 0.1 %", fr = "Vitesse du ventilateur en préventilation (A26), en 0,1 %", de = "Gebläsedrehzahl Vorbelüftung (A26), in 0,1 %", nl = "Ventilatortoerental voorventilatie (A26), in 0,1 %", pl = "Prędkość wentylatora przy przewietrzaniu wstępnym (A26), w 0,1 %", it = "Velocità ventilatore in preventilazione (A26), in 0,1 %" }
+label = { en = "Pre-purge fan speed (A26)", fr = "Vitesse du ventilateur en préventilation (A26)", de = "Gebläsedrehzahl Vorbelüftung (A26)", nl = "Ventilatortoerental voorventilatie (A26)", pl = "Prędkość wentylatora przy przewietrzaniu wstępnym (A26)", it = "Velocità ventilatore in preventilazione (A26)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA27"
+message = "IgnitionStage"
+renamed_from = "{circuit}/ParameterA27"
 kind = "diagnostic"
 menu = "specialist"
 label = { en = "Burner stage for ignition (A27)", fr = "Allure d'allumage (A27)", de = "Brennerstufe Zündung (A27)", nl = "Brandertrap ontsteking (A27)", pl = "Stopień palnika przy zapłonie (A27)", it = "Stadio bruciatore per accensione (A27)" }
@@ -3560,43 +3566,48 @@ evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oi
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA28"
+message = "FlameStabilisationTime"
+renamed_from = "{circuit}/ParameterA28"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Flame stabilisation time (A28), in 0.1 s", fr = "Temps de stabilisation de la flamme (A28), en 0,1 s", de = "Flammenstabilisierungszeit (A28), in 0,1 s", nl = "Vlamstabilisatietijd (A28), in 0,1 s", pl = "Czas stabilizacji płomienia (A28), w 0,1 s", it = "Tempo di stabilizzazione fiamma (A28), in 0,1 s" }
+label = { en = "Flame stabilisation time (A28)", fr = "Temps de stabilisation de la flamme (A28)", de = "Flammenstabilisierungszeit (A28)", nl = "Vlamstabilisatietijd (A28)", pl = "Czas stabilizacji płomienia (A28)", it = "Tempo di stabilizzazione fiamma (A28)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA32"
+message = "IgnitionFanSpeedCorrection"
+renamed_from = "{circuit}/ParameterA32"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Fan speed correction at ignition (A32), in 0.1 %", fr = "Correction de vitesse du ventilateur à l'allumage (A32), en 0,1 %", de = "Korrektur Gebläsedrehzahl Zündung (A32), in 0,1 %", nl = "Correctie ventilatortoerental ontsteking (A32), in 0,1 %", pl = "Korekta prędkości wentylatora przy zapłonie (A32), w 0,1 %", it = "Correzione velocità ventilatore in accensione (A32), in 0,1 %" }
+label = { en = "Fan speed correction at ignition (A32)", fr = "Correction de vitesse du ventilateur à l'allumage (A32)", de = "Korrektur Gebläsedrehzahl Zündung (A32)", nl = "Correctie ventilatortoerental ontsteking (A32)", pl = "Korekta prędkości wentylatora przy zapłonie (A32)", it = "Correzione velocità ventilatore in accensione (A32)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA35"
+message = "Stage2OpenFanSpeed"
+renamed_from = "{circuit}/ParameterA35"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Fan speed to open the stage 2 valve (A35), in 0.1 %", fr = "Vitesse du ventilateur, ouverture vanne allure 2 (A35), en 0,1 %", de = "Gebläsedrehzahl Magnetventil Stufe 2 ein (A35), in 0,1 %", nl = "Ventilatortoerental magneetventiel trap 2 aan (A35), in 0,1 %", pl = "Prędkość wentylatora, otwarcie zaworu stopnia 2 (A35), w 0,1 %", it = "Velocità ventilatore, apertura valvola stadio 2 (A35), in 0,1 %" }
+label = { en = "Fan speed to open the stage 2 valve (A35)", fr = "Vitesse du ventilateur, ouverture vanne allure 2 (A35)", de = "Gebläsedrehzahl Magnetventil Stufe 2 ein (A35)", nl = "Ventilatortoerental magneetventiel trap 2 aan (A35)", pl = "Prędkość wentylatora, otwarcie zaworu stopnia 2 (A35)", it = "Velocità ventilatore, apertura valvola stadio 2 (A35)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA36"
+message = "Stage2CloseFanSpeed"
+renamed_from = "{circuit}/ParameterA36"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Fan speed to close the stage 2 valve (A36), in 0.1 %", fr = "Vitesse du ventilateur, fermeture vanne allure 2 (A36), en 0,1 %", de = "Gebläsedrehzahl Magnetventil Stufe 2 aus (A36), in 0,1 %", nl = "Ventilatortoerental magneetventiel trap 2 uit (A36), in 0,1 %", pl = "Prędkość wentylatora, zamknięcie zaworu stopnia 2 (A36), w 0,1 %", it = "Velocità ventilatore, chiusura valvola stadio 2 (A36), in 0,1 %" }
+label = { en = "Fan speed to close the stage 2 valve (A36)", fr = "Vitesse du ventilateur, fermeture vanne allure 2 (A36)", de = "Gebläsedrehzahl Magnetventil Stufe 2 aus (A36)", nl = "Ventilatortoerental magneetventiel trap 2 uit (A36)", pl = "Prędkość wentylatora, zamknięcie zaworu stopnia 2 (A36)", it = "Velocità ventilatore, chiusura valvola stadio 2 (A36)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA37"
+message = "FlameSensorThreshold"
+renamed_from = "{circuit}/ParameterA37"
 kind = "diagnostic"
 menu = "specialist"
 label = { en = "Flame sensor threshold (A37)", fr = "Seuil de la cellule de flamme (A37)", de = "Schwelle Flammenfühler (A37)", nl = "Drempel vlamsensor (A37)", pl = "Próg czujnika płomienia (A37)", it = "Soglia sensore di fiamma (A37)" }
@@ -3605,19 +3616,21 @@ evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oi
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA38"
+message = "ChamberPressureRiseStage1"
+renamed_from = "{circuit}/ParameterA38"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Allowed combustion-chamber pressure rise, stage 1 (A38), in 0.1 mbar", fr = "Augmentation admissible de pression foyer, allure 1 (A38), en 0,1 mbar", de = "Zulässiger Anstieg Feuerraumdruck Stufe 1 (A38), in 0,1 mbar", nl = "Toegelaten stijging vuurhaarddruk trap 1 (A38), in 0,1 mbar", pl = "Dopuszczalny wzrost ciśnienia w komorze spalania, stopień 1 (A38), w 0,1 mbar", it = "Aumento ammesso pressione camera di combustione, stadio 1 (A38), in 0,1 mbar" }
+label = { en = "Allowed combustion-chamber pressure rise, stage 1 (A38)", fr = "Augmentation admissible de pression foyer, allure 1 (A38)", de = "Zulässiger Anstieg Feuerraumdruck Stufe 1 (A38)", nl = "Toegelaten stijging vuurhaarddruk trap 1 (A38)", pl = "Dopuszczalny wzrost ciśnienia w komorze spalania, stopień 1 (A38)", it = "Aumento ammesso pressione camera di combustione, stadio 1 (A38)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA39"
+message = "ChamberPressureRiseStage2"
+renamed_from = "{circuit}/ParameterA39"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Allowed combustion-chamber pressure rise, stage 2 (A39), in 0.1 mbar", fr = "Augmentation admissible de pression foyer, allure 2 (A39), en 0,1 mbar", de = "Zulässiger Anstieg Feuerraumdruck Stufe 2 (A39), in 0,1 mbar", nl = "Toegelaten stijging vuurhaarddruk trap 2 (A39), in 0,1 mbar", pl = "Dopuszczalny wzrost ciśnienia w komorze spalania, stopień 2 (A39), w 0,1 mbar", it = "Aumento ammesso pressione camera di combustione, stadio 2 (A39), in 0,1 mbar" }
+label = { en = "Allowed combustion-chamber pressure rise, stage 2 (A39)", fr = "Augmentation admissible de pression foyer, allure 2 (A39)", de = "Zulässiger Anstieg Feuerraumdruck Stufe 2 (A39)", nl = "Toegelaten stijging vuurhaarddruk trap 2 (A39)", pl = "Dopuszczalny wzrost ciśnienia w komorze spalania, stopień 2 (A39)", it = "Aumento ammesso pressione camera di combustione, stadio 2 (A39)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
@@ -3626,13 +3639,14 @@ circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "ParameterA41"
 kind = "diagnostic"
 menu = "specialist"
-label = { en = "Post-purge fan speed (A41), in 0.1 %", fr = "Vitesse du ventilateur en post-ventilation (A41), en 0,1 %", de = "Gebläsedrehzahl Nachbelüftung (A41), in 0,1 %", nl = "Ventilatortoerental naventilatie (A41), in 0,1 %", pl = "Prędkość wentylatora przy przewietrzaniu końcowym (A41), w 0,1 %", it = "Velocità ventilatore in postventilazione (A41), in 0,1 %" }
+label = { en = "Post-purge fan speed (A41)", fr = "Vitesse du ventilateur en post-ventilation (A41)", de = "Gebläsedrehzahl Nachbelüftung (A41)", nl = "Ventilatortoerental naventilatie (A41)", pl = "Prędkość wentylatora przy przewietrzaniu końcowym (A41)", it = "Velocità ventilatore in postventilazione (A41)" }
 poll = "on_demand"
 evidence = ["wtc-ob-third-party-reads", "wtc-ob45-sw0200-third-party-reads", "oil-series-vendor-table"]
 
 [[entry]]
 circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
-message = "ParameterA43"
+message = "FlueGasDamperMaxRunTime"
+renamed_from = "{circuit}/ParameterA43"
 kind = "diagnostic"
 menu = "specialist"
 label = { en = "Longest run of the flue-gas damper (A43)", fr = "Temps maximal de marche du clapet de fumées (A43)", de = "Maximale Laufzeit Abgasklappe (A43)", nl = "Maximale looptijd rookgasklep (A43)", pl = "Maksymalny czas ruchu klapy spalin (A43)", it = "Tempo massimo di corsa della serranda fumi (A43)" }

@@ -4209,7 +4209,7 @@ eBUS supply option, 0 or 1 (parameter P71): Option eBUS-Versorgung, 0 oder 1 (Pa
 flow switching difference (parameter P32): Schaltdifferenz Vorlauf (Parameter P32)
 flow temperature (info value i30): Vorlauftemperatur (Anlagenwert i30)
 flue gas safety temperature (parameter P33): Sicherheitstemperatur Abgas (Parameter P33)
-flue-gas damper option, 0 or 1 (parameter P11): Option Abgasklappe, 0 oder 1 (Parameter P11)
+flue-gas damper option (parameter P11): Option Abgasklappe (Parameter P11)
 function of the input H1 (parameter P16): Funktion des Eingangs H1 (Parameter P16)
 function of the input H2 (parameter P17): Funktion des Eingangs H2 (Parameter P17)
 function of the multi-function output MFA1 (parameter P13): Funktion des Multifunktionsausgangs MFA1 (Parameter P13)
@@ -4229,21 +4229,24 @@ hot-water pump rating (parameter P45): Leistung der Warmwasserpumpe (Parameter P
 hot-water temperature (info value i34): Warmwassertemperatur (Anlagenwert i34)
 ignition point threshold (parameter P63): Schwelle des Zündpunkts (Parameter P63)
 inertia of the pump control (parameter P49): Trägheit der Pumpenregelung (Parameter P49)
-"combustion air temperature correction (parameter A17), in 0.1 %": "Korrektur Verbrennungslufttemperatur (Parameter A17), in 0,1 %"
+"percent per second in tenths": "Prozent pro Sekunde in Zehnteln"
+"pressure in tenths": "Druck in Zehnteln"
+"seconds in tenths": "Sekunden in Zehnteln"
+"combustion air temperature correction (parameter A17)": "Korrektur Verbrennungslufttemperatur (Parameter A17)"
 "burner stage for flame stabilisation (parameter A23)": "Brennerstufe Flammenstabilisierung (Parameter A23)"
-"modulation upwards (parameter A24), in 0.1 %/s": "Modulation aufwärts (Parameter A24), in 0,1 %/s"
-"modulation downwards (parameter A25), in 0.1 %/s": "Modulation abwärts (Parameter A25), in 0,1 %/s"
-"pre-purge fan speed (parameter A26), in 0.1 %": "Gebläsedrehzahl Vorbelüftung (Parameter A26), in 0,1 %"
+"modulation upwards (parameter A24)": "Modulation aufwärts (Parameter A24)"
+"modulation downwards (parameter A25)": "Modulation abwärts (Parameter A25)"
+"pre-purge fan speed (parameter A26)": "Gebläsedrehzahl Vorbelüftung (Parameter A26)"
 "burner stage for ignition (parameter A27)": "Brennerstufe Zündung (Parameter A27)"
-"flame stabilisation time (parameter A28), in 0.1 s": "Flammenstabilisierungszeit (Parameter A28), in 0,1 s"
-"fan speed correction at ignition (parameter A32), in 0.1 %": "Korrektur Gebläsedrehzahl Zündung (Parameter A32), in 0,1 %"
-"fan speed to open the stage 2 valve (parameter A35), in 0.1 %": "Gebläsedrehzahl Magnetventil Stufe 2 ein (Parameter A35), in 0,1 %"
-"fan speed to close the stage 2 valve (parameter A36), in 0.1 %": "Gebläsedrehzahl Magnetventil Stufe 2 aus (Parameter A36), in 0,1 %"
+"flame stabilisation time (parameter A28)": "Flammenstabilisierungszeit (Parameter A28)"
+"fan speed correction at ignition (parameter A32)": "Korrektur Gebläsedrehzahl Zündung (Parameter A32)"
+"fan speed to open the stage 2 valve (parameter A35)": "Gebläsedrehzahl Magnetventil Stufe 2 ein (Parameter A35)"
+"fan speed to close the stage 2 valve (parameter A36)": "Gebläsedrehzahl Magnetventil Stufe 2 aus (Parameter A36)"
 "flame sensor threshold (parameter A37)": "Schwelle Flammenfühler (Parameter A37)"
 "flame sensor current": "Strom des Flammenfühlers"
-"allowed combustion-chamber pressure rise, stage 1 (parameter A38), in 0.1 mbar": "Zulässiger Anstieg Feuerraumdruck Stufe 1 (Parameter A38), in 0,1 mbar"
-"allowed combustion-chamber pressure rise, stage 2 (parameter A39), in 0.1 mbar": "Zulässiger Anstieg Feuerraumdruck Stufe 2 (Parameter A39), in 0,1 mbar"
-"post-purge fan speed (parameter A41), in 0.1 %": "Gebläsedrehzahl Nachbelüftung (Parameter A41), in 0,1 %"
+"allowed combustion-chamber pressure rise, stage 1 (parameter A38)": "Zulässiger Anstieg Feuerraumdruck Stufe 1 (Parameter A38)"
+"allowed combustion-chamber pressure rise, stage 2 (parameter A39)": "Zulässiger Anstieg Feuerraumdruck Stufe 2 (Parameter A39)"
+"post-purge fan speed (parameter A41)": "Gebläsedrehzahl Nachbelüftung (Parameter A41)"
 "longest run of the flue-gas damper (parameter A43)": "Maximale Laufzeit Abgasklappe (Parameter A43)"
 maximum hot-water load time (parameter P52): maximale Warmwasser-Ladezeit (Parameter P52)
 minimum system pressure for a warning (parameter P39): minimaler Anlagendruck für eine Warnung (Parameter P39)
