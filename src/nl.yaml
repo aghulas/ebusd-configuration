@@ -497,7 +497,6 @@ byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic s
 raw byte (vendor symbol MENU_NR): ruwe byte (fabrikantsymbool MENU_NR)
 outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established: buitentemperatuur van de branderautomaat, RAM 0x5f; hypothese, niet vastgesteld
 outside temperature, sensor B1: buitentemperatuur, voeler B1
-flue gas temperature of the boiler automat, RAM 0x60; hypothesis, not established: rookgastemperatuur van de branderautomaat, RAM 0x60; hypothese, niet vastgesteld
 flow temperature B12 of the boiler automat, RAM 0x64; hypothesis, not established: vertrektemperatuur B12 van de branderautomaat, RAM 0x64; hypothese, niet vastgesteld
 flow temperature, NTC sensor B12: vertrektemperatuur, NTC-voeler B12
 buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established: buffertemperatuur van de branderautomaat, RAM 0x66; hypothese, niet vastgesteld

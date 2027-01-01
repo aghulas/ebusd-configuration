@@ -302,15 +302,6 @@ model HcGa12AutomatInputs {
   Flame: BI3;
 }
 
-/** changeover valve of the boiler automat, RAM 0x28 */
-@inherit(memr)
-@ext(0x74, 0x01, 0x28)
-model HcGa12AutomatChangeoverValve {
-  /** changeover valve on hot water (vendor symbol PUWWANF) */
-  @values(_onoff)
-  ChangeoverValveDHW: BI3;
-}
-
 /** outputs of the boiler automat, RAM 0x2b */
 @inherit(memr)
 @ext(0x77, 0x01, 0x2b)
@@ -359,14 +350,6 @@ model HcGa12AutomatSeparatorByte {
 model HcGa12AutomatOutsideTemp {
   /** outside temperature, sensor B1 */
   OutsideTemp: temp0s;
-}
-
-/** flue gas temperature of the boiler automat, RAM 0x60 */
-@inherit(memr)
-@ext(0x3c, 0x01, 0x60)
-model HcGa12AutomatFlueGasTemp {
-  /** flue gas temperature */
-  FlueGasTemp: temp0s;
 }
 
 /** buffer temperature of the boiler automat, RAM 0x66 */

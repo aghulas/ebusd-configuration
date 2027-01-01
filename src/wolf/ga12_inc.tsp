@@ -23,8 +23,9 @@ namespace Ga12_inc {
   // The parameter block of the automat runs from EEPROM 0x17 to 0x3b, with its check byte at
   // 0x3c (the rule of the WTC-GB block). A byte is a field when it changed with one parameter
   // changed on the panel of the WTC 45-A, by one step, between two memory dumps. The ID reads
-  // the ten bytes 0x17 to 0x20; its check byte is that of the Weishaupt routine, but a request
-  // of this ID to software 1200 has not been seen (the dumps were read eight bytes at a time).
+  // the ten bytes 0x17 to 0x20. A WTC 15-A answers this request and those of the six messages
+  // below, and its panel shows the same 29 values; it does not show P18, P44, P53, P71, A7, A8, A9,
+  // A12 and A13. Evidence: wtc15a-sw1200-raw-states-2026-12-29.
   // Left out: 0x19, which changed with P34 in its low four bits (5 to 15 min) under an
   // unchanged high nibble, a field ebusd types cannot carry; 0x1e, which changed from 0xff to
   // 0xfc with P37 from 100 to 99 %, a scale not settled by one step; the other bytes, which no
@@ -57,11 +58,9 @@ namespace Ga12_inc {
   // P42) and whose check byte 0x3c is the one the dumps hold. Per field:
   // - P34 (low nibble of 0x19) changed with the panel in the dumps, 5 to 15 min.
   // - P11 (bits 4 and 5 of 0x19, the list index plus one) and P43 (0x21): offset from the vendor
-  //   table only, not yet seen to change on a bus; one value each in the dumps (2, natural gas;
-  //   90 %), not compared with the panel.
-  // P36 (0x1c), P37 (0x1e) and P38 (0x24) are read by InstallerParameters3. The request shape
-  // (code b2) is answered by automats 03.06 and 03.15; a request of this ID to software 1200 has
-  // not been seen.
+  //   table, not yet seen to change on a bus; as on the panel of a WTC 15-A (2, natural gas; 60 %).
+  // P36 (0x1c), P37 (0x1e) and P38 (0x24) are read by InstallerParameters3. The request is
+  // answered by a WTC 15-A.
 
   /** heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24 */
   @inherit(memr)
@@ -91,9 +90,8 @@ namespace Ga12_inc {
   // panel sets by their whole percent (percent x 2.55 rounded down: 252 = 99, 255 = 100) and the
   // others by the vendor formula (253 = 99.2). U1L, since 0xff is a value here (100 %). Per field:
   // - P37 (0x1e) changed with the panel in the dumps, 0xff to 0xfc with 100 to 99 %.
-  // - P36 (0x1c) and P38 (0x24): offset and scale from the vendor table only, not yet seen to
-  //   change on a bus; one value each in the dumps, not compared with the panel.
-  // The request (code 82, nine bytes of area 2) has not been seen answered by software 1200.
+  // - P36 (0x1c) and P38 (0x24): offset and scale from the vendor table, not yet seen to
+  //   change on a bus; as on the panel of a WTC 15-A (33 and 100 %).
 
   /** heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24 */
   @inherit(memr)
@@ -124,11 +122,11 @@ namespace Ga12_inc {
   // The other settings of the block, 0x19 to 0x3b. The coding of each is that of the vendor tool:
   // on a simulated 12.00 automat it showed the expected value for three sets of bytes, one of
   // them the block of the WTC 45-A. InstallerParameters8 to 10 are the tool's own requests to this
-  // software; InstallerParameters11 reads one byte, a request never seen. None was seen answered
-  // by a real automat: the bytes are known from the dumps (eight bytes at a time). Bytes left out
-  // are read by the messages above, or are not settings of this list. Of these settings, A8 alone
-  // was compared with the panel (73 %). Evidence: vendor-tool-wtc-a-settings-coding-2026-12-24,
-  // wtc-a-stored-settings-map.
+  // software; InstallerParameters11 reads one byte. A WTC 15-A answers all four, with the values of
+  // its panel where the panel shows them; on the WTC 45-A, A8 was compared too (73 %). Bytes left out
+  // are read by the messages above, or are not settings of this list. Evidence:
+  // vendor-tool-wtc-a-settings-coding-2026-12-24, wtc-a-stored-settings-map,
+  // wtc15a-sw1200-raw-states-2026-12-29.
   // P44: on a combi boiler (P60 to P62) the byte 0x2a has another use, not established here. How
   // the "off" of the manual is stored is not known. A12: the tool names it by two abbreviations
   // only.
@@ -294,10 +292,38 @@ namespace Ga12_inc {
     EbusSupply: BI6;
   }
 
-  // --- RAM reads whose meaning comes from the vendor service tool's symbol file alone. One
-  // owner of a WTC 15-A reports that they answer; no bytes are on record and no value was
-  // compared with the panel. Hypotheses at the user level NOT_YET_CONFIRMED, records of the
-  // workbench ---
+  // --- Live values, read only ---
+  // Read on one WTC 15-A by its owner, in heating and in hot water, burner on and off.
+  // Evidence: wtc15a-sw1200-raw-states-2026-12-29.
+
+  // On in the hot-water states, run-on of the pump included, and in no heating state; I20 of the panel
+  // showed hot water with the bit on. Nothing here reports where the valve stands.
+  /** changeover valve of the boiler automat, RAM 0x28: the command, not the position */
+  @inherit(memr)
+  @ext(0x74, 0x01, 0x28)
+  @Ebus.example("hot water, burner on", "50 00 74 01 28", "00 1c")
+  @Ebus.example("heating, burner on", "50 00 74 01 28", "00 14")
+  model AutomatChangeoverValve {
+    /** hot-water command of the changeover valve (vendor symbol PUWWANF) */
+    @values(_onoff)
+    ChangeoverValveDHW: BI3;
+  }
+
+  // As I31 of the panel, compared at 29 and at 54 °C.
+  /** flue gas temperature of the boiler automat, RAM 0x60 */
+  @inherit(memr)
+  @ext(0x3c, 0x01, 0x60)
+  @Ebus.example("heating, burner on", "50 00 3c 01 60", "00 1d")
+  @Ebus.example("hot water, burner on", "50 00 3c 01 60", "00 4e")
+  model AutomatFlueGasTemp {
+    /** flue gas temperature */
+    FlueGasTemp: temp0s;
+  }
+
+  // --- RAM reads whose meaning comes from the vendor service tool's symbol file alone. A WTC 15-A
+  // answers AutomatStandby to AutomatInputs, AutomatOutputs, AutomatIgnition and AutomatSupplyTemp, with
+  // no panel value that settles one; of the others no bytes are on record. Hypotheses at the user
+  // level NOT_YET_CONFIRMED, records of the workbench ---
 
   /** standby flag of the boiler automat, RAM 0x20; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -315,10 +341,6 @@ namespace Ga12_inc {
   @auth("NOT_YET_CONFIRMED")
   model AutomatInputs is Wolf.HcGa12AutomatInputs;
 
-  /** changeover valve of the boiler automat, RAM 0x28; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatChangeoverValve is Wolf.HcGa12AutomatChangeoverValve;
-
   /** outputs of the boiler automat, RAM 0x2b; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatOutputs is Wolf.HcGa12AutomatOutputs;
@@ -334,10 +356,6 @@ namespace Ga12_inc {
   /** outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatOutsideTemp is Wolf.HcGa12AutomatOutsideTemp;
-
-  /** flue gas temperature of the boiler automat, RAM 0x60; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatFlueGasTemp is Wolf.HcGa12AutomatFlueGasTemp;
 
   /** buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")

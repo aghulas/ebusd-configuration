@@ -3027,14 +3027,14 @@ model GasAStatus {
   // that show phase 6, while Pump is on throughout; on a WTC 25-A it is on in the one broadcast
   // that shows phase 6 and off while the burner starts (phase 19) and is off. On another WTC 25-A
   // (03.15) it was on in phase 2 already, before the flame, and off in phase 8. On a WTC 15-A
-  // (12.00, one owner's report, no bytes) it stayed off for 27 min of burner operation for hot
-  // water, and on a WTC 15-A (03.15) it was off with the flame on, most likely for hot water too.
+  // (12.00) it is off with the flame on for hot water and on with the burner on for heating, twice
+  // before the flame; and on a WTC 15-A (03.15) it was off with the flame on, most likely for hot water too.
   // On a WTC-60 (12.00) it was on from the start of a heating run and off in the next broadcast
   // with the flame still on, when the setpoint went from 62 to 90.
   // In four hours of raw broadcasts of a WTC 25-A (03.15) it was off in all 48 with the flame on
   // during a hot-water charge, and on from the start of each heating run. So "for heating" holds
-  // for 03.15; for 12.00 it fits what is on record.
-  // Evidence: wtc15a-sw1200-third-party-reads, wtc60-sw1200-third-party-log,
+  // for both; that it comes before the flame is seen on both too.
+  // Evidence: wtc15a-sw1200-third-party-reads, wtc15a-sw1200-raw-states-2026-12-29, wtc60-sw1200-third-party-log,
   // wtc25a-sw0315-hot-water-cycle-2026-12-27.
   /** on while the burner is in operation for heating (phase 6) */
   @values(_onoff)

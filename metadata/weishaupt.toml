@@ -2749,10 +2749,8 @@ message = "AutomatChangeoverValve"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Changeover valve command (automat)", fr = "Commande de la vanne d'inversion (automate)", de = "Ansteuerung Umschaltventil (Automat)", nl = "Aansturing omschakelklep (automaat)", pl = "Wysterowanie zaworu przełączającego (automat)", it = "Comando valvola deviatrice (centralina)" }
-fields = "ga_automatchangeovervalve"
-status = "hypothesis"
-hypothesis = "h048"
-evidence = ["wtc45a-third-party-data"]
+fields = "ga315_automatchangeovervalve"
+evidence = ["wtc15a-sw1200-raw-states-2026-12-29", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -2805,9 +2803,7 @@ kind = "diagnostic"
 menu = "info"
 label = { en = "Flue gas temperature (automat)", fr = "Température des fumées (automate)", de = "Abgastemperatur (Automat)", nl = "Rookgastemperatuur (automaat)", pl = "Temperatura spalin (automat)", it = "Temperatura fumi (centralina)" }
 fields = "ga_automatfluegastemp"
-status = "hypothesis"
-hypothesis = "h053"
-evidence = ["wtc45a-third-party-data"]
+evidence = ["wtc15a-sw1200-raw-states-2026-12-29", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -3852,7 +3848,7 @@ kind = "state"
 menu = "info"
 label = { en = "Boiler status", fr = "État de la chaudière", de = "Kesselstatus", nl = "Ketelstatus", pl = "Stan kotła", it = "Stato caldaia" }
 fields = "ga_status"
-evidence = ["wtc45a-third-party-data", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads", "boiler-status-byte6", "wtc15a-sw1200-third-party-reads", "wtc25a-sw0315-hot-water-cycle-2026-12-27"]
+evidence = ["wtc45a-third-party-data", "second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads", "boiler-status-byte6", "wtc15a-sw1200-third-party-reads", "wtc25a-sw0315-hot-water-cycle-2026-12-27", "wtc15a-sw1200-raw-states-2026-12-29"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -3861,7 +3857,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Flow limits and pump", fr = "Limites de départ et circulateur", de = "Vorlaufgrenzen und Pumpe", nl = "Vertrekgrenzen en pomp", pl = "Granice zasilania i pompa", it = "Limiti di mandata e pompa" }
 fields = "ga12_installerparameters"
-evidence = ["wtc45a-third-party-data"]
+evidence = ["wtc45a-third-party-data", "wtc15a-sw1200-raw-states-2026-12-29"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -3870,7 +3866,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Burner lock, gas type and pump", fr = "Blocage brûleur, type de gaz et circulateur", de = "Brennersperre, Gasart und Pumpe", nl = "Branderuitstel, gassoort en pomp", pl = "Blokada palnika, rodzaj gazu i pompa", it = "Blocco bruciatore, tipo di gas e pompa" }
 fields = "ga12_installerparameters2"
-evidence = ["wtc45a-third-party-data", "vendor-tool-against-new-data"]
+evidence = ["wtc45a-third-party-data", "vendor-tool-against-new-data", "wtc15a-sw1200-raw-states-2026-12-29"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -3879,7 +3875,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Boiler ratings", fr = "Puissances de la chaudière", de = "Kesselleistungen", nl = "Ketelvermogens", pl = "Moce kotła", it = "Potenze caldaia" }
 fields = "ga12_installerparameters3"
-evidence = ["wtc45a-third-party-data", "vendor-tool-against-new-data"]
+evidence = ["wtc45a-third-party-data", "vendor-tool-against-new-data", "wtc15a-sw1200-raw-states-2026-12-29"]
 
 # P31 and P41 of the WTC 25-A read from EEPROM (InstallerParameters0 and InstallerParameters4,
 # after 3.5.0): the labels accepted for the same parameters of 08.w.ga12.
@@ -4044,7 +4040,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Pump, hot water, O2 correction, building type", fr = "Circulateur, ECS, correction O2, type de bâtiment", de = "Pumpe, Warmwasser, O2-Korrektur, Gebäude", nl = "Pomp, warm water, O2-correctie, gebouwtype", pl = "Pompa, CWU, korekta O2, typ budynku", it = "Pompa, ACS, correzione O2, tipo di edificio" }
 fields = "ga12_installerparameters8"
-evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data"]
+evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data", "wtc15a-sw1200-raw-states-2026-12-29"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -4053,7 +4049,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Heating curve, frost protection, inputs H1 and H2", fr = "Courbe de chauffe, hors-gel, entrées H1 et H2", de = "Heizkurve, Frostschutz, Eingänge H1 und H2", nl = "Stookcurve, vorstbeveiliging, ingangen H1 en H2", pl = "Krzywa grzewcza, ochrona przed zamarzaniem, wejścia H1 i H2", it = "Curva climatica, antigelo, ingressi H1 e H2" }
 fields = "ga12_installerparameters9"
-evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data"]
+evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data", "wtc15a-sw1200-raw-states-2026-12-29"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -4062,7 +4058,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Service interval, limits, outputs MFA and VA", fr = "Entretien, limites, sorties MFA et VA", de = "Wartung, Grenzwerte, Ausgänge MFA und VA", nl = "Onderhoud, grenswaarden, uitgangen MFA en VA", pl = "Serwis, wartości graniczne, wyjścia MFA i VA", it = "Manutenzione, limiti, uscite MFA e VA" }
 fields = "ga12_installerparameters10"
-evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data", "wtc25a-sw0315-third-party-reads"]
+evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data", "wtc25a-sw0315-third-party-reads", "wtc15a-sw1200-raw-states-2026-12-29"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -4071,7 +4067,7 @@ kind = "setting"
 menu = "specialist"
 label = { en = "eBUS supply (P71)", fr = "Alimentation eBUS (P71)", de = "eBUS-Speisung (P71)", nl = "eBus-voeding (P71)", pl = "Zasilanie eBUS (P71)", it = "Alimentazione eBUS (P71)" }
 fields = "ga12_installerparameters11"
-evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data"]
+evidence = ["vendor-tool-wtc-a-settings-coding-2026-12-24", "wtc-a-stored-settings-map", "wtc45a-third-party-data", "wtc15a-sw1200-raw-states-2026-12-29"]
 
 [[entry]]
 circuits = ["ga306"]
