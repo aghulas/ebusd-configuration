@@ -5698,7 +5698,8 @@ message = "BoilerMCBoostTemp"
 kind = "setting"
 menu = "flow"
 label = { en = "Boiler boost offset", fr = "Surélévation de température chaudière", de = "Kessel-Mischerkreisüberhöhung", nl = "Ketel-mengkringverhoging", pl = "Podwyższenie temperatury kotła", it = "Sovratemperatura caldaia" }
-evidence = ["heating-modules-reads"]
+evidence = ["heating-modules-reads", "write-tests-5-2027-01-01"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["em1"]
@@ -5913,7 +5914,16 @@ label = { en = "Flow temperature", fr = "Température de départ", de = "Vorlauf
 evidence = ["heating-modules-reads", "larger-cascades"]
 
 [[entry]]
-circuits = ["em2", "em3", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["em2", "em3"]
+message = "BoilerMCBoostTemp"
+kind = "setting"
+menu = "flow"
+label = { en = "Boiler boost offset", fr = "Surélévation de température chaudière", de = "Kessel-Mischerkreisüberhöhung", nl = "Ketel-mengkringverhoging", pl = "Podwyższenie temperatury kotła", it = "Sovratemperatura caldaia" }
+evidence = ["heating-modules-reads", "larger-cascades", "write-tests-5-2027-01-01"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
+
+[[entry]]
+circuits = ["em4", "em5", "em6", "em7", "em8"]
 message = "BoilerMCBoostTemp"
 kind = "setting"
 menu = "flow"

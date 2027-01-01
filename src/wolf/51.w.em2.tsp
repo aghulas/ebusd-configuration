@@ -106,9 +106,21 @@ namespace em2 {
   @Ebus.example("value 42.8", "50 22 90 0f 00", "ac 01")
   model SupplyHCTemp is Wolf.SupplyHCTemp;
 
+  // Written: 0 to 20 in steps of 0.5, as on the room units (83277504 p. 60).
   /** boiler boost offset */
+  @wcrc(0x11, 0x01)
+  @inherit(crcr, crcwi)
   @Ebus.example("value 2.0", "50 22 ed 11 01", "14 00")
-  model BoilerMCBoostTemp is Wolf.BoilerMCBoostTemp;
+  model BoilerMCBoostTemp {
+    @in(false)
+    value: diff10;
+
+    @out(true)
+    @minValue(0)
+    @maxValue(20)
+    @step(0.5)
+    Value: diff10;
+  }
 
   // Written: 1.0 to 24.0 in whole kelvins, the choices of the vendor form; the same range in the manual (83277504 p. 61).
   /** mixer parameter */

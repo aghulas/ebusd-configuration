@@ -106,15 +106,27 @@ namespace em1 {
     value: otemp10;
   }
 
-  // --- Other setting of the heating circuit, read side only. Address 0x50 is the system
+  // --- Other setting of the heating circuit. Address 0x50 is the system
   // manager's own direct heating circuit, the same device as 0x15 (same software version), not
   // a WCM-EM add-on module like 0x51 and 0x52: two WCM-EM modules are installed, at 0x51 and
   // 0x52. It answers this register read with the value of 0x15, so it duplicates the
   // system manager's. ---
 
+  // Written: 0 to 20 in steps of 0.5, as on the room units (83277504 p. 60).
   /** boiler boost offset */
+  @wcrc(0x11, 0x01)
+  @inherit(crcr, crcwi)
   @Ebus.example("value 2.0", "50 22 ed 11 01", "14 00")
-  model BoilerMCBoostTemp is Wolf.BoilerMCBoostTemp;
+  model BoilerMCBoostTemp {
+    @in(false)
+    value: diff10;
+
+    @out(true)
+    @minValue(0)
+    @maxValue(20)
+    @step(0.5)
+    Value: diff10;
+  }
 
   // --- System clock, read side (writes are a separate lot) ---
 
