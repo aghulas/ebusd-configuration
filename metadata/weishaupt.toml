@@ -5480,7 +5480,7 @@ message = "ChangeOverTime"
 kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence changeover time", fr = "Temps de marche avant changement de l'ordre des chaudières", de = "Folgewechselzeit", nl = "Wisseltijd ketelvolgorde", pl = "Czas zmiany kolejności kotłów", it = "Tempo di cambio sequenza caldaie" }
-evidence = ["settings-writes", "register-write-crc"]
+evidence = ["settings-writes", "register-write-crc", "sequence-change-hidden-settings-2026-12-28"]
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
@@ -8175,7 +8175,7 @@ message = "BoilerSequence2First"
 kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence 2, first", fr = "Ordre des chaudières 2, première", de = "Kesselfolge 2, erste Stelle", nl = "Ketelvolgorde 2, eerste positie", pl = "Kolejność kotłów 2, pierwszy", it = "Sequenza caldaie 2, prima" }
-evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27"]
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27", "sequence-change-hidden-settings-2026-12-28"]
 
 [[entry]]
 circuits = ["ka"]

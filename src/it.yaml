@@ -76,7 +76,7 @@ burner operating phase: fase di funzionamento del bruciatore
 burner operating hours: ore di funzionamento bruciatore
 burner starts: avviamenti bruciatore
 blocking time before a further boiler of the cascade is switched on: tempo di blocco prima dell'inserimento di un'ulteriore caldaia della cascata
-running time after which the boiler sequence of the cascade changes over: tempo di funzionamento dopo il quale cambia la sequenza delle caldaie della cascata
+"running time after which the boiler sequence of the cascade changes over; no value while SequenceChange is Sequence1": "tempo di funzionamento dopo il quale cambia la sequenza delle caldaie della cascata; senza valore finché SequenceChange è su Sequence1"
 factor 1/P of the power controller of the cascade: fattore 1/P del regolatore di potenza della cascata
 factor I of the power controller of the cascade: fattore I del regolatore di potenza della cascata
 upper limit of the optimal operating range of the cascade: limite superiore del campo di funzionamento ottimale della cascata
@@ -158,7 +158,7 @@ WCM-CUI software version (info value i45): versione software WCM-CUI (valore inf
 boiler of the cascade, by its letter: caldaia della cascata, indicata dalla sua lettera
 boiler sequence 1, first position: sequenza caldaie 1, prima posizione
 boiler sequence 1, second position: sequenza caldaie 1, seconda posizione
-boiler sequence 2, first position: sequenza caldaie 2, prima posizione
+"boiler sequence 2, first position; no value while SequenceChange is Sequence1": "sequenza caldaie 2, prima posizione; senza valore finché SequenceChange è su Sequence1"
 boiler sequence 2, second position: sequenza caldaie 2, seconda posizione
 calorifier (buffer storage) excess, to make up for the losses of the pipes (parameter 561): sovratemperatura del bollitore (accumulo inerziale), per compensare le perdite delle tubazioni (parametro 561)
 day of the end of summer time (parameter 594): giorno della fine dell'ora legale (parametro 594)

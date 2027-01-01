@@ -3942,7 +3942,7 @@ status of the second boiler: Status des zweiten Brennwertgeräts
 burner operating hours: Betriebsstunden Brenner
 burner starts: Brennerstarts
 blocking time before a further boiler of the cascade is switched on: Sperrzeit, bevor ein weiteres Brennwertgerät der Kaskade zugeschaltet wird
-running time after which the boiler sequence of the cascade changes over: "Folgewechselzeit: Laufzeit, nach der die Kesselfolge der Kaskade wechselt"
+"running time after which the boiler sequence of the cascade changes over; no value while SequenceChange is Sequence1": "Folgewechselzeit: Laufzeit, nach der die Kesselfolge der Kaskade wechselt; ohne Wert, solange SequenceChange auf Sequence1 steht"
 factor 1/P of the power controller of the cascade: 1/P-Faktor des Leistungsreglers der Kaskade
 factor I of the power controller of the cascade: I-Faktor des Leistungsreglers der Kaskade
 upper limit of the optimal operating range of the cascade: obere Modulationsgrenze der Kaskade
@@ -4006,7 +4006,7 @@ WCM-CPU software version (info value i44): Softwareversion WCM-CPU (Anlagenwert 
 WCM-CUI software version (info value i45): Softwareversion WCM-CUI (Anlagenwert i45)
 boiler sequence 1, first position: Kesselfolge 1, erste Stelle
 boiler sequence 1, second position: Kesselfolge 1, zweite Stelle
-boiler sequence 2, first position: Kesselfolge 2, erste Stelle
+"boiler sequence 2, first position; no value while SequenceChange is Sequence1": "Kesselfolge 2, erste Stelle; ohne Wert, solange SequenceChange auf Sequence1 steht"
 boiler sequence 2, second position: Kesselfolge 2, zweite Stelle
 de-couple excess over the system setpoint (parameter 551): Weichenüberhöhung über die Solltemperatur System (Parameter 551)
 de-couple maximum temperature (parameter 553): maximale Vorlauftemperatur am Fühler B22 (Parameter 553)

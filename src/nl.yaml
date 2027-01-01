@@ -78,7 +78,7 @@ burner operating phase: bedrijfsfase van de brander
 burner operating hours: werkingsuren brander
 burner starts: branderstarts
 blocking time before a further boiler of the cascade is switched on: spertijd voordat een volgende condensatieketel van de cascade ingeschakeld wordt
-running time after which the boiler sequence of the cascade changes over: "wisseltijd: looptijd waarna de ketelvolgorde van de cascade wisselt"
+"running time after which the boiler sequence of the cascade changes over; no value while SequenceChange is Sequence1": "wisseltijd: looptijd waarna de ketelvolgorde van de cascade wisselt; geen waarde zolang SequenceChange op Sequence1 staat"
 factor 1/P of the power controller of the cascade: 1/P-factor van de vermogenregelaar van de cascade
 factor I of the power controller of the cascade: I-factor van de vermogenregelaar van de cascade
 upper limit of the optimal operating range of the cascade: bovenste modulatiegrens van de cascade
@@ -160,7 +160,7 @@ WCM-CUI software version (info value i45): softwareversie WCM-CUI (installatiewa
 boiler of the cascade, by its letter: condensatieketel van de cascade, volgens zijn letter
 boiler sequence 1, first position: ketelvolgorde 1, eerste positie
 boiler sequence 1, second position: ketelvolgorde 1, tweede positie
-boiler sequence 2, first position: ketelvolgorde 2, eerste positie
+"boiler sequence 2, first position; no value while SequenceChange is Sequence1": "ketelvolgorde 2, eerste positie; geen waarde zolang SequenceChange op Sequence1 staat"
 boiler sequence 2, second position: ketelvolgorde 2, tweede positie
 calorifier (buffer storage) excess, to make up for the losses of the pipes (parameter 561): temperatuurverhoging buffervat, ter compensatie van de leidingverliezen (parameter 561)
 day of the end of summer time (parameter 594): dag van het einde van de zomertijd (parameter 594)

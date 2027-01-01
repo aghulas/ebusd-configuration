@@ -353,7 +353,8 @@ namespace ka {
     value: minutes16;
   }
 
-  /** running time after which the boiler sequence of the cascade changes over */
+  // Evidence sequence-change-hidden-settings-2026-12-28.
+  /** running time after which the boiler sequence of the cascade changes over; no value while SequenceChange is Sequence1 */
   @wcrc(0xec, 0xfd)
   @inherit(crcr, crcwi)
   @Ebus.example("value 50", "50 22 3d ec fd", "32 00")
@@ -645,7 +646,8 @@ namespace ka {
   @Ebus.example("value B", "50 22 c9 cb fd", "01 00")
   model BoilerSequence1Second is CrcRead<cascadeBoiler>;
 
-  /** boiler sequence 2, first position */
+  // Evidence sequence-change-hidden-settings-2026-12-28.
+  /** boiler sequence 2, first position; no value while SequenceChange is Sequence1 */
   @ext(0xe9, 0xd4, 0xfd)
   model BoilerSequence2First is CrcRead<cascadeBoiler>;
 

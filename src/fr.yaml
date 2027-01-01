@@ -89,7 +89,7 @@ burner operating hours: heures de fonctionnement du brûleur
 burner starts: démarrages brûleur
 burner hours since the last service (maintenance counter i46): heures brûleur écoulées depuis le dernier entretien (compteur d'entretien i46)
 blocking time before a further boiler of the cascade is switched on: temps de blocage avant enclenchement d'une chaudière supplémentaire de la cascade
-running time after which the boiler sequence of the cascade changes over: temps de marche après lequel l'ordre d'enclenchement des chaudières de la cascade change
+"running time after which the boiler sequence of the cascade changes over; no value while SequenceChange is Sequence1": "temps de marche après lequel l'ordre d'enclenchement des chaudières de la cascade change ; sans valeur tant que SequenceChange est sur Sequence1"
 factor 1/P of the power controller of the cascade: facteur 1/P du régulateur de puissance de la cascade
 factor I of the power controller of the cascade: facteur I du régulateur de puissance de la cascade
 upper limit of the optimal operating range of the cascade: limite haute de la plage de fonctionnement optimale de la cascade
@@ -620,7 +620,7 @@ fault history slot 6: mémoire de défauts, emplacement 6
 "boiler of the cascade, by its letter": "chaudière de la cascade, par sa lettre"
 "boiler sequence 1, first position": "ordre d'enclenchement des chaudières 1, première position"
 "boiler sequence 1, second position": "ordre d'enclenchement des chaudières 1, deuxième position"
-"boiler sequence 2, first position": "ordre d'enclenchement des chaudières 2, première position"
+"boiler sequence 2, first position; no value while SequenceChange is Sequence1": "ordre d'enclenchement des chaudières 2, première position ; sans valeur tant que SequenceChange est sur Sequence1"
 "boiler sequence 2, second position": "ordre d'enclenchement des chaudières 2, deuxième position"
 "calorifier (buffer storage) excess, to make up for the losses of the pipes (parameter 561)": "surélévation de température du stock tampon, pour compenser les pertes des conduites (paramètre 561)"
 "day of the end of summer time (parameter 594)": "jour de la fin de l'heure d'été (paramètre 594)"
