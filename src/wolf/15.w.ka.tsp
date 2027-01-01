@@ -630,30 +630,43 @@ namespace ka {
     value: month;
   }
 
-  // Boiler sequences of the cascade (parameters 533, 534), read only: each position holds the
+  // Boiler sequences of the cascade (parameters 533, 534): each position holds the
   // boiler that comes first or second in that sequence. 0 is A, 1 is B; 240 is an empty position, which
   // the vendor tool shows as "--" and ebusd as the number. To swap two boilers the tool writes the first
   // position, then the second, one telegram each: in between both hold the same boiler (evidence
-  // vendor-tool-simulated-settings-2026-12-27, simulated bus).
+  // vendor-tool-simulated-settings-2026-12-27, simulated bus). Written: A and B, the two boilers of the write test
+  // (evidence write-tests-5-2027-01-01), for a cascade of two boilers.
 
   /** boiler sequence 1, first position */
-  @ext(0x95, 0xca, 0xfd)
+  @wcrc(0xca, 0xfd)
+  @inherit(crcr, crcwi)
   @Ebus.example("value A", "50 22 95 ca fd", "00 00")
-  model BoilerSequence1First is CrcRead<cascadeBoiler>;
+  model BoilerSequence1First {
+    value: cascadeBoiler;
+  }
 
   /** boiler sequence 1, second position */
-  @ext(0xc9, 0xcb, 0xfd)
+  @wcrc(0xcb, 0xfd)
+  @inherit(crcr, crcwi)
   @Ebus.example("value B", "50 22 c9 cb fd", "01 00")
-  model BoilerSequence1Second is CrcRead<cascadeBoiler>;
+  model BoilerSequence1Second {
+    value: cascadeBoiler;
+  }
 
   // Evidence sequence-change-hidden-settings-2026-12-28.
   /** boiler sequence 2, first position; no value while SequenceChange is Sequence1 */
-  @ext(0xe9, 0xd4, 0xfd)
-  model BoilerSequence2First is CrcRead<cascadeBoiler>;
+  @wcrc(0xd4, 0xfd)
+  @inherit(crcr, crcwi)
+  model BoilerSequence2First {
+    value: cascadeBoiler;
+  }
 
   /** boiler sequence 2, second position */
-  @ext(0xb5, 0xd5, 0xfd)
-  model BoilerSequence2Second is CrcRead<cascadeBoiler>;
+  @wcrc(0xd5, 0xfd)
+  @inherit(crcr, crcwi)
+  model BoilerSequence2Second {
+    value: cascadeBoiler;
+  }
 
   // Places 3 to 5 of both sequences: the manager of an installation with two boilers answered C, D and E (2, 3 and 4).
 

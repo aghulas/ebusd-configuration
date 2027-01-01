@@ -8191,7 +8191,9 @@ message = "BoilerSequence1First"
 kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence 1, first", fr = "Ordre des chaudières 1, première", de = "Kesselfolge 1, erste Stelle", nl = "Ketelvolgorde 1, eerste positie", pl = "Kolejność kotłów 1, pierwszy", it = "Sequenza caldaie 1, prima" }
-evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27"]
+description = { en = "Order of two boilers, in two places: also change the other place of sequence 1 at once, or both places name the same boiler", fr = "Ordre de deux chaudières, en deux places : changez aussi aussitôt l'autre place de la séquence 1, sinon les deux places désignent la même chaudière", de = "Reihenfolge von zwei Kesseln, auf zwei Plätzen: Ändern Sie sofort auch den anderen Platz der Folge 1, sonst nennen beide Plätze denselben Kessel", nl = "Volgorde van twee ketels, op twee plaatsen: wijzig meteen ook de andere plaats van volgorde 1, anders noemen beide plaatsen dezelfde ketel" }
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27", "write-tests-5-2027-01-01"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8199,7 +8201,9 @@ message = "BoilerSequence1Second"
 kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence 1, second", fr = "Ordre des chaudières 1, deuxième", de = "Kesselfolge 1, zweite Stelle", nl = "Ketelvolgorde 1, tweede positie", pl = "Kolejność kotłów 1, drugi", it = "Sequenza caldaie 1, seconda" }
-evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27"]
+description = { en = "Order of two boilers, in two places: also change the other place of sequence 1 at once, or both places name the same boiler", fr = "Ordre de deux chaudières, en deux places : changez aussi aussitôt l'autre place de la séquence 1, sinon les deux places désignent la même chaudière", de = "Reihenfolge von zwei Kesseln, auf zwei Plätzen: Ändern Sie sofort auch den anderen Platz der Folge 1, sonst nennen beide Plätze denselben Kessel", nl = "Volgorde van twee ketels, op twee plaatsen: wijzig meteen ook de andere plaats van volgorde 1, anders noemen beide plaatsen dezelfde ketel" }
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27", "write-tests-5-2027-01-01"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8207,7 +8211,9 @@ message = "BoilerSequence2First"
 kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence 2, first", fr = "Ordre des chaudières 2, première", de = "Kesselfolge 2, erste Stelle", nl = "Ketelvolgorde 2, eerste positie", pl = "Kolejność kotłów 2, pierwszy", it = "Sequenza caldaie 2, prima" }
-evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27", "sequence-change-hidden-settings-2026-12-28"]
+description = { en = "Order of two boilers, in two places: also change the other place of sequence 2 at once, or both places name the same boiler", fr = "Ordre de deux chaudières, en deux places : changez aussi aussitôt l'autre place de la séquence 2, sinon les deux places désignent la même chaudière", de = "Reihenfolge von zwei Kesseln, auf zwei Plätzen: Ändern Sie sofort auch den anderen Platz der Folge 2, sonst nennen beide Plätze denselben Kessel", nl = "Volgorde van twee ketels, op twee plaatsen: wijzig meteen ook de andere plaats van volgorde 2, anders noemen beide plaatsen dezelfde ketel" }
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27", "sequence-change-hidden-settings-2026-12-28", "write-tests-5-2027-01-01"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
@@ -8215,7 +8221,9 @@ message = "BoilerSequence2Second"
 kind = "setting"
 menu = "cascade"
 label = { en = "Boiler sequence 2, second", fr = "Ordre des chaudières 2, deuxième", de = "Kesselfolge 2, zweite Stelle", nl = "Ketelvolgorde 2, tweede positie", pl = "Kolejność kotłów 2, drugi", it = "Sequenza caldaie 2, seconda" }
-evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27"]
+description = { en = "Order of two boilers, in two places: also change the other place of sequence 2 at once, or both places name the same boiler", fr = "Ordre de deux chaudières, en deux places : changez aussi aussitôt l'autre place de la séquence 2, sinon les deux places désignent la même chaudière", de = "Reihenfolge von zwei Kesseln, auf zwei Plätzen: Ändern Sie sofort auch den anderen Platz der Folge 2, sonst nennen beide Plätze denselben Kessel", nl = "Volgorde van twee ketels, op twee plaatsen: wijzig meteen ook de andere plaats van volgorde 2, anders noemen beide plaatsen dezelfde ketel" }
+evidence = ["survey-reads", "vendor-tool-simulated-settings-2026-12-27", "write-tests-5-2027-01-01"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["ka"]
