@@ -4640,7 +4640,9 @@ fault history slot 6: Fehlerspeicher, Speicherplatz 6
 
 # gas boilers of the WTC-A series (08.w.ga12.SW1200, 08.w.ga315.SW0315): accepted by the owner 2026-12-16 (no native reader)
 status the gas boiler broadcasts every 30 s: Status, den der Gaskessel alle 30 s sendet
-on while the burner is in operation for heating (phase 6): an, solange der Brenner für die Heizung in Betrieb ist (Phase 6)
+"the burner is requested for heating: on from the start of a heating run, before the flame; off for hot water": "Brenner für die Heizung angefordert: an ab Beginn eines Heizbetriebs, vor der Flamme; aus bei Warmwasser"
+"a fault or warning is pending; the phase then holds its number": "ein Fehler oder eine Warnung steht an; die Phase enthält dann die Nummer"
+"domestic hot water setpoint in force; not available from a room unit that does not handle the hot water": "aktueller Warmwasser-Sollwert; nicht verfügbar von einer Fernbedienstation ohne Warmwasserbereitung"
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "Parameter der Fachmann-Ebene P31, P32, P41 und P42, EEPROM 0x17 bis 0x20"
 "heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24": "Parameter der Fachmann-Ebene P34, P11 und P43, EEPROM 0x19 bis 0x24"
 "heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24": "Parameter der Fachmann-Ebene P36, P37 und P38, EEPROM 0x1c bis 0x24"
@@ -5339,7 +5341,7 @@ solar controller error bits: Fehlerbits Solarregler
 "cooling days of the curing heating of the screed; hypothesis, not established": "Belegreifheizen, Abkühltage; Hypothese, nicht belegt"
 "number of days": "Anzahl Tage"
 "hot-water setpoint in force, on a room unit that handles the hot water itself; PowerDemand DHWSetTemp": "wirksamer Warmwassersollwert, bei einer Fernbedienstation, die die Warmwasserbereitung selbst regelt; PowerDemand DHWSetTemp"
-"circulation request, 3 off and 4 on, on a room unit that handles the hot water itself; PowerDemand Ukn2": "Zirkulationsanforderung, 3 aus und 4 ein, bei einer Fernbedienstation, die die Warmwasserbereitung selbst regelt; PowerDemand Ukn2"
+"circulation request, 3 off and 4 on, on a room unit that handles the hot water itself; PowerDemand Action": "Zirkulationsanforderung, 3 aus und 4 ein, bei einer Fernbedienstation, die die Warmwasserbereitung selbst regelt; PowerDemand Action"
 "demand bits of the boiler automat, RAM 0x21": "Anforderungsbits des Feuerungsautomaten, RAM 0x21"
 "changeover valve of the boiler automat, RAM 0x28: the command, not the position": "Umschaltventil des Feuerungsautomaten, RAM 0x28: die Ansteuerung, nicht die Stellung"
 "hot-water command of the changeover valve (vendor symbol PUWWANF)": "Warmwasser-Ansteuerung des Umschaltventils (Herstellersymbol PUWWANF)"

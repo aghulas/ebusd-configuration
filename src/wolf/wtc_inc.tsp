@@ -2780,6 +2780,17 @@ model Power {
 scalar temp16 extends D2C;
 
 /**
+ * Command in the second byte of a heat demand (PBSB 05 07): 3 and 4 the circulation of the hot water, 5 and 6 heating. No
+ * other number was seen in any telegram; 0xff is none.
+ */
+enum _powerDemandAction {
+  CirculationOff: 0x03,
+  CirculationOn: 0x04,
+  HeatingOff: 0x05,
+  HeatingOn: 0x06,
+}
+
+/**
  * Heat demand (PBSB 05 07), sent about every 20 s without an answer: by each room unit to the
  * cascade manager (ZZ 0xf1), and by the cascade manager to each boiler (ZZ 0x03, 0x13, the
  * master addresses of the boilers). Incoming only, decoded passively. Bytes whose meaning no
@@ -2814,7 +2825,8 @@ model PowerDemand {
   // before and after. So 4 alone does not say why the circulation is asked for. Evidence:
   // ww-push-room-unit.
   /** second byte: from the cascade manager two commands in turn, 5 / 6 heating of its direct circuit off / on, 3 / 4 circulation of the legionella protection off / on; a room unit sends 0xff, or without a cascade manager 3 / 4 circulation request off / on, for the circulation program, after a legionella charge and at the start of a hot-water push */
-  Ukn2: UCH;
+  @values(_powerDemandAction)
+  Action: UCH;
 
   // From a room unit, the heat demand of its heating circuit. From the cascade manager, its
   // modulation limit temperature: system setpoint plus modulation differential plus the drop
@@ -3149,13 +3161,13 @@ model HcMode {
   @out Ukn2_7: BI6;
   @out Ukn2_8: BI7;
 
-  // Byte 6. From a WCM-FS without a system manager (nothing answers at 50): twice the hot-water
+  // From a WCM-FS without a system manager (nothing answers at 50): twice the hot-water
   // setpoint in force, 5a by day and 3c at night for 45 and 30 °C, switching at the edges of its
   // time program. The room unit of a WTC-60 sent its module 64 (50 °C), the byte its own heat
   // demand carries as hot-water setpoint, and the unit of another circuit ff in both. On the test
-  // installation it is ff. Not a named field yet: clients read the fields of this message by
-  // position, and a name here would move those of the answer.
-  @out @maxLength(1) ign2: IGN;
+  // installation it is ff. Evidence: hcmode-layout.
+  /** domestic hot water setpoint in force; not available from a room unit that does not handle the hot water */
+  @out DHWSetTemp: temp1;
 
   // Boiler 1 with warning or fault 57: the answer of the manager (em1) held 57, those of the
   // two heating modules 0. Evidence: em-hcmode.

@@ -773,7 +773,9 @@ fault history slot 6: memoria guasti, posizione 6
 "fault history entry 16, in memory order: pressure, valves, temperatures and burner starts": "memoria guasti, voce 16 in ordine di memoria: pressione, valvole, temperature e avviamenti bruciatore"
 # end of the patterned entries
 status the gas boiler broadcasts every 30 s: stato che la caldaia a gas trasmette in broadcast ogni 30 s
-on while the burner is in operation for heating (phase 6): acceso mentre il bruciatore è in funzione per il riscaldamento (fase 6)
+"the burner is requested for heating: on from the start of a heating run, before the flame; off for hot water": "bruciatore richiesto per il riscaldamento: acceso dall'inizio di un periodo di riscaldamento, prima della fiamma; spento per l'acqua calda"
+"a fault or warning is pending; the phase then holds its number": "un guasto o un avviso è presente; la fase ne contiene allora il numero"
+"domestic hot water setpoint in force; not available from a room unit that does not handle the hot water": "setpoint dell'acqua calda in vigore; non disponibile da un'unità ambiente che non gestisce l'acqua calda"
 heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20: parametri del tecnico P31, P32, P41 e P42, EEPROM da 0x17 a 0x20
 heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24: parametri del tecnico P34, P11 e P43, EEPROM da 0x19 a 0x24
 heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24: parametri del tecnico P36, P37 e P38, EEPROM da 0x1c a 0x24
@@ -1471,7 +1473,7 @@ solar controller error bits: Bit di errore regolatore solare
 "cooling days of the curing heating of the screed; hypothesis, not established": "riscaldamento di maturazione, giorni di raffreddamento; ipotesi, non accertata"
 "number of days": "numero di giorni"
 "hot-water setpoint in force, on a room unit that handles the hot water itself; PowerDemand DHWSetTemp": "setpoint dell'acqua calda in vigore, su un'unità ambiente che gestisce da sé l'acqua calda; PowerDemand DHWSetTemp"
-"circulation request, 3 off and 4 on, on a room unit that handles the hot water itself; PowerDemand Ukn2": "richiesta di ricircolo, 3 spento e 4 acceso, su un'unità ambiente che gestisce da sé l'acqua calda; PowerDemand Ukn2"
+"circulation request, 3 off and 4 on, on a room unit that handles the hot water itself; PowerDemand Action": "richiesta di ricircolo, 3 spento e 4 acceso, su un'unità ambiente che gestisce da sé l'acqua calda; PowerDemand Action"
 "demand bits of the boiler automat, RAM 0x21": "bit di richiesta della centralina caldaia, RAM 0x21"
 "changeover valve of the boiler automat, RAM 0x28: the command, not the position": "valvola deviatrice della centralina caldaia, RAM 0x28: il comando, non la posizione"
 "hot-water command of the changeover valve (vendor symbol PUWWANF)": "comando acqua calda della valvola deviatrice (simbolo del costruttore PUWWANF)"

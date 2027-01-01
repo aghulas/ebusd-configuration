@@ -224,6 +224,10 @@ December = { en = "December", fr = "Décembre", de = "Dezember", nl = "december"
 # proposed 2026-12-18, not accepted yet
 Fault = { en = "Fault", fr = "Défaut", de = "Störung", nl = "Storing", pl = "Usterka", it = "Guasto" }
 DHWPump = { en = "Hot water pump", fr = "Pompe ECS", de = "Warmwasserpumpe", nl = "Warmwaterpomp", pl = "Pompa CWU", it = "Pompa acqua calda sanitaria" }
+CirculationOff = { en = "Circulation off", fr = "Bouclage arrêt", de = "Zirkulation aus", nl = "Circulatie uit", pl = "Cyrkulacja wył.", it = "Ricircolo spento", provisional = true }
+CirculationOn = { en = "Circulation on", fr = "Bouclage marche", de = "Zirkulation ein", nl = "Circulatie aan", pl = "Cyrkulacja zał.", it = "Ricircolo acceso", provisional = true }
+HeatingOff = { en = "Heating off", fr = "Chauffage arrêt", de = "Heizung aus", nl = "Verwarming uit", pl = "Ogrzewanie wył.", it = "Riscaldamento spento", provisional = true }
+HeatingOn = { en = "Heating on", fr = "Chauffage marche", de = "Heizung ein", nl = "Verwarming aan", pl = "Ogrzewanie zał.", it = "Riscaldamento acceso", provisional = true }
 CirculationPump = { en = "Circulation pump", fr = "Pompe de bouclage", de = "Zirkulationspumpe", nl = "Circulatiepomp", pl = "Pompa cyrkulacyjna", it = "Pompa di ricircolo" }
 FeedPump = { en = "Feed pump", fr = "Pompe d'alimentation", de = "Zubringerpumpe", nl = "Toevoerpomp", pl = "Pompa zasilająca", it = "Pompa di alimentazione" }
 NeutralisationPump = { en = "Neutralisation pump", fr = "Pompe de neutralisation", de = "Neutralisationspumpe", nl = "Neutralisatiepomp", pl = "Pompa neutralizacji", it = "Pompa di neutralizzazione" }
@@ -2249,6 +2253,7 @@ minload = { label = { en = "Minimum burner load", fr = "Puissance minimale du br
 maxload = { label = { en = "Maximum burner load", fr = "Puissance maximale du brûleur", de = "Maximale Brennerleistung", nl = "Maximaal brandervermogen", pl = "Maksymalna moc palnika", it = "Potenza massima bruciatore" } }
 
 [fields.powerdemand]
+action = { skip = true, renamed_from = "ukn2" }
 status = { label = { en = "Request state", fr = "État de la demande", de = "Anforderungsstatus", nl = "Aanvraagstatus", pl = "Stan żądania", it = "Stato della richiesta" }, kind = "diagnostic" }
 "ukn\\d" = { skip = true }
 heatdemandtemp = { label = { en = "Requested flow temperature", fr = "Température de départ demandée", de = "Angeforderte Vorlauftemperatur", nl = "Gevraagde vertrektemperatuur", pl = "Żądana temperatura zasilania", it = "Temperatura di mandata richiesta" }, kind = "live" }
@@ -2260,12 +2265,13 @@ dhwsettemp = { label = { en = "Hot water setpoint", fr = "Consigne de températu
 hour = { label = { en = "Clock, hour", fr = "Horloge, heure", de = "Uhr, Stunde", nl = "Klok, uur", pl = "Zegar, godzina", it = "Orologio, ora" } }
 minute = { label = { en = "Clock, minute", fr = "Horloge, minute", de = "Uhr, Minute", nl = "Klok, minuut", pl = "Zegar, minuta", it = "Orologio, minuto" } }
 
-# Behind a system manager the room units fill bytes 1, 3 and 4 only: ukn2, modulation and dhwsettemp
+# Behind a system manager the room units fill bytes 1, 3 and 4 only: action, modulation and dhwsettemp
 # are the replacement value (`ff`), so they are skipped. Without a manager a unit that handles the hot
-# water fills ukn2 (3 / 4 circulation request off / on) and dhwsettemp (its setpoint in force) too
+# water fills action (3 / 4 circulation request off / on) and dhwsettemp (its setpoint in force) too
 # (evidence ww-push-room-unit); they stay skipped in 4.7.1. The requested flow temperature has its own
 # label: the room units also have the message HeatDemandTemp, which reads the same register.
 [fields.powerdemand_fs]
+action = { skip = true, renamed_from = "ukn2" }
 status = { label = { en = "Request state", fr = "État de la demande", de = "Anforderungsstatus", nl = "Aanvraagstatus", pl = "Stan żądania", it = "Stato della richiesta" }, kind = "diagnostic" }
 "ukn\\d" = { skip = true }
 heatdemandtemp = { label = { en = "Requested flow temperature (sent)", fr = "Température de départ demandée (envoyée)", de = "Angeforderte Vorlauftemperatur (gesendet)", nl = "Gevraagde vertrektemperatuur (verzonden)", pl = "Żądana temperatura zasilania (wysłana)", it = "Temperatura di mandata richiesta (inviata)" }, kind = "live" }
@@ -2284,6 +2290,8 @@ supplyhcsettemp = { label = { en = "Requested flow setpoint", fr = "Consigne de 
 # working (evidence em-hcmode, hcmode-layout).
 roomtemp = { label = { en = "Room temperature", fr = "Température ambiante", de = "Raumtemperatur", nl = "Ruimtetemperatuur", pl = "Temperatura pomieszczenia", it = "Temperatura ambiente" }, kind = "live", absent_below = -50.0 }
 dhw = { label = { en = "Hot water", fr = "ECS", de = "Warmwasser", nl = "Warm water", pl = "Ciepła woda użytkowa", it = "Acqua calda sanitaria" } }
+# 5.0.0: byte 6, before opmode; most room units send none
+dhwsettemp = { skip = true }
 opmode = { label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand", pl = "Tryb pracy", it = "Modalità di funzionamento" } }
 pump = { label = { en = "Pump", fr = "Pompe", de = "Pumpe", nl = "Pomp", pl = "Pompa", it = "Pompa" } }
 valveclosing = { label = { en = "Mixer closing", fr = "Vanne mélangeuse, fermeture", de = "Mischer zu", nl = "Mengkraan dicht", pl = "Zawór mieszający zamyka", it = "Miscelatrice in chiusura" } }
@@ -8100,7 +8108,7 @@ message = "CirculationRequest"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Circulation request", fr = "Demande de bouclage", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo" }
-alternate = { message = "PowerDemand", field = "ukn2", part = "whole" }
+alternate = { message = "PowerDemand", field = "action", part = "whole" }
 evidence = ["ww-push-room-unit"]
 
 [[entry]]
@@ -9789,7 +9797,7 @@ message = "CirculationRequest"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Circulation request", fr = "Demande de bouclage", de = "Zirkulationsanforderung", nl = "Circulatieaanvraag", pl = "Żądanie cyrkulacji", it = "Richiesta di ricircolo" }
-alternate = { message = "PowerDemand", field = "ukn2", part = "whole" }
+alternate = { message = "PowerDemand", field = "action", part = "whole" }
 evidence = ["ww-push-room-unit", "larger-cascades"]
 
 [[entry]]

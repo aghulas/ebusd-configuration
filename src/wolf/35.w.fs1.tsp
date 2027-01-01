@@ -50,7 +50,7 @@ namespace fs1 {
     "05 07 bb ff fb 01 00 80 ff ff ff"
   )
   @Ebus.example(
-    "no cascade manager, hot-water push: ukn2 4, dhwsettemp 50.0",
+    "no cascade manager, hot-water push: action CirculationOn, dhwsettemp 50.0",
     "05 07 bb 04 1b 03 00 80 ff 64 ff"
   )
   model PowerDemand is Wolf.PowerDemand;

@@ -799,7 +799,9 @@ heating release from input H1: libération chauffage par l'entrée H1
 
 # gas boilers of the WTC-A series (08.w.ga12.SW1200, 08.w.ga315.SW0315): accepted by the owner 2026-12-16; P42 / P43 in the manual's terms (83053005 p. 43)
 status the gas boiler broadcasts every 30 s: état que la chaudière gaz diffuse toutes les 30 s
-on while the burner is in operation for heating (phase 6): actif pendant que le brûleur fonctionne pour le chauffage (phase 6)
+"the burner is requested for heating: on from the start of a heating run, before the flame; off for hot water": "brûleur demandé pour le chauffage : actif dès le début d'une période de chauffe, avant la flamme ; inactif pour l'eau chaude"
+"a fault or warning is pending; the phase then holds its number": "un défaut ou une alarme est en cours ; la phase contient alors son numéro"
+"domestic hot water setpoint in force; not available from a room unit that does not handle the hot water": "consigne d'eau chaude en vigueur ; non disponible d'une commande à distance qui ne gère pas l'eau chaude"
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "paramètres du niveau chauffagiste P31, P32, P41 et P42, EEPROM 0x17 à 0x20"
 "heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24": "paramètres du niveau chauffagiste P34, P11 et P43, EEPROM 0x19 à 0x24"
 "heating-specialist parameters P36, P37 and P38, EEPROM 0x1c to 0x24": "paramètres du niveau chauffagiste P36, P37 et P38, EEPROM 0x1c à 0x24"
@@ -1499,7 +1501,7 @@ solar controller error bits: Bits d’erreur du régulateur solaire
 "cooling days of the curing heating of the screed; hypothesis, not established": "chauffage de maturation, jours de refroidissement ; hypothèse, non établie"
 "number of days": "nombre de jours"
 "hot-water setpoint in force, on a room unit that handles the hot water itself; PowerDemand DHWSetTemp": "consigne d'eau chaude en vigueur, sur une commande à distance qui gère elle-même l'eau chaude ; PowerDemand DHWSetTemp"
-"circulation request, 3 off and 4 on, on a room unit that handles the hot water itself; PowerDemand Ukn2": "demande de bouclage, 3 arrêt et 4 marche, sur une commande à distance qui gère elle-même l'eau chaude ; PowerDemand Ukn2"
+"circulation request, 3 off and 4 on, on a room unit that handles the hot water itself; PowerDemand Action": "demande de bouclage, 3 arrêt et 4 marche, sur une commande à distance qui gère elle-même l'eau chaude ; PowerDemand Action"
 "demand bits of the boiler automat, RAM 0x21": "bits de demande de l'automate de la chaudière, RAM 0x21"
 "changeover valve of the boiler automat, RAM 0x28: the command, not the position": "vanne d'inversion de l'automate de la chaudière, RAM 0x28 : la commande, pas la position"
 "hot-water command of the changeover valve (vendor symbol PUWWANF)": "commande eau chaude de la vanne d'inversion (symbole constructeur PUWWANF)"

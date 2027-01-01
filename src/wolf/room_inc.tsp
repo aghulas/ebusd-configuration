@@ -286,7 +286,7 @@ namespace Room_inc {
   @Ebus.example("reduced period, 40.0", "50 22 e4 03 00", "90 01")
   model DHWSetValue is CrcRead<otemp10>;
 
-  /** circulation request, 3 off and 4 on, on a room unit that handles the hot water itself; PowerDemand Ukn2 */
+  /** circulation request, 3 off and 4 on, on a room unit that handles the hot water itself; PowerDemand Action */
   @auth("service")
   @ext(0x9a, 0x0f, 0x0a)
   @Ebus.example("no request", "50 22 9a 0f 0a", "03 00")
