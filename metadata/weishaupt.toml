@@ -12219,13 +12219,13 @@ lists = ["wtc-gb-faults"]
 evidence = "vendor-codes"
 
 # The fault fields of the manager and the room units hold the number of whatever boiler is
-# installed. by_boiler (from 4.7.1): the list of each device type; `lists` is what a client that
-# does not know the key reads.
+# installed. by_boiler (from 4.7.1): the list of each device type; `lists` (from 5.0.0 the
+# manager's own codes alone) holds whatever the boiler is.
 [[vendor_code_list_use]]
 circuits = ["em1", "fs1", "fs2", "fs3"]
 messages = ["ErrorCode"]
 field = "value"
-lists = ["wtc-gb-faults", "wcm-faults"]
+lists = ["wcm-faults"]
 by_boiler = { boiler = "wtc-gb-faults", gas_boiler_a = "wtc-a-faults", oil_boiler = "wtc-ob-faults" }
 evidence = "vendor-codes"
 
@@ -12233,7 +12233,7 @@ evidence = "vendor-codes"
 circuits = ["ka", "fs1", "fs2", "fs3"]
 messages = ["ErrorStatus"]
 field = "value"
-lists = ["wtc-gb-faults", "wcm-faults"]
+lists = ["wcm-faults"]
 by_boiler = { boiler = "wtc-gb-faults", gas_boiler_a = "wtc-a-faults", oil_boiler = "wtc-ob-faults" }
 evidence = "vendor-codes"
 
