@@ -7949,7 +7949,9 @@ message = "InputH1Function"
 kind = "setting"
 menu = "settings"
 label = { en = "Input H1 function (module)", fr = "Fonction entrée H1 (module)", de = "Funktion Eingang H1 (Modul)", nl = "Functie ingang H1 (module)", pl = "Funkcja wejścia H1 (moduł)", it = "Funzione ingresso H1 (modulo)" }
-evidence = ["module-hot-water-settings", "register-survey-findings"]
+description = { en = "Function of the contact at input H1 of this module; what it does on a module that runs a heating circuit was not seen", fr = "Fonction du contact à l'entrée H1 de ce module ; son effet sur un module qui commande un circuit de chauffage n'a pas été observé", de = "Funktion des Kontakts am Eingang H1 dieses Moduls; die Wirkung bei einem Modul mit Heizkreis wurde nicht beobachtet", nl = "Functie van het contact op ingang H1 van deze module; het effect bij een module met een stookkring is niet waargenomen" }
+evidence = ["module-hot-water-settings", "register-survey-findings", "write-tests-3-2026-12-27"]
+write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["em2", "em3"]

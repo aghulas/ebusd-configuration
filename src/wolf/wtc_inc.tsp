@@ -420,10 +420,6 @@ model UnitDHWSwitchDiff is CrcRead<diff10>;
 @ext(0xf1, 0x80, 0x01)
 model ModuleMaxDHWChargingTime is CrcRead<minutes16>;
 
-/** function of input H1 of a module (P402, register 2661) */
-@ext(0x3e, 0x65, 0x0a)
-model ModuleInputH1Function is CrcRead<moduleInputH1Function>;
-
 /** delay WTC (register 1556) */
 @ext(0x9a, 0x14, 0x06)
 model WTCDelay is CrcRead<seconds16>;

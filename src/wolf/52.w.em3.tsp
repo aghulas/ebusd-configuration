@@ -81,8 +81,13 @@ namespace em3 {
     Value: minutes16;
   }
 
+  // Written and set back on the bus (evidence write-tests-3-2026-12-27); an effect was not seen.
   /** function of input H1 of the module (P402) */
-  model InputH1Function is Wolf.ModuleInputH1Function;
+  @wcrc(0x65, 0x0a)
+  @inherit(crcr, crcwi)
+  model InputH1Function {
+    value: moduleInputH1Function;
+  }
 
   /** room-controller / heating-module exchange */
   @passive
