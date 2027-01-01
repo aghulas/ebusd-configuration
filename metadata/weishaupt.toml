@@ -8465,7 +8465,16 @@ evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29",
 write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
-circuits = ["fs2", "em4", "em5", "em6", "em7", "em8"]
+circuits = ["fs2"]
+message = "OperatingMode"
+kind = "setting"
+menu = "settings"
+label = { en = "Operating mode", fr = "Mode de fonctionnement", de = "Betriebsart", nl = "Werkingsstand", pl = "Tryb pracy", it = "Modalità di funzionamento" }
+shared_with = "fs1/{name}"
+evidence = ["operating-mode", "modules-programs", "on-site-displays-2026-11-29", "larger-cascades", "vendor-tool-against-new-data", "room-units-shared-store"]
+
+[[entry]]
+circuits = ["em4", "em5", "em6", "em7", "em8"]
 message = "OperatingMode"
 kind = "setting"
 menu = "settings"
