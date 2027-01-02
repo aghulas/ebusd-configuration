@@ -992,6 +992,8 @@ collector yield since the last reset of the partial counter: collectoropbrengst 
 "maximum speed of the heating-circuit pump, in %": "maximaal toerental van de verwarmingscircuitpomp, in %"
 "minimum speed of the heating-circuit pump, in %": "minimaal toerental van de verwarmingscircuitpomp, in %"
 "maximum hot-water charging time (P604), in minutes, 0 = off": "maximale warmwater-laadtijd (P604), in minuten, 0 = uit"
+temperature difference in tenths of a kelvin: temperatuurverschil in tiende kelvin
+"hot-water acceptance limit at the module (P134), 0 off; hypothesis, not established": "afnamegrens warm water aan de module (P134), 0 uit; hypothese, niet vastgesteld"
 "circulation temperature of the mixer circuit, -100.0 when no sensor is fitted; hypothesis, not established": "circulatietemperatuur van het mengcircuit, -100.0 als er geen sensor is aangesloten; hypothese, niet bevestigd"
 "hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "warmwatertemperatuur aan de sensoringang van de module, -100.0 als er geen sensor is aangesloten; hypothese, niet bevestigd"
 "function of input H1 of the module (P402)": "functie van ingang H1 van de module (P402)"

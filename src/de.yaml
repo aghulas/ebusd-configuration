@@ -4851,6 +4851,8 @@ collector yield since the last reset of the partial counter: Kollektorertrag sei
 "maximum speed of the heating-circuit pump, in %": "maximale Drehzahl der Heizkreispumpe, in %"
 "minimum speed of the heating-circuit pump, in %": "minimale Drehzahl der Heizkreispumpe, in %"
 "maximum hot-water charging time (P604), in minutes, 0 = off": "maximale Warmwasser-Ladezeit (P604), in Minuten, 0 = aus"
+temperature difference in tenths of a kelvin: Temperaturdifferenz in Zehntelkelvin
+"hot-water acceptance limit at the module (P134), 0 off; hypothesis, not established": "Abnahmegrenze Warmwasser am Modul (P134), 0 aus; Hypothese, nicht belegt"
 "circulation temperature of the mixer circuit, -100.0 when no sensor is fitted; hypothesis, not established": "Zirkulationstemperatur des Mischerkreises, -100.0 wenn kein Fühler angeschlossen ist; Hypothese, nicht belegt"
 "hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "Warmwassertemperatur am Fühlereingang des Moduls, -100.0 wenn kein Fühler angeschlossen ist; Hypothese, nicht belegt"
 "function of input H1 of the module (P402)": "Funktion des Eingangs H1 des Moduls (P402)"

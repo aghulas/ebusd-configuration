@@ -982,6 +982,8 @@ use of a solar yield by the heating circuit: wykorzystanie uzysku solarnego prze
 "maximum speed of the heating-circuit pump, in %": "maksymalna prędkość pompy obiegu grzewczego, w %"
 "minimum speed of the heating-circuit pump, in %": "minimalna prędkość pompy obiegu grzewczego, w %"
 "maximum hot-water charging time (P604), in minutes, 0 = off": "maksymalny czas ładowania CWU (P604), w minutach, 0 = wył."
+temperature difference in tenths of a kelvin: różnica temperatur w dziesiątych częściach kelwina
+"hot-water acceptance limit at the module (P134), 0 off; hypothesis, not established": "granica odbioru CWU przy module (P134), 0 wyłączona; hipoteza, nieustalona"
 "circulation temperature of the mixer circuit, -100.0 when no sensor is fitted; hypothesis, not established": "temperatura cyrkulacji obiegu mieszacza, -100.0 gdy nie podłączono czujnika; hipoteza, nieustalona"
 "hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "temperatura CWU na wejściu czujnika modułu, -100.0 gdy nie podłączono czujnika; hipoteza, nieustalona"
 "function of input H1 of the module (P402)": "funkcja wejścia H1 modułu (P402)"

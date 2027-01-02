@@ -1010,6 +1010,8 @@ collector yield since the last reset of the partial counter: rendement du capteu
 "maximum speed of the heating-circuit pump, in %": "vitesse maximale de la pompe du circuit de chauffage, en %"
 "minimum speed of the heating-circuit pump, in %": "vitesse minimale de la pompe du circuit de chauffage, en %"
 "maximum hot-water charging time (P604), in minutes, 0 = off": "durée maximale de charge de l'eau chaude (P604), en minutes, 0 = arrêt"
+temperature difference in tenths of a kelvin: écart de température en dixièmes de kelvin
+"hot-water acceptance limit at the module (P134), 0 off; hypothesis, not established": "limite de prise en charge de l'eau chaude au module (P134), 0 désactivée ; hypothèse, non établie"
 "circulation temperature of the mixer circuit, -100.0 when no sensor is fitted; hypothesis, not established": "température de bouclage du circuit mélangé, -100.0 lorsqu'aucune sonde n'est raccordée ; hypothèse, non établie"
 "hot-water temperature at the module's sensor input, -100.0 when no sensor is fitted; hypothesis, not established": "température de l'eau chaude à l'entrée de sonde du module, -100.0 lorsqu'aucune sonde n'est raccordée ; hypothèse, non établie"
 "function of input H1 of the module (P402)": "fonction de l'entrée H1 du module (P402)"

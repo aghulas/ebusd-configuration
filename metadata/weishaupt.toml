@@ -9200,6 +9200,16 @@ write = { source = "ff", risk = "regulation", proof = "change-observed" }
 
 [[entry]]
 circuits = ["em2", "em3"]
+message = "DHWAcceptance"
+kind = "setting"
+menu = "settings"
+label = { en = "Hot-water acceptance limit (P134)", fr = "Limite de prise en charge de l'eau chaude (P134)", de = "Abnahmegrenze Warmwasser (P134)", nl = "Afnamegrens warm water (P134)", pl = "Granica odbioru CWU (P134)", it = "Limite di prelievo acqua calda (P134)" }
+status = "hypothesis"
+hypothesis = "h712"
+evidence = ["register-survey-findings"]
+
+[[entry]]
+circuits = ["em2", "em3"]
 message = "CirculationTemp"
 absent = -100.0
 kind = "live"

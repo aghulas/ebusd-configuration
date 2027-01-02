@@ -22,6 +22,10 @@ namespace em2 {
   @auth("NOT_YET_CONFIRMED")
   model OutsideTemp is Wolf.HcModuleOutsideTemp;
 
+  /** hot-water acceptance limit at the module (P134), 0 off; hypothesis, not established */
+  @auth("NOT_YET_CONFIRMED")
+  model DHWAcceptance is Wolf.HcDHWAcceptance;
+
   /** circulation temperature of the mixer circuit, -100.0 when no sensor is fitted; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model CirculationTemp is Wolf.HcCirculationTemp;

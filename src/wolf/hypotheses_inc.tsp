@@ -356,6 +356,15 @@ scalar presenceOverride extends SIN;
 @ext(0xcd, 0x59, 0x01)
 model HcMaxDHWLoad is CrcRead<percent10>;
 
+/** temperature difference in tenths of a kelvin */
+@unit("K")
+@divisor(10)
+scalar kelvin10 extends UIN;
+
+/** hot-water acceptance limit of a module (vendor form, register 128) */
+@ext(0xf0, 0x80, 0x00)
+model HcDHWAcceptance is CrcRead<kelvin10>;
+
 /** circulation temperature of a module (register 1257) */
 @ext(0xb4, 0xe9, 0x04)
 model HcCirculationTemp is CrcRead<otemp10>;
