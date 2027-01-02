@@ -3061,8 +3061,8 @@ step = 1
 range_source = "vendor-tool-simulator-2026-12-22, the checks of the vendor tool before a write"
 stored = { address = 0x1d, bits = 4 }
 
-# The sixteen other settings of a WTC-GB that share the telegram of P32. None was written on a boiler yet (proof family, open
-# not-tried). The limits that depend on other settings (P30 + P32 <= P31, P31 + P32 <= 85, P18 <= P31, P44 <= A33 <= P45) are
+# The sixteen other settings of a WTC-GB that share the telegram of P32. P18, P20, P48 and P70 were written on a
+# boiler and put back; the twelve others not yet (proof family, open not-tried). The limits that depend on other settings (P30 + P32 <= P31, P31 + P32 <= 85, P18 <= P31, P44 <= A33 <= P45) are
 # computed by the bridge from the block it reads. "Off" of P42 and P70 is not offered: its stored value was not seen.
 [[entry]]
 circuits = ["bc1", "bc2"]
@@ -3113,14 +3113,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: special level, heating (P18)", fr = "Réglage : niveau spécial, chauffage (P18)", de = "Einstellung: Sonderniveau Heizbetrieb (P18)", nl = "Instelling: speciaal niveau verwarming (P18)", pl = "Ustawienie: poziom specjalny, ogrzewanie (P18)", it = "Impostazione: livello speciale, riscaldamento (P18)" }
 fields = "gb_specialleveltemp"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 8
 max = 84
 step = 1
@@ -3134,14 +3133,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: outside sensor correction (P20)", fr = "Réglage : correction de la sonde extérieure (P20)", de = "Einstellung: Außenfühler-Korrektur (P20)", nl = "Instelling: buitenvoeler-correctie (P20)", pl = "Ustawienie: korekta czujnika zewnętrznego (P20)", it = "Impostazione: correzione sonda esterna (P20)" }
 fields = "gb_outsidetempcorrection"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = -4
 max = 4
 step = 1
@@ -3155,14 +3153,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: service interval (P70)", fr = "Réglage : intervalle d'entretien (P70)", de = "Einstellung: Wartungsintervall (P70)", nl = "Instelling: onderhoudsinterval (P70)", pl = "Ustawienie: interwał serwisowy (P70)", it = "Impostazione: intervallo di manutenzione (P70)" }
 fields = "gb_serviceinterval"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 1000
 max = 5000
 step = 100
@@ -3235,14 +3232,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: flow to return difference (P48)", fr = "Réglage : écart départ-retour (P48)", de = "Einstellung: Differenztemperatur Vorlauf/Rücklauf (P48)", nl = "Instelling: verschiltemperatuur vertrek/terugloop (P48)", pl = "Ustawienie: różnica zasilanie–powrót (P48)", it = "Impostazione: differenza mandata-ritorno (P48)" }
 fields = "gb_flowreturndifftemp"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 10
 max = 22
 step = 1
