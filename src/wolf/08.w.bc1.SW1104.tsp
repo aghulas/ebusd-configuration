@@ -207,6 +207,70 @@ namespace bc1 {
   @inherit(memr, memwb)
   model SupplySwitchDiff is Wolf.SupplySwitchDiff;
 
+  /** maximum flow temperature (parameter P31) */
+  @inherit(memr, memwb)
+  model SupplyMaxTemp is Wolf.BoilerSupplyMaxTemp;
+
+  /** minimum flow temperature (parameter P30) */
+  @inherit(memr, memwb)
+  model SupplyMinTemp is Wolf.BoilerSupplyMinTemp;
+
+  /** special level in heating operation (parameter P18) */
+  @inherit(memr, memwb)
+  model SpecialLevelTemp is Wolf.SpecialLevelTemp;
+
+  /** outside sensor correction (parameter P20) */
+  @inherit(memr, memwb)
+  model OutsideTempCorrection is Wolf.OutsideTempCorrection;
+
+  /** service interval, in burner hours (parameter P70) */
+  @inherit(memr, memwb)
+  model ServiceInterval is Wolf.ServiceInterval;
+
+  /** minimum pump rating in heating operation (parameter P44) */
+  @inherit(memr, memwb)
+  model PumpLoadMin is Wolf.PumpLoadMin;
+
+  /** maximum pump rating in heating operation (parameter P45) */
+  @inherit(memr, memwb)
+  model PumpLoadMax is Wolf.PumpLoadMax;
+
+  /** interval of the pump control (parameter P49) */
+  @inherit(memr, memwb)
+  model PumpControlInterval is Wolf.PumpControlInterval;
+
+  /** flow to return temperature difference of the pump control (parameter P48) */
+  @inherit(memr, memwb)
+  model FlowReturnDiffTemp is Wolf.FlowReturnDiffTemp;
+
+  /** continuous run of the pump in heating operation (parameter P40) */
+  @inherit(memr)
+  model PumpContinuous is Wolf.PumpContinuous;
+
+  /** pump run-on time after heating operation (parameter P41) */
+  @inherit(memr, memwb)
+  model PumpRunOnHeating is Wolf.PumpRunOnHeating;
+
+  /** hot-water switching difference (parameter P51), as the panel shows it */
+  @inherit(memr, memwb)
+  model DHWSwitchDiff is Wolf.DHWSwitchDiff;
+
+  /** flow temperature excess while the hot water is loaded (parameter P50) */
+  @inherit(memr, memwb)
+  model DHWBoostTemp is Wolf.DHWBoostTemp;
+
+  /** pump rating in hot-water operation (parameter P46) */
+  @inherit(memr, memwb)
+  model PumpLoadDHW is Wolf.PumpLoadDHW;
+
+  /** pump run-on time after hot-water operation (parameter P42) */
+  @inherit(memr, memwb)
+  model PumpRunOnDHW is Wolf.PumpRunOnDHW;
+
+  /** mode of the pump control (parameter P43) */
+  @inherit(memr, memwb)
+  model PumpControlMode is Wolf.PumpControlMode;
+
   // --- Manufacturer settings (S codes), EEPROM 0x02 to 0x17, raw values, read only ---
 
   /** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values */

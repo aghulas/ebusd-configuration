@@ -1258,6 +1258,70 @@ functionva1 = { label = { en = "Function of VA1 (P15)", fr = "Fonction de VA1 (P
 include = "memory"
 value = { label = { en = "Flow switching difference (P32)", fr = "Différentiel de départ (P32)", de = "Schaltdifferenz Vorlauftemperatur (P32)", nl = "Schakeldifferentieel vertrektemperatuur (P32)", pl = "Histereza temperatury zasilania (P32)", it = "Differenziale di commutazione mandata (P32)" } }
 
+[fields.gb_supplymaxtemp]
+include = "memory"
+value = { label = { en = "Maximum flow temperature (P31)", fr = "Température de départ maximale (P31)", de = "Maximale Vorlauftemperatur (P31)", nl = "Maximale vertrektemperatuur (P31)", pl = "Maksymalna temperatura zasilania (P31)", it = "Temperatura di mandata massima (P31)" } }
+
+[fields.gb_supplymintemp]
+include = "memory"
+value = { label = { en = "Minimum flow temperature (P30)", fr = "Température de départ minimale (P30)", de = "Minimale Vorlauftemperatur (P30)", nl = "Minimale vertrektemperatuur (P30)", pl = "Minimalna temperatura zasilania (P30)", it = "Temperatura di mandata minima (P30)" } }
+
+[fields.gb_specialleveltemp]
+include = "memory"
+value = { label = { en = "Special level, heating (P18)", fr = "Niveau spécial, chauffage (P18)", de = "Sonderniveau Heizbetrieb (P18)", nl = "Speciaal niveau verwarming (P18)", pl = "Poziom specjalny, ogrzewanie (P18)", it = "Livello speciale, riscaldamento (P18)" } }
+
+[fields.gb_outsidetempcorrection]
+include = "memory"
+value = { label = { en = "Outside sensor correction (P20)", fr = "Correction de la sonde extérieure (P20)", de = "Außenfühler-Korrektur (P20)", nl = "Buitenvoeler-correctie (P20)", pl = "Korekta czujnika zewnętrznego (P20)", it = "Correzione sonda esterna (P20)" } }
+
+[fields.gb_serviceinterval]
+include = "memory"
+value = { label = { en = "Service interval (P70)", fr = "Intervalle d'entretien (P70)", de = "Wartungsintervall (P70)", nl = "Onderhoudsinterval (P70)", pl = "Interwał serwisowy (P70)", it = "Intervallo di manutenzione (P70)" } }
+
+[fields.gb_pumploadmin]
+include = "memory"
+value = { label = { en = "Minimum pump rating, heating (P44)", fr = "Puissance minimale circulateur, chauffage (P44)", de = "Minimale Pumpenleistung Heizbetrieb (P44)", nl = "Minimaal pompvermogen verwarming (P44)", pl = "Minimalna moc pompy, ogrzewanie (P44)", it = "Potenza minima pompa, riscaldamento (P44)" } }
+
+[fields.gb_pumploadmax]
+include = "memory"
+value = { label = { en = "Maximum pump rating, heating (P45)", fr = "Puissance maximale circulateur, chauffage (P45)", de = "Maximale Pumpenleistung Heizbetrieb (P45)", nl = "Maximaal pompvermogen verwarming (P45)", pl = "Maksymalna moc pompy, ogrzewanie (P45)", it = "Potenza massima pompa, riscaldamento (P45)" } }
+
+[fields.gb_pumpcontrolinterval]
+include = "memory"
+value = { label = { en = "Pump control interval (P49)", fr = "Pas de régulation du circulateur (P49)", de = "Regelintervall Pumpe (P49)", nl = "Regelinterval pomp (P49)", pl = "Interwał regulacji pompy (P49)", it = "Intervallo regolazione pompa (P49)" } }
+
+[fields.gb_flowreturndifftemp]
+include = "memory"
+value = { label = { en = "Flow to return difference (P48)", fr = "Écart départ-retour (P48)", de = "Differenztemperatur Vorlauf/Rücklauf (P48)", nl = "Verschiltemperatuur vertrek/terugloop (P48)", pl = "Różnica zasilanie–powrót (P48)", it = "Differenza mandata-ritorno (P48)" } }
+
+[fields.gb_pumpcontinuous]
+include = "memory"
+value = { label = { en = "Pump continuous run (P40)", fr = "Circulateur en marche continue (P40)", de = "Pumpendauerlauf (P40)", nl = "Continue werking van de pomp (P40)", pl = "Praca ciągła pompy (P40)", it = "Pompa in funzionamento continuo (P40)" } }
+
+[fields.gb_pumprunonheating]
+include = "memory"
+value = { label = { en = "Pump run-on, heating (P41)", fr = "Post-fonctionnement circulateur, chauffage (P41)", de = "Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Pompnalooptijd verwarming (P41)", pl = "Wybieg pompy, ogrzewanie (P41)", it = "Postcircolazione pompa, riscaldamento (P41)" } }
+
+[fields.gb_dhwswitchdiff]
+include = "memory"
+value = { label = { en = "Hot-water switching difference (P51)", fr = "Différentiel ECS (P51)", de = "Schaltdifferenz Warmwasser (P51)", nl = "Schakeldifferentieel warm water (P51)", pl = "Histereza CWU (P51)", it = "Differenziale di commutazione ACS (P51)" } }
+
+[fields.gb_dhwboosttemp]
+include = "memory"
+value = { label = { en = "Hot-water excess (P50)", fr = "Surélévation ECS (P50)", de = "Vorlaufüberhöhung bei Warmwasserladung (P50)", nl = "Temperatuurverhoging vertrek bij warmwaterlading (P50)", pl = "Podwyższenie zasilania przy ładowaniu CWU (P50)", it = "Sovratemperatura acqua calda sanitaria (P50)" } }
+
+[fields.gb_pumploaddhw]
+include = "memory"
+value = { label = { en = "Pump rating, hot water (P46)", fr = "Puissance circulateur, ECS (P46)", de = "Pumpenleistung Warmwasserbetrieb (P46)", nl = "Pompvermogen warm water (P46)", pl = "Moc pompy, CWU (P46)", it = "Potenza pompa, acqua calda sanitaria (P46)" } }
+
+[fields.gb_pumprunondhw]
+include = "memory"
+value = { label = { en = "Pump run-on, hot water (P42)", fr = "Post-fonctionnement circulateur, ECS (P42)", de = "Pumpennachlaufzeit Warmwasser (P42)", nl = "Pompnalooptijd warm water (P42)", pl = "Wybieg pompy, CWU (P42)", it = "Postcircolazione pompa, acqua calda sanitaria (P42)" } }
+
+[fields.gb_pumpcontrolmode]
+include = "memory"
+value = { label = { en = "Pump control mode (P43)", fr = "Mode de régulation du circulateur (P43)", de = "Art der Pumpenregelung (P43)", nl = "Soort pompregeling (P43)", pl = "Tryb regulacji pompy (P43)", it = "Modo di regolazione pompa (P43)" } }
+
 [fields.installerparameters8]
 include = "memory"
 pumpcontrolmode = { label = { en = "Pump control mode (P43)", fr = "Mode de régulation du circulateur (P43)", de = "Art der Pumpenregelung (P43)", nl = "Soort pompregeling (P43)", pl = "Tryb regulacji pompy (P43)", it = "Modo di regolazione pompa (P43)" } }
@@ -2996,6 +3060,329 @@ max = 7
 step = 1
 range_source = "vendor-tool-simulator-2026-12-22, the checks of the vendor tool before a write"
 stored = { address = 0x1d, bits = 4 }
+
+# The sixteen other settings of a WTC-GB that share the telegram of P32. None was written on a boiler yet (proof family, open
+# not-tried). The limits that depend on other settings (P30 + P32 <= P31, P31 + P32 <= 85, P18 <= P31, P44 <= A33 <= P45) are
+# computed by the bridge from the block it reads. "Off" of P42 and P70 is not offered: its stored value was not seen.
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "SupplyMaxTemp"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: maximum flow temperature (P31)", fr = "Réglage : température de départ maximale (P31)", de = "Einstellung: maximale Vorlauftemperatur (P31)", nl = "Instelling: maximale vertrektemperatuur (P31)", pl = "Ustawienie: maksymalna temperatura zasilania (P31)", it = "Impostazione: temperatura di mandata massima (P31)" }
+fields = "gb_supplymaxtemp"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 9
+max = 84
+step = 1
+range_source = "parameter P31 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x1b }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "SupplyMinTemp"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: minimum flow temperature (P30)", fr = "Réglage : température de départ minimale (P30)", de = "Einstellung: minimale Vorlauftemperatur (P30)", nl = "Instelling: minimale vertrektemperatuur (P30)", pl = "Ustawienie: minimalna temperatura zasilania (P30)", it = "Impostazione: temperatura di mandata minima (P30)" }
+fields = "gb_supplymintemp"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 8
+max = 84
+step = 1
+range_source = "parameter P30 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x1c }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "SpecialLevelTemp"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: special level, heating (P18)", fr = "Réglage : niveau spécial, chauffage (P18)", de = "Einstellung: Sonderniveau Heizbetrieb (P18)", nl = "Instelling: speciaal niveau verwarming (P18)", pl = "Ustawienie: poziom specjalny, ogrzewanie (P18)", it = "Impostazione: livello speciale, riscaldamento (P18)" }
+fields = "gb_specialleveltemp"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 8
+max = 84
+step = 1
+range_source = "parameter P18 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x22 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "OutsideTempCorrection"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: outside sensor correction (P20)", fr = "Réglage : correction de la sonde extérieure (P20)", de = "Einstellung: Außenfühler-Korrektur (P20)", nl = "Instelling: buitenvoeler-correctie (P20)", pl = "Ustawienie: korekta czujnika zewnętrznego (P20)", it = "Impostazione: correzione sonda esterna (P20)" }
+fields = "gb_outsidetempcorrection"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = -4
+max = 4
+step = 1
+range_source = "parameter P20 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x23 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "ServiceInterval"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: service interval (P70)", fr = "Réglage : intervalle d'entretien (P70)", de = "Einstellung: Wartungsintervall (P70)", nl = "Instelling: onderhoudsinterval (P70)", pl = "Ustawienie: interwał serwisowy (P70)", it = "Impostazione: intervallo di manutenzione (P70)" }
+fields = "gb_serviceinterval"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 1000
+max = 5000
+step = 100
+range_source = "parameter P70 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x24 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "PumpLoadMin"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: minimum pump rating, heating (P44)", fr = "Réglage : puissance minimale circulateur, chauffage (P44)", de = "Einstellung: minimale Pumpenleistung Heizbetrieb (P44)", nl = "Instelling: minimaal pompvermogen verwarming (P44)", pl = "Ustawienie: minimalna moc pompy, ogrzewanie (P44)", it = "Impostazione: potenza minima pompa, riscaldamento (P44)" }
+fields = "gb_pumploadmin"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 20
+max = 100
+step = 1
+range_source = "parameter P44 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x31 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "PumpLoadMax"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: maximum pump rating, heating (P45)", fr = "Réglage : puissance maximale circulateur, chauffage (P45)", de = "Einstellung: maximale Pumpenleistung Heizbetrieb (P45)", nl = "Instelling: maximaal pompvermogen verwarming (P45)", pl = "Ustawienie: maksymalna moc pompy, ogrzewanie (P45)", it = "Impostazione: potenza massima pompa, riscaldamento (P45)" }
+fields = "gb_pumploadmax"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 20
+max = 100
+step = 1
+range_source = "parameter P45 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x32 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "PumpControlInterval"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: pump control interval (P49)", fr = "Réglage : pas de régulation du circulateur (P49)", de = "Einstellung: Regelintervall Pumpe (P49)", nl = "Instelling: regelinterval pomp (P49)", pl = "Ustawienie: interwał regulacji pompy (P49)", it = "Impostazione: intervallo regolazione pompa (P49)" }
+fields = "gb_pumpcontrolinterval"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+stored = { address = 0x33, bits = 5 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "FlowReturnDiffTemp"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: flow to return difference (P48)", fr = "Réglage : écart départ-retour (P48)", de = "Einstellung: Differenztemperatur Vorlauf/Rücklauf (P48)", nl = "Instelling: verschiltemperatuur vertrek/terugloop (P48)", pl = "Ustawienie: różnica zasilanie–powrót (P48)", it = "Impostazione: differenza mandata-ritorno (P48)" }
+fields = "gb_flowreturndifftemp"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 10
+max = 22
+step = 1
+range_source = "parameter P48 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x35 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "PumpContinuous"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: pump continuous run (P40)", fr = "Réglage : circulateur en marche continue (P40)", de = "Einstellung: Pumpendauerlauf (P40)", nl = "Instelling: continue werking van de pomp (P40)", pl = "Ustawienie: praca ciągła pompy (P40)", it = "Impostazione: pompa in funzionamento continuo (P40)" }
+fields = "gb_pumpcontinuous"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+stored = { address = 0x38, shift = 7, bits = 1, line = "PumpRunOnHeating" }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "PumpRunOnHeating"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: pump run-on, heating (P41)", fr = "Réglage : post-fonctionnement circulateur, chauffage (P41)", de = "Einstellung: Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Instelling: pompnalooptijd verwarming (P41)", pl = "Ustawienie: wybieg pompy, ogrzewanie (P41)", it = "Impostazione: postcircolazione pompa, riscaldamento (P41)" }
+fields = "gb_pumprunonheating"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 1
+max = 60
+step = 1
+range_source = "parameter P41 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x38, bits = 7 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "DHWSwitchDiff"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: hot-water switching difference (P51)", fr = "Réglage : différentiel ECS (P51)", de = "Einstellung: Schaltdifferenz Warmwasser (P51)", nl = "Instelling: schakeldifferentieel warm water (P51)", pl = "Ustawienie: histereza CWU (P51)", it = "Impostazione: differenziale di commutazione ACS (P51)" }
+fields = "gb_dhwswitchdiff"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+stored = { address = 0x3b, shift = 4, bits = 4 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "DHWBoostTemp"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: hot-water excess (P50)", fr = "Réglage : surélévation ECS (P50)", de = "Einstellung: Vorlaufüberhöhung bei Warmwasserladung (P50)", nl = "Instelling: temperatuurverhoging vertrek bij warmwaterlading (P50)", pl = "Ustawienie: podwyższenie zasilania przy ładowaniu CWU (P50)", it = "Impostazione: sovratemperatura acqua calda sanitaria (P50)" }
+fields = "gb_dhwboosttemp"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 10
+max = 30
+step = 1
+range_source = "parameter P50 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x3c }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "PumpLoadDHW"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: pump rating, hot water (P46)", fr = "Réglage : puissance circulateur, ECS (P46)", de = "Einstellung: Pumpenleistung Warmwasserbetrieb (P46)", nl = "Instelling: pompvermogen warm water (P46)", pl = "Ustawienie: moc pompy, CWU (P46)", it = "Impostazione: potenza pompa, acqua calda sanitaria (P46)" }
+fields = "gb_pumploaddhw"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 20
+max = 100
+step = 1
+range_source = "parameter P46 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x40 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "PumpRunOnDHW"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: pump run-on, hot water (P42)", fr = "Réglage : post-fonctionnement circulateur, ECS (P42)", de = "Einstellung: Pumpennachlaufzeit Warmwasser (P42)", nl = "Instelling: pompnalooptijd warm water (P42)", pl = "Ustawienie: wybieg pompy, CWU (P42)", it = "Impostazione: postcircolazione pompa, acqua calda sanitaria (P42)" }
+fields = "gb_pumprunondhw"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 1
+max = 10
+step = 1
+range_source = "parameter P42 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x41 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "PumpControlMode"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: pump control mode (P43)", fr = "Réglage : mode de régulation du circulateur (P43)", de = "Einstellung: Art der Pumpenregelung (P43)", nl = "Instelling: soort pompregeling (P43)", pl = "Ustawienie: tryb regulacji pompy (P43)", it = "Impostazione: modo di regolazione pompa (P43)" }
+fields = "gb_pumpcontrolmode"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+stored = { address = 0x4b, shift = 6, bits = 2 }
 
 [[entry]]
 circuits = ["bc1", "bc2"]

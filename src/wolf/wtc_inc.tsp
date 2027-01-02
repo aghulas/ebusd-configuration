@@ -1589,11 +1589,12 @@ model InstallerParameters3 {
   @maxLength(2)
   ign2: IGN;
 
-  // EEPROM 0x38, the whole byte: changed from 1 to 2 on a boiler display and back, 0x01 and 0x02
-  // followed, 2026-11-29.
+  // EEPROM 0x38, low seven bits: changed from 1 to 2 on a boiler display and back, 0x01 and 0x02
+  // followed, 2026-11-29. Bit 7 is P40, read by InstallerParameters6: as a whole byte this field
+  // showed 128 min too much with the pump in continuous run.
   /** pump run-on time after heating operation (parameter P41) */
   @unit("min")
-  PumpRunOnHeating: UCH;
+  PumpRunOnHeating: BI0_7;
 
   @maxLength(3)
   ign3: IGN;
@@ -1662,6 +1663,355 @@ model SupplySwitchDiff {
   /** flow switching difference (parameter P32) */
   @unit("K")
   value?: BI0_4;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/*
+ * The other settings of the block that share the telegram of P32, one model each. Not written on a boiler
+ * yet: the telegram, the block and its check byte are those of P32, the byte, the coding and the limits those of
+ * the records bc-installer-parameters, bc-packed-parameters and bc-packed-parameters-simulator-2026-12-24.
+ * Left out: gas, combustion and flue gas, burner rating, frost protection, address, eBUS supply, inputs, outputs.
+ */
+
+/** maximum flow temperature (parameter P31) */
+@wcrc(0x02, 0x1b)
+model BoilerSupplyMaxTemp {
+  /** maximum flow temperature (parameter P31) */
+  value?: temp0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** minimum flow temperature (parameter P30) */
+@wcrc(0x02, 0x1c)
+model BoilerSupplyMinTemp {
+  /** minimum flow temperature (parameter P30) */
+  value?: temp0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** special level in heating operation (parameter P18) */
+@wcrc(0x02, 0x22)
+model SpecialLevelTemp {
+  /** special level in heating operation (parameter P18) */
+  value?: temp0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** outside sensor correction (parameter P20) */
+@wcrc(0x02, 0x23)
+model OutsideTempCorrection {
+  /** outside sensor correction (parameter P20) */
+  @unit("K")
+  value?: SCH;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** service interval, in burner hours (parameter P70) */
+@wcrc(0x02, 0x24)
+model ServiceInterval {
+  /** service interval, in burner hours (parameter P70) */
+  @unit("h")
+  @factor(100)
+  value?: UCH;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** minimum pump rating in heating operation (parameter P44) */
+@wcrc(0x02, 0x31)
+model PumpLoadMin {
+  /** minimum pump rating in heating operation (parameter P44) */
+  value?: percent0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** maximum pump rating in heating operation (parameter P45) */
+@wcrc(0x02, 0x32)
+model PumpLoadMax {
+  /** maximum pump rating in heating operation (parameter P45) */
+  value?: percent0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** interval of the pump control (parameter P49) */
+@wcrc(0x02, 0x33)
+model PumpControlInterval {
+  /** interval of the pump control (parameter P49) */
+  @values(_pumpControlInterval)
+  @unit("s")
+  value?: BI0_5;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** flow to return temperature difference of the pump control (parameter P48) */
+@wcrc(0x02, 0x35)
+model FlowReturnDiffTemp {
+  /** flow to return temperature difference of the pump control (parameter P48) */
+  @unit("K")
+  value?: UCH;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/*
+ * P40 shares its byte with P41: ebusd takes one message for a request, so this one asks for the check byte of the
+ * block besides, and has no write line. The bridge writes it by that of PumpRunOnHeating.
+ */
+/** continuous run of the pump in heating operation (parameter P40) */
+@wcrc(0x02, 0x38, 0x02, 0x51)
+model PumpContinuous {
+  /** continuous run of the pump in heating operation (parameter P40) */
+  @values(_onoff)
+  value: BI7;
+
+  @maxLength(1)
+  ign1: IGN;
+}
+
+/** pump run-on time after heating operation (parameter P41) */
+@wcrc(0x02, 0x38)
+model PumpRunOnHeating {
+  /** pump run-on time after heating operation (parameter P41) */
+  @unit("min")
+  value?: BI0_7;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** hot-water switching difference (parameter P51), as the panel shows it */
+@wcrc(0x02, 0x3b)
+model DHWSwitchDiff {
+  /** hot-water switching difference (parameter P51), as the panel shows it */
+  @values(_dhwSwitchDiffGb)
+  @unit("K")
+  value?: BI4_4;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** flow temperature excess while the hot water is loaded (parameter P50) */
+@wcrc(0x02, 0x3c)
+model DHWBoostTemp {
+  /** flow temperature excess while the hot water is loaded (parameter P50) */
+  @unit("K")
+  value?: UCH;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** pump rating in hot-water operation (parameter P46) */
+@wcrc(0x02, 0x40)
+model PumpLoadDHW {
+  /** pump rating in hot-water operation (parameter P46) */
+  value?: percent0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** pump run-on time after hot-water operation (parameter P42) */
+@wcrc(0x02, 0x41)
+model PumpRunOnDHW {
+  /** pump run-on time after hot-water operation (parameter P42) */
+  @unit("min")
+  value?: UCH;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** mode of the pump control (parameter P43) */
+@wcrc(0x02, 0x4b)
+model PumpControlMode {
+  /** mode of the pump control (parameter P43) */
+  @values(_pumpControlMode)
+  value?: BI6_2;
 
   /** the whole byte of the setting, its other bits as they were */
   @out(true)
@@ -1904,7 +2254,7 @@ model InstallerParameters6 {
   @maxLength(4)
   ign2: IGN;
 
-  // EEPROM 0x38, bit 7; the other bits are P41, which InstallerParameters3 reads as the whole byte.
+  // EEPROM 0x38, bit 7; the other bits are P41, in InstallerParameters3.
   /** continuous run of the pump in heating operation (parameter P40) */
   @values(_onoff)
   PumpContinuous: BI7;
