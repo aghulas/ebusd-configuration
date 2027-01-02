@@ -2159,6 +2159,92 @@ model PumpControlDiff {
   ign1: IGN;
 }
 
+/** frost protection of the installation (parameter P23) */
+@wcrc(0x02, 0x42)
+model BoilerFrostProtectionTemp {
+  /** frost protection of the installation (parameter P23) */
+  @values(_frostProtectionGb)
+  @unit("°C")
+  value?: BI0_5;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** minimum boiler rating (parameter P36) */
+@wcrc(0x02, 0x2d)
+model LoadMin {
+  /** minimum boiler rating (parameter P36) */
+  value?: percent0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** maximum rating in heating operation (parameter P37) */
+@wcrc(0x02, 0x2f)
+model LoadMaxHeating {
+  /** maximum rating in heating operation (parameter P37) */
+  value?: percent0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** maximum rating in hot-water operation (parameter P38) */
+@wcrc(0x02, 0x3f)
+model LoadMaxDHW {
+  /** maximum rating in hot-water operation (parameter P38) */
+  value?: percent0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
 /*
  * Manufacturer settings of the block EEPROM 0x02 to 0x17. The two requests are those the vendor
  * tool sends for its manufacturer tab, answered by both test boilers; the names and the raw values

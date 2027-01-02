@@ -1338,6 +1338,22 @@ value = { label = { en = "Function of VA1 (P15)", fr = "Fonction de VA1 (P15)", 
 include = "memory"
 value = { label = { en = "Pump control difference, header or plate heat exchanger (P47)", fr = "Écart de régulation du circulateur, bouteille ou échangeur (P47)", de = "Regeldifferenz Pumpe, Weiche oder Plattenwärmetauscher (P47)", nl = "Regelverschil pomp, open verdeler of platenwisselaar (P47)", pl = "Różnica regulacji pompy, sprzęgło lub wymiennik (P47)", it = "Differenza di regolazione pompa, separatore o scambiatore (P47)" } }
 
+[fields.gb_frostprotectiontemp]
+include = "memory"
+value = { label = { en = "Frost protection of the installation (P23)", fr = "Protection hors-gel de l'installation (P23)", de = "Anlagenfrostschutz (P23)", nl = "Vorstbeveiliging installatie (P23)", pl = "Ochrona instalacji przed zamarzaniem (P23)", it = "Protezione antigelo impianto (P23)" } }
+
+[fields.gb_loadmin]
+include = "memory"
+value = { label = { en = "Minimum boiler rating (P36)", fr = "Puissance minimale chaudière (P36)", de = "Minimale Leistung (P36)", nl = "Minimaal vermogen (P36)", pl = "Minimalna moc kotła (P36)", it = "Potenza minima caldaia (P36)" } }
+
+[fields.gb_loadmaxheating]
+include = "memory"
+value = { label = { en = "Maximum rating, heating (P37)", fr = "Puissance maximale, chauffage (P37)", de = "Maximale Leistung Heizbetrieb (P37)", nl = "Maximaal vermogen verwarming (P37)", pl = "Maksymalna moc, ogrzewanie (P37)", it = "Potenza massima, riscaldamento (P37)" } }
+
+[fields.gb_loadmaxdhw]
+include = "memory"
+value = { label = { en = "Maximum rating, hot water (P38)", fr = "Puissance maximale, ECS (P38)", de = "Maximale Leistung Warmwasserbetrieb (P38)", nl = "Maximaal vermogen warm water (P38)", pl = "Maksymalna moc, CWU (P38)", it = "Potenza massima, acqua calda sanitaria (P38)" } }
+
 [fields.gb_functionh1]
 include = "memory"
 value = { label = { en = "Function of H1 (P16)", fr = "Fonction de H1 (P16)", de = "Funktion Eingang H1 (P16)", nl = "Functie ingang H1 (P16)", pl = "Funkcja H1 (P16)", it = "Funzione di H1 (P16)" } }
@@ -3471,6 +3487,86 @@ max = 7
 step = 1
 range_source = "parameter P47 of the manual 83251704 (pp. 46 to 49), up to the 7 K the vendor tool reads"
 stored = { address = 0x4b, bits = 3, line = "PumpControlMode" }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "FrostProtectionTemp"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: frost protection of the installation (P23)", fr = "Réglage : protection hors-gel de l'installation (P23)", de = "Einstellung: Anlagenfrostschutz (P23)", nl = "Instelling: vorstbeveiliging installatie (P23)", pl = "Ustawienie: ochrona instalacji przed zamarzaniem (P23)", it = "Impostazione: protezione antigelo impianto (P23)" }
+fields = "gb_frostprotectiontemp"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+stored = { address = 0x42, bits = 5 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "LoadMin"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: minimum boiler rating (P36)", fr = "Réglage : puissance minimale chaudière (P36)", de = "Einstellung: minimale Leistung (P36)", nl = "Instelling: minimaal vermogen (P36)", pl = "Ustawienie: minimalna moc kotła (P36)", it = "Impostazione: potenza minima caldaia (P36)" }
+fields = "gb_loadmin"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 22
+max = 100
+step = 1
+range_source = "parameter P36 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x2d }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "LoadMaxHeating"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: maximum rating, heating (P37)", fr = "Réglage : puissance maximale, chauffage (P37)", de = "Einstellung: maximale Leistung Heizbetrieb (P37)", nl = "Instelling: maximaal vermogen verwarming (P37)", pl = "Ustawienie: maksymalna moc, ogrzewanie (P37)", it = "Impostazione: potenza massima, riscaldamento (P37)" }
+fields = "gb_loadmaxheating"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 22
+max = 100
+step = 1
+range_source = "parameter P37 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x2f }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "LoadMaxDHW"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: maximum rating, hot water (P38)", fr = "Réglage : puissance maximale, ECS (P38)", de = "Einstellung: maximale Leistung Warmwasserbetrieb (P38)", nl = "Instelling: maximaal vermogen warm water (P38)", pl = "Ustawienie: maksymalna moc, CWU (P38)", it = "Impostazione: potenza massima, acqua calda sanitaria (P38)" }
+fields = "gb_loadmaxdhw"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 22
+max = 100
+step = 1
+range_source = "parameter P38 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
+stored = { address = 0x3f }
 
 [[entry]]
 circuits = ["bc1", "bc2"]

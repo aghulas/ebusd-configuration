@@ -282,6 +282,22 @@ namespace bc2 {
   @inherit(memr)
   model PumpControlDiff is Wolf.PumpControlDiff;
 
+  /** frost protection of the installation (parameter P23) */
+  @inherit(memr, memwb)
+  model FrostProtectionTemp is Wolf.BoilerFrostProtectionTemp;
+
+  /** minimum boiler rating (parameter P36) */
+  @inherit(memr, memwb)
+  model LoadMin is Wolf.LoadMin;
+
+  /** maximum rating in heating operation (parameter P37) */
+  @inherit(memr, memwb)
+  model LoadMaxHeating is Wolf.LoadMaxHeating;
+
+  /** maximum rating in hot-water operation (parameter P38) */
+  @inherit(memr, memwb)
+  model LoadMaxDHW is Wolf.LoadMaxDHW;
+
   // With a flue gas damper the boiler imposes P13, P16 and P17: only without one, as InstallerParameters9.
   /** function of the input H1 (parameter P16) */
   @inherit(memr, memwb)
