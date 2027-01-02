@@ -320,18 +320,28 @@ namespace Ga12_inc {
     FlueGasTemp: temp0s;
   }
 
+  // Only the hot-water bit is decoded: as the hot-water bit of the status broadcast in 209 of 210 passes, the other one just after
+  // the burner went off, with the broadcast still on the run-on of the pump. Of the two other bits the vendor tool names here, winter
+  // operation was on and chimney sweep off in every pass. Evidence: wtc15a-sw1200-raw-states-2026-12-29.
+  /** demand bits of the boiler automat, RAM 0x21 */
+  @inherit(memr)
+  @ext(0x7d, 0x01, 0x21)
+  @Ebus.example("hot water, burner on", "50 00 7d 01 21", "00 f6")
+  @Ebus.example("heating, burner on", "50 00 7d 01 21", "00 55")
+  model AutomatDemandBits {
+    /** hot-water demand */
+    @values(_onoff)
+    DHWDemand: BI1;
+  }
+
   // --- RAM reads whose meaning comes from the vendor service tool's symbol file alone. A WTC 15-A
-  // answers AutomatStandby to AutomatInputs, AutomatOutputs, AutomatIgnition and AutomatSupplyTemp, with
-  // no panel value that settles one; of the others no bytes are on record. Hypotheses at the user
+  // answers AutomatStandby, AutomatReleaseBits, AutomatInputs, AutomatOutputs, AutomatIgnition, AutomatSeparatorByte and
+  // AutomatBufferTemp, with no panel value that settles one; of the others no bytes are on record. Hypotheses at the user
   // level NOT_YET_CONFIRMED, records of the workbench ---
 
   /** standby flag of the boiler automat, RAM 0x20; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatStandby is Wolf.HcGa12AutomatStandby;
-
-  /** demand bits of the boiler automat, RAM 0x21; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatDemandBits is Wolf.HcGa12AutomatDemandBits;
 
   /** release bits of the boiler automat, RAM 0x22; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -353,17 +363,9 @@ namespace Ga12_inc {
   @auth("NOT_YET_CONFIRMED")
   model AutomatSeparatorByte is Wolf.HcGa12AutomatSeparatorByte;
 
-  /** outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatOutsideTemp is Wolf.HcGa12AutomatOutsideTemp;
-
   /** buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model AutomatBufferTemp is Wolf.HcGa12AutomatBufferTemp;
-
-  /** flow temperature of the boiler automat, RAM 0x68; hypothesis, not established */
-  @auth("NOT_YET_CONFIRMED")
-  model AutomatSupplyTemp is Wolf.HcGa12AutomatSupplyTemp;
 
   /** ionisation signal of the boiler automat, RAM 0x61; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
@@ -500,4 +502,25 @@ namespace Ga12_user_inc {
   /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43; hypothesis, not established */
   @auth("NOT_YET_CONFIRMED")
   model UserSettings is Wolf.GaUserSettings;
+}
+
+// Two temperatures the status broadcast carries too, for the boilers of a cascade: the broadcast is the manager's there, and these
+// reads are the one source. At 08 they are second paths to Status, in 08.w.ga12.SW1200. No automat of this software was read at
+// another address.
+namespace Ga12_sensors_inc {
+  /** outside temperature of the boiler automat, RAM 0x5f */
+  @inherit(memr)
+  @ext(0x03, 0x01, 0x5f)
+  model AutomatOutsideTemp {
+    /** outside temperature, sensor B1 */
+    OutsideTemp: temp0s;
+  }
+
+  /** flow temperature of the boiler automat, RAM 0x68 */
+  @inherit(memr)
+  @ext(0x34, 0x01, 0x68)
+  model AutomatSupplyTemp {
+    /** flow temperature of the eSTB sensor */
+    SupplyTemp: temp0s;
+  }
 }

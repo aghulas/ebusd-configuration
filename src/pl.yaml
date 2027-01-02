@@ -494,13 +494,11 @@ ignition output of the boiler automat, RAM 0x2c; hypothesis, not established: wy
 ignition: zapłon
 byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw; hypothesis, not established: bajt automatu kotła w RAM 0x5b, który narzędzie producenta pokazuje jako czujnik sprzęgła hydraulicznego B11, surowy; hipoteza, nieustalona
 raw byte (vendor symbol MENU_NR): bajt surowy (symbol producenta MENU_NR)
-outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established: temperatura zewnętrzna automatu kotła, RAM 0x5f; hipoteza, nieustalona
 outside temperature, sensor B1: temperatura zewnętrzna, czujnik B1
 flow temperature B12 of the boiler automat, RAM 0x64; hypothesis, not established: temperatura zasilania B12 automatu kotła, RAM 0x64; hipoteza, nieustalona
 flow temperature, NTC sensor B12: temperatura zasilania, czujnik NTC B12
 buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established: temperatura bufora automatu kotła, RAM 0x66; hipoteza, nieustalona
 buffer temperature, sensor B10: temperatura bufora, czujnik B10
-flow temperature of the boiler automat, RAM 0x68; hypothesis, not established: temperatura zasilania automatu kotła, RAM 0x68; hipoteza, nieustalona
 flow temperature of the eSTB sensor: temperatura zasilania czujnika eSTB
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit

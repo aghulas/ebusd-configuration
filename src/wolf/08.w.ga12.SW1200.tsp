@@ -50,6 +50,31 @@ namespace ga12 {
   @conditionExt(Id.Id.mf, 0x15, "80")
   model PowerDemand is Wolf.PowerDemand;
 
+  // Second paths to two values the Status broadcast carries: the RAM of the automat, in whole degrees, read when a client asks, where
+  // Status comes every 30 s. On one WTC 15-A the outside temperature was the same in 210 passes of 210 (3 to 8 °C), the flow within
+  // 1 °C in 181 of 208 and within 5 in all, read some ten seconds after the broadcast. Values below 0 °C and the value without a
+  // sensor were not seen. Evidence: wtc15a-sw1200-raw-states-2026-12-29.
+
+  /** outside temperature of the boiler automat, RAM 0x5f; Status OutsideTemp */
+  @auth("service")
+  @inherit(memr)
+  @ext(0x03, 0x01, 0x5f)
+  @Ebus.example("8 °C in Status", "50 00 03 01 5f", "00 08")
+  model AutomatOutsideTemp {
+    /** outside temperature, sensor B1 */
+    OutsideTemp: temp0s;
+  }
+
+  /** flow temperature of the boiler automat, RAM 0x68; Status SupplyTemp */
+  @auth("service")
+  @inherit(memr)
+  @ext(0x34, 0x01, 0x68)
+  @Ebus.example("heating, 33 °C in Status", "50 00 34 01 68", "00 22")
+  model AutomatSupplyTemp {
+    /** flow temperature of the eSTB sensor */
+    SupplyTemp: temp0s;
+  }
+
   // Shown and written by the vendor tool; the hot-water setpoint and the summer/winter flag are not in it, since the tool
   // was not seen sending them. Evidence: wtc-a-user-settings-simulated-2026-12-26.
   /** end-user settings of the boiler automat, EEPROM 0x3d to 0x43 */

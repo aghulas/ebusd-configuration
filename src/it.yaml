@@ -494,13 +494,11 @@ ignition output of the boiler automat, RAM 0x2c; hypothesis, not established: us
 ignition: accensione
 byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw; hypothesis, not established: byte della centralina caldaia in RAM 0x5b che lo strumento del costruttore mostra come sonda del separatore idraulico B11, grezzo; ipotesi, non accertata
 raw byte (vendor symbol MENU_NR): byte grezzo (simbolo del costruttore MENU_NR)
-outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established: temperatura esterna della centralina caldaia, RAM 0x5f; ipotesi, non accertata
 outside temperature, sensor B1: temperatura esterna, sonda B1
 flow temperature B12 of the boiler automat, RAM 0x64; hypothesis, not established: temperatura di mandata B12 della centralina caldaia, RAM 0x64; ipotesi, non accertata
 flow temperature, NTC sensor B12: temperatura di mandata, sonda NTC B12
 buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established: temperatura del puffer della centralina caldaia, RAM 0x66; ipotesi, non accertata
 buffer temperature, sensor B10: temperatura del puffer, sonda B10
-flow temperature of the boiler automat, RAM 0x68; hypothesis, not established: temperatura di mandata della centralina caldaia, RAM 0x68; ipotesi, non accertata
 flow temperature of the eSTB sensor: temperatura di mandata della sonda eSTB
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit

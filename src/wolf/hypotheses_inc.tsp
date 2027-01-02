@@ -251,23 +251,6 @@ model HcGa12AutomatStandby {
   Standby: BI1;
 }
 
-/** demand bits of the boiler automat, RAM 0x21 */
-@inherit(memr)
-@ext(0x7d, 0x01, 0x21)
-model HcGa12AutomatDemandBits {
-  /** hot-water demand */
-  @values(_onoff)
-  DHWDemand: BI1;
-
-  /** winter operation, off = summer (vendor symbol WI_SO) */
-  @values(_onoff)
-  WinterSummer: BI2;
-
-  /** chimney sweep (vendor symbol TKKB) */
-  @values(_onoff)
-  ChimneySweep: BI3;
-}
-
 /** release bits of the boiler automat, RAM 0x22 */
 @inherit(memr)
 @ext(0x7e, 0x01, 0x22)
@@ -344,28 +327,12 @@ model HcGa12AutomatSeparatorByte {
   Value: SCH;
 }
 
-/** outside temperature of the boiler automat, RAM 0x5f */
-@inherit(memr)
-@ext(0x03, 0x01, 0x5f)
-model HcGa12AutomatOutsideTemp {
-  /** outside temperature, sensor B1 */
-  OutsideTemp: temp0s;
-}
-
 /** buffer temperature of the boiler automat, RAM 0x66 */
 @inherit(memr)
 @ext(0x3a, 0x01, 0x66)
 model HcGa12AutomatBufferTemp {
   /** buffer temperature, sensor B10 */
   BufferTemp: temp0s;
-}
-
-/** flow temperature of the boiler automat, RAM 0x68 */
-@inherit(memr)
-@ext(0x34, 0x01, 0x68)
-model HcGa12AutomatSupplyTemp {
-  /** flow temperature of the eSTB sensor */
-  SupplyTemp: temp0s;
 }
 
 // Batch 6 (h420 to h435): read-only registers the WCM-COM register list and the vendor tool's forms

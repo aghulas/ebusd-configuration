@@ -2892,11 +2892,9 @@ circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatDemandBits"
 kind = "diagnostic"
 menu = "info"
-label = { en = "Demand bits (automat)", fr = "Bits de demande (automate)", de = "Anforderungsbits (Automat)", nl = "Aanvraagbits (automaat)", pl = "Bity żądań (automat)", it = "Bit di richiesta (centralina)" }
-fields = "ga_automatdemandbits"
-status = "hypothesis"
-hypothesis = "h045"
-evidence = ["wtc45a-third-party-data"]
+label = { en = "Hot-water demand (automat)", fr = "Demande d'eau chaude (automate)", de = "Warmwasseranforderung (Automat)", nl = "Warmwateraanvraag (automaat)", pl = "Zapotrzebowanie na CWU (automat)", it = "Richiesta acqua calda (centralina)" }
+fields = "ga315_automatdemandbits"
+evidence = ["wtc15a-sw1200-raw-states-2026-12-29", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -2963,15 +2961,23 @@ hypothesis = "h051"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+circuits = ["ga12"]
 message = "AutomatOutsideTemp"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Outside temperature (automat)", fr = "Température extérieure (automate)", de = "Außentemperatur (Automat)", nl = "Buitentemperatuur (automaat)", pl = "Temperatura zewnętrzna (automat)", it = "Temperatura esterna (centralina)" }
 fields = "ga_automatoutsidetemp"
-status = "hypothesis"
-hypothesis = "h052"
-evidence = ["wtc45a-third-party-data"]
+alternate = { message = "Status", field = "outsidetemp", part = "whole" }
+evidence = ["wtc15a-sw1200-raw-states-2026-12-29"]
+
+[[entry]]
+circuits = ["ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatOutsideTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Outside temperature (automat)", fr = "Température extérieure (automate)", de = "Außentemperatur (Automat)", nl = "Buitentemperatuur (automaat)", pl = "Temperatura zewnętrzna (automat)", it = "Temperatura esterna (centralina)" }
+fields = "ga_automatoutsidetemp"
+evidence = ["wtc15a-sw1200-raw-states-2026-12-29", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
@@ -2994,15 +3000,23 @@ hypothesis = "h054"
 evidence = ["wtc45a-third-party-data"]
 
 [[entry]]
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+circuits = ["ga12"]
 message = "AutomatSupplyTemp"
 kind = "diagnostic"
 menu = "info"
 label = { en = "Flow temperature (automat)", fr = "Température de départ (automate)", de = "Vorlauftemperatur (Automat)", nl = "Vertrektemperatuur (automaat)", pl = "Temperatura zasilania (automat)", it = "Temperatura di mandata (centralina)" }
 fields = "ga_automatsupplytemp"
-status = "hypothesis"
-hypothesis = "h055"
-evidence = ["wtc45a-third-party-data"]
+alternate = { message = "Status", field = "supplytemp", part = "whole" }
+evidence = ["wtc15a-sw1200-raw-states-2026-12-29"]
+
+[[entry]]
+circuits = ["ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatSupplyTemp"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Flow temperature (automat)", fr = "Température de départ (automate)", de = "Vorlauftemperatur (Automat)", nl = "Vertrektemperatuur (automaat)", pl = "Temperatura zasilania (automat)", it = "Temperatura di mandata (centralina)" }
+fields = "ga_automatsupplytemp"
+evidence = ["wtc15a-sw1200-raw-states-2026-12-29", "mixed-cascades"]
 
 [[entry]]
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]

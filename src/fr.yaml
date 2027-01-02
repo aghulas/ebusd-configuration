@@ -337,13 +337,11 @@ ignition output of the boiler automat, RAM 0x2c; hypothesis, not established: so
 ignition: allumage
 byte of the boiler automat at RAM 0x5b that the vendor tool shows as hydraulic separator sensor B11, raw; hypothesis, not established: octet de l'automate de la chaudière en RAM 0x5b que l'outil constructeur affiche comme sonde de bouteille de découplage B11, brut ; hypothèse, non établie
 raw byte (vendor symbol MENU_NR): octet brut (symbole constructeur MENU_NR)
-outside temperature of the boiler automat, RAM 0x5f; hypothesis, not established: température extérieure de l'automate de la chaudière, RAM 0x5f ; hypothèse, non établie
 outside temperature, sensor B1: température extérieure, sonde B1
 flow temperature B12 of the boiler automat, RAM 0x64; hypothesis, not established: température de départ B12 de l'automate de la chaudière, RAM 0x64 ; hypothèse, non établie
 flow temperature, NTC sensor B12: température de départ, sonde CTN B12
 buffer temperature of the boiler automat, RAM 0x66; hypothesis, not established: température du ballon tampon de l'automate de la chaudière, RAM 0x66 ; hypothèse, non établie
 buffer temperature, sensor B10: température du ballon tampon, sonde B10
-flow temperature of the boiler automat, RAM 0x68; hypothesis, not established: température de départ de l'automate de la chaudière, RAM 0x68 ; hypothèse, non établie
 flow temperature of the eSTB sensor: température de départ de la sonde eSTB
 
 # patterned entries, written by scripts/i18n-patterns.py of the workbench: do not edit
