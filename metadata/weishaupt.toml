@@ -97,6 +97,28 @@ Sun = { en = "Sunday", fr = "dimanche", de = "Sonntag", nl = "zondag", pl = "Nie
 # Hypotheses (level NOT_YET_CONFIRMED, docs/test-channel.md of the workbench): entries of the value
 # lists of hypothesis messages, as the vendor service tool's forms name them; provisional
 # Solar yield for the hot water, h531 and h532 (2026-12-25): labels accepted by the owner on 2026-12-25
+# WCM-SOL, h661 ff. (2027-01-02): our own words for the entries of the solar window
+Stagnation = { en = "Stagnation", fr = "Stagnation", de = "Stagnation", nl = "Stagnatie", pl = "Stagnacja", it = "Stagnazione", provisional = true }
+CollectorFrostProtection = { en = "Collector frost protection", fr = "Protection hors-gel du capteur", de = "Kollektorfrostschutz", nl = "Vorstbeveiliging collector", pl = "Ochrona kolektora przed zamarzaniem", it = "Protezione antigelo del collettore", provisional = true }
+SolarManualMode = { en = "Manual mode", fr = "Mode manuel", de = "Handbetrieb", nl = "Handbedrijf", pl = "Tryb ręczny", it = "Modalità manuale", provisional = true }
+SolarEmergencyMode = { en = "Emergency mode", fr = "Mode secours", de = "Notbetrieb", nl = "Noodbedrijf", pl = "Tryb awaryjny", it = "Modalità di emergenza", provisional = true }
+PumpStandstillProtection = { en = "Pump standstill protection", fr = "Protection contre le blocage de la pompe", de = "Pumpenstillstandschutz", nl = "Pompblokkeerbeveiliging", pl = "Ochrona pompy przed zablokowaniem", it = "Protezione contro il blocco della pompa", provisional = true }
+WorkingPointReferencing = { en = "Lower working point being set", fr = "Recalage du point de travail bas", de = "Referenzierung unterer Arbeitspunkt", nl = "Referentie onderste werkpunt", pl = "Wyznaczanie dolnego punktu pracy", it = "Taratura del punto di lavoro inferiore", provisional = true }
+CurveReferencing = { en = "Curve being set", fr = "Recalage de la courbe", de = "Referenzierung Kennlinie", nl = "Referentie curve", pl = "Wyznaczanie charakterystyki", it = "Taratura della curva", provisional = true }
+NoSolarGain = { en = "No solar gain", fr = "Pas de gain solaire", de = "Kein Solargewinn", nl = "Geen zonnewinst", pl = "Brak zysku solarnego", it = "Nessun guadagno solare", provisional = true }
+NoSolarYield = { en = "No yield", fr = "Pas de rendement", de = "Kein Ertrag", nl = "Geen opbrengst", pl = "Brak uzysku", it = "Nessuna resa", provisional = true }
+SolarGain = { en = "Solar gain", fr = "Gain solaire", de = "Solargewinn", nl = "Zonnewinst", pl = "Zysk solarny", it = "Guadagno solare", provisional = true }
+SolarRecooling = { en = "Re-cooling", fr = "Refroidissement", de = "Rückkühlung", nl = "Terugkoeling", pl = "Schładzanie", it = "Raffreddamento", provisional = true }
+CollectorProtection = { en = "Collector protection", fr = "Protection du capteur", de = "Kollektorschutz", nl = "Collectorbeveiliging", pl = "Ochrona kolektora", it = "Protezione del collettore", provisional = true }
+DifferenceControlPhase = { en = "Special phase of the difference control", fr = "Phase particulière de la régulation différentielle", de = "Sonderphase Differenztemperaturregelung", nl = "Speciale fase verschilregeling", pl = "Faza specjalna regulacji różnicowej", it = "Fase speciale della regolazione differenziale", provisional = true }
+SolarStabilisation = { en = "Stabilisation", fr = "Stabilisation", de = "Stabilisierung", nl = "Stabilisatie", pl = "Stabilizacja", it = "Stabilizzazione", provisional = true }
+SolarYield = { en = "Yield", fr = "Rendement", de = "Ertrag", nl = "Opbrengst", pl = "Uzysk", it = "Resa", provisional = true }
+SolarControl = { en = "Control", fr = "Régulation", de = "Regelung", nl = "Regeling", pl = "Regulacja", it = "Regolazione", provisional = true }
+OutputLockout = { en = "Lockout", fr = "Mise en sécurité", de = "Störabschaltung", nl = "Vergrendeling", pl = "Blokada awaryjna", it = "Blocco", provisional = true }
+TankWASol = { en = "WA-Sol", fr = "WA-Sol", de = "WA-Sol", nl = "WA-Sol", pl = "WA-Sol", it = "WA-Sol", provisional = true }
+TankWESC = { en = "WES-C", fr = "WES-C", de = "WES-C", nl = "WES-C", pl = "WES-C", it = "WES-C", provisional = true }
+Antifreeze30 = { en = "30 %", fr = "30 %", de = "30 %", nl = "30 %", pl = "30 %", it = "30 %", provisional = true }
+Antifreeze45 = { en = "45 %", fr = "45 %", de = "45 %", nl = "45 %", pl = "45 %", it = "45 %", provisional = true }
 DHWNormal = { en = "Hot water normal", fr = "Eau chaude normale", de = "Warmwasser normal", nl = "Warm water normaal", pl = "CWU normalna", it = "Acqua calda normale" }
 DHWMax = { en = "Hot water maximal", fr = "Eau chaude maximale", de = "Warmwasser maximal", nl = "Warm water maximaal", pl = "CWU maksymalna", it = "Acqua calda massima" }
 Never = { en = "Never", fr = "Jamais", de = "Nie", nl = "Nooit", pl = "Nigdy", it = "Mai" }
@@ -672,6 +694,14 @@ source = "room unit and module manual 83277504, time-program menu of the user le
 [menus.solar.info]
 label = { en = "Temperatures and values", fr = "Lecture températures et valeurs", de = "Temperaturen und Werte", nl = "Temperaturen en waarden", pl = "Temperatury i wartości", it = "Temperature e valori" }
 source = "WRSol 2.0 manual 83258305, section 6.2, reading of temperatures and values, pp. 55 to 58"
+
+[menus.solar.engineer]
+label = { en = "Installer settings", fr = "Réglages installateur", de = "Fachmann-Einstellungen", nl = "Installateursinstellingen", pl = "Ustawienia instalatora", it = "Impostazioni installatore" }
+source = "solar window of the vendor service tool, parameters 317 to 884 (evidence wcm-sol-window-simulated-2026-12-31)"
+
+[menus.solar.expert]
+label = { en = "Settings A21 to A64", fr = "Réglages A21 à A64", de = "Einstellungen A21 bis A64", nl = "Instellingen A21 tot A64", pl = "Ustawienia A21 do A64", it = "Impostazioni da A21 ad A64" }
+source = "solar window of the vendor service tool, parameters A21 to A64 (evidence wcm-sol-window-simulated-2026-12-31)"
 
 [menus.system.status]
 label = { en = "Boiler status", fr = "État de la chaudière", de = "Kesselstatus", nl = "Ketelstatus", pl = "Stan kotła", it = "Stato caldaia" }
@@ -1440,6 +1470,24 @@ serviceinterval = { label = { en = "Service interval (P70)", fr = "Intervalle d'
 # by the owner the same day (evidence/terms.md).
 # Status broadcast of the system manager (ka/Status, from 3.0.0): the four fields renamed from
 # KaStatus, their names and labels accepted by the owner on 2026-12-15 (evidence/terms.md).
+[fields.wcmsol_surplus]
+surplusheating = { label = { en = "Solar surplus for heating", fr = "Surplus solaire pour le chauffage", de = "Solarüberschuss Heizung", nl = "Zonneoverschot verwarming", pl = "Nadwyżka solarna dla ogrzewania", it = "Eccedenza solare per il riscaldamento" } }
+overtempheating = { label = { en = "Overtemperature heating", fr = "Surchauffe chauffage", de = "Übertemperatur Heizung", nl = "Overtemperatuur verwarming", pl = "Nadmierna temperatura ogrzewania", it = "Sovratemperatura riscaldamento" } }
+surplusdhw = { label = { en = "Solar surplus for hot water", fr = "Surplus solaire pour l'eau chaude", de = "Solarüberschuss Warmwasser", nl = "Zonneoverschot warm water", pl = "Nadwyżka solarna dla CWU", it = "Eccedenza solare per l'acqua calda" } }
+overtempdhw = { label = { en = "Overtemperature hot water", fr = "Surchauffe eau chaude", de = "Übertemperatur Warmwasser", nl = "Overtemperatuur warm water", pl = "Nadmierna temperatura CWU", it = "Sovratemperatura acqua calda" } }
+
+[fields.wcmsol_acceptance]
+acceptancedhw = { label = { en = "Hot water", fr = "Eau chaude", de = "Warmwasser", nl = "Warm water", pl = "CWU", it = "Acqua calda" } }
+acceptanceheating = { label = { en = "Heating", fr = "Chauffage", de = "Heizung", nl = "Verwarming", pl = "Ogrzewanie", it = "Riscaldamento" } }
+
+[fields.wcmsol_sensors]
+sensort1 = { label = { en = "Sensor T1", fr = "Sonde T1", de = "Fühler T1", nl = "Voeler T1", pl = "Czujnik T1", it = "Sonda T1" } }
+sensort2 = { label = { en = "Sensor T2", fr = "Sonde T2", de = "Fühler T2", nl = "Voeler T2", pl = "Czujnik T2", it = "Sonda T2" } }
+sensort3 = { label = { en = "Sensor T3", fr = "Sonde T3", de = "Fühler T3", nl = "Voeler T3", pl = "Czujnik T3", it = "Sonda T3" } }
+sensorb10 = { label = { en = "Sensor B10", fr = "Sonde B10", de = "Fühler B10", nl = "Voeler B10", pl = "Czujnik B10", it = "Sonda B10" } }
+sensorb11 = { label = { en = "Sensor B11", fr = "Sonde B11", de = "Fühler B11", nl = "Voeler B11", pl = "Czujnik B11", it = "Sonda B11" } }
+sensort4 = { label = { en = "Sensor T4", fr = "Sonde T4", de = "Fühler T4", nl = "Voeler T4", pl = "Czujnik T4", it = "Sonda T4" } }
+
 [fields.ka_status]
 status1 = { label = { en = "Status byte", fr = "Octet d'état", de = "Statusbyte", nl = "Statusbyte", pl = "Bajt stanu", it = "Byte di stato" }, kind = "diagnostic" }
 operatingphase = { label = { en = "Operating phase", fr = "Phase de fonctionnement", de = "Betriebsphase", nl = "Bedrijfsfase", pl = "Faza pracy", it = "Fase di funzionamento" } }
@@ -5999,6 +6047,526 @@ label = { en = "Boiler 1 status", fr = "État de la chaudière 1", de = "Status 
 fields = "status"
 compose = true
 evidence = ["wcm-sol-identification", "boiler-status-demand-bits"]
+
+# hypotheses, level NOT_YET_CONFIRMED: the solar window of the vendor tool
+[[entry]]
+circuits = ["wcmsol"]
+message = "CollectorTemp"
+absent = -100.0
+kind = "live"
+menu = "info"
+label = { en = "Collector temperature", fr = "Température capteur", de = "Kollektortemperatur", nl = "Collectortemperatuur", pl = "Temperatura kolektora", it = "Temperatura collettore" }
+status = "hypothesis"
+hypothesis = "h661"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "ReferenceTemp"
+absent = -100.0
+kind = "live"
+menu = "info"
+label = { en = "Reference temperature T2", fr = "Température de référence T2", de = "Referenztemperatur T2", nl = "Referentietemperatuur T2", pl = "Temperatura odniesienia T2", it = "Temperatura di riferimento T2" }
+status = "hypothesis"
+hypothesis = "h662"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SolarFlowTemp"
+absent = -100.0
+kind = "live"
+menu = "info"
+label = { en = "Solar flow temperature T3", fr = "Température de départ solaire T3", de = "Solar-Vorlauftemperatur T3", nl = "Aanvoertemperatuur zonnecircuit T3", pl = "Temperatura zasilania obiegu solarnego T3", it = "Temperatura di mandata solare T3" }
+status = "hypothesis"
+hypothesis = "h663"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SolarReturnTemp"
+absent = -100.0
+kind = "live"
+menu = "info"
+label = { en = "Solar return temperature T4", fr = "Température de retour solaire T4", de = "Solar-Rücklauftemperatur T4", nl = "Retourtemperatuur zonnecircuit T4", pl = "Temperatura powrotu obiegu solarnego T4", it = "Temperatura di ritorno solare T4" }
+status = "hypothesis"
+hypothesis = "h664"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "BufferTopTemp"
+absent = -100.0
+kind = "live"
+menu = "info"
+label = { en = "Buffer temperature top B10", fr = "Température ballon tampon haut B10", de = "Puffertemperatur oben B10", nl = "Buffertemperatuur boven B10", pl = "Temperatura bufora u góry B10", it = "Temperatura accumulo in alto B10" }
+status = "hypothesis"
+hypothesis = "h665"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "BufferBottomTemp"
+absent = -100.0
+kind = "live"
+menu = "info"
+label = { en = "Buffer temperature bottom B11", fr = "Température ballon tampon bas B11", de = "Puffertemperatur unten B11", nl = "Buffertemperatuur onder B11", pl = "Temperatura bufora u dołu B11", it = "Temperatura accumulo in basso B11" }
+status = "hypothesis"
+hypothesis = "h666"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SolarFlowRate"
+kind = "live"
+menu = "info"
+label = { en = "Solar flow rate", fr = "Débit du circuit solaire", de = "Durchfluss Solarkreis", nl = "Debiet zonnecircuit", pl = "Przepływ obiegu solarnego", it = "Portata del circuito solare" }
+status = "hypothesis"
+hypothesis = "h667"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SolarPower"
+kind = "live"
+menu = "info"
+label = { en = "Solar power", fr = "Puissance solaire", de = "Solarleistung", nl = "Zonnevermogen", pl = "Moc solarna", it = "Potenza solare" }
+status = "hypothesis"
+hypothesis = "h668"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SolarPowerDamped"
+kind = "live"
+menu = "info"
+label = { en = "Solar power, damped", fr = "Puissance solaire, lissée", de = "Solarleistung, gedämpft", nl = "Zonnevermogen, gedempt", pl = "Moc solarna, tłumiona", it = "Potenza solare, smorzata" }
+status = "hypothesis"
+hypothesis = "h669"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SolarPumpPower"
+kind = "live"
+menu = "info"
+label = { en = "Solar pump power", fr = "Puissance de la pompe solaire", de = "Leistung Solarpumpe", nl = "Vermogen zonnepomp", pl = "Moc pompy solarnej", it = "Potenza della pompa solare" }
+status = "hypothesis"
+hypothesis = "h670"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SystemSetpoint"
+kind = "live"
+menu = "info"
+label = { en = "System setpoint", fr = "Consigne du système", de = "Systemsollwert", nl = "Systeemgewenste waarde", pl = "Wartość zadana systemu", it = "Setpoint del sistema" }
+status = "hypothesis"
+hypothesis = "h671"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "FaultNumber"
+kind = "state"
+menu = "info"
+label = { en = "Fault number", fr = "Numéro de défaut", de = "Fehlernummer", nl = "Foutnummer", pl = "Numer usterki", it = "Numero del guasto" }
+status = "hypothesis"
+hypothesis = "h672"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "OutputVAState"
+kind = "state"
+menu = "info"
+label = { en = "Output VA state", fr = "État de la sortie VA", de = "Zustand Ausgang VA", nl = "Toestand uitgang VA", pl = "Stan wyjścia VA", it = "Stato dell'uscita VA" }
+status = "hypothesis"
+hypothesis = "h673"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "OperatingState"
+kind = "state"
+menu = "info"
+label = { en = "Solar operating state", fr = "État de fonctionnement solaire", de = "Betriebszustand Solar", nl = "Bedrijfstoestand zonnesysteem", pl = "Stan pracy układu solarnego", it = "Stato di funzionamento solare" }
+status = "hypothesis"
+hypothesis = "h674"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SurplusBits"
+kind = "state"
+menu = "info"
+label = { en = "Solar surplus and overtemperature", fr = "Surplus solaire et surchauffe", de = "Solarüberschuss und Übertemperatur", nl = "Zonneoverschot en overtemperatuur", pl = "Nadwyżka solarna i nadmierna temperatura", it = "Eccedenza solare e sovratemperatura" }
+fields = "wcmsol_surplus"
+status = "hypothesis"
+hypothesis = "h675"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "HeatAcceptance"
+kind = "state"
+menu = "info"
+label = { en = "Solar heat accepted by", fr = "Chaleur solaire acceptée par", de = "Abnahme der Solarwärme", nl = "Afname van zonnewarmte", pl = "Odbiór ciepła solarnego", it = "Assorbimento del calore solare" }
+fields = "wcmsol_acceptance"
+status = "hypothesis"
+hypothesis = "h676"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "FittedSensors"
+kind = "diagnostic"
+menu = "info"
+label = { en = "Fitted sensors", fr = "Sondes raccordées", de = "Angeschlossene Fühler", nl = "Aangesloten voelers", pl = "Podłączone czujniki", it = "Sonde collegate" }
+fields = "wcmsol_sensors"
+status = "hypothesis"
+hypothesis = "h677"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "OutputVAFunction"
+kind = "setting"
+menu = "engineer"
+label = { en = "Output VA function", fr = "Fonction de la sortie VA", de = "Funktion Ausgang VA", nl = "Functie uitgang VA", pl = "Funkcja wyjścia VA", it = "Funzione dell'uscita VA" }
+status = "hypothesis"
+hypothesis = "h678"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SolarTankType"
+kind = "setting"
+menu = "engineer"
+label = { en = "Solar storage tank type", fr = "Type de ballon solaire", de = "Typ Solarspeicher", nl = "Type zonneboiler", pl = "Typ zasobnika solarnego", it = "Tipo di accumulo solare" }
+status = "hypothesis"
+hypothesis = "h679"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "CollectorCount"
+kind = "setting"
+menu = "engineer"
+label = { en = "Number of collectors", fr = "Nombre de capteurs", de = "Anzahl Kollektoren", nl = "Aantal collectoren", pl = "Liczba kolektorów", it = "Numero di collettori" }
+status = "hypothesis"
+hypothesis = "h680"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "BufferSwitchDiff"
+kind = "setting"
+menu = "engineer"
+label = { en = "Buffer switching difference", fr = "Différentiel d'enclenchement du ballon tampon", de = "Schaltdifferenz Puffer", nl = "Schakelverschil buffer", pl = "Różnica przełączania bufora", it = "Differenziale di commutazione accumulo" }
+status = "hypothesis"
+hypothesis = "h681"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "BufferBoost"
+kind = "setting"
+menu = "engineer"
+label = { en = "Buffer boost", fr = "Surélévation du ballon tampon", de = "Überhöhung Puffer", nl = "Verhoging buffer", pl = "Podwyższenie temperatury bufora", it = "Incremento accumulo" }
+status = "hypothesis"
+hypothesis = "h682"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "PumpChangeoverTemp"
+kind = "setting"
+menu = "engineer"
+label = { en = "Changeover temperature P2/P1", fr = "Température de commutation P2/P1", de = "Umschalttemperatur P2/P1", nl = "Omschakeltemperatuur P2/P1", pl = "Temperatura przełączania P2/P1", it = "Temperatura di commutazione P2/P1" }
+status = "hypothesis"
+hypothesis = "h683"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "MinSolarFlowRate"
+kind = "setting"
+menu = "engineer"
+label = { en = "Minimum solar flow rate", fr = "Débit solaire minimal", de = "Minimaler Durchfluss Solarkreis", nl = "Minimaal debiet zonnecircuit", pl = "Minimalny przepływ obiegu solarnego", it = "Portata solare minima" }
+status = "hypothesis"
+hypothesis = "h684"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "MaxSolarFlowRate"
+kind = "setting"
+menu = "engineer"
+label = { en = "Maximum solar flow rate", fr = "Débit solaire maximal", de = "Maximaler Durchfluss Solarkreis", nl = "Maximaal debiet zonnecircuit", pl = "Maksymalny przepływ obiegu solarnego", it = "Portata solare massima" }
+status = "hypothesis"
+hypothesis = "h685"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "CollectorFrostProtectionTemp"
+kind = "setting"
+menu = "engineer"
+label = { en = "Collector frost protection limit", fr = "Seuil hors-gel du capteur", de = "Grenzwert Kollektorfrostschutz", nl = "Grens vorstbeveiliging collector", pl = "Próg ochrony kolektora przed zamarzaniem", it = "Limite antigelo del collettore" }
+status = "hypothesis"
+hypothesis = "h686"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "AntifreezeShare"
+kind = "setting"
+menu = "engineer"
+label = { en = "Antifreeze concentration", fr = "Concentration d'antigel", de = "Frostschutzkonzentration", nl = "Antivriesconcentratie", pl = "Stężenie środka przeciw zamarzaniu", it = "Concentrazione di antigelo" }
+status = "hypothesis"
+hypothesis = "h687"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "DTRMinSolarPower"
+kind = "setting"
+menu = "engineer"
+label = { en = "Switch-off power of the difference control", fr = "Puissance d'arrêt de la régulation différentielle", de = "Ausschaltleistung Differenztemperaturregelung", nl = "Uitschakelvermogen verschilregeling", pl = "Moc wyłączenia regulacji różnicowej", it = "Potenza di arresto della regolazione differenziale" }
+status = "hypothesis"
+hypothesis = "h688"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "DTRSwitchOnThreshold"
+kind = "setting"
+menu = "engineer"
+label = { en = "Switch-on threshold of the difference control", fr = "Seuil d'enclenchement de la régulation différentielle", de = "Einschaltschwelle Differenztemperaturregelung", nl = "Inschakeldrempel verschilregeling", pl = "Próg załączenia regulacji różnicowej", it = "Soglia di avvio della regolazione differenziale" }
+status = "hypothesis"
+hypothesis = "h689"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "DTRSwitchOnDiff"
+kind = "setting"
+menu = "engineer"
+label = { en = "Switch-on difference of the difference control", fr = "Écart d'enclenchement de la régulation différentielle", de = "Einschaltdifferenz Differenztemperaturregelung", nl = "Inschakelverschil verschilregeling", pl = "Różnica załączenia regulacji różnicowej", it = "Differenza di avvio della regolazione differenziale" }
+status = "hypothesis"
+hypothesis = "h690"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "DTRDiffSetpoint"
+kind = "setting"
+menu = "engineer"
+label = { en = "Setpoint of the difference T3 - T2", fr = "Consigne de l'écart T3 - T2", de = "Sollwert Temperaturdifferenz T3 - T2", nl = "Gewenst temperatuurverschil T3 - T2", pl = "Wartość zadana różnicy T3 - T2", it = "Setpoint della differenza T3 - T2" }
+status = "hypothesis"
+hypothesis = "h691"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "DTRSwitchOffDiff"
+kind = "setting"
+menu = "engineer"
+label = { en = "Switch-off difference of the difference control", fr = "Écart d'arrêt de la régulation différentielle", de = "Ausschaltdifferenz Differenztemperaturregelung", nl = "Uitschakelverschil verschilregeling", pl = "Różnica wyłączenia regulacji różnicowej", it = "Differenza di arresto della regolazione differenziale" }
+status = "hypothesis"
+hypothesis = "h692"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SolarSurplusTemp"
+kind = "setting"
+menu = "engineer"
+label = { en = "Solar surplus temperature", fr = "Température de surplus solaire", de = "Temperatur Solarüberschuss", nl = "Temperatuur zonneoverschot", pl = "Temperatura nadwyżki solarnej", it = "Temperatura di eccedenza solare" }
+status = "hypothesis"
+hypothesis = "h693"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "RecoolingFunction"
+kind = "setting"
+menu = "engineer"
+label = { en = "Re-cooling function", fr = "Fonction de refroidissement", de = "Rückkühlfunktion", nl = "Terugkoelfunctie", pl = "Funkcja schładzania", it = "Funzione di raffreddamento" }
+status = "hypothesis"
+hypothesis = "h694"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SolarPriorityHeating"
+kind = "setting"
+menu = "engineer"
+label = { en = "Solar priority over heating, 0 = off", fr = "Priorité solaire sur le chauffage, 0 = arrêt", de = "Solarvorrang Heizung, 0 = aus", nl = "Zonnevoorrang verwarming, 0 = uit", pl = "Priorytet solarny nad ogrzewaniem, 0 = wył.", it = "Priorità solare sul riscaldamento, 0 = spento" }
+status = "hypothesis"
+hypothesis = "h695"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SolarPriorityDHW"
+kind = "setting"
+menu = "engineer"
+label = { en = "Solar priority over hot water, 0 = off", fr = "Priorité solaire sur l'eau chaude, 0 = arrêt", de = "Solarvorrang Warmwasser, 0 = aus", nl = "Zonnevoorrang warm water, 0 = uit", pl = "Priorytet solarny nad CWU, 0 = wył.", it = "Priorità solare sull'acqua calda, 0 = spento" }
+status = "hypothesis"
+hypothesis = "h696"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "MinSeparatorTemp"
+kind = "setting"
+menu = "expert"
+label = { en = "Minimum separator temperature", fr = "Température minimale de la bouteille", de = "Minimale Weichentemperatur", nl = "Minimumtemperatuur evenwichtsfles", pl = "Minimalna temperatura sprzęgła", it = "Temperatura minima del separatore" }
+status = "hypothesis"
+hypothesis = "h697"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "MaxSeparatorTemp"
+kind = "setting"
+menu = "expert"
+label = { en = "Maximum separator temperature", fr = "Température maximale de la bouteille", de = "Maximale Weichentemperatur", nl = "Maximumtemperatuur evenwichtsfles", pl = "Maksymalna temperatura sprzęgła", it = "Temperatura massima del separatore" }
+status = "hypothesis"
+hypothesis = "h698"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "SeparatorBoost"
+kind = "setting"
+menu = "expert"
+label = { en = "Separator boost", fr = "Surélévation de la bouteille", de = "Überhöhung Weiche", nl = "Verhoging evenwichtsfles", pl = "Podwyższenie temperatury sprzęgła", it = "Incremento del separatore" }
+status = "hypothesis"
+hypothesis = "h699"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "BurnerModulationB10"
+kind = "setting"
+menu = "expert"
+label = { en = "Burner modulation on B10", fr = "Modulation du brûleur sur B10", de = "Brennermodulation nach B10", nl = "Brandermodulatie op B10", pl = "Modulacja palnika według B10", it = "Modulazione del bruciatore su B10" }
+status = "hypothesis"
+hypothesis = "h700"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "ShutdownDiff"
+kind = "setting"
+menu = "expert"
+label = { en = "Shutdown difference", fr = "Écart d'arrêt", de = "Abschaltdifferenz", nl = "Uitschakelverschil", pl = "Różnica wyłączenia", it = "Differenza di spegnimento" }
+status = "hypothesis"
+hypothesis = "h701"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "StagnationCollectorTemp"
+kind = "setting"
+menu = "expert"
+label = { en = "Collector temperature for stagnation", fr = "Température du capteur pour la stagnation", de = "Kollektortemperatur für Stagnation", nl = "Collectortemperatuur voor stagnatie", pl = "Temperatura kolektora dla stagnacji", it = "Temperatura del collettore per stagnazione" }
+status = "hypothesis"
+hypothesis = "h702"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "MaxFlowSensorTemp"
+kind = "setting"
+menu = "expert"
+label = { en = "Maximum flow sensor temperature", fr = "Température maximale du débitmètre", de = "Maximale Temperatur Durchflusssensor", nl = "Maximumtemperatuur debietsensor", pl = "Maksymalna temperatura czujnika przepływu", it = "Temperatura massima del sensore di portata" }
+status = "hypothesis"
+hypothesis = "h703"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "MaxTankTempWASol"
+kind = "setting"
+menu = "expert"
+label = { en = "Maximum tank temperature, WA-Sol", fr = "Température maximale du ballon, WA-Sol", de = "Maximale Speichertemperatur, WA-Sol", nl = "Maximale boilertemperatuur, WA-Sol", pl = "Maksymalna temperatura zasobnika, WA-Sol", it = "Temperatura massima dell'accumulo, WA-Sol" }
+status = "hypothesis"
+hypothesis = "h704"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "MaxTankTempWESC"
+kind = "setting"
+menu = "expert"
+label = { en = "Maximum tank temperature, WES-C", fr = "Température maximale du ballon, WES-C", de = "Maximale Speichertemperatur, WES-C", nl = "Maximale boilertemperatuur, WES-C", pl = "Maksymalna temperatura zasobnika, WES-C", it = "Temperatura massima dell'accumulo, WES-C" }
+status = "hypothesis"
+hypothesis = "h705"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "MinSolarPumpPower"
+kind = "setting"
+menu = "expert"
+label = { en = "Minimum solar pump power", fr = "Puissance minimale de la pompe solaire", de = "Minimale Leistung Solarpumpe", nl = "Minimaal vermogen zonnepomp", pl = "Minimalna moc pompy solarnej", it = "Potenza minima della pompa solare" }
+status = "hypothesis"
+hypothesis = "h706"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "MaxSolarPumpPower"
+kind = "setting"
+menu = "expert"
+label = { en = "Maximum solar pump power", fr = "Puissance maximale de la pompe solaire", de = "Maximale Leistung Solarpumpe", nl = "Maximaal vermogen zonnepomp", pl = "Maksymalna moc pompy solarnej", it = "Potenza massima della pompa solare" }
+status = "hypothesis"
+hypothesis = "h707"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "FlowControlP"
+kind = "setting"
+menu = "expert"
+label = { en = "Flow control, P part", fr = "Régulation du débit, part P", de = "Durchflussregelung, P-Anteil", nl = "Debietregeling, P-aandeel", pl = "Regulacja przepływu, człon P", it = "Regolazione della portata, parte P" }
+status = "hypothesis"
+hypothesis = "h708"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "FlowControlI"
+kind = "setting"
+menu = "expert"
+label = { en = "Flow control, I part", fr = "Régulation du débit, part I", de = "Durchflussregelung, I-Anteil", nl = "Debietregeling, I-aandeel", pl = "Regulacja przepływu, człon I", it = "Regolazione della portata, parte I" }
+status = "hypothesis"
+hypothesis = "h709"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "DTRControlP"
+kind = "setting"
+menu = "expert"
+label = { en = "Difference control, P part", fr = "Régulation différentielle, part P", de = "Differenztemperaturregelung, P-Anteil", nl = "Verschilregeling, P-aandeel", pl = "Regulacja różnicowa, człon P", it = "Regolazione differenziale, parte P" }
+status = "hypothesis"
+hypothesis = "h710"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
+
+[[entry]]
+circuits = ["wcmsol"]
+message = "DTRControlI"
+kind = "setting"
+menu = "expert"
+label = { en = "Difference control, I part", fr = "Régulation différentielle, part I", de = "Differenztemperaturregelung, I-Anteil", nl = "Verschilregeling, I-aandeel", pl = "Regulacja różnicowa, człon I", it = "Regolazione differenziale, parte I" }
+status = "hypothesis"
+hypothesis = "h711"
+evidence = ["wcm-sol-window-simulated-2026-12-31", "wcm-sol-identification"]
 
 [[entry]]
 circuits = ["ka"]
