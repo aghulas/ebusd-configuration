@@ -1456,6 +1456,9 @@ model HcObAutomatOutputs {
   @values(_onoff)
   PumpAlarm: BI6;
 
+  // ends the first byte: without the last bit ebusd reads the next field from it again
+  Ukn1: BI7;
+
   /** anti-siphon valve */
   @values(_onoff)
   AntiSiphonValve: BI1;
