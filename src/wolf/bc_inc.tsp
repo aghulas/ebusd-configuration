@@ -78,10 +78,10 @@ namespace Bc_inc {
   /** fan set speed, actual speed in 1/s (info value i23) and PWM drive */
   model FanOperation is Wolf.FanOperation;
 
-  /** input bits: air pressure switch, flame */
+  /** input bits: air pressure switch, H1, H2, flame */
   model Inputs is Wolf.Inputs;
 
-  /** output bits: gas valves, ignition, MFA1 */
+  /** output bits: gas valves, ignition, MFA1, MFA2, pump */
   model Outputs is Wolf.Outputs;
 
   // --- Heating-specialist parameters (P12 to P70), EEPROM 0x1b to 0x51, read only ---

@@ -794,7 +794,7 @@ maximum pump rating (parameter P43): potenza massima pompa (parametro P43)
 "the whole byte of the setting, its other bits as they were": "byte intero dell'impostazione, altri bit invariati"
 "area and address of the check byte": "area e indirizzo del byte di controllo"
 "check byte of the block with the new byte": "byte di controllo del blocco con il nuovo byte"
-"output bits: gas valves, ignition, MFA1": "bit di uscita: valvole gas, accensione, MFA1"
+"output bits: gas valves, ignition, MFA1, MFA2, pump": "bit di uscita: valvole gas, accensione, MFA1, MFA2, pompa"
 never seen to change, set on a running and on an idle burner: mai visto cambiare, attivo con bruciatore in funzione e a riposo
 "air pressure switch: closed while the fan runs at pre-purge or post-purge speed, open at the low firing speed and at rest": "pressostato aria: chiuso mentre il ventilatore gira alla velocità di preventilazione o postventilazione, aperto alla bassa velocità di fiamma e a riposo"
 "flame: on from the ignition to the first step of the stop": "fiamma: acceso dall'accensione al primo passo dell'arresto"
@@ -803,12 +803,12 @@ never seen to change, set on a running and on an idle burner: mai visto cambiare
 "gas valve group, bit 2: on from the ignition to the first step of the stop, with bits 0 and 3": "gruppo valvole gas, bit 2: acceso dall'accensione al primo passo dell'arresto, con i bit 0 e 3"
 "gas valve group, bit 3: on from the ignition to the first step of the stop, with bits 0 and 2": "gruppo valvole gas, bit 3: acceso dall'accensione al primo passo dell'arresto, con i bit 0 e 2"
 "multi-function output MFA1: on from the start of a burner cycle to the end of its post-purge": "uscita multifunzione MFA1: accesa dall'inizio di un ciclo del bruciatore alla fine della sua postventilazione"
-on from the start of a burner cycle to about a minute after its post-purge, with bit 6: acceso dall'inizio di un ciclo del bruciatore fino a circa un minuto dopo la sua postventilazione, con il bit 6
-on from the start of a burner cycle to about a minute after its post-purge, with bit 5: acceso dall'inizio di un ciclo del bruciatore fino a circa un minuto dopo la sua postventilazione, con il bit 5
+"multi-function output MFA2: on from the start of a burner cycle to about a minute after its post-purge as a feed pump (P14)": "uscita multifunzione MFA2: attiva dall'inizio di un ciclo del bruciatore fino a circa un minuto dopo la post-ventilazione, come pompa di alimentazione (P14)"
+"pump of the boiler: on from the start of a burner cycle to about a minute after its post-purge": "pompa della caldaia: attiva dall'inizio di un ciclo del bruciatore fino a circa un minuto dopo la post-ventilazione"
 on while the boiler is in standby and through every burner cycle, off in deep idle: acceso mentre la caldaia è in standby e durante ogni ciclo del bruciatore, spento in riposo profondo
-"input bits: air pressure switch, flame": "bit di ingresso: pressostato aria, fiamma"
-set from the start of a burner cycle to the end of its post-purge, one reading after MFA1 at the start, with it at the stop: attivo dall'inizio di un ciclo del bruciatore alla fine della sua postventilazione, una lettura dopo MFA1 all'avvio, insieme ad essa all'arresto
-set at rest, clear during a burner cycle; bits 4 and 5 were both clear for one reading at each change: attivo a riposo, non attivo durante un ciclo del bruciatore; i bit 4 e 5 erano entrambi non attivi per una lettura a ogni cambio
+"input bits: air pressure switch, H1, H2, flame": "bit di ingresso: pressostato aria, H1, H2, fiamma"
+"input H1; with a flue gas damper its feedback \"open\", on through a burner cycle and its post-purge": "ingresso H1; con una serranda fumi il suo segnale «aperta», attivo durante un ciclo del bruciatore e la sua post-ventilazione"
+"input H2; with a flue gas damper its feedback \"closed\", on at rest": "ingresso H2; con una serranda fumi il suo segnale «chiusa», attivo a riposo"
 clear around the start and the stop of a burner cycle, toggling in the pre-purge; set while firing and at rest: non attivo intorno all'avvio e all'arresto di un ciclo del bruciatore, alternato durante la preventilazione; attivo in fiamma e a riposo
 storage tank temperature, top (sensor TSO; on hydraulic variant 54 the WES energy store): temperatura del bollitore, in alto (sonda TSO; sulla variante idraulica 54 l'accumulo di energia WES)
 storage tank temperature, bottom (sensor TSU; on hydraulic variant 54 the WES energy store): temperatura del bollitore, in basso (sonda TSU; sulla variante idraulica 54 l'accumulo di energia WES)

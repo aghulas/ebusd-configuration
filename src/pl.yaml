@@ -794,7 +794,7 @@ maximum pump rating (parameter P43): maksymalna moc pompy (parametr P43)
 "the whole byte of the setting, its other bits as they were": "cały bajt ustawienia, pozostałe bity bez zmian"
 "area and address of the check byte": "obszar i adres bajtu kontrolnego"
 "check byte of the block with the new byte": "bajt kontrolny bloku z nowym bajtem"
-"output bits: gas valves, ignition, MFA1": "bity wyjść: zawory gazowe, zapłon, MFA1"
+"output bits: gas valves, ignition, MFA1, MFA2, pump": "bity wyjściowe: zawory gazowe, zapłon, MFA1, MFA2, pompa"
 never seen to change, set on a running and on an idle burner: nigdy nie widziano zmiany, ustawiony przy pracującym i przy bezczynnym palniku
 "air pressure switch: closed while the fan runs at pre-purge or post-purge speed, open at the low firing speed and at rest": "presostat powietrza: zamknięty, gdy wentylator pracuje z prędkością przewietrzania wstępnego lub końcowego, otwarty przy niskiej prędkości palnika i w spoczynku"
 "flame: on from the ignition to the first step of the stop": "płomień: zał. od zapłonu do pierwszego kroku zatrzymania"
@@ -803,12 +803,12 @@ never seen to change, set on a running and on an idle burner: nigdy nie widziano
 "gas valve group, bit 2: on from the ignition to the first step of the stop, with bits 0 and 3": "grupa zaworów gazowych, bit 2: zał. od zapłonu do pierwszego kroku zatrzymania, razem z bitami 0 i 3"
 "gas valve group, bit 3: on from the ignition to the first step of the stop, with bits 0 and 2": "grupa zaworów gazowych, bit 3: zał. od zapłonu do pierwszego kroku zatrzymania, razem z bitami 0 i 2"
 "multi-function output MFA1: on from the start of a burner cycle to the end of its post-purge": "wyjście wielofunkcyjne MFA1: zał. od początku cyklu palnika do końca przewietrzania końcowego"
-on from the start of a burner cycle to about a minute after its post-purge, with bit 6: zał. od początku cyklu palnika do około minuty po przewietrzaniu końcowym, razem z bitem 6
-on from the start of a burner cycle to about a minute after its post-purge, with bit 5: zał. od początku cyklu palnika do około minuty po przewietrzaniu końcowym, razem z bitem 5
+"multi-function output MFA2: on from the start of a burner cycle to about a minute after its post-purge as a feed pump (P14)": "wyjście wielofunkcyjne MFA2: włączone od początku cyklu palnika do około minuty po przewietrzaniu końcowym, jako pompa zasilająca (P14)"
+"pump of the boiler: on from the start of a burner cycle to about a minute after its post-purge": "pompa kotła: włączona od początku cyklu palnika do około minuty po przewietrzaniu końcowym"
 on while the boiler is in standby and through every burner cycle, off in deep idle: zał., gdy kocioł jest w czuwaniu i przez cały cykl palnika, wył. w głębokim spoczynku
-"input bits: air pressure switch, flame": "bity wejść: presostat powietrza, płomień"
-set from the start of a burner cycle to the end of its post-purge, one reading after MFA1 at the start, with it at the stop: ustawiony od początku cyklu palnika do końca przewietrzania końcowego, jeden odczyt po MFA1 na starcie, razem z nim przy zatrzymaniu
-set at rest, clear during a burner cycle; bits 4 and 5 were both clear for one reading at each change: ustawiony w spoczynku, wyzerowany podczas cyklu palnika; bity 4 i 5 były oba wyzerowane przez jeden odczyt przy każdej zmianie
+"input bits: air pressure switch, H1, H2, flame": "bity wejściowe: presostat powietrza, H1, H2, płomień"
+"input H1; with a flue gas damper its feedback \"open\", on through a burner cycle and its post-purge": "wejście H1; przy klapie spalin jej sygnał zwrotny „otwarta”, włączone podczas cyklu palnika i jego przewietrzania końcowego"
+"input H2; with a flue gas damper its feedback \"closed\", on at rest": "wejście H2; przy klapie spalin jej sygnał zwrotny „zamknięta”, włączone w spoczynku"
 clear around the start and the stop of a burner cycle, toggling in the pre-purge; set while firing and at rest: wyzerowany wokół startu i zatrzymania cyklu palnika, przełącza się podczas przewietrzania wstępnego; ustawiony podczas spalania i w spoczynku
 storage tank temperature, top (sensor TSO; on hydraulic variant 54 the WES energy store): temperatura zasobnika, góra (czujnik TSO; w wariancie hydraulicznym 54 magazyn energii WES)
 storage tank temperature, bottom (sensor TSU; on hydraulic variant 54 the WES energy store): temperatura zasobnika, dół (czujnik TSU; w wariancie hydraulicznym 54 magazyn energii WES)

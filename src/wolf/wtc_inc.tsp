@@ -1444,11 +1444,15 @@ model Inputs {
   /** never seen to change, set on a running and on an idle burner */
   Ukn3: BI3;
 
-  /** set from the start of a burner cycle to the end of its post-purge, one reading after MFA1 at the start, with it at the stop */
-  Ukn4: BI4;
+  // Bits 4 and 5: both clear for one reading at each change. H1 and H2 by the vendor's symbols; they swapped on two
+  // boilers with a damper (P13 = 9) at every start and stop read.
+  /** input H1; with a flue gas damper its feedback "open", on through a burner cycle and its post-purge */
+  @values(_onoff)
+  InputH1: BI4;
 
-  /** set at rest, clear during a burner cycle; bits 4 and 5 were both clear for one reading at each change */
-  Ukn5: BI5;
+  /** input H2; with a flue gas damper its feedback "closed", on at rest */
+  @values(_onoff)
+  InputH2: BI5;
 
   /** flame: on from the ignition to the first step of the stop */
   @values(_onoff)
@@ -1487,11 +1491,14 @@ model Outputs {
   @values(_onoff)
   MFA1: BI4;
 
-  /** on from the start of a burner cycle to about a minute after its post-purge, with bit 6 */
-  Ukn5: BI5;
+  // Bits 5 and 6 were only seen to change together; the vendor's symbols say which is which.
+  /** multi-function output MFA2: on from the start of a burner cycle to about a minute after its post-purge as a feed pump (P14) */
+  @values(_onoff)
+  MFA2: BI5;
 
-  /** on from the start of a burner cycle to about a minute after its post-purge, with bit 5 */
-  Ukn6: BI6;
+  /** pump of the boiler: on from the start of a burner cycle to about a minute after its post-purge */
+  @values(_onoff)
+  Pump: BI6;
 
   /** on while the boiler is in standby and through every burner cycle, off in deep idle */
   Ukn7: BI7;

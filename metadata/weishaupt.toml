@@ -1223,15 +1223,20 @@ fanpwm = { label = { en = "Fan PWM drive", fr = "Commande PWM du ventilateur", d
 
 # Input and output bits of the WTC-GB (3.2.1): a bit whose meaning is not established keeps
 # its neutral name in the CSV and is not shown (evidence automat-statistics-inventory).
+# 5.0.0: H1, H2, MFA2 and the pump, hidden as ukn4, ukn5 (inputs) and ukn5, ukn6 (outputs) up to 4.13.1
 [fields.inputs]
 include = "memory"
 "ukn\\d" = { skip = true }
+inputh1 = { label = { en = "Input H1", fr = "Entrée H1", de = "Eingang H1", nl = "Ingang H1", pl = "Wejście H1", it = "Ingresso H1" }, renamed_from = "ukn4" }
+inputh2 = { label = { en = "Input H2", fr = "Entrée H2", de = "Eingang H2", nl = "Ingang H2", pl = "Wejście H2", it = "Ingresso H2" }, renamed_from = "ukn5" }
 airpressureswitch = { label = { en = "Air pressure switch", fr = "Pressostat d'air", de = "Luftdruckwächter", nl = "Luchtdrukschakelaar", pl = "Presostat powietrza", it = "Pressostato aria" } }
 flame = { label = { en = "Flame input", fr = "Entrée flamme", de = "Eingang Flamme", nl = "Ingang vlam", pl = "Wejście płomienia", it = "Ingresso fiamma" } }
 
 [fields.outputs]
 include = "memory"
 "ukn\\d" = { skip = true }
+mfa2 = { label = { en = "Output MFA2", fr = "Sortie MFA2", de = "Ausgang MFA2", nl = "Uitgang MFA2", pl = "Wyjście MFA2", it = "Uscita MFA2" }, renamed_from = "ukn5" }
+pump = { label = { en = "Pump", fr = "Circulateur", de = "Pumpe", nl = "Pomp", pl = "Pompa", it = "Pompa" }, renamed_from = "ukn6" }
 gasvalvesbit0 = { label = { en = "Gas valves, bit 0", fr = "Vannes gaz, bit 0", de = "Gasventile, Bit 0", nl = "Gasventielen, bit 0", pl = "Zawory gazowe, bit 0", it = "Valvole gas, bit 0" } }
 gasvalvesbit2 = { label = { en = "Gas valves, bit 2", fr = "Vannes gaz, bit 2", de = "Gasventile, Bit 2", nl = "Gasventielen, bit 2", pl = "Zawory gazowe, bit 2", it = "Valvole gas, bit 2" } }
 gasvalvesbit3 = { label = { en = "Gas valves, bit 3", fr = "Vannes gaz, bit 3", de = "Gasventile, Bit 3", nl = "Gasventielen, bit 3", pl = "Zawory gazowe, bit 3", it = "Valvole gas, bit 3" } }

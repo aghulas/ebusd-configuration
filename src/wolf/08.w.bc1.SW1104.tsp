@@ -142,7 +142,7 @@ namespace bc1 {
   )
   model FanOperation is Wolf.FanOperation;
 
-  /** input bits: air pressure switch, flame */
+  /** input bits: air pressure switch, H1, H2, flame */
   @Ebus.example(
     "firstbyte 0, ukn0 1, airpressureswitch off, ukn2 1, ukn3 1, ukn4 1, ukn5 0, flame on, ukn7 1",
     "50 00 7b 01 27",
@@ -150,7 +150,7 @@ namespace bc1 {
   )
   model Inputs is Wolf.Inputs;
 
-  /** output bits: gas valves, ignition, MFA1 */
+  /** output bits: gas valves, ignition, MFA1, MFA2, pump */
   @Ebus.example(
     "firstbyte 0, gasvalvesbit0 on, ignition off, gasvalvesbit2 on, gasvalvesbit3 on, mfa1 on, ukn5 1, ukn6 1, ukn7 1",
     "50 00 77 01 2b",
