@@ -3675,7 +3675,14 @@ model GasAStatus {
 
   Ukn3_3: BI2;
   Ukn3_4: BI3;
-  Ukn3_5: BI4;
+
+  // Bit 10. Over the raw broadcasts on record of boilers 12.00 and 03.15 it is set at 4 degrees outside and below
+  // and clear at 5 and above; on a boiler whose P23 is known to be 5 that is the limit, and on one with P23 = 1 it is
+  // clear at 3. The manual of the vendor's eBUS / Modbus gateway names the same bit frost protection (83272304 p. 45).
+  // Evidence: gas-a-status-bits, wtc15a-sw1200-raw-states-2026-12-29.
+  /** frost protection of the installation active: the outside temperature is below the limit P23 */
+  @values(_onoff)
+  FrostProtection: BI4;
 
   // Bit 20. Never set on a single boiler: none of the 357 broadcasts of the WTC 45-A, none of the
   // 11 received from three automats 03.15 (and the 4 one owner reconstructed), burner firing
@@ -3700,7 +3707,12 @@ model GasAStatus {
   @values(_onoff)
   BurnerHeating: BI6;
 
-  Ukn3_8: BI7;
+  // Bit 80. On with the hot-water command of the changeover valve (RAM 0x28 bit 08) in every pass of two logs but those at a
+  // change, a few minutes longer than the burner. The gateway manual gives bits 40 and 80 as the mode: 01 heating, 10 hot
+  // water, 11 hot water with the pump in parallel (83272304 p. 45). Evidence: gas-a-status-bits.
+  /** the boiler is in hot-water operation, with the burner on or off */
+  @values(_onoff)
+  DHWOperation: BI7;
 
   /** burner load */
   Load: percent0;

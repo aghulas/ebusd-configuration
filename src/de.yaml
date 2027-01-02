@@ -4644,6 +4644,8 @@ fault history slot 6: Fehlerspeicher, Speicherplatz 6
 status the gas boiler broadcasts every 30 s: Status, den der Gaskessel alle 30 s sendet
 "the burner is requested for heating: on from the start of a heating run, before the flame; off for hot water": "Brenner für die Heizung angefordert: an ab Beginn eines Heizbetriebs, vor der Flamme; aus bei Warmwasser"
 "a fault or warning is pending; the phase then holds its number": "ein Fehler oder eine Warnung steht an; die Phase enthält dann die Nummer"
+"frost protection of the installation active: the outside temperature is below the limit P23": "Frostschutz der Anlage aktiv: Außentemperatur unter dem Grenzwert P23"
+"the boiler is in hot-water operation, with the burner on or off": "Kessel im Warmwasserbetrieb, Brenner an oder aus"
 "domestic hot water setpoint in force; not available from a room unit that does not handle the hot water": "aktueller Warmwasser-Sollwert; nicht verfügbar von einer Fernbedienstation ohne Warmwasserbereitung"
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "Parameter der Fachmann-Ebene P31, P32, P41 und P42, EEPROM 0x17 bis 0x20"
 "heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24": "Parameter der Fachmann-Ebene P34, P11 und P43, EEPROM 0x19 bis 0x24"

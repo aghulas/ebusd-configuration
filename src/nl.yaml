@@ -785,6 +785,8 @@ fault history slot 6: foutgeheugen, plaats 6
 status the gas boiler broadcasts every 30 s: status die de gasketel elke 30 s uitzendt
 "the burner is requested for heating: on from the start of a heating run, before the flame; off for hot water": "brander gevraagd voor verwarming: aan vanaf het begin van een verwarmingsperiode, vóór de vlam; uit bij warm water"
 "a fault or warning is pending; the phase then holds its number": "een fout of waarschuwing is actief; de fase bevat dan het nummer"
+"frost protection of the installation active: the outside temperature is below the limit P23": "vorstbeveiliging van de installatie actief: buitentemperatuur onder de grens P23"
+"the boiler is in hot-water operation, with the burner on or off": "ketel in warmwaterbedrijf, brander aan of uit"
 "domestic hot water setpoint in force; not available from a room unit that does not handle the hot water": "geldende gewenste warmwatertemperatuur; niet beschikbaar bij een afstandsbedieningseenheid die het warm water niet regelt"
 "heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20": "parameters van het vakmanmenu P31, P32, P41 en P42, EEPROM 0x17 tot 0x20"
 "heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24": "parameters van het vakmanmenu P34, P11 en P43, EEPROM 0x19 tot 0x24"

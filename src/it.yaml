@@ -777,6 +777,8 @@ fault history slot 6: memoria guasti, posizione 6
 status the gas boiler broadcasts every 30 s: stato che la caldaia a gas trasmette in broadcast ogni 30 s
 "the burner is requested for heating: on from the start of a heating run, before the flame; off for hot water": "bruciatore richiesto per il riscaldamento: acceso dall'inizio di un periodo di riscaldamento, prima della fiamma; spento per l'acqua calda"
 "a fault or warning is pending; the phase then holds its number": "un guasto o un avviso è presente; la fase ne contiene allora il numero"
+"frost protection of the installation active: the outside temperature is below the limit P23": "protezione antigelo dell'impianto attiva: temperatura esterna sotto il limite P23"
+"the boiler is in hot-water operation, with the burner on or off": "caldaia in funzionamento ACS, bruciatore acceso o spento"
 "domestic hot water setpoint in force; not available from a room unit that does not handle the hot water": "setpoint dell'acqua calda in vigore; non disponibile da un'unità ambiente che non gestisce l'acqua calda"
 heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20: parametri del tecnico P31, P32, P41 e P42, EEPROM da 0x17 a 0x20
 heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24: parametri del tecnico P34, P11 e P43, EEPROM da 0x19 a 0x24

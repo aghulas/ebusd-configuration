@@ -777,6 +777,8 @@ fault history slot 6: pamięć błędów, pozycja 6
 status the gas boiler broadcasts every 30 s: stan rozgłaszany przez kocioł gazowy co 30 s
 "the burner is requested for heating: on from the start of a heating run, before the flame; off for hot water": "palnik żądany na potrzeby ogrzewania: zał. od początku grzania, przed płomieniem; wył. przy ciepłej wodzie"
 "a fault or warning is pending; the phase then holds its number": "usterka lub ostrzeżenie jest aktywne; faza zawiera wtedy jego numer"
+"frost protection of the installation active: the outside temperature is below the limit P23": "ochrona instalacji przed zamarzaniem aktywna: temperatura zewnętrzna poniżej progu P23"
+"the boiler is in hot-water operation, with the burner on or off": "kocioł w trybie CWU, palnik włączony lub wyłączony"
 "domestic hot water setpoint in force; not available from a room unit that does not handle the hot water": "aktualna wartość zadana ciepłej wody; niedostępna z modułu pokojowego, który nie steruje ciepłą wodą"
 heating-specialist parameters P31, P32, P41 and P42, EEPROM 0x17 to 0x20: parametry serwisowe P31, P32, P41 i P42, EEPROM od 0x17 do 0x20
 heating-specialist parameters P34, P11 and P43, EEPROM 0x19 to 0x24: parametry serwisowe P34, P11 i P43, EEPROM od 0x19 do 0x24

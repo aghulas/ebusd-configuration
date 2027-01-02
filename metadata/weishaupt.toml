@@ -1493,6 +1493,8 @@ gasvalve1 = { label = { en = "Gas valve 1", fr = "Vanne gaz 1", de = "Gasventil 
 gasvalve2 = { label = { en = "Gas valve 2", fr = "Vanne gaz 2", de = "Gasventil 2", nl = "Gasventiel 2", pl = "Zawór gazowy 2", it = "Valvola gas 2" } }
 pump = { label = { en = "Pump", fr = "Circulateur", de = "Pumpe", nl = "Pomp", pl = "Pompa", it = "Pompa" } }
 burnerheating = { label = { en = "Burner requested for heating", fr = "Brûleur demandé pour le chauffage", de = "Brenner für Heizung angefordert", nl = "Brander gevraagd voor verwarming", pl = "Palnik żądany do ogrzewania", it = "Bruciatore richiesto per il riscaldamento" }, renamed_from = "burnerrunning" }
+frostprotection = { label = { en = "Frost protection active", fr = "Protection hors-gel active", de = "Frostschutz aktiv", nl = "Vorstbeveiliging actief", pl = "Ochrona przed zamarzaniem aktywna", it = "Protezione antigelo attiva" }, renamed_from = "ukn3_5" }
+dhwoperation = { label = { en = "Hot-water operation", fr = "Mode eau chaude", de = "Warmwasserbetrieb", nl = "Warmwaterbedrijf", pl = "Praca na CWU", it = "Funzionamento ACS" }, renamed_from = "ukn3_8" }
 error = { label = { en = "Fault", fr = "Défaut", de = "Fehler", nl = "Fout", pl = "Usterka", it = "Guasto" }, renamed_from = "ukn2_8" }
 load = { label = { en = "Burner load", fr = "Puissance du brûleur", de = "Brennerleistung", nl = "Brandervermogen", pl = "Moc palnika", it = "Potenza bruciatore" }, kind = "live" }
 supplytemp = { label = { en = "Flow temperature", fr = "Température de départ", de = "Vorlauftemperatur", nl = "Vertrektemperatuur", pl = "Temperatura zasilania", it = "Temperatura di mandata" }, kind = "live" }
