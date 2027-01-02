@@ -3061,8 +3061,8 @@ step = 1
 range_source = "vendor-tool-simulator-2026-12-22, the checks of the vendor tool before a write"
 stored = { address = 0x1d, bits = 4 }
 
-# The sixteen other settings of a WTC-GB that share the telegram of P32. P18, P20, P48 and P70 were written on a
-# boiler and put back; the twelve others not yet (proof family, open not-tried). The limits that depend on other settings (P30 + P32 <= P31, P31 + P32 <= 85, P18 <= P31, P44 <= A33 <= P45) are
+# The sixteen other settings of a WTC-GB that share the telegram of P32. Twelve were written on a boiler and put
+# back; P30, P31, P40 and P43 not yet (proof family, open not-tried). The limits that depend on other settings (P30 + P32 <= P31, P31 + P32 <= 85, P18 <= P31, P44 <= A33 <= P45) are
 # computed by the bridge from the block it reads. "Off" of P42 and P70 is not offered: its stored value was not seen.
 [[entry]]
 circuits = ["bc1", "bc2"]
@@ -3173,14 +3173,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: minimum pump rating, heating (P44)", fr = "Réglage : puissance minimale circulateur, chauffage (P44)", de = "Einstellung: minimale Pumpenleistung Heizbetrieb (P44)", nl = "Instelling: minimaal pompvermogen verwarming (P44)", pl = "Ustawienie: minimalna moc pompy, ogrzewanie (P44)", it = "Impostazione: potenza minima pompa, riscaldamento (P44)" }
 fields = "gb_pumploadmin"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 20
 max = 100
 step = 1
@@ -3194,14 +3193,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: maximum pump rating, heating (P45)", fr = "Réglage : puissance maximale circulateur, chauffage (P45)", de = "Einstellung: maximale Pumpenleistung Heizbetrieb (P45)", nl = "Instelling: maximaal pompvermogen verwarming (P45)", pl = "Ustawienie: maksymalna moc pompy, ogrzewanie (P45)", it = "Impostazione: potenza massima pompa, riscaldamento (P45)" }
 fields = "gb_pumploadmax"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 20
 max = 100
 step = 1
@@ -3215,14 +3213,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: pump control interval (P49)", fr = "Réglage : pas de régulation du circulateur (P49)", de = "Einstellung: Regelintervall Pumpe (P49)", nl = "Instelling: regelinterval pomp (P49)", pl = "Ustawienie: interwał regulacji pompy (P49)", it = "Impostazione: intervallo regolazione pompa (P49)" }
 fields = "gb_pumpcontrolinterval"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 stored = { address = 0x33, bits = 5 }
 
 [[entry]]
@@ -3269,14 +3266,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: pump run-on, heating (P41)", fr = "Réglage : post-fonctionnement circulateur, chauffage (P41)", de = "Einstellung: Pumpennachlaufzeit Heizbetrieb (P41)", nl = "Instelling: pompnalooptijd verwarming (P41)", pl = "Ustawienie: wybieg pompy, ogrzewanie (P41)", it = "Impostazione: postcircolazione pompa, riscaldamento (P41)" }
 fields = "gb_pumprunonheating"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 1
 max = 60
 step = 1
@@ -3290,14 +3286,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: hot-water switching difference (P51)", fr = "Réglage : différentiel ECS (P51)", de = "Einstellung: Schaltdifferenz Warmwasser (P51)", nl = "Instelling: schakeldifferentieel warm water (P51)", pl = "Ustawienie: histereza CWU (P51)", it = "Impostazione: differenziale di commutazione ACS (P51)" }
 fields = "gb_dhwswitchdiff"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 stored = { address = 0x3b, shift = 4, bits = 4 }
 
 [[entry]]
@@ -3307,14 +3302,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: hot-water excess (P50)", fr = "Réglage : surélévation ECS (P50)", de = "Einstellung: Vorlaufüberhöhung bei Warmwasserladung (P50)", nl = "Instelling: temperatuurverhoging vertrek bij warmwaterlading (P50)", pl = "Ustawienie: podwyższenie zasilania przy ładowaniu CWU (P50)", it = "Impostazione: sovratemperatura acqua calda sanitaria (P50)" }
 fields = "gb_dhwboosttemp"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 10
 max = 30
 step = 1
@@ -3328,14 +3322,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: pump rating, hot water (P46)", fr = "Réglage : puissance circulateur, ECS (P46)", de = "Einstellung: Pumpenleistung Warmwasserbetrieb (P46)", nl = "Instelling: pompvermogen warm water (P46)", pl = "Ustawienie: moc pompy, CWU (P46)", it = "Impostazione: potenza pompa, acqua calda sanitaria (P46)" }
 fields = "gb_pumploaddhw"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 20
 max = 100
 step = 1
@@ -3349,14 +3342,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: pump run-on, hot water (P42)", fr = "Réglage : post-fonctionnement circulateur, ECS (P42)", de = "Einstellung: Pumpennachlaufzeit Warmwasser (P42)", nl = "Instelling: pompnalooptijd warm water (P42)", pl = "Ustawienie: wybieg pompy, CWU (P42)", it = "Impostazione: postcircolazione pompa, acqua calda sanitaria (P42)" }
 fields = "gb_pumprunondhw"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
+evidence = ["bc-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 1
 max = 10
 step = 1
