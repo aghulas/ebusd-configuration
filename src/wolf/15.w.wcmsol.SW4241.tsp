@@ -226,6 +226,9 @@ namespace wcmsol {
     @values(_onoff)
     OvertempHeating: BI2;
 
+    // ends the first byte: without the last bit ebusd reads the next two fields from it again
+    Ukn1: BI7;
+
     /** solar surplus for hot water */
     @values(_onoff)
     SurplusDHW: BI1;

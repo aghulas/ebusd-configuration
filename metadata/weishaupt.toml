@@ -1471,6 +1471,7 @@ serviceinterval = { label = { en = "Service interval (P70)", fr = "Intervalle d'
 # Status broadcast of the system manager (ka/Status, from 3.0.0): the four fields renamed from
 # KaStatus, their names and labels accepted by the owner on 2026-12-15 (evidence/terms.md).
 [fields.wcmsol_surplus]
+"ukn\\d" = { skip = true }
 surplusheating = { label = { en = "Solar surplus for heating", fr = "Surplus solaire pour le chauffage", de = "Solarüberschuss Heizung", nl = "Zonneoverschot verwarming", pl = "Nadwyżka solarna dla ogrzewania", it = "Eccedenza solare per il riscaldamento" } }
 overtempheating = { label = { en = "Overtemperature heating", fr = "Surchauffe chauffage", de = "Übertemperatur Heizung", nl = "Overtemperatuur verwarming", pl = "Nadmierna temperatura ogrzewania", it = "Sovratemperatura riscaldamento" } }
 surplusdhw = { label = { en = "Solar surplus for hot water", fr = "Surplus solaire pour l'eau chaude", de = "Solarüberschuss Warmwasser", nl = "Zonneoverschot warm water", pl = "Nadwyżka solarna dla CWU", it = "Eccedenza solare per l'acqua calda" } }
