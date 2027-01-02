@@ -2028,6 +2028,137 @@ model PumpControlMode {
   CheckByte: UCH;
 }
 
+/** burner short-cycle lock (parameter P34): 0 where the panel shows --- */
+@wcrc(0x02, 0x1e)
+model BurnerBlockingTime {
+  /** burner short-cycle lock (parameter P34): 0 where the panel shows --- */
+  @unit("min")
+  value?: UCH;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** function of the output MFA2 (parameter P14) */
+@wcrc(0x02, 0x48)
+model FunctionMFA2 {
+  /** function of the output MFA2 (parameter P14) */
+  @values(_boilerOutputFunction)
+  value?: BI4_4;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** function of the output VA1 (parameter P15) */
+@wcrc(0x02, 0x49)
+model FunctionVA1 {
+  /** function of the output VA1 (parameter P15) */
+  @values(_boilerOutputVA1Function)
+  value?: BI0_4;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** function of the input H1 (parameter P16) */
+@wcrc(0x02, 0x47)
+model FunctionH1 {
+  /** function of the input H1 (parameter P16) */
+  @values(_boilerInputH1Function)
+  value?: BI0_4;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/*
+ * P17 shares its byte with P16 and goes by the write line of FunctionH1, as P40 by that of P41.
+ */
+/** function of the input H2 (parameter P17) */
+@wcrc(0x02, 0x47, 0x02, 0x51)
+model FunctionH2 {
+  /** function of the input H2 (parameter P17) */
+  @values(_boilerInputH2Function)
+  value: BI4_4;
+
+  @maxLength(1)
+  ign1: IGN;
+}
+
+/*
+ * P13 shares its byte with P14 and goes by the write line of FunctionMFA2, as P40 by that of P41.
+ */
+/** function of the output MFA1 (parameter P13) */
+@wcrc(0x02, 0x48, 0x02, 0x51)
+model FunctionMFA1 {
+  /** function of the output MFA1 (parameter P13) */
+  @values(_boilerOutputFunction)
+  value: BI0_4;
+
+  @maxLength(1)
+  ign1: IGN;
+}
+
+/*
+ * P47 shares its byte with P43 and goes by the write line of PumpControlMode, as P40 by that of P41. The vendor tool
+ * reads three bits; the manual goes up to 12 K, and how more than 7 is stored is not known.
+ */
+/** control difference at the low-loss header or the plate heat exchanger (parameter P47) */
+@wcrc(0x02, 0x4b, 0x02, 0x51)
+model PumpControlDiff {
+  /** control difference at the low-loss header or the plate heat exchanger (parameter P47) */
+  @unit("K")
+  value: BI0_3;
+
+  @maxLength(1)
+  ign1: IGN;
+}
+
 /*
  * Manufacturer settings of the block EEPROM 0x02 to 0x17. The two requests are those the vendor
  * tool sends for its manufacturer tab, answered by both test boilers; the names and the raw values
@@ -2236,6 +2367,17 @@ enum _boilerOutputFunction {
   CirculationPumpByRoomUnit: 6,
   HeatingPumpByRoomUnit: 7,
   ContinuousVoltage: 8,
+}
+
+/** Functions of the output VA1 (P15) a WTC-GB takes: those of MFA2 but the continuous voltage, as this contact is free of voltage. */
+enum _boilerOutputVA1Function {
+  OperationSignal: 0,
+  FaultSignal: 1,
+  FeedPump: 2,
+  HeatingPump: 3,
+  DHWPump: 4,
+  CirculationPumpByRoomUnit: 6,
+  HeatingPumpByRoomUnit: 7,
 }
 
 /** Heating-specialist parameters that share a byte, EEPROM 0x30 to 0x3b. */

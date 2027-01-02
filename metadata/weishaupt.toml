@@ -1322,6 +1322,34 @@ value = { label = { en = "Pump run-on, hot water (P42)", fr = "Post-fonctionneme
 include = "memory"
 value = { label = { en = "Pump control mode (P43)", fr = "Mode de régulation du circulateur (P43)", de = "Art der Pumpenregelung (P43)", nl = "Soort pompregeling (P43)", pl = "Tryb regulacji pompy (P43)", it = "Modo di regolazione pompa (P43)" } }
 
+[fields.gb_burnerblockingtime]
+include = "memory"
+value = { label = { en = "Burner short-cycle lock (P34)", fr = "Blocage anti-court-cycle du brûleur (P34)", de = "Brennertaktsperre (P34)", nl = "Uitstel van de branderstart (P34)", pl = "Blokada taktowania palnika (P34)", it = "Blocco cicli brevi bruciatore (P34)" }, off = 0 }
+
+[fields.gb_functionmfa2]
+include = "memory"
+value = { label = { en = "Function of MFA2 (P14)", fr = "Fonction de MFA2 (P14)", de = "Funktion variabler Ausgang MFA2 (P14)", nl = "Functie variabele uitgang MFA2 (P14)", pl = "Funkcja MFA2 (P14)", it = "Funzione di MFA2 (P14)" } }
+
+[fields.gb_functionva1]
+include = "memory"
+value = { label = { en = "Function of VA1 (P15)", fr = "Fonction de VA1 (P15)", de = "Funktion variabler Ausgang VA1 (P15)", nl = "Functie variabele uitgang VA1 (P15)", pl = "Funkcja VA1 (P15)", it = "Funzione di VA1 (P15)" } }
+
+[fields.gb_pumpcontroldiff]
+include = "memory"
+value = { label = { en = "Pump control difference, header or plate heat exchanger (P47)", fr = "Écart de régulation du circulateur, bouteille ou échangeur (P47)", de = "Regeldifferenz Pumpe, Weiche oder Plattenwärmetauscher (P47)", nl = "Regelverschil pomp, open verdeler of platenwisselaar (P47)", pl = "Różnica regulacji pompy, sprzęgło lub wymiennik (P47)", it = "Differenza di regolazione pompa, separatore o scambiatore (P47)" } }
+
+[fields.gb_functionh1]
+include = "memory"
+value = { label = { en = "Function of H1 (P16)", fr = "Fonction de H1 (P16)", de = "Funktion Eingang H1 (P16)", nl = "Functie ingang H1 (P16)", pl = "Funkcja H1 (P16)", it = "Funzione di H1 (P16)" } }
+
+[fields.gb_functionh2]
+include = "memory"
+value = { label = { en = "Function of H2 (P17)", fr = "Fonction de H2 (P17)", de = "Funktion Eingang H2 (P17)", nl = "Functie ingang H2 (P17)", pl = "Funkcja H2 (P17)", it = "Funzione di H2 (P17)" } }
+
+[fields.gb_functionmfa1]
+include = "memory"
+value = { label = { en = "Function of MFA1 (P13)", fr = "Fonction de MFA1 (P13)", de = "Funktion variabler Ausgang MFA1 (P13)", nl = "Functie variabele uitgang MFA1 (P13)", pl = "Funkcja MFA1 (P13)", it = "Funzione di MFA1 (P13)" } }
+
 [fields.installerparameters8]
 include = "memory"
 pumpcontrolmode = { label = { en = "Pump control mode (P43)", fr = "Mode de régulation du circulateur (P43)", de = "Art der Pumpenregelung (P43)", nl = "Soort pompregeling (P43)", pl = "Tryb regulacji pompy (P43)", it = "Modo di regolazione pompa (P43)" } }
@@ -3367,6 +3395,133 @@ risk = "boiler"
 proof = "change-observed"
 open = ["regulation-follows"]
 stored = { address = 0x4b, shift = 6, bits = 2 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "BurnerBlockingTime"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: burner short-cycle lock (P34)", fr = "Réglage : blocage anti-court-cycle du brûleur (P34)", de = "Einstellung: Brennertaktsperre (P34)", nl = "Instelling: uitstel van de branderstart (P34)", pl = "Ustawienie: blokada taktowania palnika (P34)", it = "Impostazione: blocco cicli brevi bruciatore (P34)" }
+fields = "gb_burnerblockingtime"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24", "heating-run-readings-2026-12-25", "service-tool-pass-2026-11-29"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 0
+max = 15
+step = 1
+range_source = "parameter P34 of the manual 83251704 (pp. 46 to 49)"
+stored = { address = 0x1e }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "FunctionMFA2"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: function of MFA2 (P14)", fr = "Réglage : fonction de MFA2 (P14)", de = "Einstellung: Funktion variabler Ausgang MFA2 (P14)", nl = "Instelling: functie variabele uitgang MFA2 (P14)", pl = "Ustawienie: funkcja MFA2 (P14)", it = "Impostazione: funzione di MFA2 (P14)" }
+fields = "gb_functionmfa2"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+stored = { address = 0x48, shift = 4, bits = 4 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "FunctionVA1"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: function of VA1 (P15)", fr = "Réglage : fonction de VA1 (P15)", de = "Einstellung: Funktion variabler Ausgang VA1 (P15)", nl = "Instelling: functie variabele uitgang VA1 (P15)", pl = "Ustawienie: funkcja VA1 (P15)", it = "Impostazione: funzione di VA1 (P15)" }
+fields = "gb_functionva1"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+stored = { address = 0x49, bits = 4 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "PumpControlDiff"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: pump control difference, header or plate heat exchanger (P47)", fr = "Réglage : écart de régulation du circulateur, bouteille ou échangeur (P47)", de = "Einstellung: Regeldifferenz Pumpe, Weiche oder Plattenwärmetauscher (P47)", nl = "Instelling: regelverschil pomp, open verdeler of platenwisselaar (P47)", pl = "Ustawienie: różnica regulacji pompy, sprzęgło lub wymiennik (P47)", it = "Impostazione: differenza di regolazione pompa, separatore o scambiatore (P47)" }
+fields = "gb_pumpcontroldiff"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 1
+max = 7
+step = 1
+range_source = "parameter P47 of the manual 83251704 (pp. 46 to 49), up to the 7 K the vendor tool reads"
+stored = { address = 0x4b, bits = 3, line = "PumpControlMode" }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "FunctionH1"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: function of H1 (P16)", fr = "Réglage : fonction de H1 (P16)", de = "Einstellung: Funktion Eingang H1 (P16)", nl = "Instelling: functie ingang H1 (P16)", pl = "Ustawienie: funkcja H1 (P16)", it = "Impostazione: funzione di H1 (P16)" }
+fields = "gb_functionh1"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+stored = { address = 0x47, bits = 4 }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "FunctionH2"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: function of H2 (P17)", fr = "Réglage : fonction de H2 (P17)", de = "Einstellung: Funktion Eingang H2 (P17)", nl = "Instelling: functie ingang H2 (P17)", pl = "Ustawienie: funkcja H2 (P17)", it = "Impostazione: funzione di H2 (P17)" }
+fields = "gb_functionh2"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+stored = { address = 0x47, shift = 4, bits = 4, line = "FunctionH1" }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "FunctionMFA1"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: function of MFA1 (P13)", fr = "Réglage : fonction de MFA1 (P13)", de = "Einstellung: Funktion variabler Ausgang MFA1 (P13)", nl = "Instelling: functie variabele uitgang MFA1 (P13)", pl = "Ustawienie: funkcja MFA1 (P13)", it = "Impostazione: funzione di MFA1 (P13)" }
+fields = "gb_functionmfa1"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+stored = { address = 0x48, bits = 4, line = "FunctionMFA2" }
 
 [[entry]]
 circuits = ["bc1", "bc2"]

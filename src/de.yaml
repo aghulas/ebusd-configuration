@@ -4913,6 +4913,7 @@ circulation program, Sunday slot 3; em1 CircProgramSun3: Zirkulationsprogramm, S
 "continuous run of the pump in heating operation (parameter P40)": "Pumpendauerlauf im Heizbetrieb (Parameter P40)"
 "frost protection of the installation (parameter P23)": "Anlagenfrostschutz (Parameter P23)"
 "function of the output MFA2 (parameter P14)": "Funktion des Ausgangs MFA2 (Parameter P14)"
+"control difference at the low-loss header or the plate heat exchanger (parameter P47)": "Regeldifferenz an der hydraulischen Weiche oder am Plattenwärmetauscher (Parameter P47)"
 "heating-specialist parameters P11, P20, P43 and P71, EEPROM 0x4b to 0x4e and 0x23": "Parameter der Fachmann-Ebene P11, P20, P43 und P71, EEPROM 0x4b bis 0x4e und 0x23"
 "heating-specialist parameters P13, P16 and P17, EEPROM 0x47 and 0x48, on a boiler without flue gas damper": "Parameter der Fachmann-Ebene P13, P16 und P17, EEPROM 0x47 und 0x48, bei einem Kessel ohne Abgasklappe"
 "mode of the pump control (parameter P43)": "Art der Pumpenregelung (Parameter P43)"

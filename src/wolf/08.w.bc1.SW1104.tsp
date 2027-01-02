@@ -271,6 +271,41 @@ namespace bc1 {
   @inherit(memr, memwb)
   model PumpControlMode is Wolf.PumpControlMode;
 
+  /** burner short-cycle lock (parameter P34): 0 where the panel shows --- */
+  @inherit(memr, memwb)
+  model BurnerBlockingTime is Wolf.BurnerBlockingTime;
+
+  /** function of the output MFA2 (parameter P14) */
+  @inherit(memr, memwb)
+  model FunctionMFA2 is Wolf.FunctionMFA2;
+
+  /** function of the output VA1 (parameter P15) */
+  @inherit(memr, memwb)
+  model FunctionVA1 is Wolf.FunctionVA1;
+
+  /** control difference at the low-loss header or the plate heat exchanger (parameter P47) */
+  @inherit(memr)
+  model PumpControlDiff is Wolf.PumpControlDiff;
+
+  // With a flue gas damper the boiler imposes P13, P16 and P17: only without one, as InstallerParameters9.
+  /** function of the input H1 (parameter P16) */
+  @inherit(memr, memwb)
+  @condition(InstallerParameters8.FirstByte, "0")
+  @condition(InstallerParameters8.FlueGasDamper, "0")
+  model FunctionH1 is Wolf.FunctionH1;
+
+  /** function of the input H2 (parameter P17) */
+  @inherit(memr)
+  @condition(InstallerParameters8.FirstByte, "0")
+  @condition(InstallerParameters8.FlueGasDamper, "0")
+  model FunctionH2 is Wolf.FunctionH2;
+
+  /** function of the output MFA1 (parameter P13) */
+  @inherit(memr)
+  @condition(InstallerParameters8.FirstByte, "0")
+  @condition(InstallerParameters8.FlueGasDamper, "0")
+  model FunctionMFA1 is Wolf.FunctionMFA1;
+
   // --- Manufacturer settings (S codes), EEPROM 0x02 to 0x17, raw values, read only ---
 
   /** manufacturer settings of the boiler automat (S codes), EEPROM 0x02 to 0x0d, raw values */
