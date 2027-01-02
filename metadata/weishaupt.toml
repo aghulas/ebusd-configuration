@@ -1061,6 +1061,7 @@ inputh2 = { label = { en = "Input H2", fr = "Entrée H2", de = "Eingang H2", nl 
 
 [fields.ob_automatoutputs]
 include = "memory"
+"ukn\\d" = { skip = true }
 solenoidvalve1 = { label = { en = "Solenoid valve 1", fr = "Électrovanne 1", de = "Magnetventil 1", nl = "Magneetklep 1", pl = "Zawór elektromagnetyczny 1", it = "Elettrovalvola 1" } }
 solenoidvalve2 = { label = { en = "Solenoid valve 2", fr = "Électrovanne 2", de = "Magnetventil 2", nl = "Magneetklep 2", pl = "Zawór elektromagnetyczny 2", it = "Elettrovalvola 2" } }
 oiltemprelease = { label = { en = "Release by the oil temperature", fr = "Libération par la température du fioul", de = "Freigabe durch die Öltemperatur", nl = "Vrijgave door de olietemperatuur", pl = "Zwolnienie przez temperaturę oleju", it = "Consenso dalla temperatura del gasolio" } }
@@ -3492,14 +3493,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: burner short-cycle lock (P34)", fr = "Réglage : blocage anti-court-cycle du brûleur (P34)", de = "Einstellung: Brennertaktsperre (P34)", nl = "Instelling: uitstel van de branderstart (P34)", pl = "Ustawienie: blokada taktowania palnika (P34)", it = "Impostazione: blocco cicli brevi bruciatore (P34)" }
 fields = "gb_burnerblockingtime"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24", "heating-run-readings-2026-12-25", "service-tool-pass-2026-11-29"]
+evidence = ["bc-eight-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24", "heating-run-readings-2026-12-25", "service-tool-pass-2026-11-29"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 0
 max = 15
 step = 1
@@ -3513,14 +3513,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: function of MFA2 (P14)", fr = "Réglage : fonction de MFA2 (P14)", de = "Einstellung: Funktion variabler Ausgang MFA2 (P14)", nl = "Instelling: functie variabele uitgang MFA2 (P14)", pl = "Ustawienie: funkcja MFA2 (P14)", it = "Impostazione: funzione di MFA2 (P14)" }
 fields = "gb_functionmfa2"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+evidence = ["bc-eight-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 stored = { address = 0x48, shift = 4, bits = 4 }
 
 [[entry]]
@@ -3530,14 +3529,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: function of VA1 (P15)", fr = "Réglage : fonction de VA1 (P15)", de = "Einstellung: Funktion variabler Ausgang VA1 (P15)", nl = "Instelling: functie variabele uitgang VA1 (P15)", pl = "Ustawienie: funkcja VA1 (P15)", it = "Impostazione: funzione di VA1 (P15)" }
 fields = "gb_functionva1"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+evidence = ["bc-eight-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 stored = { address = 0x49, bits = 4 }
 
 [[entry]]
@@ -3547,14 +3545,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: pump control difference, header or plate heat exchanger (P47)", fr = "Réglage : écart de régulation du circulateur, bouteille ou échangeur (P47)", de = "Einstellung: Regeldifferenz Pumpe, Weiche oder Plattenwärmetauscher (P47)", nl = "Instelling: regelverschil pomp, open verdeler of platenwisselaar (P47)", pl = "Ustawienie: różnica regulacji pompy, sprzęgło lub wymiennik (P47)", it = "Impostazione: differenza di regolazione pompa, separatore o scambiatore (P47)" }
 fields = "gb_pumpcontroldiff"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+evidence = ["bc-eight-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 1
 max = 7
 step = 1
@@ -3568,14 +3565,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: frost protection of the installation (P23)", fr = "Réglage : protection hors-gel de l'installation (P23)", de = "Einstellung: Anlagenfrostschutz (P23)", nl = "Instelling: vorstbeveiliging installatie (P23)", pl = "Ustawienie: ochrona instalacji przed zamarzaniem (P23)", it = "Impostazione: protezione antigelo impianto (P23)" }
 fields = "gb_frostprotectiontemp"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
+evidence = ["bc-eight-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "bc-packed-parameters", "bc-packed-parameters-simulator-2026-12-24"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 stored = { address = 0x42, bits = 5 }
 
 [[entry]]
@@ -3585,14 +3581,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: minimum boiler rating (P36)", fr = "Réglage : puissance minimale chaudière (P36)", de = "Einstellung: minimale Leistung (P36)", nl = "Instelling: minimaal vermogen (P36)", pl = "Ustawienie: minimalna moc kotła (P36)", it = "Impostazione: potenza minima caldaia (P36)" }
 fields = "gb_loadmin"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
+evidence = ["bc-eight-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 22
 max = 100
 step = 1
@@ -3606,14 +3601,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: maximum rating, heating (P37)", fr = "Réglage : puissance maximale, chauffage (P37)", de = "Einstellung: maximale Leistung Heizbetrieb (P37)", nl = "Instelling: maximaal vermogen verwarming (P37)", pl = "Ustawienie: maksymalna moc, ogrzewanie (P37)", it = "Impostazione: potenza massima, riscaldamento (P37)" }
 fields = "gb_loadmaxheating"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
+evidence = ["bc-eight-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 22
 max = 100
 step = 1
@@ -3627,14 +3621,13 @@ kind = "setting"
 menu = "specialist"
 label = { en = "Setting: maximum rating, hot water (P38)", fr = "Réglage : puissance maximale, ECS (P38)", de = "Einstellung: maximale Leistung Warmwasserbetrieb (P38)", nl = "Instelling: maximaal vermogen warm water (P38)", pl = "Ustawienie: maksymalna moc, CWU (P38)", it = "Impostazione: potenza massima, acqua calda sanitaria (P38)" }
 fields = "gb_loadmaxdhw"
-evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
+evidence = ["bc-eight-settings-memory-write-2027-01-02", "bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
 
 [entry.write]
 source = "ff"
 risk = "boiler"
-proof = "family"
-proof_slot = "SupplySwitchDiff"
-open = ["not-tried", "regulation-follows"]
+proof = "change-observed"
+open = ["regulation-follows"]
 min = 22
 max = 100
 step = 1
