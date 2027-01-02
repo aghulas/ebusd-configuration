@@ -64,6 +64,8 @@ flow to return temperature difference of the pump control (parameter P48): diffe
 pump run-on time after heating operation (parameter P41): tempo di postcircolazione pompa dopo il funzionamento riscaldamento (parametro P41)
 flow temperature excess while the hot water is loaded (parameter P50): sovratemperatura di mandata durante la carica dell'acqua calda sanitaria (parametro P50)
 maximum rating in hot-water operation (parameter P38): potenza massima in funzionamento ACS (parametro P38)
+rating during the heating delay (parameter A14): potenza durante il ritardo di riscaldamento (parametro A14)
+pump rating during pre-purge (parameter A33): potenza pompa durante la preventilazione (parametro A33)
 pump rating in hot-water operation (parameter P46): potenza pompa in funzionamento ACS (parametro P46)
 pump run-on time after hot-water operation (parameter P42): tempo di postcircolazione pompa dopo il funzionamento ACS (parametro P42)
 "address of the boiler in the cascade (parameter P12): 1 for boiler A, 2 for boiler B": "indirizzo della caldaia nella cascata (parametro P12): 1 per la caldaia A, 2 per la caldaia B"

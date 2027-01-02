@@ -1354,6 +1354,14 @@ value = { label = { en = "Maximum rating, heating (P37)", fr = "Puissance maxima
 include = "memory"
 value = { label = { en = "Maximum rating, hot water (P38)", fr = "Puissance maximale, ECS (P38)", de = "Maximale Leistung Warmwasserbetrieb (P38)", nl = "Maximaal vermogen warm water (P38)", pl = "Maksymalna moc, CWU (P38)", it = "Potenza massima, acqua calda sanitaria (P38)" } }
 
+[fields.gb_loadheatingdelay]
+include = "memory"
+value = { label = { en = "Rating during the heating delay (A14)", fr = "Puissance pendant la temporisation de chauffage (A14)", de = "Leistung während der Heizverzögerung (A14)", nl = "Vermogen tijdens de verwarmingsvertraging (A14)", pl = "Moc podczas opóźnienia ogrzewania (A14)", it = "Potenza durante il ritardo di riscaldamento (A14)" } }
+
+[fields.gb_pumploadprepurge]
+include = "memory"
+value = { label = { en = "Pump rating during pre-purge (A33)", fr = "Puissance du circulateur en préventilation (A33)", de = "Pumpenleistung während der Vorbelüftung (A33)", nl = "Pompvermogen tijdens voorventilatie (A33)", pl = "Moc pompy podczas przewietrzania wstępnego (A33)", it = "Potenza pompa durante la preventilazione (A33)" } }
+
 [fields.gb_functionh1]
 include = "memory"
 value = { label = { en = "Function of H1 (P16)", fr = "Fonction de H1 (P16)", de = "Funktion Eingang H1 (P16)", nl = "Functie ingang H1 (P16)", pl = "Funkcja H1 (P16)", it = "Funzione di H1 (P16)" } }
@@ -3567,6 +3575,48 @@ max = 100
 step = 1
 range_source = "parameter P38 of the manual 83251704 (pp. 46 to 49), the checks of the vendor tool before a write"
 stored = { address = 0x3f }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "LoadHeatingDelay"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: rating during the heating delay (A14)", fr = "Réglage : puissance pendant la temporisation de chauffage (A14)", de = "Einstellung: Leistung während der Heizverzögerung (A14)", nl = "Instelling: vermogen tijdens de verwarmingsvertraging (A14)", pl = "Ustawienie: moc podczas opóźnienia ogrzewania (A14)", it = "Impostazione: potenza durante il ritardo di riscaldamento (A14)" }
+fields = "gb_loadheatingdelay"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 22
+max = 100
+step = 1
+range_source = "parameter A14 of the manual 83251704 (p. 60), the checks of the vendor tool before a write"
+stored = { address = 0x2e }
+
+[[entry]]
+circuits = ["bc1", "bc2"]
+message = "PumpLoadPrePurge"
+kind = "setting"
+menu = "specialist"
+label = { en = "Setting: pump rating during pre-purge (A33)", fr = "Réglage : puissance du circulateur en préventilation (A33)", de = "Einstellung: Pumpenleistung während der Vorbelüftung (A33)", nl = "Instelling: pompvermogen tijdens voorventilatie (A33)", pl = "Ustawienie: moc pompy podczas przewietrzania wstępnego (A33)", it = "Impostazione: potenza pompa durante la preventilazione (A33)" }
+fields = "gb_pumploadprepurge"
+evidence = ["bc-settings-memory-write-simulated-2027-01-02", "bc-p32-memory-write-2027-01-01", "bc-installer-parameters", "bc-parameter-block-check-byte", "vendor-tool-simulator-2026-12-22"]
+
+[entry.write]
+source = "ff"
+risk = "boiler"
+proof = "family"
+proof_slot = "SupplySwitchDiff"
+open = ["not-tried", "regulation-follows"]
+min = 20
+max = 100
+step = 1
+range_source = "parameter A33 of the form of the vendor tool and its checks before a write; the manual does not list it"
+stored = { address = 0x30 }
 
 [[entry]]
 circuits = ["bc1", "bc2"]

@@ -3928,6 +3928,8 @@ flow to return temperature difference of the pump control (parameter P48): Diffe
 pump run-on time after heating operation (parameter P41): Pumpennachlaufzeit Heizbetrieb (Parameter P41)
 flow temperature excess while the hot water is loaded (parameter P50): Vorlaufüberhöhung bei Warmwasserladung (Parameter P50)
 maximum rating in hot-water operation (parameter P38): maximale Leistung Warmwasserbetrieb (Parameter P38)
+rating during the heating delay (parameter A14): Leistung während der Heizverzögerung (Parameter A14)
+pump rating during pre-purge (parameter A33): Pumpenleistung während der Vorbelüftung (Parameter A33)
 pump rating in hot-water operation (parameter P46): Leistung der drehzahlgeregelten Pumpe im Warmwasserbetrieb (Parameter P46)
 pump run-on time after hot-water operation (parameter P42): Pumpennachlaufzeit Warmwasser (Parameter P42)
 "address of the boiler in the cascade (parameter P12): 1 for boiler A, 2 for boiler B": "Geräteadresse des Kessels in der Kaskade (Parameter P12): 1 für Kessel A, 2 für Kessel B"

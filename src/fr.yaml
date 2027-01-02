@@ -70,6 +70,8 @@ flow to return temperature difference of the pump control (parameter P48): écar
 pump run-on time after heating operation (parameter P41): durée de post-fonctionnement du circulateur après le mode chauffage (paramètre P41)
 flow temperature excess while the hot water is loaded (parameter P50): surélévation de la température de départ pendant la charge ECS (paramètre P50)
 maximum rating in hot-water operation (parameter P38): puissance maximale en mode ECS (paramètre P38)
+rating during the heating delay (parameter A14): puissance pendant la temporisation de chauffage (paramètre A14)
+pump rating during pre-purge (parameter A33): puissance du circulateur en préventilation (paramètre A33)
 pump rating in hot-water operation (parameter P46): puissance du circulateur en mode ECS (paramètre P46)
 pump run-on time after hot-water operation (parameter P42): durée de post-fonctionnement du circulateur après le mode ECS (paramètre P42)
 "address of the boiler in the cascade (parameter P12): 1 for boiler A, 2 for boiler B": "adresse de la chaudière dans la cascade (paramètre P12) : 1 pour la chaudière A, 2 pour la chaudière B"

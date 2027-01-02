@@ -66,6 +66,8 @@ flow to return temperature difference of the pump control (parameter P48): versc
 pump run-on time after heating operation (parameter P41): pompnalooptijd verwarming (parameter P41)
 flow temperature excess while the hot water is loaded (parameter P50): temperatuurverhoging vertrek bij warmwaterlading (parameter P50)
 maximum rating in hot-water operation (parameter P38): maximaal vermogen warm water (parameter P38)
+rating during the heating delay (parameter A14): vermogen tijdens de verwarmingsvertraging (parameter A14)
+pump rating during pre-purge (parameter A33): pompvermogen tijdens voorventilatie (parameter A33)
 pump rating in hot-water operation (parameter P46): vermogen van de pomp met toerentalregeling in warmwatermodus (parameter P46)
 pump run-on time after hot-water operation (parameter P42): pompnalooptijd warm water (parameter P42)
 "address of the boiler in the cascade (parameter P12): 1 for boiler A, 2 for boiler B": "toesteladres van de ketel in de cascade (parameter P12): 1 voor ketel A, 2 voor ketel B"

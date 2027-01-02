@@ -2245,6 +2245,48 @@ model LoadMaxDHW {
   CheckByte: UCH;
 }
 
+/** rating during the heating delay (parameter A14) */
+@wcrc(0x02, 0x2e)
+model LoadHeatingDelay {
+  /** rating during the heating delay (parameter A14) */
+  value?: percent0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
+/** pump rating during pre-purge (parameter A33) */
+@wcrc(0x02, 0x30)
+model PumpLoadPrePurge {
+  /** pump rating during pre-purge (parameter A33) */
+  value?: percent0;
+
+  /** the whole byte of the setting, its other bits as they were */
+  @out(true)
+  StoredByte: UCH;
+
+  /** area and address of the check byte */
+  @maxLength(2)
+  @out(true)
+  @constValue("0251")
+  CheckAddress: HEX;
+
+  /** check byte of the block with the new byte */
+  @out(true)
+  CheckByte: UCH;
+}
+
 /*
  * Manufacturer settings of the block EEPROM 0x02 to 0x17. The two requests are those the vendor
  * tool sends for its manufacturer tab, answered by both test boilers; the names and the raw values

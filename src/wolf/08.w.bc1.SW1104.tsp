@@ -303,6 +303,14 @@ namespace bc1 {
   @inherit(memr, memwb)
   model LoadMaxDHW is Wolf.LoadMaxDHW;
 
+  /** rating during the heating delay (parameter A14) */
+  @inherit(memr, memwb)
+  model LoadHeatingDelay is Wolf.LoadHeatingDelay;
+
+  /** pump rating during pre-purge (parameter A33) */
+  @inherit(memr, memwb)
+  model PumpLoadPrePurge is Wolf.PumpLoadPrePurge;
+
   // With a flue gas damper the boiler imposes P13, P16 and P17: only without one, as InstallerParameters9.
   /** function of the input H1 (parameter P16) */
   @inherit(memr, memwb)

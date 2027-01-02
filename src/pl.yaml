@@ -64,6 +64,8 @@ flow to return temperature difference of the pump control (parameter P48): róż
 pump run-on time after heating operation (parameter P41): czas wybiegu pompy po trybie ogrzewania (parametr P41)
 flow temperature excess while the hot water is loaded (parameter P50): podwyższenie temperatury zasilania podczas ładowania CWU (parametr P50)
 maximum rating in hot-water operation (parameter P38): maksymalna moc w trybie CWU (parametr P38)
+rating during the heating delay (parameter A14): moc podczas opóźnienia ogrzewania (parametr A14)
+pump rating during pre-purge (parameter A33): moc pompy podczas przewietrzania wstępnego (parametr A33)
 pump rating in hot-water operation (parameter P46): moc pompy w trybie CWU (parametr P46)
 pump run-on time after hot-water operation (parameter P42): czas wybiegu pompy po trybie CWU (parametr P42)
 "address of the boiler in the cascade (parameter P12): 1 for boiler A, 2 for boiler B": "adres kotła w kaskadzie (parametr P12): 1 dla kotła A, 2 dla kotła B"
